@@ -279,22 +279,39 @@ Write the complete article now."""
             return []
 
     def _pull_kb_facts(self, article, primary_kw, topic, outline):
-        """Batched ChromaDB lookup."""
+        """Batched ChromaDB lookup with location-filtered primary pass."""
         facts = []
         try:
             from db.chroma_ops import search_facts
             queries = [primary_kw, f"{primary_kw} Bangalore", topic]
-            for h in outline[:8]:
+            for h in outline[:15]:
                 heading = h.replace("H2: ", "").replace("H3: ", "").strip()
                 if heading and not heading.startswith("#"):
                     queries.append(f"{heading} {topic}")
+
             seen = set()
+
+            # Pass 1: location-specific facts first
+            location_filter = {"location": topic} if topic else None
+            if location_filter:
+                for q in queries:
+                    try:
+                        results = search_facts(q, top_k=15, where_filter=location_filter)
+                        for f in results:
+                            if f["text"] not in seen:
+                                seen.add(f["text"])
+                                facts.append(f)
+                    except Exception:
+                        pass  # some ChromaDB versions reject where_filter if field missing
+
+            # Pass 2: unfiltered fallback (fills gaps where location filter returned nothing)
             for q in queries:
-                results = search_facts(q, top_k=15)
+                results = search_facts(q, top_k=10)
                 for f in results:
                     if f["text"] not in seen:
                         seen.add(f["text"])
                         facts.append(f)
+
         except Exception as e:
             print(f"  Warning: ChromaDB search failed: {e}")
         return facts
