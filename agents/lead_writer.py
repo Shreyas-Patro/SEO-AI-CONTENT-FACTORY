@@ -290,7 +290,7 @@ Write the complete article now."""
                     queries.append(f"{heading} {topic}")
             seen = set()
             for q in queries:
-                results = search_facts(q, top_k=5)
+                results = search_facts(q, top_k=15)
                 for f in results:
                     if f["text"] not in seen:
                         seen.add(f["text"])
@@ -344,7 +344,7 @@ For each section, provide 2-4 specific data points the writer can cite."""
         out = []
         if kb_facts:
             out.append("FACTS FROM OUR KNOWLEDGE BASE (verified — use with citations):")
-            for f in kb_facts[:25]:
+            for f in kb_facts[:50]:
                 source = f.get("metadata", {}).get("source", "Canvas Homes Research")
                 out.append(f"- {f['text']} [Source: {source}]")
             out.append("")
