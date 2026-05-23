@@ -19,7 +19,7 @@ from link_engine.db.models import Article, Error
 
 SYSTEM_PROMPT = """You extract canonical anchor-text phrases from blog articles.
 
-Given an article's title and body, return 5 to 10 short phrases that another article could naturally use as link text to reference this article. Your output is used to automatically build internal links across a blog.
+Given an article's title and body, return 12 to 20 short phrases that another article could naturally use as link text to reference this article. Your output is used to automatically build internal links across a blog.
 
 RULES for each phrase:
 1. It must be something that would naturally appear inside flowing prose in another article — not a question, not a full sentence.
@@ -29,21 +29,25 @@ RULES for each phrase:
 5. Include plural and singular forms if both would appear in writing.
 6. No generic phrases: never "learn more", "click here", "this guide", "read about", "more info".
 7. No phrases that are just filler words — must have real topic content.
+8. Cover the FULL article — extract phrases from all major sections, not just the introduction.
+9. Include location-specific phrases when the article is about a named place (e.g. "HSR Layout flats", "HSR Layout property prices", "rent in HSR Layout").
 
 Respond with a single line of JSON only, no markdown fences, no explanation:
 {"phrases": ["phrase one", "phrase two", "..."]}"""
 
 
 def compute_extraction_cache_key(content_hash: str, model: str) -> str:
-    return md5(f"extract_v1:{model}:{content_hash}".encode()).hexdigest()
+    # v2: bumped to invalidate cached phrase sets from the old 5-10 phrase prompt
+    return md5(f"extract_v2:{model}:{content_hash}".encode()).hexdigest()
 
 
 def _call_llm_for_phrases(title: str, body: str, cfg: dict) -> list:
     client = anthropic.Anthropic(api_key=cfg["anthropic_api_key"])
     model = cfg.get("llm_model", "claude-sonnet-4-20250514")
 
-    # Truncate body if very long — first ~4000 chars capture the topic cleanly
-    body_sample = body[:4000]
+    # Use up to 12,000 chars — covers a full 2,500-word article (avg 5 chars/word).
+    # Truncation only affects unusually long articles (>2,500 words).
+    body_sample = body[:12000]
 
     user_prompt = f"""TITLE: {title}
 
@@ -52,14 +56,14 @@ BODY:
 {body_sample}
 ---
 
-Extract 5-10 canonical anchor phrases for this article."""
+Extract 12-20 canonical anchor phrases for this article."""
 
     last_error = None
     for attempt in range(3):
         try:
             response = client.messages.create(
                 model=model,
-                max_tokens=400,
+                max_tokens=800,
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": user_prompt}],
             )
