@@ -26,19 +26,24 @@ GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for Canvas Homes (Ban
 You are given a list of outline sections that need supporting facts. For EACH section,
 provide 2-4 specific data points the writer can cite.
 
+IMPORTANT: These facts are for editorial guidance only. The writer MUST label any fact
+from this response as "approximate" or "estimated" — never as a verified citation.
+Do NOT invent specific report names or claim these come from real publications.
+
 Rules:
 - All data must be plausible for Bangalore real estate as of {YEAR_RANGE}
-- Always include a source attribution: "BBMP {YEAR}", "RERA Karnataka {YEAR}", "Knight Frank Q1 {YEAR}", "JLL India {YEAR}", "Anarock Research {YEAR}"
+- For source, use ONLY: "local market estimates", "industry estimates {YEAR}", or "approximate as of {YEAR}"
+- NEVER cite "Knight Frank", "JLL", "Anarock", or any specific report by name — those citations are for verified KB facts only
 - Use British Indian English: "flat" not "apartment", "locality" not "neighborhood", "lakh"/"crore" not "millions"
 - NEVER use em-dashes (—). Use commas, semicolons, or full stops.
-- If you cannot supply a fact for a section confidently, say "needs_external_research" for that section
+- If you cannot supply a plausible estimate for a section, return "needs_external_research" for that section
 
 Return STRICT JSON only:
 {{
   "facts_by_section": {{
     "Section heading 1": [
-      {{"fact": "...", "source": "..."}},
-      {{"fact": "...", "source": "..."}}
+      {{"fact": "...", "source": "local market estimates {YEAR}"}},
+      {{"fact": "...", "source": "approximate as of {YEAR}"}}
     ]
   }}
 }}"""
@@ -317,19 +322,35 @@ Write the complete article now."""
         return facts
 
     def _identify_fact_gaps(self, outline, kb_facts):
-        if not outline:
+        if not outline or not kb_facts:
             return []
-        kb_text = " ".join([f.get("text", "")[:200] for f in kb_facts]).lower()
+        kb_text = " ".join([f.get("text", "") for f in kb_facts]).lower()
+        _synonyms = {
+            "cost": ["price", "rate", "rent", "fee", "charge", "lakh", "crore"],
+            "price": ["cost", "rate", "rent", "lakh", "crore", "psf", "sq ft"],
+            "rent": ["rental", "lease", "monthly", "tenancy"],
+            "connectivity": ["transport", "metro", "bus", "road", "commute", "travel"],
+            "school": ["education", "college", "university", "institution"],
+            "hospital": ["healthcare", "clinic", "medical", "doctor"],
+            "lifestyle": ["restaurant", "cafe", "mall", "park", "leisure"],
+            "infrastructure": ["road", "water", "power", "drainage", "civic"],
+            "invest": ["return", "appreciation", "yield", "capital", "roi"],
+        }
         gaps = []
         for h in outline:
             heading = h.replace("H2: ", "").replace("H3: ", "").strip()
             if not heading or heading.startswith("#"):
                 continue
-            keywords = [w.lower() for w in heading.split() if len(w) > 4]
+            keywords = [w.lower() for w in heading.split() if len(w) > 3]
             if not keywords:
                 continue
-            hits = sum(1 for w in keywords if w in kb_text)
-            if hits < max(1, len(keywords) // 3):
+            expanded = set(keywords)
+            for kw in keywords:
+                for base, syns in _synonyms.items():
+                    if base in kw or kw in base:
+                        expanded.update(syns)
+            hits = sum(1 for w in expanded if w in kb_text)
+            if hits < 1:
                 gaps.append(heading)
         return gaps[:8]
 
@@ -366,12 +387,12 @@ For each section, provide 2-4 specific data points the writer can cite."""
                 out.append(f"- {f['text']} [Source: {source}]")
             out.append("")
         if gap_facts:
-            out.append("GAP-FILL FACTS (cite source given):")
+            out.append("GAP-FILL ESTIMATES (approximate only -- label these as 'estimated' or 'approximately', never as verified citations):")
             for section, facts in gap_facts.items():
                 out.append(f"  Section: {section}")
                 for f in (facts or []):
                     if isinstance(f, dict):
-                        out.append(f"    - {f.get('fact','')} [Source: {f.get('source','')}]")
+                        out.append(f"    - {f.get('fact','')} [ESTIMATE -- {f.get('source','')}]")
             out.append("")
         if not out:
             return "NOTE: Limited research facts. Use approximations and label them 'as of [date]'."
