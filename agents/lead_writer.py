@@ -21,6 +21,22 @@ from llm import call_llm, call_llm_json
 from config_loader import current_year
 
 
+def _mark_facts_used_in_article(fact_ids: list, article_id: str) -> None:
+    """Update used_in_articles for each fact ID — append article_id if not already present."""
+    from db.sqlite_ops import get_fact_by_id, update_fact
+    for fid in fact_ids:
+        try:
+            fact = get_fact_by_id(fid)
+            if not fact:
+                continue
+            used = json.loads(fact.get("used_in_articles", "[]") or "[]")
+            if article_id not in used:
+                used.append(article_id)
+                update_fact(fid, used_in_articles=json.dumps(used))
+        except Exception:
+            pass
+
+
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for Canvas Homes (Bangalore real estate).
 
 You are given a list of outline sections that need supporting facts. For EACH section,
@@ -244,6 +260,16 @@ Write the complete article now."""
             status="written",
             current_stage="lead_writer",
         )
+
+        # Track which KB facts were used in this article
+        try:
+            if kb_facts:
+                fact_ids = [f.get("id") for f in kb_facts if f.get("id")]
+                if fact_ids:
+                    _mark_facts_used_in_article(fact_ids, article_id)
+        except Exception:
+            pass  # non-critical, don't block the write
+
         add_article_history(
             article_id, "lead_writer",
             f"Written {word_count} raw words → {clean_word_count} after stripping "
@@ -319,6 +345,9 @@ Write the complete article now."""
 
         except Exception as e:
             print(f"  Warning: ChromaDB search failed: {e}")
+            print(f"  Warning: Article will be written WITHOUT knowledge base facts.")
+            print(f"  Warning: Check: is ChromaDB initialised? Run init_collections() first.")
+            self._kb_failed = True
         return facts
 
     def _identify_fact_gaps(self, outline, kb_facts):
@@ -395,6 +424,15 @@ For each section, provide 2-4 specific data points the writer can cite."""
                         out.append(f"    - {f.get('fact','')} [ESTIMATE -- {f.get('source','')}]")
             out.append("")
         if not out:
+            kb_failed = getattr(self, "_kb_failed", False)
+            if kb_failed:
+                return (
+                    "WARNING: Knowledge base unavailable. "
+                    "ALL facts in this article must be estimated. "
+                    "Label every statistic as 'approximately' or 'estimated as of "
+                    f"{current_year()}'. "
+                    "Do NOT cite specific reports you cannot verify."
+                )
             return "NOTE: Limited research facts. Use approximations and label them 'as of [date]'."
         return "\n".join(out)
 

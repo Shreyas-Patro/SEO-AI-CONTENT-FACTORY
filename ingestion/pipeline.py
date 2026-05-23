@@ -163,11 +163,18 @@ def ingest_document(
     if topic:
         add_topic(G, topic)
 
+    # Load prompt from file if available; fall back to inline constant
+    _fact_system = FACT_EXTRACTION_SYSTEM
+    try:
+        _fact_system = open("prompts/fact_extractor.md", encoding="utf-8").read()
+    except FileNotFoundError:
+        pass
+
     for i, chunk in enumerate(chunks):
         try:
             result = call_llm_json(
                 f"Extract facts from this chunk:\n\n{chunk}",
-                system=FACT_EXTRACTION_SYSTEM,
+                system=_fact_system,
                 model_role="bulk",
                 max_tokens=2000,
             )
@@ -236,9 +243,9 @@ def ingest_document(
         "cost_usd": round(extraction_cost, 4),
     }
 
-    # ─── Stage 4: Plausibility check (sample 20 facts max for cost) ───────
+    # ─── Stage 4: Plausibility check (sample 50 facts max for cost) ───────
     _progress("plausibility", 0)
-    sample = all_facts[:20]
+    sample = all_facts[:50]
     plausibility_cost = 0.0
     flagged = 0
 
