@@ -7,19 +7,14 @@ Two phases:
   2. global_pass(cluster_id): exports cluster articles + all approved articles to
      runs/<run_id>/interlink/global/, runs link_engine, returns NEW matches only
 """
-import cmd
-import cmd
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import List, Dict, Optional
-
-from langchain import env
-
-from langchain import env
 
 from db.sqlite_ops import get_articles_by_cluster, db_conn
 
@@ -212,16 +207,78 @@ def run_link_engine(corpus_dir: Path, db_path: Optional[str] = None) -> Dict:
     return {"status": "ok", "report": []}
 
 
+def read_back_injections(corpus_dir: Path, cluster_id: str) -> dict:
+    """
+    After the link engine has injected links into the exported .md files
+    in corpus_dir, read each file back and update the corresponding
+    article's content_md in SQLite.
+
+    Returns: {"updated": N, "skipped": N, "errors": N}
+    """
+    import frontmatter
+    from db.sqlite_ops import get_article_by_slug, update_article
+
+    results = {"updated": 0, "skipped": 0, "errors": 0}
+    md_files = list(corpus_dir.glob("*.md"))
+
+    for md_file in md_files:
+        try:
+            raw = md_file.read_text(encoding="utf-8")
+            post = frontmatter.loads(raw)
+            slug = post.metadata.get("slug") or md_file.stem
+
+            article = get_article_by_slug(slug)
+            if not article:
+                print(f"  [read_back] No article found for slug: {slug}")
+                results["skipped"] += 1
+                continue
+
+            injected_body = post.content
+
+            # Only update if content actually changed (link engine injected something)
+            if injected_body.strip() == (article.get("content_md") or "").strip():
+                results["skipped"] += 1
+                continue
+
+            link_count = len(re.findall(r'\[([^\]]+)\]\([^)]+\)', injected_body))
+
+            update_article(
+                article["id"],
+                content_md=injected_body,
+                internal_link_count=link_count,
+            )
+            print(f"  [read_back] Updated '{slug}': {link_count} total links")
+            results["updated"] += 1
+
+        except Exception as e:
+            print(f"  [read_back] Error processing {md_file.name}: {e}")
+            results["errors"] += 1
+
+    return results
+
+
 def cluster_pass(cluster_id: str, run_id: str) -> Dict:
     folder = export_cluster(cluster_id, run_id)
     db_path = str(Path("runs") / run_id / "interlink" / "cluster.db")
-    return run_link_engine(folder, db_path=db_path)
+    result = run_link_engine(folder, db_path=db_path)
+    if result.get("status") == "ok":
+        readback = read_back_injections(folder, cluster_id)
+        result["readback"] = readback
+        print(f"[link_bridge] Read back: {readback['updated']} articles updated, "
+              f"{readback['skipped']} unchanged, {readback['errors']} errors")
+    return result
 
 
 def global_pass(cluster_id: str, run_id: str) -> Dict:
     folder = export_global(cluster_id, run_id)
     db_path = str(Path("runs") / run_id / "interlink" / "global.db")
-    return run_link_engine(folder, db_path=db_path)
+    result = run_link_engine(folder, db_path=db_path)
+    if result.get("status") == "ok":
+        readback = read_back_injections(folder, cluster_id)
+        result["readback"] = readback
+        print(f"[link_bridge] Read back: {readback['updated']} articles updated, "
+              f"{readback['skipped']} unchanged, {readback['errors']} errors")
+    return result
 
 
 def publish_cluster(cluster_id: str) -> int:
