@@ -171,7 +171,8 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_articles_status ON articles(status);
         CREATE INDEX IF NOT EXISTS idx_agent_runs_cluster ON agent_runs(cluster_id);
         CREATE INDEX IF NOT EXISTS idx_agent_runs_status ON agent_runs(status);
-        
+        CREATE INDEX IF NOT EXISTS idx_facts_content_lower ON facts(LOWER(content));
+
         CREATE TABLE IF NOT EXISTS topic_queue (
             id TEXT PRIMARY KEY,
             topic TEXT NOT NULL,

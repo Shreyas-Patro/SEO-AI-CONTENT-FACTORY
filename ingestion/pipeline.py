@@ -18,7 +18,6 @@ os.environ["ANONYMIZED_TELEMETRY"] = "False"
 os.environ["CHROMA_TELEMETRY_DISABLED"] = "1"
 import json
 import time
-import hashlib
 from pathlib import Path
 from typing import Optional
 
@@ -90,12 +89,11 @@ Output ONLY:
 
 
 def _fact_already_exists(statement: str) -> bool:
-    """Quick dedup based on hash of normalized statement."""
+    """Dedup by exact normalised content match. Uses expression index for speed."""
     norm = statement.lower().strip()
-    h = hashlib.md5(norm.encode()).hexdigest()[:12]
     with db_conn() as conn:
         row = conn.execute(
-            "SELECT 1 FROM facts WHERE id LIKE ?", (f"fact-{h}%",)
+            "SELECT 1 FROM facts WHERE LOWER(TRIM(content)) = ? LIMIT 1", (norm,)
         ).fetchone()
     return row is not None
 
