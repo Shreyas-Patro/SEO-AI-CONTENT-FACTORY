@@ -68,10 +68,11 @@ def _is_word_boundary_match(text: str, start: int, end: int) -> bool:
 def compute_matches(session, run_id: str = None) -> int:
     cfg = get_config()
     threshold = cfg.get("similarity_threshold", 0.55)
-    max_links_per_article = cfg.get("max_links_per_article", 6)
-    top_n = cfg.get("top_n_matches", 8)
+    max_links_per_article = cfg.get("max_links_per_article", 10)
+    top_n = cfg.get("top_n_matches", 15)
     min_w = cfg.get("anchor_min_words", 1)
     max_w = cfg.get("anchor_max_words", 8)
+    max_links_per_pair = cfg.get("max_links_per_pair", 2)
 
     articles = session.query(Article).all()
     if len(articles) < 2:
@@ -168,7 +169,7 @@ def compute_matches(session, run_id: str = None) -> int:
             })
 
     candidates.sort(key=lambda c: c["similarity"], reverse=True)
-    seen_pairs = set()
+    per_pair_count: Dict[tuple, int] = {}
     per_source_article_count: Dict[str, int] = {}
     new_matches = 0
 
@@ -178,7 +179,7 @@ def compute_matches(session, run_id: str = None) -> int:
         source_article_id = source_chunk.article_id
         pair_key = (source_article_id, target_article.article_id)
 
-        if pair_key in seen_pairs:
+        if per_pair_count.get(pair_key, 0) >= max_links_per_pair:
             continue
         if per_source_article_count.get(source_article_id, 0) >= max_links_per_article:
             continue
@@ -192,7 +193,7 @@ def compute_matches(session, run_id: str = None) -> int:
 
         existing = session.query(Match).filter_by(match_hash=match_hash).first()
         if existing:
-            seen_pairs.add(pair_key)
+            per_pair_count[pair_key] = per_pair_count.get(pair_key, 0) + 1
             per_source_article_count[source_article_id] = per_source_article_count.get(source_article_id, 0) + 1
             continue
 
@@ -208,7 +209,7 @@ def compute_matches(session, run_id: str = None) -> int:
             status="pending_anchor",
         )
         session.add(match)
-        seen_pairs.add(pair_key)
+        per_pair_count[pair_key] = per_pair_count.get(pair_key, 0) + 1
         per_source_article_count[source_article_id] = per_source_article_count.get(source_article_id, 0) + 1
         new_matches += 1
 
