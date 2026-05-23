@@ -90,25 +90,41 @@ def embed_all_pending(session) -> int:
 
 def _build_representation_text(article: Article) -> str:
     """
-    The target-article representation is the text we embed to decide whether
-    a source chunk that matches this article's title phrase is genuinely about
-    the same topic.
+    Representation for the semantic gate in match.py.
 
-    We use: title + first chunk's text. Title carries the topic signal, first
-    chunk typically carries the thesis / intro content.
+    Uses: title + all H2/H3 headings + first chunk + last chunk.
+    This covers the article's full topic surface without sending the
+    entire body through the encoder.
     """
-    first_chunk = (
-        sorted(article.chunks, key=lambda c: c.position_index or 0)[0]
-        if article.chunks else None
-    )
+    sorted_chunks = sorted(article.chunks, key=lambda c: c.position_index or 0)
+
     parts = [article.title or ""]
-    if first_chunk:
-        parts.append(first_chunk.text)
+
+    # Collect all unique headings (these name every sub-topic in the article)
+    headings = []
+    seen_headings = set()
+    for chunk in sorted_chunks:
+        h = (chunk.heading or "").strip()
+        if h and h not in seen_headings and not h.endswith("(cont.)"):
+            seen_headings.add(h)
+            headings.append(h)
+    if headings:
+        parts.append(" | ".join(headings))
+
+    # First chunk: intro / thesis
+    if sorted_chunks:
+        parts.append(sorted_chunks[0].text)
+
+    # Last chunk (if different from first): conclusion / summary
+    if len(sorted_chunks) > 1:
+        parts.append(sorted_chunks[-1].text)
+
     return "\n\n".join(p for p in parts if p).strip()
 
 
 def _compute_rep_hash(text: str, model_name: str) -> str:
-    return md5(f"{model_name}::{text}".encode()).hexdigest()
+    # v2: bumped to invalidate representations built with old title+first-chunk method
+    return md5(f"repv2:{model_name}::{text}".encode()).hexdigest()
 
 
 def embed_article_representations(session) -> int:
