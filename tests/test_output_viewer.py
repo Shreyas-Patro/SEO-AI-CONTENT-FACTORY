@@ -62,3 +62,28 @@ def test_viewer_articles_unknown_run_returns_empty(client):
     r = client.get("/api/viewer/runs/nonexistent-run-xyz/articles")
     assert r.status_code == 200
     assert r.json() == []
+
+
+def test_viewer_article_content(client):
+    runs = client.get("/api/viewer/runs").json()
+    if not runs:
+        pytest.skip("No pipeline runs in DB")
+    articles = client.get(f"/api/viewer/runs/{runs[0]['run_id']}/articles").json()
+    if not articles:
+        pytest.skip("No articles for first run")
+    r = client.get(f"/api/viewer/articles/{articles[0]['article_id']}")
+    assert r.status_code == 200
+    data = r.json()
+    assert "content" in data
+    assert "slug" in data
+    assert "meta_title" in data
+    assert "meta_description" in data
+    assert "article_type" in data
+    assert "word_count" in data
+    assert "injection_count" in data
+    assert isinstance(data["content"], str)
+
+
+def test_viewer_article_not_found(client):
+    r = client.get("/api/viewer/articles/nonexistent-article-xyz")
+    assert r.status_code == 404

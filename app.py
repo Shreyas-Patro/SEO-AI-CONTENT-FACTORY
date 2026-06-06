@@ -1420,6 +1420,13 @@ def _startup():
 
 
 # ─── OUTPUT VIEWER ────────────────────────────────────────────────────────────
+import sqlite3
+
+_LINK_ENGINE_DB = ROOT / "link_engine.db"
+
+
+def _le_conn():
+    return sqlite3.connect(str(_LINK_ENGINE_DB), check_same_thread=False)
 
 @app.get("/output-viewer", response_class=HTMLResponse)
 async def output_viewer_page(
@@ -1498,6 +1505,66 @@ async def viewer_articles_for_run(run_id: str, user=Depends(require_user)):
         }
         for a in articles
     ])
+
+
+@app.get("/api/viewer/articles/{article_id}")
+async def viewer_article_content(article_id: str, user=Depends(require_user)):
+    # 1. Canvas.db metadata
+    with db_conn() as conn:
+        cur = conn.execute(
+            """
+            SELECT id, title, slug, article_type, word_count,
+                   meta_title, meta_description, content_md
+            FROM articles WHERE id = ?
+            """,
+            (article_id,),
+        )
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Article not found")
+        cols = [d[0] for d in cur.description]
+        article = dict(zip(cols, row))
+
+    slug = article["slug"] or ""
+    content = ""
+    file_path = None
+
+    # 2. Try injected file from link_engine.db
+    if slug and _LINK_ENGINE_DB.exists():
+        try:
+            le = _le_conn()
+            cur = le.execute(
+                "SELECT file_path FROM articles WHERE slug = ?", (slug,)
+            )
+            le_row = cur.fetchone()
+            le.close()
+            if le_row and le_row[0]:
+                file_path = le_row[0]
+                fp = Path(file_path)
+                if fp.exists():
+                    content = fp.read_text(encoding="utf-8")
+        except Exception:
+            pass
+
+    # 3. Fall back to canvas.db content_md
+    if not content:
+        content = article.get("content_md") or ""
+
+    # 4. Count markdown links as proxy for injection count
+    injection_count = len(re.findall(r'\[.+?\]\(.+?\)', content))
+
+    return JSONResponse({
+        "article_id":       article["id"],
+        "slug":             slug,
+        "title":            article["title"] or "",
+        "meta_title":       article["meta_title"] or "",
+        "meta_description": article["meta_description"] or "",
+        "article_type":     article["article_type"] or "spoke",
+        "word_count":       article["word_count"] or 0,
+        "injection_count":  injection_count,
+        "file_path":        file_path or "",
+        "content":          content,
+    })
 
 
 if __name__ == "__main__":
