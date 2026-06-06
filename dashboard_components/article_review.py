@@ -67,7 +67,7 @@ def _pill(label, score, scale="10"):
     except Exception:
         return f'<span class="score-pill score-na">{label}: —</span>'
     if scale == "1":
-        cls = "score-good" if v >= 0.85 else "score-warn" if v >= 0.7 else "score-bad"
+        cls = "score-good" if v >= 0.80 else "score-warn" if v >= 0.60 else "score-bad"
         return f'<span class="score-pill {cls}">{label}: {v:.2f}</span>'
     cls = "score-good" if v >= 7.0 else "score-warn" if v >= 5.0 else "score-bad"
     return f'<span class="score-pill {cls}">{label}: {v:.1f}</span>'
@@ -119,10 +119,29 @@ def _render_article_tabs(m, article, run_id):
         c[0].metric("Word count", article.get("word_count") or 0)
         bs = article.get("brand_score")
         c[1].metric("Brand", f"{bs:.1f}/10" if bs is not None else "—")
-        fs = article.get("fact_score")
-        c[2].metric("Fact", f"{fs:.2f}" if fs is not None else "—")
+        fs = article.get("fact_check_score") or article.get("fact_score")
+        sc = article.get("sourced_claims_count")
+        tc = article.get("total_claims_checked")
+        if fs is not None and sc is not None and tc:
+            fact_label = f"{fs:.0%} ({sc}/{tc} sourced)"
+        elif fs is not None:
+            fact_label = f"{fs:.0%}"
+        else:
+            fact_label = "—"
+        c[2].metric("Facts sourced", fact_label)
         r = article.get("readability")
         c[3].metric("Readability", f"{r:.0f}" if r is not None else "—")
+
+        conflicting = article.get("conflicting_claims_count") or 0
+        unsourced_ct = article.get("unsourced_claims_count") or 0
+        total_checked = article.get("total_claims_checked") or 0
+        if total_checked:
+            if conflicting > 0:
+                st.error(f"{conflicting} conflicting claim{'s' if conflicting != 1 else ''} — KB contradicts the article")
+            elif unsourced_ct > 0:
+                st.warning(f"{unsourced_ct} unsourced claim{'s' if unsourced_ct != 1 else ''} — not found in research docs")
+            else:
+                st.success(f"All {total_checked} claims sourced from research docs")
 
         st.divider()
         if run_id:
@@ -275,7 +294,7 @@ def render_article_review(m):
         emoji = {"hub": "🏛️", "spoke": "📄", "sub_spoke": "📃", "faq": "❓"}.get(atype, "📄")
         pills = " ".join([
             _pill("Brand", article.get("brand_score"), "10"),
-            _pill("Fact", article.get("fact_score"), "1"),
+            _pill("Fact", article.get("fact_check_score") or article.get("fact_score"), "1"),
             _readability_pill(article.get("readability")),
         ])
         with st.expander(f"{emoji} {title}", expanded=False):

@@ -123,6 +123,12 @@ def _build_markdown(article):
     if article.get("word_count"): fm.append(f"word_count: {article['word_count']}")
     if article.get("brand_score") is not None: fm.append(f"brand_score: {article['brand_score']}")
     if article.get("fact_score") is not None: fm.append(f"fact_score: {article['fact_score']}")
+    fcs = article.get("fact_check_score")
+    if fcs is not None: fm.append(f"sourced_pct: {round(float(fcs), 4)}")
+    tc = article.get("total_claims_checked")
+    if tc: fm.append(f"claims_checked: {tc}")
+    uc = article.get("unsourced_claims_count")
+    if uc: fm.append(f"unsourced_claims: {uc}")
     if article.get("readability") is not None: fm.append(f"readability: {article['readability']}")
     if isinstance(target_kw, dict) and target_kw.get("primary"):
         fm.append(f"primary_keyword: {target_kw['primary']}")
@@ -195,8 +201,16 @@ def _render_article_card(article, run_id=""):
     with st.expander(label, expanded=False):
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Brand", f"{article.get('brand_score') or 0:.1f}/10")
-        fs = article.get("fact_score")
-        c2.metric("Fact", f"{fs:.2f}" if fs is not None else "—")
+        fs = article.get("fact_check_score") or article.get("fact_score")
+        sourced = article.get("sourced_claims_count")
+        total_checked = article.get("total_claims_checked")
+        if fs is not None and sourced is not None and total_checked:
+            fact_label = f"{fs:.0%} ({sourced}/{total_checked} sourced)"
+        elif fs is not None:
+            fact_label = f"{fs:.0%}"
+        else:
+            fact_label = "—"
+        c2.metric("Facts sourced", fact_label)
         r = article.get("readability")
         c3.metric("Readability", f"{r:.0f}" if r is not None else "—")
         c4.metric("Iterations", article.get("iteration") or 0)
