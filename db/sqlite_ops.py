@@ -82,6 +82,8 @@ def init_db():
             verified INTEGER DEFAULT 0,
             used_in_articles TEXT DEFAULT '[]',
             embedding_id TEXT,
+            verbatim_quote TEXT DEFAULT '',
+            chunk_index INTEGER DEFAULT 0,
             FOREIGN KEY (source_id) REFERENCES sources(id)
         );
 
@@ -187,6 +189,15 @@ def init_db():
 
 CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
         """)
+        # F1 migration — add verbatim_quote and chunk_index to existing facts tables
+        try:
+            conn.execute("ALTER TABLE facts ADD COLUMN verbatim_quote TEXT DEFAULT ''")
+        except Exception:
+            pass  # column already exists
+        try:
+            conn.execute("ALTER TABLE facts ADD COLUMN chunk_index INTEGER DEFAULT 0")
+        except Exception:
+            pass  # column already exists
         conn.commit()
     print(f"Database initialized at {DB_PATH}")
 
@@ -203,15 +214,17 @@ def _uuid():
 # ─── FACTS CRUD ───────────────────────────────────────────────────────────
 
 def insert_fact(content, source_url="", source_title="", source_date="",
-                category="general", location="", confidence=1.0, source_id=None):
+                category="general", location="", confidence=1.0, source_id=None,
+                verbatim_quote="", chunk_index=0):
     fact_id = f"fact-{_uuid()}"
     with db_conn() as conn:
         conn.execute("""
             INSERT INTO facts (id, content, source_id, source_url, source_title, source_date,
-                              ingestion_date, category, location, confidence)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                              ingestion_date, category, location, confidence,
+                              verbatim_quote, chunk_index)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (fact_id, content, source_id, source_url, source_title, source_date,
-              _now(), category, location, confidence))
+              _now(), category, location, confidence, verbatim_quote, chunk_index))
         conn.commit()
     return fact_id
 

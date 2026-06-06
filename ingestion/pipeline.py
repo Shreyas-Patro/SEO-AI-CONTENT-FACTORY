@@ -40,23 +40,28 @@ from llm import call_llm_json
 FACT_EXTRACTION_SYSTEM = """You are a fact extractor for a Bangalore real estate knowledge base.
 
 Given a chunk of research text, extract individual factual claims. For each fact, output:
-- statement: the fact, paraphrased to ~1 sentence
+- statement: the fact as stated in the text. Preserve exact numbers, dates, qualifiers. Do NOT paraphrase.
+- verbatim_quote: the exact original sentence(s) from the chunk that state this fact.
 - entities: any locations, prices, dates, organizations mentioned
 - category: property | legal | finance | lifestyle | infrastructure | demographic | other
 - confidence: 0.0-1.0 based on how specific and verifiable the fact is
 - citation_hint: if the chunk mentions a source (URL, report, year), capture it
 - numeric_values: any numbers in the fact (with units)
 
-Drop:
-- Marketing language, opinions, vague claims
-- Facts with no specifics (e.g. "the area is nice")
-- Already-obvious or tautological statements
+Extract ALL claims. Only drop pure filler or repeated claims.
+
+ALWAYS extract (even without numeric values):
+- Named schools, hospitals, malls, metro stations, tech parks nearby
+- Travel times and connectivity descriptions
+- Developer names and project names with locations
+- Legal/regulatory facts and comparison statements
 
 Output ONLY a JSON object with shape:
 {
   "facts": [
     {
       "statement": "...",
+      "verbatim_quote": "The exact original sentence(s).",
       "entities": {"locations": [...], "amounts": [...], "orgs": [...]},
       "category": "property",
       "confidence": 0.85,
@@ -184,7 +189,7 @@ def ingest_document(
 
             for fact in facts:
                 statement = fact.get("statement", "").strip()
-                if not statement or len(statement) < 20:
+                if not statement or len(statement) < 10:
                     continue
                 if _fact_already_exists(statement):
                     duplicates += 1
@@ -194,6 +199,7 @@ def ingest_document(
                 entities = fact.get("entities", {})
                 locations = entities.get("locations", [])
                 location_str = locations[0] if locations else (topic if topic else "")
+                verbatim = fact.get("verbatim_quote", "").strip()
 
                 fact_id = insert_fact(
                     content=statement,
@@ -203,15 +209,19 @@ def ingest_document(
                     category=category,
                     location=location_str,
                     confidence=fact.get("confidence", 0.8),
+                    verbatim_quote=verbatim,
+                    chunk_index=i,
                 )
 
-                # Embed in ChromaDB
+                # Embed in ChromaDB — verbatim_quote stored in metadata for traceability
                 store_fact_embedding(
                     fact_id, statement,
                     metadata={
                         "category": category,
                         "location": location_str,
                         "source": p.name,
+                        "verbatim_quote": verbatim[:500],
+                        "chunk_index": i,
                     },
                 )
 
