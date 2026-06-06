@@ -37,3 +37,27 @@ def test_viewer_runs_returns_list(client):
     assert "topic" in run
     assert "article_count" in run
     assert "cluster_id" in run
+
+
+def test_viewer_articles_for_run(client):
+    runs = client.get("/api/viewer/runs").json()
+    if not runs:
+        pytest.skip("No pipeline runs in DB")
+    run_id = runs[0]["run_id"]
+    r = client.get(f"/api/viewer/runs/{run_id}/articles")
+    assert r.status_code == 200
+    data = r.json()
+    assert isinstance(data, list)
+    if data:
+        a = data[0]
+        assert "article_id" in a
+        assert "slug" in a
+        assert "title" in a
+        assert "filename" in a
+        assert "article_type" in a
+
+
+def test_viewer_articles_unknown_run_returns_empty(client):
+    r = client.get("/api/viewer/runs/nonexistent-run-xyz/articles")
+    assert r.status_code == 200
+    assert r.json() == []

@@ -1466,6 +1466,40 @@ async def viewer_runs(user=Depends(require_user)):
     ])
 
 
+@app.get("/api/viewer/runs/{run_id}/articles")
+async def viewer_articles_for_run(run_id: str, user=Depends(require_user)):
+    with db_conn() as conn:
+        cur = conn.execute(
+            "SELECT cluster_id FROM pipeline_runs WHERE id = ?", (run_id,)
+        )
+        row = cur.fetchone()
+        if not row or not row[0]:
+            return JSONResponse([])
+        cluster_id = row[0]
+        cur = conn.execute(
+            """
+            SELECT id, title, slug, article_type, word_count
+            FROM articles
+            WHERE cluster_id = ?
+            ORDER BY article_type, title
+            """,
+            (cluster_id,),
+        )
+        cols = [d[0] for d in cur.description]
+        articles = [dict(zip(cols, r)) for r in cur.fetchall()]
+    return JSONResponse([
+        {
+            "article_id":   a["id"],
+            "slug":         a["slug"] or "",
+            "title":        a["title"] or a["slug"] or "Untitled",
+            "filename":     f"{a['slug']}.md" if a["slug"] else "untitled.md",
+            "article_type": a["article_type"] or "spoke",
+            "word_count":   a["word_count"] or 0,
+        }
+        for a in articles
+    ])
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)
