@@ -22,3 +22,16 @@ def test_output_viewer_page_loads(client):
     assert r.status_code == 200
     assert "Output Viewer" in r.text
     assert "Admin" in r.text  # admin nav should render for admin user
+
+
+def test_viewer_runs_returns_list(client):
+    r = client.get("/api/viewer/runs")
+    assert r.status_code == 200
+    data = r.json()
+    assert isinstance(data, list)
+    if data:
+        run = data[0]
+        assert "run_id" in run
+        assert "created_at" in run
+        assert "topic" in run
+        assert "article_count" in run

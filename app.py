@@ -1439,6 +1439,33 @@ async def output_viewer_page(
     )
 
 
+@app.get("/api/viewer/runs")
+async def viewer_runs(user=Depends(require_user)):
+    with db_conn() as conn:
+        cur = conn.execute(
+            """
+            SELECT pr.id, pr.topic, pr.created_at, pr.cluster_id,
+                   COUNT(a.id) AS article_count
+            FROM pipeline_runs pr
+            LEFT JOIN articles a ON a.cluster_id = pr.cluster_id
+            GROUP BY pr.id
+            ORDER BY pr.created_at DESC
+            """
+        )
+        cols = [d[0] for d in cur.description]
+        rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+    return JSONResponse([
+        {
+            "run_id":        r["id"],
+            "topic":         r["topic"] or "Untitled",
+            "created_at":    r["created_at"] or "",
+            "cluster_id":    r["cluster_id"] or "",
+            "article_count": r["article_count"],
+        }
+        for r in rows
+    ])
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)
