@@ -55,6 +55,7 @@ def test_viewer_articles_for_run(client):
         assert "title" in a
         assert "filename" in a
         assert "article_type" in a
+        assert "word_count" in a
 
 
 def test_viewer_articles_unknown_run_returns_empty(client):
