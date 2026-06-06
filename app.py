@@ -1428,17 +1428,14 @@ async def output_viewer_page(
     article: Optional[str] = None,
     user=Depends(require_user),
 ):
-    is_admin = getattr(user, "role", "") == "admin"
     return templates.TemplateResponse(
         request,
         "output_viewer.html",
-        {
-            "active_page": "output_viewer",
-            "user": user,
-            "is_admin": is_admin,
-            "initial_run": run or "",
-            "initial_article": article or "",
-        },
+        _ctx(user,
+            active_page="output_viewer",
+            initial_run=run or "",
+            initial_article=article or "",
+        ),
     )
 
 
