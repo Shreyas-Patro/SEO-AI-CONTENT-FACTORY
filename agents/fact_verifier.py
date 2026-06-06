@@ -1,5 +1,13 @@
 """
-agents/fact_verifier.py — v6 (chunked claim batching)
+agents/fact_verifier.py — v7 (per-claim KB matching)
+
+New approach:
+1. Extract all factual claims from the article (1 LLM call)
+2. For each claim: targeted ChromaDB search (local, free)
+3. Batch verify 5 claims per LLM call against KB only (no general knowledge)
+4. Classify: sourced | unsourced | conflicting
+5. Store full claims list in articles.flagged_claims
+6. score = sourced_count / total_count
 """
 import json
 from agents.base import AgentBase
@@ -9,16 +17,74 @@ from db.sqlite_ops import (
 )
 from llm import call_llm_json
 
+BATCH_SIZE = 5  # claims per verification LLM call
 
-def _chunk_article(content_md: str, target_chunks: int = 3) -> list:
-    paragraphs = [p for p in content_md.split("\n\n") if p.strip()]
-    if not paragraphs:
-        return [content_md]
-    per = max(1, len(paragraphs) // target_chunks)
-    chunks = []
-    for i in range(0, len(paragraphs), per):
-        chunks.append("\n\n".join(paragraphs[i:i + per]))
-    return chunks
+
+def _extract_claims(content: str, title: str, track_llm) -> list:
+    """Step 1: extract all factual claims from the article (1 LLM call)."""
+    try:
+        extractor_system = open("prompts/claim_extractor.md", encoding="utf-8").read()
+    except FileNotFoundError:
+        extractor_system = (
+            'Extract every factual claim (numbers, dates, prices, statistics, named places) '
+            'from the article. Return JSON: {"claims": [{"claim_text": "...", '
+            '"category": "...", "numeric_value": "...", "location": "..."}]}'
+        )
+
+    result = call_llm_json(
+        f"Extract all factual claims from this article.\n\nARTICLE TITLE: {title}\n\n{content[:8000]}",
+        system=extractor_system,
+        model_role="bulk",
+        max_tokens=3000,
+        cache_namespace=f"claim_extract:{title[:40]}",
+    )
+    track_llm(result)
+    parsed = result.get("parsed", {}) or {}
+    return parsed.get("claims", [])
+
+
+def _search_kb_for_claim(claim_text: str, top_k: int = 5) -> list:
+    """Step 2: targeted ChromaDB search for a single claim (local, free)."""
+    try:
+        from db.chroma_ops import search_facts
+        return search_facts(claim_text, top_k=top_k)
+    except Exception:
+        return []
+
+
+def _verify_batch(claims_batch: list, kb_results_by_claim: dict,
+                  verifier_system: str, track_llm) -> list:
+    """Step 3: verify a batch of claims against their KB search results (1 LLM call)."""
+    prompt_parts = []
+    for idx, claim in enumerate(claims_batch):
+        kb = kb_results_by_claim.get(idx, [])
+        if kb:
+            kb_block = "\n".join([
+                f"  - [{r['id']}] {r['text'][:200]}"
+                + (f" | verbatim: {r['metadata'].get('verbatim_quote', '')[:150]}"
+                   if r.get("metadata", {}).get("verbatim_quote") else "")
+                for r in kb[:5]
+            ])
+        else:
+            kb_block = "  (no KB facts found for this claim)"
+
+        prompt_parts.append(
+            f"CLAIM {idx + 1}: {claim.get('claim_text', '')}\n"
+            f"KB FACTS:\n{kb_block}"
+        )
+
+    prompt = (
+        "Verify each claim against the knowledge base facts provided. "
+        "Do NOT use your training knowledge.\n\n"
+        + "\n\n---\n\n".join(prompt_parts)
+    )
+
+    result = call_llm_json(
+        prompt, system=verifier_system, model_role="bulk", max_tokens=2000,
+    )
+    track_llm(result)
+    parsed = result.get("parsed", {}) or {}
+    return parsed.get("results", [])
 
 
 class FactVerifierAgent(AgentBase):
@@ -31,8 +97,7 @@ class FactVerifierAgent(AgentBase):
         if not article:
             raise ValueError(f"Article {article_id} not found")
 
-       # Prefer the with-citations version (has [Source] markers we need to audit).
-        # Fall back to content_md for old articles created before this column existed.
+        # Prefer citations version for better context
         content = (
             article.get("content_md_with_citations")
             or article.get("content_md")
@@ -41,93 +106,110 @@ class FactVerifierAgent(AgentBase):
         if not content:
             raise ValueError("Article has no content")
 
-        has_citations = bool(article.get("content_md_with_citations"))
-        print(f"[fact_verifier] Checking: {article['title']} "
-              f"({'with citations' if has_citations else 'no audit version'})")
+        print(f"[fact_verifier] Checking: {article['title']}")
+
         try:
-            system = open("prompts/fact_verifier.md", encoding="utf-8").read()
+            verifier_system = open("prompts/fact_verifier.md", encoding="utf-8").read()
         except FileNotFoundError:
-            system = (
-                "Extract every factual claim from the passage and verify each. "
-                "Return JSON with claims[] and summary{verified, flagged, unverifiable, overall_score}."
+            verifier_system = (
+                'Verify claims against KB facts only. No training knowledge. '
+                'Return JSON: {"results": [{"claim_text": "", "status": "sourced|unsourced|conflicting", '
+                '"kb_fact_id": null, "kb_fact_text": null, "reason": ""}]}'
             )
 
-        # KB context (keep small — article body dominates the budget)
-        kb_context = ""
-        try:
-            from db.chroma_ops import search_facts
-            facts = search_facts(article["title"], top_k=15)
-            kb_context = "\n".join([f"- KB: {f['text'][:200]}" for f in facts])
-        except Exception:
-            pass
+        # ── Step 1: Extract all factual claims ──────────────────────────────
+        claims = _extract_claims(content, article["title"], self._track_llm)
+        if not claims:
+            print("  No factual claims extracted — article may be very thin")
+            update_article(article_id, fact_check_score=1.0, current_stage="fact_verifier",
+                           flagged_claims=json.dumps([]))
+            add_article_history(article_id, "fact_verifier",
+                                "No claims extracted — skipped verification", "")
+            return {
+                "article_id": article_id,
+                "fact_check_score": 1.0,
+                "verification": {"total_claims": 0, "sourced": 0, "unsourced": 0,
+                                  "conflicting": 0, "overall_score": 1.0, "claims": []},
+                "needs_rewrite": False,
+            }
 
-        chunks = _chunk_article(content, target_chunks=3)
-        all_claims = []
-        chunk_scores = []
+        print(f"  Extracted {len(claims)} claims to verify")
 
-        for i, chunk in enumerate(chunks, 1):
-            prompt = f"""Verify factual claims in this passage (chunk {i}/{len(chunks)}).
-
-ARTICLE TITLE: {article['title']}
-
-PASSAGE:
-{chunk[:6000]}
-
-KNOWLEDGE BASE CONTEXT:
-{kb_context[:2000] or "(none)"}
-
-Extract every claim, verify against KB or general knowledge, return JSON."""
-
-            result = call_llm_json(
-                prompt, system=system, model_role="bulk", max_tokens=4096,
-                cache_namespace=f"{article_id}:fact_verifier:c{i}{self._retry_suffix()}",
-            )
-            self._track_llm(result)
-            verification = result.get("parsed", {}) or {}
-            for claim in verification.get("claims", []):
-                all_claims.append(claim)
-            chunk_scores.append(
-                verification.get("summary", {}).get("overall_score", 0.7)
+        # ── Step 2: Per-claim ChromaDB search ───────────────────────────────
+        kb_results_by_claim = {}
+        for idx, claim in enumerate(claims):
+            kb_results_by_claim[idx] = _search_kb_for_claim(
+                claim.get("claim_text", ""), top_k=5
             )
 
-        avg_score = sum(chunk_scores) / max(len(chunk_scores), 1) if chunk_scores else 0.7
-        flagged = sum(1 for c in all_claims if c.get("status") == "flagged")
-        unverifiable = sum(1 for c in all_claims if c.get("status") == "unverifiable")
-        verified = sum(1 for c in all_claims if c.get("status") == "verified")
+        # ── Step 3: Batch verify (5 claims per LLM call) ────────────────────
+        all_results = []
+        for batch_start in range(0, len(claims), BATCH_SIZE):
+            batch_claims = claims[batch_start: batch_start + BATCH_SIZE]
+            batch_kb = {
+                j: kb_results_by_claim[batch_start + j]
+                for j in range(len(batch_claims))
+            }
+            batch_results = _verify_batch(batch_claims, batch_kb, verifier_system,
+                                          self._track_llm)
+            for j, res in enumerate(batch_results):
+                if j < len(batch_claims):
+                    res["category"] = batch_claims[j].get("category", "other")
+                    res["numeric_value"] = batch_claims[j].get("numeric_value")
+                    res["location"] = batch_claims[j].get("location")
+                all_results.append(res)
 
-        # Queue flagged claims for human review
-        for claim in all_claims:
-            if claim.get("status") in ("flagged", "unverifiable"):
+        # ── Step 4: Aggregate ───────────────────────────────────────────────
+        sourced = sum(1 for r in all_results if r.get("status") == "sourced")
+        unsourced = sum(1 for r in all_results if r.get("status") == "unsourced")
+        conflicting = sum(1 for r in all_results if r.get("status") == "conflicting")
+        total = len(all_results)
+
+        sourced_pct = sourced / total if total > 0 else 1.0
+
+        print(f"  {sourced} sourced / {unsourced} unsourced / {conflicting} conflicting "
+              f"({sourced_pct:.0%} sourced)")
+
+        # ── Step 5: Persist ─────────────────────────────────────────────────
+        update_article(
+            article_id,
+            fact_check_score=round(sourced_pct, 4),
+            flagged_claims=json.dumps(all_results),
+            current_stage="fact_verifier",
+        )
+
+        # ── Step 6: Queue unsourced + conflicting for human review ──────────
+        for res in all_results:
+            if res.get("status") in ("unsourced", "conflicting"):
                 try:
                     add_to_verification_queue(
                         article_id=article_id,
-                        claim_text=claim.get("claim_text", ""),
-                        issue_type=claim.get("issue_type") or claim.get("status"),
-                        suggested_correction=claim.get("suggested_correction", ""),
+                        claim_text=res.get("claim_text", ""),
+                        issue_type=res.get("status"),
+                        suggested_correction=res.get("reason", ""),
                     )
                 except Exception:
                     pass
 
-        update_article(article_id, fact_check_score=avg_score, current_stage="fact_verifier")
         add_article_history(
             article_id, "fact_verifier",
-            f"Score: {avg_score:.2f} | claims={len(all_claims)} flagged={flagged}", "",
+            f"sourced_pct={sourced_pct:.0%} | claims={total} "
+            f"sourced={sourced} unsourced={unsourced} conflicting={conflicting}",
+            "",
         )
 
         verification_summary = {
-            "total_claims": len(all_claims),
-            "verified": verified,
-            "flagged": flagged,
-            "unverifiable": unverifiable,
-            "overall_score": avg_score,
-            "claims": all_claims,
+            "total_claims": total,
+            "sourced": sourced,
+            "unsourced": unsourced,
+            "conflicting": conflicting,
+            "overall_score": sourced_pct,
+            "claims": all_results,
         }
-
-        print(f"  ✅ Score: {avg_score:.2f} | {verified} ok / {flagged} flagged / {unverifiable} unverifiable")
 
         return {
             "article_id": article_id,
-            "fact_check_score": avg_score,
+            "fact_check_score": sourced_pct,
             "verification": verification_summary,
-            "needs_rewrite": avg_score < 0.85 or flagged > 3,
+            "needs_rewrite": conflicting > 0 or unsourced > max(3, total * 0.4),
         }
