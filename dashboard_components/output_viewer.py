@@ -180,7 +180,7 @@ def _render_stage_timeline(stages):
 # ────────────────────────────────────────────────────────────────────────────
 # Article card (lean, lazy)
 # ────────────────────────────────────────────────────────────────────────────
-def _render_article_card(article):
+def _render_article_card(article, run_id=""):
     article_id = article.get("id")
     title = article.get("title", "Untitled")
     atype = article.get("article_type", "spoke")
@@ -205,7 +205,7 @@ def _render_article_card(article):
         md_bytes = _build_markdown(article).encode("utf-8")
         slug = article.get("slug") or f"untitled-{(article_id or '')[:8]}"
 
-        d1, d2 = st.columns([1, 1])
+        d1, d2, d3 = st.columns([1, 1, 1])
         with d1:
             st.download_button(
                 "⬇️ Download .md",
@@ -215,7 +215,14 @@ def _render_article_card(article):
                 key=f"dl_md_{article_id}",
                 use_container_width=True,
             )
-        with d2:
+            _art_id = article.get("id", "")
+            if _art_id and run_id and run_id != "all":
+                st.link_button(
+                    "Open in Viewer →",
+                    f"http://127.0.0.1:8000/output-viewer?run={run_id}&article={_art_id}",
+                    use_container_width=True,
+                )
+        with d3:
             st.download_button(
                 "⬇️ Download .json",
                 data=json.dumps(article, indent=2, default=str).encode("utf-8"),
@@ -394,4 +401,4 @@ def render_output_viewer(monitor=None):
     start = st.session_state[page_key] * PAGE_SIZE
     end = start + PAGE_SIZE
     for article in articles[start:end]:
-        _render_article_card(article)
+        _render_article_card(article, run_id=run_filter)
