@@ -114,3 +114,4 @@ def test_viewer_save_returns_200_or_409(client):
     assert r.status_code in (200, 409)
     if r.status_code == 200:
         assert r.json()["success"] is True
+        assert "file_path" in r.json()
