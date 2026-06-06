@@ -89,3 +89,28 @@ def test_viewer_article_content(client):
 def test_viewer_article_not_found(client):
     r = client.get("/api/viewer/articles/nonexistent-article-xyz")
     assert r.status_code == 404
+
+
+def test_viewer_save_not_found(client):
+    r = client.post(
+        "/api/viewer/articles/nonexistent-article-xyz/save",
+        json={"content": "# Test"},
+    )
+    assert r.status_code == 404
+
+
+def test_viewer_save_returns_200_or_409(client):
+    """200 if article has an injected file; 409 if no file path exists yet."""
+    runs = client.get("/api/viewer/runs").json()
+    if not runs:
+        pytest.skip("No pipeline runs in DB")
+    articles = client.get(f"/api/viewer/runs/{runs[0]['run_id']}/articles").json()
+    if not articles:
+        pytest.skip("No articles")
+    r = client.post(
+        f"/api/viewer/articles/{articles[0]['article_id']}/save",
+        json={"content": "# Test save content"},
+    )
+    assert r.status_code in (200, 409)
+    if r.status_code == 200:
+        assert r.json()["success"] is True

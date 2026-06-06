@@ -1567,6 +1567,57 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
     })
 
 
+@app.post("/api/viewer/articles/{article_id}/save")
+async def viewer_save_article(
+    article_id: str, request: Request, user=Depends(require_user)
+):
+    body = await request.json()
+    content = body.get("content", "")
+
+    # Get slug from canvas.db
+    with db_conn() as conn:
+        cur = conn.execute("SELECT slug FROM articles WHERE id = ?", (article_id,))
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Article not found")
+        slug = row[0] or ""
+
+    # Get file_path from link_engine.db
+    file_path = None
+    if slug and _LINK_ENGINE_DB.exists():
+        try:
+            le = _le_conn()
+            cur = le.execute(
+                "SELECT file_path FROM articles WHERE slug = ?", (slug,)
+            )
+            le_row = cur.fetchone()
+            le.close()
+            if le_row and le_row[0]:
+                file_path = le_row[0]
+        except Exception:
+            pass
+
+    if not file_path:
+        raise HTTPException(
+            status_code=409,
+            detail="No file path found — article may not have been injected yet",
+        )
+
+    fp = Path(file_path)
+    if not fp.exists():
+        raise HTTPException(
+            status_code=409, detail=f"File not found on disk: {file_path}"
+        )
+
+    # Back up original on first save
+    bak = fp.with_suffix(".md.bak")
+    if not bak.exists():
+        bak.write_text(fp.read_text(encoding="utf-8"), encoding="utf-8")
+
+    fp.write_text(content, encoding="utf-8")
+    return JSONResponse({"success": True, "file_path": str(fp)})
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)
