@@ -76,6 +76,8 @@ def test_viewer_article_content(client):
     data = r.json()
     assert "content" in data
     assert "slug" in data
+    assert "article_id" in data
+    assert "file_path" in data
     assert "meta_title" in data
     assert "meta_description" in data
     assert "article_type" in data
