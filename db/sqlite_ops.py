@@ -123,6 +123,12 @@ def init_db():
             target_keywords TEXT DEFAULT '[]',
             outline TEXT DEFAULT '[]',
             faq_json TEXT DEFAULT '[]',
+            flagged_claims TEXT DEFAULT '[]',
+            brand_flags TEXT DEFAULT '[]',
+            sourced_claims_count INTEGER DEFAULT 0,
+            unsourced_claims_count INTEGER DEFAULT 0,
+            conflicting_claims_count INTEGER DEFAULT 0,
+            total_claims_checked INTEGER DEFAULT 0,
             created_at TEXT,
             updated_at TEXT,
             history TEXT DEFAULT '[]',
@@ -198,6 +204,19 @@ CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
             conn.execute("ALTER TABLE facts ADD COLUMN chunk_index INTEGER DEFAULT 0")
         except Exception:
             pass  # column already exists
+        # F3 migration — add claim tracking columns to articles table
+        for col_def in [
+            "ALTER TABLE articles ADD COLUMN flagged_claims TEXT DEFAULT '[]'",
+            "ALTER TABLE articles ADD COLUMN brand_flags TEXT DEFAULT '[]'",
+            "ALTER TABLE articles ADD COLUMN sourced_claims_count INTEGER DEFAULT 0",
+            "ALTER TABLE articles ADD COLUMN unsourced_claims_count INTEGER DEFAULT 0",
+            "ALTER TABLE articles ADD COLUMN conflicting_claims_count INTEGER DEFAULT 0",
+            "ALTER TABLE articles ADD COLUMN total_claims_checked INTEGER DEFAULT 0",
+        ]:
+            try:
+                conn.execute(col_def)
+            except Exception:
+                pass  # column already exists
         conn.commit()
     print(f"Database initialized at {DB_PATH}")
 
@@ -380,6 +399,26 @@ def update_article(article_id, **kwargs):
     with db_conn() as conn:
         conn.execute(f"UPDATE articles SET {sets} WHERE id = ?", vals)
         conn.commit()
+
+
+def update_article_fact_claims(article_id: str, claims: list, sourced_pct: float):
+    """
+    Write per-claim verification results to the articles table.
+    Called by fact_verifier after per-claim KB matching.
+    """
+    sourced = sum(1 for c in claims if c.get("status") == "sourced")
+    unsourced = sum(1 for c in claims if c.get("status") == "unsourced")
+    conflicting = sum(1 for c in claims if c.get("status") == "conflicting")
+    total = len(claims)
+    update_article(
+        article_id,
+        flagged_claims=json.dumps(claims),
+        fact_check_score=round(sourced_pct, 4),
+        sourced_claims_count=sourced,
+        unsourced_claims_count=unsourced,
+        conflicting_claims_count=conflicting,
+        total_claims_checked=total,
+    )
 
 
 def add_article_history(article_id, stage, changes_summary, content_snapshot):

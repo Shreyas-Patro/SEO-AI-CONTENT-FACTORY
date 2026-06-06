@@ -13,7 +13,8 @@ import json
 from agents.base import AgentBase
 from db.pipeline_state import PipelineState
 from db.sqlite_ops import (
-    get_article, update_article, add_article_history, add_to_verification_queue,
+    get_article, update_article, update_article_fact_claims,
+    add_article_history, add_to_verification_queue,
 )
 from llm import call_llm_json
 
@@ -171,12 +172,8 @@ class FactVerifierAgent(AgentBase):
               f"({sourced_pct:.0%} sourced)")
 
         # ── Step 5: Persist ─────────────────────────────────────────────────
-        update_article(
-            article_id,
-            fact_check_score=round(sourced_pct, 4),
-            flagged_claims=json.dumps(all_results),
-            current_stage="fact_verifier",
-        )
+        update_article_fact_claims(article_id, all_results, sourced_pct)
+        update_article(article_id, current_stage="fact_verifier")
 
         # ── Step 6: Queue unsourced + conflicting for human review ──────────
         for res in all_results:

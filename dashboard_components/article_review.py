@@ -151,17 +151,34 @@ def _render_article_tabs(m, article, run_id):
         with cf:
             st.markdown("**🔍 Flagged claims**")
             if flagged:
-                for i, claim in enumerate(flagged[:20]):
-                    if isinstance(claim, dict):
-                        txt = claim.get("text") or claim.get("claim") or str(claim)
-                        reason = claim.get("reason") or claim.get("issue") or ""
-                    else:
-                        txt = str(claim); reason = ""
-                    st.markdown(f"`{i+1}.` {txt}")
-                    if reason:
-                        st.caption(f"   → {reason}")
+                STATUS_ICON = {"sourced": "✅", "unsourced": "⚠️", "conflicting": "❌"}
+                show_all = st.checkbox(
+                    "Show sourced claims too", value=False,
+                    key=f"show_all_{article_id}"
+                )
+                display_claims = (
+                    flagged if show_all
+                    else [c for c in flagged if isinstance(c, dict) and c.get("status") != "sourced"]
+                )
+                if display_claims:
+                    for i, claim in enumerate(display_claims[:30]):
+                        if isinstance(claim, dict):
+                            txt = claim.get("claim_text") or claim.get("text") or claim.get("claim") or str(claim)
+                            status = claim.get("status", "")
+                            reason = claim.get("reason") or claim.get("issue") or ""
+                            kb_match = claim.get("kb_fact_text") or ""
+                            icon = STATUS_ICON.get(status, "❓")
+                        else:
+                            txt = str(claim); status = ""; reason = ""; kb_match = ""; icon = "❓"
+                        st.markdown(f"`{i+1}.` {icon} **[{status}]** {txt}" if status else f"`{i+1}.` {txt}")
+                        if reason:
+                            st.caption(f"   → {reason}")
+                        if kb_match and status == "conflicting":
+                            st.caption(f"   KB says: {kb_match[:200]}")
+                elif flagged:
+                    st.success(f"✓ All {len(flagged)} claims sourced from research docs")
             else:
-                st.success("✓ No flagged claims")
+                st.info("Fact verifier has not run yet on this article.")
         with cb:
             st.markdown("** Brand issues**")
             if brand_flags:
