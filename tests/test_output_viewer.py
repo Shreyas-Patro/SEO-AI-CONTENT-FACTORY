@@ -29,9 +29,11 @@ def test_viewer_runs_returns_list(client):
     assert r.status_code == 200
     data = r.json()
     assert isinstance(data, list)
-    if data:
-        run = data[0]
-        assert "run_id" in run
-        assert "created_at" in run
-        assert "topic" in run
-        assert "article_count" in run
+    if not data:
+        pytest.skip("No pipeline runs in DB")
+    run = data[0]
+    assert "run_id" in run
+    assert "created_at" in run
+    assert "topic" in run
+    assert "article_count" in run
+    assert "cluster_id" in run
