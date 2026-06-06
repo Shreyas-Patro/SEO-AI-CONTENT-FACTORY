@@ -1419,6 +1419,29 @@ def _startup():
     start_scheduler()
 
 
+# ─── OUTPUT VIEWER ────────────────────────────────────────────────────────────
+
+@app.get("/output-viewer", response_class=HTMLResponse)
+async def output_viewer_page(
+    request: Request,
+    run: Optional[str] = None,
+    article: Optional[str] = None,
+    user=Depends(require_user),
+):
+    is_admin = getattr(user, "role", "") == "admin"
+    return templates.TemplateResponse(
+        request,
+        "output_viewer.html",
+        {
+            "active_page": "output_viewer",
+            "user": user,
+            "is_admin": is_admin,
+            "initial_run": run or "",
+            "initial_article": article or "",
+        },
+    )
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)
