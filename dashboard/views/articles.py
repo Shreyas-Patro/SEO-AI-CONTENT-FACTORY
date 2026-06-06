@@ -71,7 +71,7 @@ def _render_written_article(art):
         cols[3].metric("Status", art.get("status", "?"))
 
         edit_key = f"edit_article_{art['id']}"
-        view_tabs = st.tabs(["📖 Read", "✏️ Edit", "🗂️ Meta", "🕒 History", "🗑️ Delete"])
+        view_tabs = st.tabs(["📖 Read", "✏️ Edit", "🗂️ Meta", "🕒 History", "⚠️ Claims", "🗑️ Delete"])
 
         with view_tabs[0]:
             st.markdown(art.get("content_md", "_no content_"))
@@ -111,7 +111,46 @@ def _render_written_article(art):
             for h in history:
                 st.caption(f"`{h['stage']}` @ {h['timestamp'][:19]} — {h['changes_summary']}")
 
-        with view_tabs[4]:
+        with view_tabs[4]:  # Claims
+            from db.sqlite_ops import get_verifications_for_article, resolve_verification
+
+            flagged = json.loads(art.get("flagged_claims", "[]") or "[]")
+            total = art.get("total_claims_checked", 0) or 0
+            sourced_pct = art.get("fact_check_score")
+
+            if sourced_pct is not None and total > 0:
+                st.metric(
+                    "Claims sourced",
+                    f"{sourced_pct:.0%} ({art.get('sourced_claims_count', 0)}/{total})",
+                )
+
+            unsourced = [c for c in flagged if c.get("status") in ("unsourced", "conflicting")]
+            if unsourced:
+                st.warning(f"{len(unsourced)} claim(s) need review")
+                for c in unsourced[:20]:
+                    icon = "❌" if c.get("status") == "conflicting" else "⚠️"
+                    st.markdown(f"{icon} **{c.get('status', '')}**: {c.get('claim_text', '')}")
+                    if c.get("reason"):
+                        st.caption(f"  → {c['reason']}")
+                    if c.get("kb_fact_text"):
+                        st.caption(f"  KB says: {c['kb_fact_text'][:200]}")
+            elif flagged:
+                st.success("All factual claims are sourced from research documents.")
+            else:
+                st.info("Fact verifier has not run yet on this article.")
+
+            queue_items = get_verifications_for_article(art["id"])
+            pending_queue = [q for q in queue_items if q.get("status") == "pending"]
+            if pending_queue:
+                st.markdown(f"---\n**{len(pending_queue)} item(s) pending human review:**")
+                for item in pending_queue:
+                    st.markdown(f"- [{item.get('issue_type','?')}] {item.get('claim_text','')[:150]}")
+                    if st.button("✅ Mark verified", key=f"art_resolve_{item['id']}"):
+                        resolve_verification(item["id"], resolved_by="human")
+                        st.success("Resolved.")
+                        st.rerun()
+
+        with view_tabs[5]:  # Delete
             st.warning("Deletion is permanent.")
             if st.button("🗑️ Delete this article", key=f"delart_{art['id']}", type="secondary"):
                 _delete_article(art["id"])

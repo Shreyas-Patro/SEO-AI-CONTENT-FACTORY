@@ -526,6 +526,42 @@ def resolve_verification(item_id, resolved_by="human"):
         conn.commit()
 
 
+def get_verifications_for_article(article_id: str, limit: int = 100) -> list:
+    """Get all verification queue items for a specific article."""
+    with db_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM verification_queue WHERE article_id = ? ORDER BY created_at DESC LIMIT ?",
+            (article_id, limit)
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def resolve_verification_bulk(item_ids: list, resolved_by: str = "human"):
+    """Resolve multiple verification queue items at once."""
+    if not item_ids:
+        return
+    placeholders = ",".join("?" for _ in item_ids)
+    with db_conn() as conn:
+        conn.execute(
+            f"UPDATE verification_queue SET status='resolved', resolved_by=?, resolved_at=? "
+            f"WHERE id IN ({placeholders})",
+            [resolved_by, _now()] + list(item_ids)
+        )
+        conn.commit()
+
+
+def get_verification_queue_summary() -> dict:
+    """Quick counts for dashboard badges."""
+    with db_conn() as conn:
+        pending = conn.execute(
+            "SELECT COUNT(*) FROM verification_queue WHERE status='pending'"
+        ).fetchone()[0]
+        resolved = conn.execute(
+            "SELECT COUNT(*) FROM verification_queue WHERE status='resolved'"
+        ).fetchone()[0]
+    return {"pending": pending, "resolved": resolved}
+
+
 # ─── API CACHE ────────────────────────────────────────────────────────────
 
 def cache_get(key):

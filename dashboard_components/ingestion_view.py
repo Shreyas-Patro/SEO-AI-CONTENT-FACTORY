@@ -119,12 +119,83 @@ def render_ingestion_view(view_run_id=None):
                 )
 
     # ─── Verification queue ──────────────────────────────────────────────
-    pending = get_pending_verifications(limit=10)
-    if pending:
-        st.markdown("---")
-        st.markdown(f"#### ⚠️ Verification Queue ({len(pending)} pending)")
-        for v in pending:
-            with st.expander(f"[{v['issue_type']}] {v['claim_text'][:100]}..."):
-                st.write(v["claim_text"])
+    from db.sqlite_ops import (
+        get_pending_verifications, resolve_verification,
+        get_verification_queue_summary, resolve_verification_bulk,
+    )
+    from collections import defaultdict
+
+    summary = get_verification_queue_summary()
+    pending = get_pending_verifications(limit=100)
+
+    if not pending and summary["resolved"] == 0:
+        return
+
+    st.markdown("---")
+
+    badge_col, btn_col = st.columns([3, 1])
+    with badge_col:
+        st.markdown("#### ⚠️ Verification Queue")
+        st.caption(f"{summary['pending']} pending · {summary['resolved']} resolved")
+    with btn_col:
+        if summary["pending"] > 0:
+            if st.button("✅ Resolve all pending", key="vq_resolve_all"):
+                resolve_verification_bulk([v["id"] for v in pending], resolved_by="human_bulk")
+                st.success(f"Resolved {len(pending)} items.")
+                st.rerun()
+
+    if not pending:
+        st.success("All verification queue items are resolved.")
+        return
+
+    by_article = defaultdict(list)
+    no_article = []
+    for v in pending:
+        aid = v.get("article_id")
+        if aid:
+            by_article[aid].append(v)
+        else:
+            no_article.append(v)
+
+    if by_article:
+        st.markdown("**Claims from articles:**")
+        from db.sqlite_ops import get_article
+        for article_id, items in by_article.items():
+            article = get_article(article_id)
+            article_title = article["title"] if article else article_id
+            with st.expander(
+                f"📄 **{article_title}** — {len(items)} pending claim(s)",
+                expanded=False,
+            ):
+                for v in items:
+                    issue_icon = {"unsourced": "⚠️", "conflicting": "❌",
+                                  "unverifiable": "❓", "implausibility": "🔴"}.get(
+                        v.get("issue_type", ""), "?"
+                    )
+                    st.markdown(f"{issue_icon} **[{v.get('issue_type', '?')}]** {v['claim_text']}")
+                    if v.get("suggested_correction"):
+                        st.caption(f"   Note: {v['suggested_correction']}")
+                    c1, c2, c3 = st.columns([2, 2, 4])
+                    with c1:
+                        if st.button("✅ Mark verified", key=f"resolve_{v['id']}",
+                                     use_container_width=True):
+                            resolve_verification(v["id"], resolved_by="human")
+                            st.success("Marked as verified.")
+                            st.rerun()
+                    with c2:
+                        if st.button("🗑️ Dismiss", key=f"dismiss_{v['id']}",
+                                     use_container_width=True):
+                            resolve_verification(v["id"], resolved_by="human_dismissed")
+                            st.rerun()
+                    st.divider()
+
+    if no_article:
+        with st.expander(f"📥 **Ingestion flags** — {len(no_article)} items", expanded=False):
+            for v in no_article:
+                st.markdown(f"**[{v.get('issue_type','?')}]** {v['claim_text']}")
                 if v.get("suggested_correction"):
-                    st.caption(f"Suggested: {v['suggested_correction']}")
+                    st.caption(f"   Suggested: {v['suggested_correction']}")
+                if st.button("✅ Mark resolved", key=f"res_ingest_{v['id']}"):
+                    resolve_verification(v["id"], resolved_by="human")
+                    st.rerun()
+                st.divider()
