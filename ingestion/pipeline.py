@@ -389,7 +389,7 @@ def ingest_document(
         save_artifact(run_id, "ingestion", "metadata", {
             "agent": "ingestion",
             "status": "completed",
-            "llm_calls": len(chunks) + len(sample),
+            "llm_calls": len(chunks) + (len(all_facts) + PLAUSIBILITY_BATCH_SIZE - 1) // PLAUSIBILITY_BATCH_SIZE,
             "serp_calls": 0,
             "cost_usd": summary["total_cost_usd"],
         })
