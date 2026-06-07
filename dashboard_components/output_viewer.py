@@ -184,6 +184,145 @@ def _render_stage_timeline(stages):
 
 
 # ────────────────────────────────────────────────────────────────────────────
+# Fact Check tab
+# ────────────────────────────────────────────────────────────────────────────
+def _render_fact_check_tab(article):
+    """Render the per-claim fact check panel for one article."""
+    import json as _json
+    from db.sqlite_ops import resolve_verification, get_verifications_for_article
+
+    article_id = article.get("id")
+
+    fs = article.get("fact_check_score")
+    sourced_n = article.get("sourced_claims_count") or 0
+    unsourced_n = article.get("unsourced_claims_count") or 0
+    conflicting_n = article.get("conflicting_claims_count") or 0
+    total_n = article.get("total_claims_checked") or 0
+
+    if total_n == 0:
+        st.info("Fact verifier has not run on this article yet. "
+                "Run Layer 3 or re-run the fact_verifier agent.")
+        return
+
+    pct = fs if fs is not None else 0.0
+    st.progress(pct, text=f"{pct:.0%} sourced from research docs ({sourced_n}/{total_n} claims)")
+
+    mc1, mc2, mc3 = st.columns(3)
+    mc1.metric("Sourced", sourced_n, help="Claims backed by research docs in the KB")
+    mc2.metric("Unsourced", unsourced_n,
+               delta=f"-{unsourced_n}" if unsourced_n else None,
+               delta_color="inverse",
+               help="Claims with no matching KB fact")
+    mc3.metric("Conflicting", conflicting_n,
+               delta=f"-{conflicting_n}" if conflicting_n else None,
+               delta_color="inverse",
+               help="Claims where KB fact has different numbers")
+
+    if conflicting_n == 0 and unsourced_n == 0:
+        st.success("All factual claims in this article are sourced from research documents.")
+
+    st.divider()
+
+    flagged_raw = article.get("flagged_claims")
+    all_claims = []
+    if flagged_raw:
+        try:
+            all_claims = _json.loads(flagged_raw) if isinstance(flagged_raw, str) else flagged_raw
+        except Exception:
+            all_claims = []
+
+    if not all_claims:
+        st.caption("No claim-level detail stored. Re-run the fact_verifier agent to populate.")
+        return
+
+    fc1, fc2 = st.columns([2, 1])
+    with fc1:
+        filter_status = st.selectbox(
+            "Show claims with status",
+            ["unsourced + conflicting only", "all claims"],
+            key=f"fc_filter_{article_id}",
+        )
+    with fc2:
+        st.caption(f"{len(all_claims)} total claims")
+
+    display_claims = (
+        [c for c in all_claims if c.get("status") != "sourced"]
+        if filter_status == "unsourced + conflicting only"
+        else all_claims
+    )
+
+    if not display_claims:
+        st.success("No unsourced or conflicting claims to review.")
+        return
+
+    STATUS_ICON = {"sourced": "✅", "unsourced": "⚠️", "conflicting": "❌"}
+
+    for i, claim in enumerate(display_claims):
+        status = claim.get("status", "unsourced")
+        icon = STATUS_ICON.get(status, "?")
+        claim_text = claim.get("claim_text", "")
+        reason = claim.get("reason", "")
+        kb_text = claim.get("kb_fact_text", "")
+        category = claim.get("category", "")
+        numeric = claim.get("numeric_value", "")
+
+        with st.expander(
+            f"{icon} [{status.upper()}] {claim_text[:120]}{'...' if len(claim_text) > 120 else ''}",
+            expanded=(status == "conflicting"),
+        ):
+            st.markdown(f"**Full claim:** {claim_text}")
+            if category:
+                st.caption(f"Category: {category}" + (f" | Numeric value: {numeric}" if numeric else ""))
+            if reason:
+                st.caption(f"Reason: {reason}")
+
+            if kb_text:
+                if status == "conflicting":
+                    st.error(f"**KB says:** {kb_text}")
+                else:
+                    st.info(f"**KB source:** {kb_text}")
+
+            kb_fact_id = claim.get("kb_fact_id")
+            if kb_fact_id:
+                try:
+                    from db.sqlite_ops import get_fact_by_id
+                    fact = get_fact_by_id(kb_fact_id)
+                    if fact and fact.get("verbatim_quote"):
+                        with st.expander("📄 View verbatim source quote", expanded=False):
+                            st.markdown(f"*\"{fact['verbatim_quote']}\"*")
+                            st.caption(f"Source: {fact.get('source_title', '?')} | "
+                                       f"Chunk {fact.get('chunk_index', '?')}")
+                except Exception:
+                    pass
+
+            if status in ("unsourced", "conflicting"):
+                st.markdown("---")
+                ac1, ac2 = st.columns(2)
+                with ac1:
+                    if st.button("✅ Mark as verified externally",
+                                 key=f"verify_{article_id}_{i}",
+                                 use_container_width=True):
+                        queue_items = get_verifications_for_article(article_id)
+                        for qi in queue_items:
+                            if (qi.get("claim_text") == claim_text
+                                    and qi.get("status") == "pending"):
+                                resolve_verification(qi["id"], resolved_by="human_viewer")
+                                break
+                        st.success("Marked as verified.")
+                        st.rerun()
+                with ac2:
+                    st.caption("Marking as verified means you've confirmed this fact "
+                               "from another source.")
+
+    queue_items = get_verifications_for_article(article_id)
+    pending_q = [q for q in queue_items if q.get("status") == "pending"]
+    resolved_q = [q for q in queue_items if q.get("status") == "resolved"]
+    if pending_q or resolved_q:
+        st.divider()
+        st.caption(f"Verification queue: {len(pending_q)} pending · {len(resolved_q)} resolved")
+
+
+# ────────────────────────────────────────────────────────────────────────────
 # Article card (lean, lazy)
 # ────────────────────────────────────────────────────────────────────────────
 def _render_article_card(article, run_id=""):
@@ -246,7 +385,7 @@ def _render_article_card(article, run_id=""):
                 use_container_width=True,
             )
 
-        t1, t2, t3 = st.tabs(["📄 Content", "🔁 Stages", "🏷️ Meta"])
+        t1, t2, t3, t4 = st.tabs(["📄 Content", "🔁 Stages", "🏷️ Meta", "🔍 Fact Check"])
 
         with t1:
             content = article.get("content_md") or article.get("content") or ""
@@ -265,6 +404,9 @@ def _render_article_card(article, run_id=""):
                 st.code(json.dumps(meta, indent=2, default=str), language="json")
             else:
                 st.caption("Meta tagger hasn't run yet.")
+
+        with t4:
+            _render_fact_check_tab(article)
 
 
 # ────────────────────────────────────────────────────────────────────────────
