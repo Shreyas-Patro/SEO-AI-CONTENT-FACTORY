@@ -56,6 +56,15 @@ ALWAYS extract (even without numeric values):
 - Developer names and project names with locations
 - Legal/regulatory facts and comparison statements
 
+Category guide:
+  - property: prices, floor areas, BHK sizes, appreciation rates, project names
+  - legal: RERA registration, BDA/BBMP jurisdiction, zoning, FSI limits
+  - finance: loan rates, stamp duty, registration charges
+  - lifestyle: schools, hospitals, malls, restaurants, parks (name + context)
+  - infrastructure: roads, metro lines, flyovers, utilities, travel times
+  - demographic: population data, average age, tenant/owner ratios
+  - other: anything that does not fit above but was written by the researcher
+
 Output ONLY a JSON object with shape:
 {
   "facts": [
