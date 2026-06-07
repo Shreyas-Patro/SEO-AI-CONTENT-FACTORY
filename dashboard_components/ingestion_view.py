@@ -199,3 +199,38 @@ def render_ingestion_view(view_run_id=None):
                     resolve_verification(v["id"], resolved_by="human")
                     st.rerun()
                 st.divider()
+
+    # ─── Citation Report ─────────────────────────────────────────────────
+    st.markdown("---")
+    st.markdown("#### 🔗 Citation Report")
+    st.caption("Shows which research documents are cited by verified article claims.")
+
+    try:
+        from db.sqlite_ops import db_conn as _db_conn
+        with _db_conn() as conn:
+            tables = [r[0] for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()]
+
+            if "fact_citations" not in tables:
+                st.info("Fact citation tracking not yet active. "
+                        "Run the redesigned fact verifier first.")
+            else:
+                rows = conn.execute("""
+                    SELECT fc.source_title,
+                           COUNT(DISTINCT fc.article_id) AS article_count,
+                           COUNT(*) AS citation_count
+                    FROM fact_citations fc
+                    GROUP BY fc.source_title
+                    ORDER BY citation_count DESC
+                    LIMIT 20
+                """).fetchall()
+
+                if rows:
+                    import pandas as pd
+                    df = pd.DataFrame(rows,
+                                      columns=["Source Document", "Articles", "Citations"])
+                    st.dataframe(df, use_container_width=True, hide_index=True)
+                else:
+                    st.info("No fact citations recorded yet. "
+                            "Run the fact verifier on written articles to populate.")

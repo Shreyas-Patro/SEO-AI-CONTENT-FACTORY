@@ -175,6 +175,30 @@ class FactVerifierAgent(AgentBase):
         update_article_fact_claims(article_id, all_results, sourced_pct)
         update_article(article_id, current_stage="fact_verifier")
 
+        # ── Step 5b: Populate fact_citations for sourced claims ──────────────
+        try:
+            from db.sqlite_ops import insert_fact_citation, get_fact_by_id
+            for res in all_results:
+                if res.get("status") == "sourced" and res.get("kb_fact_id"):
+                    verbatim = ""
+                    source_title = ""
+                    try:
+                        kb_fact = get_fact_by_id(res["kb_fact_id"])
+                        if kb_fact:
+                            verbatim = kb_fact.get("verbatim_quote", "")
+                            source_title = kb_fact.get("source_title", "")
+                    except Exception:
+                        pass
+                    insert_fact_citation(
+                        article_id=article_id,
+                        claim_text=res.get("claim_text", ""),
+                        fact_id=res.get("kb_fact_id"),
+                        source_title=source_title,
+                        verbatim_quote=verbatim,
+                    )
+        except Exception as e:
+            print(f"  Warning: fact_citations insert failed: {e}")
+
         # ── Step 6: Queue unsourced + conflicting for human review ──────────
         for res in all_results:
             if res.get("status") in ("unsourced", "conflicting"):

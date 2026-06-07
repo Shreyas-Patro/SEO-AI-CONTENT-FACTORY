@@ -173,6 +173,22 @@ def init_db():
             expires_at TEXT
         );
 
+        CREATE TABLE IF NOT EXISTS fact_citations (
+            id TEXT PRIMARY KEY,
+            article_id TEXT NOT NULL,
+            claim_text TEXT,
+            fact_id TEXT,
+            source_title TEXT,
+            verbatim_quote TEXT,
+            status TEXT DEFAULT 'auto',
+            created_at TEXT,
+            FOREIGN KEY (article_id) REFERENCES articles(id),
+            FOREIGN KEY (fact_id) REFERENCES facts(id)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_fact_citations_article ON fact_citations(article_id);
+        CREATE INDEX IF NOT EXISTS idx_fact_citations_fact ON fact_citations(fact_id);
+
         CREATE INDEX IF NOT EXISTS idx_facts_category ON facts(category);
         CREATE INDEX IF NOT EXISTS idx_facts_location ON facts(location);
         CREATE INDEX IF NOT EXISTS idx_articles_cluster ON articles(cluster_id);
@@ -217,6 +233,29 @@ CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
                 conn.execute(col_def)
             except Exception:
                 pass  # column already exists
+        # F11 migration — add fact_citations table for traceability
+        try:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS fact_citations (
+                    id TEXT PRIMARY KEY,
+                    article_id TEXT NOT NULL,
+                    claim_text TEXT,
+                    fact_id TEXT,
+                    source_title TEXT,
+                    verbatim_quote TEXT,
+                    status TEXT DEFAULT 'auto',
+                    created_at TEXT
+                )
+            """)
+        except Exception:
+            pass
+        try:
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_fact_citations_article "
+                "ON fact_citations(article_id)"
+            )
+        except Exception:
+            pass
         conn.commit()
     print(f"Database initialized at {DB_PATH}")
 
@@ -560,6 +599,42 @@ def get_verification_queue_summary() -> dict:
             "SELECT COUNT(*) FROM verification_queue WHERE status='resolved'"
         ).fetchone()[0]
     return {"pending": pending, "resolved": resolved}
+
+
+# ─── FACT CITATIONS ───────────────────────────────────────────────────────
+
+def insert_fact_citation(article_id: str, claim_text: str, fact_id: str = None,
+                          source_title: str = "", verbatim_quote: str = "") -> str:
+    """Record which KB fact backs a specific claim in an article."""
+    cit_id = f"cit-{_uuid()}"
+    with db_conn() as conn:
+        conn.execute("""
+            INSERT INTO fact_citations (id, article_id, claim_text, fact_id,
+                                        source_title, verbatim_quote, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, 'auto', ?)
+        """, (cit_id, article_id, claim_text, fact_id, source_title, verbatim_quote, _now()))
+        conn.commit()
+    return cit_id
+
+
+def get_fact_citations_for_article(article_id: str) -> list:
+    """Get all fact citations for an article."""
+    with db_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM fact_citations WHERE article_id = ? ORDER BY created_at",
+            (article_id,)
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def get_articles_citing_fact(fact_id: str) -> list:
+    """Find all articles that cite a specific KB fact."""
+    with db_conn() as conn:
+        rows = conn.execute(
+            "SELECT DISTINCT article_id FROM fact_citations WHERE fact_id = ?",
+            (fact_id,)
+        ).fetchall()
+    return [r[0] for r in rows]
 
 
 # ─── API CACHE ────────────────────────────────────────────────────────────

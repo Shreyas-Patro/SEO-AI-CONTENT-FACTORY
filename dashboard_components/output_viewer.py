@@ -287,11 +287,18 @@ def _render_fact_check_tab(article):
                 try:
                     from db.sqlite_ops import get_fact_by_id
                     fact = get_fact_by_id(kb_fact_id)
-                    if fact and fact.get("verbatim_quote"):
-                        with st.expander("📄 View verbatim source quote", expanded=False):
-                            st.markdown(f"*\"{fact['verbatim_quote']}\"*")
-                            st.caption(f"Source: {fact.get('source_title', '?')} | "
-                                       f"Chunk {fact.get('chunk_index', '?')}")
+                    if fact:
+                        with st.expander("📄 Full citation chain", expanded=False):
+                            st.markdown("**Fact in KB (paraphrase):**")
+                            st.markdown(f"> {fact.get('content', '')}")
+                            if fact.get("verbatim_quote"):
+                                st.markdown("**Verbatim quote from research doc:**")
+                                st.markdown(f"*\"{fact['verbatim_quote']}\"*")
+                            st.caption(
+                                f"Source document: **{fact.get('source_title', '?')}** | "
+                                f"Chunk {fact.get('chunk_index', '?')} | "
+                                f"Fact ID: `{kb_fact_id}`"
+                            )
                 except Exception:
                     pass
 
