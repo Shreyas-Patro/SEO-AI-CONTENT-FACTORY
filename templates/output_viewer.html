@@ -130,6 +130,25 @@
   .fs-fill  { height:100%; border-radius:3px; background:#10b981; transition:width .4s; }
   .fs-stats { display:flex; gap:10px; font-size:11px; margin-bottom:8px; }
   .fs-s  { color:#10b981; } .fs-u { color:#f59e0b; } .fs-c { color:#ef4444; }
+
+  /* CMS draggable modal */
+  .cms-modal { position:fixed; top:80px; right:24px; width:420px; max-width:95vw; background:#111827; border:1px solid #374151; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.7); z-index:2000; display:none; flex-direction:column; user-select:none; }
+  .cms-modal.open { display:flex; }
+  .cms-hdr  { display:flex; align-items:center; padding:11px 14px; border-bottom:1px solid #1f2937; cursor:move; background:#0d1117; border-radius:10px 10px 0 0; flex-shrink:0; }
+  .cms-hdr h3 { flex:1; margin:0; font-size:13px; color:#e2e8f0; font-weight:600; pointer-events:none; }
+  .cms-close { background:none; border:none; color:#6b7280; font-size:17px; cursor:pointer; line-height:1; padding:0 2px; }
+  .cms-close:hover { color:#e2e8f0; }
+  .cms-body { padding:14px; overflow-y:auto; max-height:75vh; }
+  .cms-field { margin-bottom:14px; }
+  .cms-label { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.08em; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center; }
+  .cms-copy-btn { background:#1f2937; border:1px solid #374151; color:#9ca3af; font-size:10px; padding:2px 8px; border-radius:4px; cursor:pointer; transition:all .15s; }
+  .cms-copy-btn:hover { background:#374151; color:#e2e8f0; }
+  .cms-copy-btn.copied { background:#065f46; border-color:#10b981; color:#6ee7b7; }
+  .cms-box  { background:#0d1117; border:1px solid #374151; border-radius:5px; padding:9px 11px; font-size:12px; color:#e2e8f0; font-family:inherit; line-height:1.5; word-break:break-word; min-height:32px; }
+  .cms-box.mono { font-family:monospace; font-size:11px; }
+  .cms-open-btn { display:block; width:100%; padding:10px; background:#1d4ed8; color:#fff; border:none; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; text-align:center; text-decoration:none; margin-top:4px; }
+  .cms-open-btn:hover { background:#2563eb; }
+  .btn-cms { background:#4c1d95; color:#c4b5fd; border:1px solid #6d28d9; }
 </style>
 {% endblock %}
 
@@ -143,6 +162,7 @@
       <select id="vw-run" class="vw-sel"><option value="">Loading…</option></select>
       <span class="vw-spacer"></span>
       <span id="vw-status" class="vw-badge badge-saved">● All saved</span>
+      <button id="vw-cms"      class="vw-btn btn-cms"      disabled onclick="openCmsModal()">📋 CMS</button>
       <button id="vw-verify"   class="vw-btn btn-verify"   disabled onclick="openVerifyModal()">🔍 Verify</button>
       <button id="vw-save"     class="vw-btn btn-save"     disabled>💾 Save</button>
       <button id="vw-download" class="vw-btn btn-download" disabled>↓ Download .md</button>
@@ -191,6 +211,43 @@
   </div>
 
 
+</div>
+
+<!-- CMS draggable modal -->
+<div class="cms-modal" id="cms-modal">
+  <div class="cms-hdr" id="cms-hdr">
+    <h3>📋 CMS Publish Fields</h3>
+    <button class="cms-close" onclick="closeCmsModal()">✕</button>
+  </div>
+  <div class="cms-body">
+
+    <div class="cms-field">
+      <div class="cms-label">1 · Title <button class="cms-copy-btn" onclick="cmsCopy('cms-title',this)">Copy</button></div>
+      <div class="cms-box" id="cms-title">—</div>
+    </div>
+
+    <div class="cms-field">
+      <div class="cms-label">2 · Slug <button class="cms-copy-btn" onclick="cmsCopy('cms-slug',this)">Copy</button></div>
+      <div class="cms-box mono" id="cms-slug">—</div>
+    </div>
+
+    <div class="cms-field">
+      <div class="cms-label">3 · Keywords <button class="cms-copy-btn" onclick="cmsCopy('cms-kw',this)">Copy</button></div>
+      <div class="cms-box mono" id="cms-kw" style="max-height:80px;overflow-y:auto">—</div>
+    </div>
+
+    <div class="cms-field">
+      <div class="cms-label">4 · Excerpt <span id="cms-exc-len" style="color:#6b7280"></span> <button class="cms-copy-btn" onclick="cmsCopy('cms-exc',this)">Copy</button></div>
+      <div class="cms-box" id="cms-exc">—</div>
+    </div>
+
+    <div class="cms-field">
+      <div class="cms-label">5 · Meta Description <span id="cms-desc-len" style="color:#6b7280"></span> <button class="cms-copy-btn" onclick="cmsCopy('cms-desc',this)">Copy</button></div>
+      <div class="cms-box" id="cms-desc">—</div>
+    </div>
+
+    <a href="https://canvashomes-e5979.uc.r.appspot.com/" target="_blank" class="cms-open-btn">🌐 Open Canvas Homes CMS ↗</a>
+  </div>
 </div>
 
 <!-- Verify / Meta / KB modal -->
@@ -375,8 +432,10 @@ async function loadArticle(articleId) {
   el('vw-save').disabled     = false;
   el('vw-download').disabled = false;
   el('vw-verify').disabled   = false;
+  el('vw-cms').disabled      = false;
 
   const data = await fetch(`/api/viewer/articles/${articleId}`).then(r => r.json());
+  _articleData = data;
 
   setEditorContent(data.content || '');
   syncPreview(data.content || '');
@@ -470,6 +529,7 @@ async function loadFacts(articleId) {
     data = await r.json();
   } catch(e) { renderFactsEmpty('Error: ' + e.message); return; }
 
+  _factsData = data;
   renderFactsTab(data, articleId);
   renderMetaTab(data.meta || {});
   renderKbTab(data.citations || []);
@@ -622,6 +682,83 @@ function renderKbTab(citations) {
 
   document.getElementById('rp-kb').innerHTML = html;
 }
+
+// ── Global data cache (for CMS modal) ─────────────────────────────────────
+let _articleData = {};
+let _factsData   = {};
+
+// ── CMS modal ──────────────────────────────────────────────────────────────
+window.openCmsModal = function() {
+  populateCmsModal();
+  document.getElementById('cms-modal').classList.add('open');
+};
+window.closeCmsModal = function() {
+  document.getElementById('cms-modal').classList.remove('open');
+};
+
+function populateCmsModal() {
+  const meta = _factsData.meta || {};
+
+  // Build full keyword list: focus + keywords + semantic
+  const parts = [];
+  if (meta.focus_keyword)     parts.push(meta.focus_keyword);
+  if (meta.keywords)          parts.push(meta.keywords);
+  if (meta.semantic_keywords) parts.push(meta.semantic_keywords);
+  const allKw = parts.filter(Boolean).join(', ');
+
+  const excerpt  = meta.seo_excerpt       || '';
+  const metaDesc = _articleData.meta_description || meta.meta_description || '';
+  const title    = _articleData.title     || meta.meta_title || '';
+  const slug     = _articleData.slug      || '';
+
+  setText('cms-title', title    || '— run meta tagger first —');
+  setText('cms-slug',  slug     || '—');
+  setText('cms-kw',    allKw    || '— run meta tagger first —');
+  setText('cms-exc',   excerpt  || '— run meta tagger first —');
+  setText('cms-desc',  metaDesc || '— run meta tagger first —');
+
+  const excLen  = document.getElementById('cms-exc-len');
+  const descLen = document.getElementById('cms-desc-len');
+  if (excLen)  excLen.textContent  = excerpt  ? `(${excerpt.length} chars)`  : '';
+  if (descLen) descLen.textContent = metaDesc ? `(${metaDesc.length} chars)` : '';
+}
+
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+window.cmsCopy = function(fieldId, btn) {
+  const el  = document.getElementById(fieldId);
+  const txt = el ? el.textContent.trim() : '';
+  if (!txt || txt.startsWith('—')) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {});
+};
+
+// ── Drag to move ────────────────────────────────────────────────────────────
+(function() {
+  const modal = document.getElementById('cms-modal');
+  const hdr   = document.getElementById('cms-hdr');
+  let dragging = false, ox = 0, oy = 0;
+  hdr.addEventListener('mousedown', e => {
+    dragging = true;
+    const r = modal.getBoundingClientRect();
+    ox = e.clientX - r.left;
+    oy = e.clientY - r.top;
+    modal.style.right = 'auto';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    modal.style.left = (e.clientX - ox) + 'px';
+    modal.style.top  = (e.clientY - oy) + 'px';
+  });
+  document.addEventListener('mouseup', () => { dragging = false; });
+})();
 
 // ── Boot ───────────────────────────────────────────────────────────────────
 loadRuns();
