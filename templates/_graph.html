@@ -33,6 +33,42 @@
     </div>
   </div>
 
+  <!-- Fact Lookup by Micromarket (above graph) -->
+  <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin-bottom:24px">
+    <h3 style="margin:0 0 4px">🔍 Fact Lookup by Micromarket</h3>
+    <p style="color:#888;font-size:13px;margin:0 0 16px">Search extracted facts by locality name to see what the knowledge base knows.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div>
+        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Micromarket / locality</label>
+        <input id="mm-input" type="text" placeholder="e.g. HSR Layout, Koramangala…"
+               style="padding:8px 12px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;width:260px;font-size:13px"
+               onkeydown="if(event.key==='Enter') searchFacts()">
+      </div>
+      <div>
+        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Category</label>
+        <select id="mm-cat" style="padding:8px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;font-size:13px">
+          <option value="all">All</option>
+          <option value="property">Property</option>
+          <option value="finance">Finance</option>
+          <option value="legal">Legal</option>
+          <option value="lifestyle">Lifestyle</option>
+          <option value="infrastructure">Infrastructure</option>
+          <option value="demographic">Demographic</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Max results</label>
+        <input id="mm-limit" type="number" value="30" min="5" max="200"
+               style="padding:8px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;width:80px;font-size:13px">
+      </div>
+      <button onclick="searchFacts()" class="btn-primary">Search</button>
+    </div>
+
+    <div id="mm-results" style="margin-top:16px"></div>
+  </div>
+
   <!-- Node-type breakdown -->
   {% if type_counts %}
   <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:16px;margin-bottom:24px">
@@ -81,43 +117,6 @@
     </div>
   {% endif %}
 
-
-  <!-- Fact Lookup by Micromarket -->
-  <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin-top:24px">
-    <h3 style="margin:0 0 4px">🔍 Fact Lookup by Micromarket</h3>
-    <p style="color:#888;font-size:13px;margin:0 0 16px">Search extracted facts by locality name to see what the knowledge base knows.</p>
-
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-      <div>
-        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Micromarket / locality</label>
-        <input id="mm-input" type="text" placeholder="e.g. HSR Layout, Koramangala…"
-               style="padding:8px 12px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;width:260px;font-size:13px"
-               onkeydown="if(event.key==='Enter') searchFacts()">
-      </div>
-      <div>
-        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Category</label>
-        <select id="mm-cat" style="padding:8px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;font-size:13px">
-          <option value="all">All</option>
-          <option value="property">Property</option>
-          <option value="finance">Finance</option>
-          <option value="legal">Legal</option>
-          <option value="lifestyle">Lifestyle</option>
-          <option value="infrastructure">Infrastructure</option>
-          <option value="demographic">Demographic</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
-      <div>
-        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Max results</label>
-        <input id="mm-limit" type="number" value="30" min="5" max="200"
-               style="padding:8px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;width:80px;font-size:13px">
-      </div>
-      <button onclick="searchFacts()" class="btn-primary">Search</button>
-    </div>
-
-    <div id="mm-results" style="margin-top:16px"></div>
-  </div>
-
 </div>
 
 <script>
@@ -138,10 +137,11 @@ async function searchFacts() {
 
   try {
     const r = await fetch(`/api/graph/facts?location=${encodeURIComponent(loc)}&category=${cat}&limit=${limit}`);
+    if (!r.ok) { box.innerHTML = `<p style="color:#ef4444;font-size:13px">Server error ${r.status} — restart the server and try again.</p>`; return; }
     const facts = await r.json();
 
     if (!facts.length) {
-      box.innerHTML = `<p style="color:#f59e0b;font-size:13px">No facts found for "<strong>${esc(loc)}</strong>". Try a broader name.</p>`;
+      box.innerHTML = `<p style="color:#f59e0b;font-size:13px">No facts found for "<strong>${esc(loc)}</strong>". Try a broader name or check spelling.</p>`;
       return;
     }
 
