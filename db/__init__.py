@@ -161,15 +161,17 @@ def _uuid():
 # ─── FACTS CRUD ───
 
 def insert_fact(content, source_url="", source_title="", source_date="",
-                category="general", location="", confidence=1.0, source_id=None):
+                category="general", location="", confidence=1.0, source_id=None,
+                verbatim_quote="", chunk_index=0):
     conn = get_conn()
     fact_id = f"fact-{_uuid()}"
     conn.execute("""
         INSERT INTO facts (id, content, source_id, source_url, source_title, source_date,
-                          ingestion_date, category, location, confidence)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                          ingestion_date, category, location, confidence,
+                          verbatim_quote, chunk_index)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (fact_id, content, source_id, source_url, source_title, source_date,
-          _now(), category, location, confidence))
+          _now(), category, location, confidence, verbatim_quote, chunk_index))
     conn.commit()
     conn.close()
     return fact_id

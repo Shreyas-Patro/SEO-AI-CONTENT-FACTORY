@@ -86,6 +86,50 @@
   @keyframes vw-fi { from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none} }
 
   .vw-empty { display:flex;align-items:center;justify-content:center;flex:1;color:#374151;font-size:14px; }
+
+  /* Modal overlay */
+  .vw-modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:1000; align-items:center; justify-content:center; }
+  .vw-modal-bg.open { display:flex; }
+  .vw-modal { background:#111827; border:1px solid #1f2937; border-radius:10px; width:560px; max-width:95vw; max-height:82vh; display:flex; flex-direction:column; box-shadow:0 24px 64px rgba(0,0,0,.6); }
+  .vw-modal-hdr { display:flex; align-items:center; padding:12px 16px; border-bottom:1px solid #1f2937; flex-shrink:0; }
+  .vw-modal-hdr h3 { flex:1; margin:0; font-size:14px; color:#e2e8f0; font-weight:600; }
+  .vw-modal-close { background:none; border:none; color:#6b7280; font-size:18px; cursor:pointer; line-height:1; padding:0 4px; }
+  .vw-modal-close:hover { color:#e2e8f0; }
+  .vw-modal-tabs { display:flex; background:#0d0f1a; border-bottom:1px solid #1f2937; flex-shrink:0; }
+  .vw-modal-tab  { flex:1; padding:9px 6px; font-size:11px; text-align:center; cursor:pointer; color:#6b7280; border-bottom:2px solid transparent; transition:all .15s; }
+  .vw-modal-tab.active { color:#e2e8f0; border-bottom-color:#3b82f6; }
+  .vw-modal-body { flex:1; overflow-y:auto; padding:16px; }
+  .btn-verify { background:#1e3a5f; color:#93c5fd; border:1px solid #1d4ed8; }
+
+  /* Claim cards */
+  .cl-card { background:#111827; border-radius:6px; padding:9px 11px; margin-bottom:8px; border-left:3px solid #374151; }
+  .cl-card.sourced    { border-left-color:#10b981; }
+  .cl-card.unsourced  { border-left-color:#f59e0b; }
+  .cl-card.conflicting{ border-left-color:#ef4444; }
+  .cl-status { font-size:10px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+  .cl-text   { font-size:12px; color:#cbd5e1; line-height:1.5; }
+  .cl-reason { font-size:11px; color:#6b7280; margin-top:4px; }
+  .cl-resolve{ margin-top:6px; background:#065f46; color:#6ee7b7; border:none; border-radius:4px; padding:3px 10px; font-size:11px; cursor:pointer; }
+  .cl-resolve:hover { background:#047857; }
+  .cl-resolve:disabled { opacity:.4; cursor:not-allowed; }
+
+  /* Meta fields */
+  .mf-label { font-size:10px; color:#6b7280; text-transform:uppercase; letter-spacing:.08em; margin-top:10px; margin-bottom:4px; }
+  .mf-copy  { background:#1f2937; border:1px solid #374151; border-radius:5px; padding:7px 10px; font-size:11px; color:#e2e8f0; font-family:monospace; word-break:break-all; cursor:pointer; position:relative; }
+  .mf-copy:hover::after { content:'Copy'; position:absolute; top:4px; right:6px; font-size:9px; color:#60a5fa; }
+  .mf-pill  { display:inline-block; background:#1e3a5f; color:#93c5fd; border-radius:10px; font-size:10px; padding:2px 8px; margin:2px 2px 0 0; }
+
+  /* Citations */
+  .ct-src   { font-size:11px; font-weight:600; color:#a78bfa; margin-top:10px; margin-bottom:4px; }
+  .ct-card  { background:#111827; border-radius:5px; padding:8px 10px; margin-bottom:6px; }
+  .ct-claim { font-size:11px; color:#cbd5e1; margin-bottom:4px; }
+  .ct-quote { border-left:3px solid #4c1d95; padding-left:8px; font-size:11px; color:#6b7280; font-style:italic; margin-top:4px; }
+
+  /* Fact score bar */
+  .fs-bar   { height:6px; border-radius:3px; background:#1f2937; margin:6px 0 10px; overflow:hidden; }
+  .fs-fill  { height:100%; border-radius:3px; background:#10b981; transition:width .4s; }
+  .fs-stats { display:flex; gap:10px; font-size:11px; margin-bottom:8px; }
+  .fs-s  { color:#10b981; } .fs-u { color:#f59e0b; } .fs-c { color:#ef4444; }
 </style>
 {% endblock %}
 
@@ -99,6 +143,7 @@
       <select id="vw-run" class="vw-sel"><option value="">Loading…</option></select>
       <span class="vw-spacer"></span>
       <span id="vw-status" class="vw-badge badge-saved">● All saved</span>
+      <button id="vw-verify"   class="vw-btn btn-verify"   disabled onclick="openVerifyModal()">🔍 Verify</button>
       <button id="vw-save"     class="vw-btn btn-save"     disabled>💾 Save</button>
       <button id="vw-download" class="vw-btn btn-download" disabled>↓ Download .md</button>
     </div>
@@ -145,6 +190,31 @@
     </div>
   </div>
 
+
+</div>
+
+<!-- Verify / Meta / KB modal -->
+<div class="vw-modal-bg" id="vw-modal" onclick="if(event.target===this)closeVerifyModal()">
+  <div class="vw-modal">
+    <div class="vw-modal-hdr">
+      <h3 id="modal-title">Article Intelligence</h3>
+      <button class="vw-modal-close" onclick="closeVerifyModal()">✕</button>
+    </div>
+    <div class="vw-modal-tabs">
+      <div class="vw-modal-tab active" data-tab="facts" onclick="rpTab('facts')">🔍 Fact Verify</div>
+      <div class="vw-modal-tab"        data-tab="meta"  onclick="rpTab('meta')">🏷️ Meta / SEO</div>
+      <div class="vw-modal-tab"        data-tab="kb"    onclick="rpTab('kb')">📚 KB Citations</div>
+    </div>
+    <div class="vw-modal-body" id="rp-facts">
+      <div style="color:#6b7280;font-size:12px;text-align:center;padding-top:30px">Load an article first</div>
+    </div>
+    <div class="vw-modal-body" id="rp-meta" style="display:none">
+      <div style="color:#6b7280;font-size:12px;text-align:center;padding-top:30px">Load an article first</div>
+    </div>
+    <div class="vw-modal-body" id="rp-kb"   style="display:none">
+      <div style="color:#6b7280;font-size:12px;text-align:center;padding-top:30px">Load an article first</div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -304,6 +374,7 @@ async function loadArticle(articleId) {
   currentArticleId = articleId;
   el('vw-save').disabled     = false;
   el('vw-download').disabled = false;
+  el('vw-verify').disabled   = false;
 
   const data = await fetch(`/api/viewer/articles/${articleId}`).then(r => r.json());
 
@@ -322,6 +393,9 @@ async function loadArticle(articleId) {
 
   syncSerp(data.content || '');
   setStatus('saved');
+
+  // Load fact-check / meta / KB panel
+  loadFacts(articleId);
 }
 
 // ── Events ─────────────────────────────────────────────────────────────────
@@ -360,6 +434,194 @@ el('vw-download').addEventListener('click', () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 });
+
+// ── Modal open / close ─────────────────────────────────────────────────────
+window.openVerifyModal = function() {
+  document.getElementById('vw-modal').classList.add('open');
+};
+window.closeVerifyModal = function() {
+  document.getElementById('vw-modal').classList.remove('open');
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') window.closeVerifyModal(); });
+
+// ── Modal tabs ─────────────────────────────────────────────────────────────
+window.rpTab = function(name) {
+  document.querySelectorAll('.vw-modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  ['facts','meta','kb'].forEach(id => {
+    document.getElementById('rp-' + id).style.display = id === name ? '' : 'none';
+  });
+};
+
+// ── Fact panel rendering ───────────────────────────────────────────────────
+const STATUS_ICON  = { sourced: '✅', unsourced: '⚠️', conflicting: '❌' };
+const STATUS_COLOR = { sourced: '#10b981', unsourced: '#f59e0b', conflicting: '#ef4444' };
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+window.copyText = function(text) {
+  navigator.clipboard.writeText(text).catch(() => {});
+};
+
+async function loadFacts(articleId) {
+  let data;
+  try {
+    const r = await fetch(`/api/viewer/articles/${articleId}/facts`);
+    if (!r.ok) { renderFactsEmpty('Failed to load fact data'); return; }
+    data = await r.json();
+  } catch(e) { renderFactsEmpty('Error: ' + e.message); return; }
+
+  renderFactsTab(data, articleId);
+  renderMetaTab(data.meta || {});
+  renderKbTab(data.citations || []);
+}
+
+function renderFactsEmpty(msg) {
+  document.getElementById('rp-facts').innerHTML = `<div style="color:#6b7280;font-size:12px;padding-top:20px;text-align:center">${esc(msg)}</div>`;
+}
+
+function renderFactsTab(data, articleId) {
+  const pct     = data.fact_check_score != null ? Math.round(data.fact_check_score * 100) : null;
+  const total   = data.total_claims || 0;
+  const sourced = data.sourced || 0;
+  const unsrc   = data.unsourced || 0;
+  const conf    = data.conflicting || 0;
+  const queue   = data.verification_queue || [];
+  const claims  = data.flagged_claims || [];
+
+  let html = '';
+
+  // Score bar
+  if (pct !== null) {
+    const barColor = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444';
+    html += `<div style="margin-bottom:4px;font-size:11px;color:#9ca3af">Facts sourced from research docs</div>`;
+    html += `<div class="fs-bar"><div class="fs-fill" style="width:${pct}%;background:${barColor}"></div></div>`;
+    html += `<div class="fs-stats">
+      <span class="fs-s">✅ ${sourced} sourced</span>
+      <span class="fs-u">⚠️ ${unsrc} unsourced</span>
+      <span class="fs-c">❌ ${conf} conflicting</span>
+    </div>`;
+  } else {
+    html += `<div style="color:#6b7280;font-size:11px;margin-bottom:10px">Fact verifier has not run yet.</div>`;
+  }
+
+  // Pending verification queue
+  if (queue.length > 0) {
+    html += `<div style="font-size:11px;color:#f59e0b;font-weight:600;margin-bottom:6px">⚠️ ${queue.length} claim(s) need review</div>`;
+    queue.forEach(item => {
+      const icon = item.issue_type === 'conflicting' ? '❌' : '⚠️';
+      html += `<div class="cl-card ${esc(item.issue_type)}">
+        <div class="cl-status" style="color:${item.issue_type==='conflicting'?'#ef4444':'#f59e0b'}">${icon} ${esc(item.issue_type)}</div>
+        <div class="cl-text">${esc(item.claim_text)}</div>
+        ${item.suggested_correction ? `<div class="cl-reason">${esc(item.suggested_correction)}</div>` : ''}
+        <button class="cl-resolve" id="btn-${esc(item.id)}" onclick="resolveItem('${esc(item.id)}', '${esc(articleId)}')">✅ Mark verified</button>
+      </div>`;
+    });
+  } else if (pct !== null) {
+    html += `<div style="color:#10b981;font-size:11px;margin-bottom:8px">✅ No pending review items</div>`;
+  }
+
+  // All claims (sourced ones collapsed)
+  if (claims.length > 0) {
+    const sourced_claims = claims.filter(c => c.status === 'sourced');
+    if (sourced_claims.length > 0) {
+      html += `<details style="margin-top:8px"><summary style="font-size:11px;color:#6b7280;cursor:pointer">${sourced_claims.length} sourced claim(s) — click to expand</summary>`;
+      sourced_claims.forEach(c => {
+        html += `<div class="cl-card sourced" style="margin-top:6px">
+          <div class="cl-status" style="color:#10b981">✅ sourced</div>
+          <div class="cl-text">${esc(c.claim_text)}</div>
+          ${c.kb_fact_text ? `<div class="cl-reason">KB: ${esc(c.kb_fact_text.slice(0,120))}</div>` : ''}
+        </div>`;
+      });
+      html += `</details>`;
+    }
+  }
+
+  document.getElementById('rp-facts').innerHTML = html || '<div style="color:#6b7280;font-size:12px">No data</div>';
+}
+
+window.resolveItem = async function resolveItem(itemId, articleId) {
+  const btn = document.getElementById('btn-' + itemId);
+  if (btn) { btn.disabled = true; btn.textContent = 'Resolving…'; }
+  try {
+    const r = await fetch(`/api/viewer/verification/${itemId}/resolve`, { method: 'POST' });
+    if (r.ok) {
+      if (btn) btn.closest('.cl-card').style.opacity = '0.4';
+      if (btn) btn.textContent = '✓ Resolved';
+      // Reload panel after short delay
+      setTimeout(() => loadFacts(articleId), 800);
+    } else {
+      if (btn) { btn.disabled = false; btn.textContent = '✅ Mark verified'; }
+    }
+  } catch(e) {
+    if (btn) { btn.disabled = false; btn.textContent = '✅ Mark verified'; }
+  }
+}
+
+function renderMetaTab(meta) {
+  let html = '';
+  if (!meta.meta_title && !meta.keywords) {
+    html = '<div style="color:#6b7280;font-size:12px;padding-top:20px;text-align:center">Meta tagger hasn\'t run yet</div>';
+    document.getElementById('rp-meta').innerHTML = html;
+    return;
+  }
+
+  const field = (label, value, monospace) => {
+    if (!value) return '';
+    return `<div class="mf-label">${esc(label)}</div>
+    <div class="mf-copy" onclick="copyText('${value.replace(/'/g,"\\'")}')" title="Click to copy">${esc(value)}</div>`;
+  };
+
+  html += field('Focus keyword', meta.focus_keyword);
+  html += field('SEO Keywords', meta.keywords);
+  html += field('Semantic / LSI Keywords', meta.semantic_keywords);
+
+  if (meta.seo_excerpt) {
+    html += `<div class="mf-label">SEO Excerpt (${meta.seo_excerpt.length} chars)</div>
+    <div class="mf-copy" onclick="copyText('${meta.seo_excerpt.replace(/'/g,"\\'")}')" title="Click to copy">${esc(meta.seo_excerpt)}</div>`;
+  }
+
+  const tags = Array.isArray(meta.tags) ? meta.tags : [];
+  if (tags.length) {
+    html += `<div class="mf-label">Tags</div><div>`;
+    tags.forEach(t => { html += `<span class="mf-pill">${esc(t)}</span>`; });
+    html += `</div>`;
+  }
+
+  const kt = Array.isArray(meta.key_takeaways) ? meta.key_takeaways : [];
+  if (kt.length) {
+    html += `<div class="mf-label">Key Takeaways</div>`;
+    kt.forEach(t => { html += `<div style="font-size:11px;color:#cbd5e1;padding:3px 0;border-bottom:1px solid #1f2937">• ${esc(t)}</div>`; });
+  }
+
+  document.getElementById('rp-meta').innerHTML = html || '<div style="color:#6b7280;font-size:12px">No meta data</div>';
+}
+
+function renderKbTab(citations) {
+  if (!citations.length) {
+    document.getElementById('rp-kb').innerHTML = '<div style="color:#6b7280;font-size:12px;padding-top:20px;text-align:center">No KB citations yet — run the fact verifier</div>';
+    return;
+  }
+
+  // Group by source
+  const bySource = {};
+  citations.forEach(c => {
+    const src = c.source_title || 'Unknown source';
+    (bySource[src] = bySource[src] || []).push(c);
+  });
+
+  let html = `<div style="font-size:11px;color:#9ca3af;margin-bottom:8px">${citations.length} citation(s) from research docs</div>`;
+  Object.entries(bySource).forEach(([src, items]) => {
+    html += `<div class="ct-src">📄 ${esc(src)} (${items.length})</div>`;
+    items.forEach(c => {
+      html += `<div class="ct-card">
+        <div class="ct-claim">${esc(c.claim_text || '')}</div>
+        ${c.verbatim_quote ? `<div class="ct-quote">${esc(c.verbatim_quote.slice(0,200))}</div>` : ''}
+      </div>`;
+    });
+  });
+
+  document.getElementById('rp-kb').innerHTML = html;
+}
 
 // ── Boot ───────────────────────────────────────────────────────────────────
 loadRuns();

@@ -58,6 +58,7 @@ Generate ALL of:
 13. schema_breadcrumb (Home > Bangalore > <article title>)
 14. image_alt_suggestions (hero + 1 per main section)
 15. key_takeaways (3-5 bullets summarizing the article's main insights for AI overview targeting)
+16. seo_excerpt (under 300 chars — one punchy, factual sentence a CMS can use as the article teaser; no fluff, no "discover", lead with the strongest insight)
 
 Return STRICT JSON. No markdown fences."""
         result = call_llm_json(prompt, system=system, model_role="bulk", max_tokens=4096,

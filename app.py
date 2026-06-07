@@ -1618,6 +1618,102 @@ async def viewer_save_article(
     return JSONResponse({"success": True, "file_path": str(fp)})
 
 
+@app.get("/api/viewer/articles/{article_id}/facts")
+async def viewer_article_facts(article_id: str, user=Depends(require_user)):
+    """Return fact-check data, meta/SEO fields, KB citations, and verification queue."""
+    import json as _json
+
+    with db_conn() as conn:
+        cur = conn.execute(
+            """SELECT fact_check_score, flagged_claims, schema_json,
+                      sourced_claims_count, unsourced_claims_count,
+                      conflicting_claims_count, total_claims_checked
+               FROM articles WHERE id = ?""",
+            (article_id,),
+        )
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Article not found")
+        cols = [d[0] for d in cur.description]
+        art = dict(zip(cols, row))
+
+        # Verification queue (pending only)
+        vq_cur = conn.execute(
+            """SELECT id, claim_text, issue_type, suggested_correction
+               FROM verification_queue
+               WHERE article_id = ? AND status = 'pending'
+               ORDER BY created_at DESC LIMIT 100""",
+            (article_id,),
+        )
+        vq_cols = [d[0] for d in vq_cur.description]
+        queue = [dict(zip(vq_cols, r)) for r in vq_cur.fetchall()]
+
+        # Fact citations
+        tables = [r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        ).fetchall()]
+        citations = []
+        if "fact_citations" in tables:
+            fc_cur = conn.execute(
+                """SELECT id, claim_text, fact_id, source_title, verbatim_quote, status
+                   FROM fact_citations WHERE article_id = ?
+                   ORDER BY created_at DESC LIMIT 200""",
+                (article_id,),
+            )
+            fc_cols = [d[0] for d in fc_cur.description]
+            citations = [dict(zip(fc_cols, r)) for r in fc_cur.fetchall()]
+
+    # Parse JSON blobs
+    try:
+        flagged = _json.loads(art.get("flagged_claims") or "[]")
+    except Exception:
+        flagged = []
+    try:
+        meta = _json.loads(art.get("schema_json") or "{}")
+    except Exception:
+        meta = {}
+
+    # Build SEO keywords string
+    kws = meta.get("keywords", [])
+    kws_str = ", ".join(kws) if isinstance(kws, list) else str(kws or "")
+    sem = meta.get("semantic_keywords", [])
+    sem_str = ", ".join(sem) if isinstance(sem, list) else str(sem or "")
+
+    return JSONResponse({
+        "fact_check_score":      art.get("fact_check_score"),
+        "sourced":               art.get("sourced_claims_count") or 0,
+        "unsourced":             art.get("unsourced_claims_count") or 0,
+        "conflicting":           art.get("conflicting_claims_count") or 0,
+        "total_claims":          art.get("total_claims_checked") or 0,
+        "flagged_claims":        flagged,
+        "verification_queue":    queue,
+        "citations":             citations,
+        "meta": {
+            "meta_title":        meta.get("meta_title", ""),
+            "meta_description":  meta.get("meta_description", ""),
+            "seo_excerpt":       meta.get("seo_excerpt", ""),
+            "focus_keyword":     meta.get("focus_keyword", ""),
+            "keywords":          kws_str,
+            "semantic_keywords": sem_str,
+            "tags":              meta.get("tags", []),
+            "key_takeaways":     meta.get("key_takeaways", []),
+        },
+    })
+
+
+@app.post("/api/viewer/verification/{item_id}/resolve")
+async def viewer_resolve_verification(item_id: str, user=Depends(require_user)):
+    """Mark a verification queue item as resolved."""
+    with db_conn() as conn:
+        conn.execute(
+            "UPDATE verification_queue SET status='resolved', resolved_by='human_viewer' "
+            "WHERE id = ?",
+            (item_id,),
+        )
+        conn.commit()
+    return JSONResponse({"success": True, "item_id": item_id})
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)

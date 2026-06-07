@@ -132,8 +132,18 @@ def _build_markdown(article):
     if article.get("readability") is not None: fm.append(f"readability: {article['readability']}")
     if isinstance(target_kw, dict) and target_kw.get("primary"):
         fm.append(f"primary_keyword: {target_kw['primary']}")
-    if isinstance(meta, dict) and meta.get("description"):
-        fm.append(f'description: "{str(meta["description"]).replace(chr(34), chr(92)+chr(34))}"')
+    meta_desc = article.get("meta_description") or (isinstance(meta, dict) and meta.get("meta_description")) or ""
+    if meta_desc:
+        fm.append(f'description: "{meta_desc.replace(chr(34), chr(92)+chr(34))}"')
+    if isinstance(meta, dict):
+        kws = meta.get("keywords") or meta.get("focus_keyword") or ""
+        if isinstance(kws, list):
+            kws = ", ".join(kws)
+        if kws:
+            fm.append(f"seo_keywords: {kws}")
+        excerpt = meta.get("seo_excerpt", "")
+        if excerpt:
+            fm.append(f'seo_excerpt: "{excerpt.replace(chr(34), chr(92)+chr(34))}"')
     fm.append("---\n")
 
     body = article.get("content_md") or article.get("content") or ""
@@ -181,6 +191,115 @@ def _render_stage_timeline(stages):
                     f"<div style='font-size:10px;color:{color}'>● {last.get('status')}</div>"
                     f"</div>",
                     unsafe_allow_html=True)
+
+
+# ────────────────────────────────────────────────────────────────────────────
+# Meta tab
+# ────────────────────────────────────────────────────────────────────────────
+def _render_meta_tab(article):
+    meta = _maybe_json(article.get("schema_json")) or {}
+    if not meta:
+        st.caption("Meta tagger hasn't run yet.")
+        return
+
+    # ── Core SEO fields ──────────────────────────────────────────────────────
+    mt = article.get("meta_title") or meta.get("meta_title", "")
+    md = article.get("meta_description") or meta.get("meta_description", "")
+    if mt:
+        st.markdown(f"**Meta title** ({len(mt)} chars)")
+        st.code(mt, language=None)
+    if md:
+        st.markdown(f"**Meta description** ({len(md)} chars)")
+        st.code(md, language=None)
+
+    # ── SEO excerpt ───────────────────────────────────────────────────────────
+    excerpt = meta.get("seo_excerpt", "")
+    if excerpt:
+        st.markdown(f"**SEO excerpt** ({len(excerpt)} chars)")
+        st.code(excerpt, language=None)
+
+    # ── SEO keywords (copy-paste ready) ──────────────────────────────────────
+    st.markdown("**SEO keywords**")
+    focus = meta.get("focus_keyword", "")
+    kws = meta.get("keywords", [])
+    if isinstance(kws, list):
+        kws_str = ", ".join(kws)
+    else:
+        kws_str = str(kws)
+    if focus:
+        st.caption(f"Focus keyword: **{focus}**")
+    if kws_str:
+        st.code(kws_str, language=None)
+
+    # ── Semantic / LSI keywords ───────────────────────────────────────────────
+    sem = meta.get("semantic_keywords", [])
+    if sem:
+        if isinstance(sem, list):
+            sem_str = ", ".join(sem)
+        else:
+            sem_str = str(sem)
+        st.markdown("**Semantic / LSI keywords**")
+        st.code(sem_str, language=None)
+
+    # ── Key takeaways ─────────────────────────────────────────────────────────
+    takeaways = meta.get("key_takeaways", [])
+    if takeaways:
+        st.markdown("**Key takeaways**")
+        for t in takeaways:
+            st.markdown(f"- {t}")
+
+    # ── Tags ──────────────────────────────────────────────────────────────────
+    tags = meta.get("tags", [])
+    if tags:
+        tag_str = ", ".join(tags) if isinstance(tags, list) else str(tags)
+        st.markdown("**Tags**")
+        st.code(tag_str, language=None)
+
+    # ── Rest of meta in expander ──────────────────────────────────────────────
+    skip = {"meta_title", "meta_description", "seo_excerpt", "focus_keyword",
+            "keywords", "semantic_keywords", "key_takeaways", "tags"}
+    rest = {k: v for k, v in meta.items() if k not in skip}
+    if rest:
+        with st.expander("Full meta JSON (schema markup, OG, etc.)"):
+            st.code(json.dumps(rest, indent=2, default=str), language="json")
+
+
+# ────────────────────────────────────────────────────────────────────────────
+# KB Facts tab — sourced citations from research documents
+# ────────────────────────────────────────────────────────────────────────────
+def _render_kb_facts_tab(article_id):
+    """Show all KB facts cited by this article, grouped by source document."""
+    from db.sqlite_ops import get_fact_citations_for_article
+
+    citations = get_fact_citations_for_article(article_id)
+    if not citations:
+        st.info("No KB fact citations recorded yet. Run the fact verifier to populate.")
+        return
+
+    st.caption(f"{len(citations)} sourced citation(s) from research documents")
+
+    # Group by source document
+    by_source = {}
+    for c in citations:
+        src = c.get("source_title") or "Unknown source"
+        by_source.setdefault(src, []).append(c)
+
+    for source, items in sorted(by_source.items(), key=lambda x: -len(x[1])):
+        with st.expander(f"📄 **{source}** — {len(items)} citation(s)", expanded=False):
+            for c in items:
+                st.markdown(f"**Claim:** {c.get('claim_text', '')}")
+                vq = c.get("verbatim_quote", "")
+                if vq:
+                    st.markdown(
+                        f"<blockquote style='border-left:3px solid #10b981;"
+                        f"padding-left:10px;color:#6b7280;font-size:0.9em'>"
+                        f"<em>{vq}</em></blockquote>",
+                        unsafe_allow_html=True,
+                    )
+                fid = c.get("fact_id")
+                if fid:
+                    st.caption(f"Fact ID: `{fid}`")
+                st.divider()
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -392,7 +511,7 @@ def _render_article_card(article, run_id=""):
                 use_container_width=True,
             )
 
-        t1, t2, t3, t4 = st.tabs(["📄 Content", "🔁 Stages", "🏷️ Meta", "🔍 Fact Check"])
+        t1, t2, t3, t4, t5 = st.tabs(["📄 Content", "🔁 Stages", "🏷️ Meta", "🔍 Fact Check", "📚 KB Facts"])
 
         with t1:
             content = article.get("content_md") or article.get("content") or ""
@@ -406,14 +525,13 @@ def _render_article_card(article, run_id=""):
             _render_stage_timeline(_fetch_stages(article_id))
 
         with t3:
-            meta = _maybe_json(article.get("meta")) or {}
-            if meta:
-                st.code(json.dumps(meta, indent=2, default=str), language="json")
-            else:
-                st.caption("Meta tagger hasn't run yet.")
+            _render_meta_tab(article)
 
         with t4:
             _render_fact_check_tab(article)
+
+        with t5:
+            _render_kb_facts_tab(article_id)
 
 
 # ────────────────────────────────────────────────────────────────────────────

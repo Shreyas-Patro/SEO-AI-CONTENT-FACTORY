@@ -95,16 +95,53 @@ def _render_written_article(art):
                 st.rerun()
 
         with view_tabs[2]:
-            if art.get("meta_title"):
-                st.markdown(f"**Meta title:** {art['meta_title']}")
-            if art.get("meta_description"):
-                st.markdown(f"**Meta description:** {art['meta_description']}")
-            schema = art.get("schema_json")
-            if schema and schema != "{}":
-                try:
-                    st.json(json.loads(schema))
-                except Exception:
-                    st.code(schema[:2000])
+            schema_raw = art.get("schema_json")
+            try:
+                meta = json.loads(schema_raw) if schema_raw and schema_raw != "{}" else {}
+            except Exception:
+                meta = {}
+
+            mt = art.get("meta_title") or meta.get("meta_title", "")
+            md = art.get("meta_description") or meta.get("meta_description", "")
+            if mt:
+                st.markdown(f"**Meta title** ({len(mt)} chars)")
+                st.code(mt, language=None)
+            if md:
+                st.markdown(f"**Meta description** ({len(md)} chars)")
+                st.code(md, language=None)
+
+            excerpt = meta.get("seo_excerpt", "")
+            if excerpt:
+                st.markdown(f"**SEO excerpt** ({len(excerpt)} chars)")
+                st.code(excerpt, language=None)
+
+            focus = meta.get("focus_keyword", "")
+            kws = meta.get("keywords", [])
+            kws_str = ", ".join(kws) if isinstance(kws, list) else str(kws or "")
+            if focus:
+                st.caption(f"Focus keyword: **{focus}**")
+            if kws_str:
+                st.markdown("**SEO keywords**")
+                st.code(kws_str, language=None)
+
+            sem = meta.get("semantic_keywords", [])
+            if sem:
+                sem_str = ", ".join(sem) if isinstance(sem, list) else str(sem)
+                st.markdown("**Semantic / LSI keywords**")
+                st.code(sem_str, language=None)
+
+            tags = meta.get("tags", [])
+            if tags:
+                st.markdown("**Tags:** " + ", ".join(tags if isinstance(tags, list) else [str(tags)]))
+
+            rest_keys = {"meta_title", "meta_description", "seo_excerpt",
+                         "focus_keyword", "keywords", "semantic_keywords", "tags"}
+            rest = {k: v for k, v in meta.items() if k not in rest_keys}
+            if rest:
+                with st.expander("Full schema JSON"):
+                    st.code(json.dumps(rest, indent=2), language="json")
+            elif not meta:
+                st.info("Meta tagger hasn't run yet.")
 
         with view_tabs[3]:
             history = json.loads(art.get("history", "[]") or "[]")

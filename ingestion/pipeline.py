@@ -269,6 +269,8 @@ def ingest_document(
 
                 category = fact.get("category", "general")
                 entities = fact.get("entities", {})
+                if not isinstance(entities, dict):
+                    entities = {}
                 locations = entities.get("locations", [])
                 location_str = locations[0] if locations else (topic if topic else "")
                 verbatim = fact.get("verbatim_quote", "").strip()
