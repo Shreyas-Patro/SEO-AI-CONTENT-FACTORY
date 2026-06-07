@@ -327,44 +327,63 @@ Write the complete article now."""
             return []
 
     def _pull_kb_facts(self, article, primary_kw, topic, outline):
-        """Batched ChromaDB lookup with location-filtered primary pass."""
+        """
+        Per-section ChromaDB lookup.
+
+        Returns facts tagged with which section they best match.
+        General facts (primary_kw, topic) are tagged as 'general'.
+        Section-specific facts are tagged with the section heading.
+        """
         facts = []
+        facts_by_section = {}
+
         try:
             from db.chroma_ops import search_facts
-            queries = [primary_kw, f"{primary_kw} Bangalore", topic]
-            for h in outline[:15]:
-                heading = h.replace("H2: ", "").replace("H3: ", "").strip()
-                if heading and not heading.startswith("#"):
-                    queries.append(f"{heading} {topic}")
-
             seen = set()
-
-            # Pass 1: location-specific facts first
             location_filter = {"location": topic} if topic else None
-            if location_filter:
-                for q in queries:
+
+            def _fetch_dedupe(query, top_k=8):
+                results = []
+                if location_filter:
                     try:
-                        results = search_facts(q, top_k=15, where_filter=location_filter)
-                        for f in results:
+                        for f in search_facts(query, top_k=top_k,
+                                              where_filter=location_filter):
                             if f["text"] not in seen:
                                 seen.add(f["text"])
-                                facts.append(f)
+                                results.append(f)
                     except Exception:
-                        pass  # some ChromaDB versions reject where_filter if field missing
-
-            # Pass 2: unfiltered fallback (fills gaps where location filter returned nothing)
-            for q in queries:
-                results = search_facts(q, top_k=10)
-                for f in results:
+                        pass
+                for f in search_facts(query, top_k=top_k):
                     if f["text"] not in seen:
                         seen.add(f["text"])
-                        facts.append(f)
+                        results.append(f)
+                return results
+
+            # General queries
+            for q in [primary_kw, f"{primary_kw} Bangalore", topic]:
+                for f in _fetch_dedupe(q, top_k=10):
+                    f["_section"] = "general"
+                    facts.append(f)
+                    facts_by_section.setdefault("general", []).append(f)
+
+            # Per-section queries
+            for h in outline[:20]:
+                heading = h.replace("H2: ", "").replace("H3: ", "").strip()
+                if not heading or heading.startswith("#"):
+                    continue
+                for f in _fetch_dedupe(f"{heading} {topic}", top_k=6):
+                    f["_section"] = heading
+                    facts.append(f)
+                    facts_by_section.setdefault(heading, []).append(f)
 
         except Exception as e:
             print(f"  Warning: ChromaDB search failed: {e}")
             print(f"  Warning: Article will be written WITHOUT knowledge base facts.")
-            print(f"  Warning: Check: is ChromaDB initialised? Run init_collections() first.")
             self._kb_failed = True
+            return facts
+
+        self._kb_facts_by_section = facts_by_section
+        print(f"  KB facts: {len(facts)} total across {len(facts_by_section)} sections")
         return facts
 
     def _identify_fact_gaps(self, outline, kb_facts):
@@ -439,18 +458,38 @@ For each section, provide 2-4 specific data points the writer can cite."""
         out = []
         if kb_facts:
             out.append("FACTS FROM OUR KNOWLEDGE BASE (verified — use with citations):")
-            for f in kb_facts[:50]:
-                source = f.get("metadata", {}).get("source", "Canvas Homes Research")
-                out.append(f"- {f['text']} [Source: {source}]")
+            out.append("These facts are organised by the section they are most relevant to.")
+            out.append("Use facts in the section they are listed under.")
             out.append("")
-        if gap_facts:
-            out.append("GAP-FILL ESTIMATES (approximate only -- label these as 'estimated' or 'approximately', never as verified citations):")
+
+            facts_by_section = getattr(self, "_kb_facts_by_section", {})
+            if facts_by_section:
+                for section, sfacts in facts_by_section.items():
+                    if not sfacts:
+                        continue
+                    label = ("GENERAL (use anywhere)"
+                             if section == "general"
+                             else f"FOR SECTION: {section}")
+                    out.append(f"  [{label}]")
+                    for f in sfacts[:8]:
+                        source = f.get("metadata", {}).get("source", "Canvas Homes Research")
+                        out.append(f"  - {f['text']} [Source: {source}]")
+                    out.append("")
+            else:
+                for f in kb_facts[:50]:
+                    source = f.get("metadata", {}).get("source", "Canvas Homes Research")
+                    out.append(f"- {f['text']} [Source: {source}]")
+                out.append("")
+
+        if gap_facts and GAP_FILL_ENABLED:
+            out.append("GAP-FILL ESTIMATES (label as 'estimated' — NEVER as verified citations):")
             for section, facts in gap_facts.items():
                 out.append(f"  Section: {section}")
                 for f in (facts or []):
                     if isinstance(f, dict):
-                        out.append(f"    - {f.get('fact','')} [ESTIMATE -- {f.get('source','')}]")
+                        out.append(f"    - {f.get('fact','')} [ESTIMATE — {f.get('source','')}]")
             out.append("")
+
         if sections_without_data:
             out.append("SECTIONS WITH LIMITED KB COVERAGE:")
             out.append("For the following sections, no research data was found in the knowledge base.")
@@ -460,6 +499,7 @@ For each section, provide 2-4 specific data points the writer can cite."""
             for s in sections_without_data:
                 out.append(f"  - {s}")
             out.append("")
+
         if not out:
             kb_failed = getattr(self, "_kb_failed", False)
             if kb_failed:
