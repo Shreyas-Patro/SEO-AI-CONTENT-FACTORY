@@ -37,6 +37,12 @@ def _mark_facts_used_in_article(fact_ids: list, article_id: str) -> None:
             pass
 
 
+# Set to True ONLY if you explicitly want the writer to use LLM-generated estimates
+# for outline sections with no KB coverage. Default: False.
+# When False, sections with no KB facts get a "limited data" note instead.
+GAP_FILL_ENABLED = False
+
+
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for Canvas Homes (Bangalore real estate).
 
 You are given a list of outline sections that need supporting facts. For EACH section,
@@ -145,13 +151,16 @@ class LeadWriterAgent(AgentBase):
         kb_facts = self._pull_kb_facts(article, primary_kw, topic, outline)
         print(f"  KB facts retrieved: {len(kb_facts)}")
 
-        # ── Identify gaps + batched fill ──
+        # ── Identify gaps ──
         sections_needing_facts = self._identify_fact_gaps(outline, kb_facts)
         gap_facts = {}
-        if sections_needing_facts:
+        if sections_needing_facts and GAP_FILL_ENABLED:
             gap_facts = self._batched_gap_fill(
                 article["title"], primary_kw, sections_needing_facts, topic
             )
+        elif sections_needing_facts:
+            print(f"  Note: {len(sections_needing_facts)} sections have no KB coverage. "
+                  f"Writer will note 'limited data' for: {sections_needing_facts[:3]}")
 
         # ── Build the writing prompt ──
         try:
@@ -170,7 +179,10 @@ class LeadWriterAgent(AgentBase):
         )
         link_context = self._build_link_context(article_id, cluster_articles, article_spec)
         faq_block = self._faq_block(faqs)
-        facts_block = self._format_facts_block(kb_facts, gap_facts)
+        facts_block = self._format_facts_block(
+            kb_facts, gap_facts,
+            sections_needing_facts if not GAP_FILL_ENABLED else [],
+        )
 
         prompt = f"""Write a complete article for Canvas Homes in British Indian English.
 
@@ -206,7 +218,12 @@ CRITICAL RULES:
 7. British Indian English: "locality", "flat", "auto", "lakh", "crore", "favourable", "colour".
 8. NO EM-DASHES (—). Use commas or full stops.
 9. Cite every statistic inline: [Source: Name, {current_year()}](URL).
-10. AEO-friendly: include question H2s like "## What is the average rent in {topic}?".
+   For KB facts, use their exact [Source: ...] tag.
+   For general estimates, use: [Source: local market estimate, {current_year()}]
+10. For sections labelled "LIMITED KB COVERAGE": write what you know from general knowledge,
+    but NEVER invent specific report names, exact figures, or exact percentages.
+    Use phrases like "typically", "approximately", "according to local estimates".
+11. AEO-friendly: include question H2s like "## What is the average rent in {topic}?".
 
 Write the complete article now."""
 
@@ -384,7 +401,18 @@ Write the complete article now."""
         return gaps[:8]
 
     def _batched_gap_fill(self, title, primary_kw, sections, topic):
-        """ONE LLM call to fill ALL gap sections."""
+        """
+        ONE LLM call to fill ALL gap sections with generated estimates.
+
+        WARNING: These estimates come from the LLM's training data, NOT from any
+        research document. After F2 (verifier redesign), every estimate generated here
+        will be flagged as "unsourced" by the fact verifier.
+
+        Only enable this (GAP_FILL_ENABLED = True) if:
+        - You have very thin KB coverage and prefer approximate data to blank sections
+        - You understand all gap-fill estimates will appear in the verification queue
+        - A human will review and approve every estimate before publishing
+        """
         gap_fill_system = GAP_FILL_SYSTEM_TEMPLATE.format(
             YEAR_RANGE=f"{current_year()-1}-{current_year()+1}",
             YEAR=current_year(),
@@ -407,7 +435,7 @@ For each section, provide 2-4 specific data points the writer can cite."""
         parsed = result.get("parsed", {}) or {}
         return parsed.get("facts_by_section", {})
 
-    def _format_facts_block(self, kb_facts, gap_facts):
+    def _format_facts_block(self, kb_facts, gap_facts, sections_without_data=None):
         out = []
         if kb_facts:
             out.append("FACTS FROM OUR KNOWLEDGE BASE (verified — use with citations):")
@@ -422,6 +450,15 @@ For each section, provide 2-4 specific data points the writer can cite."""
                 for f in (facts or []):
                     if isinstance(f, dict):
                         out.append(f"    - {f.get('fact','')} [ESTIMATE -- {f.get('source','')}]")
+            out.append("")
+        if sections_without_data:
+            out.append("SECTIONS WITH LIMITED KB COVERAGE:")
+            out.append("For the following sections, no research data was found in the knowledge base.")
+            out.append("Write these sections using publicly available general knowledge and clearly")
+            out.append("label any statistics as 'according to local market data' or 'estimated'.")
+            out.append("Do NOT invent specific numbers or report names.")
+            for s in sections_without_data:
+                out.append(f"  - {s}")
             out.append("")
         if not out:
             kb_failed = getattr(self, "_kb_failed", False)
