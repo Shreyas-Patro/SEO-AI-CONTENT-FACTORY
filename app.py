@@ -812,6 +812,49 @@ async def article_inspector(
     ))
 
 
+@app.get("/runs/{run_id}/report", response_class=HTMLResponse)
+async def run_report(
+    request: Request,
+    run_id: str,
+    user: dict = Depends(require_user),
+):
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise HTTPException(404, "Run not found")
+
+    agent_rows = _agents_grouped(run_id)
+
+    cluster_id = run.get("cluster_id")
+    articles = []
+    article_stats = {"written": 0, "planned": 0, "needs_review": 0, "other": 0,
+                     "avg_brand": 0.0, "avg_fact": 0.0, "avg_read": 0.0}
+    if cluster_id:
+        articles = get_articles_by_cluster(cluster_id)
+        written = [a for a in articles if a.get("status") == "written"]
+        article_stats["written"] = len(written)
+        article_stats["planned"] = sum(1 for a in articles if a.get("status") == "planned")
+        article_stats["needs_review"] = sum(1 for a in articles if a.get("status") == "needs_human_review")
+        article_stats["other"] = len(articles) - article_stats["written"] - article_stats["planned"] - article_stats["needs_review"]
+        if written:
+            brands = [a["brand_tone_score"] for a in written if a.get("brand_tone_score") is not None]
+            facts  = [a["fact_check_score"]  for a in written if a.get("fact_check_score")  is not None]
+            reads  = [a["readability_score"] for a in written if a.get("readability_score") is not None]
+            article_stats["avg_brand"] = sum(brands) / len(brands) if brands else 0.0
+            article_stats["avg_fact"]  = sum(facts)  / len(facts)  if facts  else 0.0
+            article_stats["avg_read"]  = sum(reads)  / len(reads)  if reads  else 0.0
+
+    errors = {k: v for k, v in _job_state_for_run(run_id)["errors"].items() if v}
+
+    return templates.TemplateResponse(request, "_report.html", _ctx(user,
+        run=run,
+        run_id=run_id,
+        agent_rows=agent_rows,
+        articles=articles,
+        article_stats=article_stats,
+        errors=errors,
+    ))
+
+
 @app.post("/articles/{article_id}/delete")
 async def article_delete(article_id: str, user: dict = Depends(require_user)):
     with db_conn() as conn:

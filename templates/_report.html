@@ -1,0 +1,283 @@
+{# ============================================================================
+   _report.html — stable run report snapshot
+   Loaded once on tab-click (not auto-refreshed). Shows accurate DB + file data.
+   ============================================================================ #}
+
+{% set status_color = {
+  'completed': '#10b981',
+  'running': '#3b82f6',
+  'failed': '#ef4444',
+  'cancelled': '#6b7280',
+  'pending': '#f59e0b',
+} %}
+
+<div style="padding:8px 0">
+
+  {# ── Refresh button ── #}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <h2 style="margin:0;font-size:16px;color:#aaa;font-weight:500;text-transform:uppercase;letter-spacing:.06em">Run Report</h2>
+    <button
+      class="btn btn-sm"
+      hx-get="/runs/{{ run.id }}/report"
+      hx-target="#tab-report"
+      hx-swap="innerHTML"
+      hx-indicator="#report-spinner">
+      ↻ Refresh
+    </button>
+    <span id="report-spinner" class="htmx-indicator muted fs-sm" style="margin-left:8px">loading…</span>
+  </div>
+
+  {# ── Run overview ── #}
+  <div class="card mb-4">
+    <div class="row row-between mb-3">
+      <div>
+        <div class="eyebrow mb-1">Topic</div>
+        <div class="strong" style="font-size:16px">{{ run.topic }}</div>
+      </div>
+      <div>
+        <span class="pill" style="background:{{ status_color.get(run.status, '#6b7280') }}22;color:{{ status_color.get(run.status, '#6b7280') }};border-color:{{ status_color.get(run.status, '#6b7280') }}44;font-size:14px;padding:6px 14px">
+          {{ run.status or 'unknown' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-4 mb-3">
+      <div class="stat">
+        <div class="stat-label">Stage</div>
+        <div class="stat-value mono" style="font-size:13px">{{ run.current_stage or 'init' }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Gate</div>
+        <div class="stat-value mono" style="font-size:13px">{{ run.gate_status or 'pending' }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Submitted by</div>
+        <div class="stat-value mono" style="font-size:13px">{{ run.submitted_by or '—' }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Run ID</div>
+        <div class="stat-value mono" style="font-size:11px">{{ run.id[-12:] }}</div>
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="stat">
+        <div class="stat-label">Total cost</div>
+        <div class="stat-value">${{ "%.4f"|format(run.total_cost_usd or 0) }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">LLM calls</div>
+        <div class="stat-value">{{ run.total_llm_calls or 0 }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">SERP calls</div>
+        <div class="stat-value">{{ run.total_serp_calls or 0 }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tokens in/out</div>
+        <div class="stat-value" style="font-size:13px">{{ run.total_tokens_in or 0 }} / {{ run.total_tokens_out or 0 }}</div>
+      </div>
+    </div>
+
+    <div class="row gap-4 mt-3 fs-sm muted">
+      <span>Created: {{ (run.created_at or '')[:19] }}</span>
+      <span>Updated: {{ (run.updated_at or '')[:19] }}</span>
+    </div>
+  </div>
+
+  {# ── Per-layer agent breakdown ── #}
+  {% for layer in agent_rows %}
+  <div class="card mb-4">
+    <div class="eyebrow mb-3">{{ layer.label }}</div>
+
+    <table class="table" style="width:100%">
+      <thead>
+        <tr>
+          <th style="width:200px">Agent</th>
+          <th>Status</th>
+          <th class="text-right">Cost</th>
+          <th class="text-right">Duration</th>
+          <th class="text-right">LLM</th>
+          <th class="text-right">SERP</th>
+          <th class="text-right">Attempts</th>
+          <th>Issues</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in layer.agents %}
+        <tr>
+          <td>
+            <a href="/runs/{{ run.id }}/agent/{{ a.key }}/view"
+               style="color:inherit;text-decoration:none">
+              {{ a.label }}
+            </a>
+          </td>
+          <td>
+            {% if a.status == 'done' %}
+              <span class="pill pill-good" style="font-size:10px">done</span>
+            {% elif a.status == 'active' %}
+              <span class="pill pill-info" style="font-size:10px">
+                <span class="dot dot-pulse dot-good" style="display:inline-block;margin-right:4px"></span>running
+              </span>
+            {% elif a.status == 'failed' %}
+              <span class="pill pill-bad" style="font-size:10px">failed</span>
+            {% else %}
+              <span class="pill" style="font-size:10px;color:#6b7280">pending</span>
+            {% endif %}
+          </td>
+          <td class="text-right mono">
+            {% if a.meta.cost_usd %}${{ "%.4f"|format(a.meta.cost_usd) }}{% else %}—{% endif %}
+          </td>
+          <td class="text-right mono">
+            {% if a.meta.duration_seconds %}{{ "%.1f"|format(a.meta.duration_seconds) }}s{% else %}—{% endif %}
+          </td>
+          <td class="text-right mono">{{ a.meta.llm_calls or '—' }}</td>
+          <td class="text-right mono">{{ a.meta.serp_calls or '—' }}</td>
+          <td class="text-right mono">{{ a.meta.attempts or '—' }}</td>
+          <td>
+            {% if a.meta.validation_problems %}
+              <span class="pill pill-warn" style="font-size:10px"
+                    title="{{ a.meta.validation_problems | join(', ') }}">
+                ⚠ {{ a.meta.validation_problems|length }}
+              </span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+
+  {# ── Error log ── #}
+  {% if errors %}
+  <div class="card mb-4" style="border-color:var(--c-bad);background:var(--c-bad-bg)">
+    <div class="eyebrow mb-3" style="color:var(--c-bad)">Errors</div>
+    {% for layer, err in errors.items() %}
+      {% if err %}
+      <div class="mb-3">
+        <div class="row gap-2 mb-1">
+          <span class="pill pill-bad">{{ layer }}</span>
+          <span class="strong">{{ err.get('error', 'Unknown error') }}</span>
+        </div>
+        {% if err.get('tb') %}
+        <details>
+          <summary class="muted fs-sm" style="cursor:pointer">Traceback</summary>
+          <pre style="max-height:200px;overflow:auto;font-size:11px;margin-top:8px">{{ err.tb }}</pre>
+        </details>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# ── Articles summary ── #}
+  {% if articles %}
+  <div class="card mb-4">
+    <div class="eyebrow mb-3">Articles ({{ articles|length }} total)</div>
+
+    <div class="grid grid-4 mb-4">
+      <div class="stat">
+        <div class="stat-label">Written</div>
+        <div class="stat-value" style="color:var(--c-good)">{{ article_stats.written }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Planned</div>
+        <div class="stat-value" style="color:var(--c-warn)">{{ article_stats.planned }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Needs review</div>
+        <div class="stat-value" style="color:var(--c-warn)">{{ article_stats.needs_review }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Failed / other</div>
+        <div class="stat-value" style="color:var(--c-bad)">{{ article_stats.other }}</div>
+      </div>
+    </div>
+
+    {% if article_stats.written > 0 %}
+    <div class="grid grid-3 mb-4">
+      <div class="stat">
+        <div class="stat-label">Avg brand score</div>
+        <div class="stat-value"
+             style="color:{% if article_stats.avg_brand >= 7 %}var(--c-good){% else %}var(--c-warn){% endif %}">
+          {{ "%.1f"|format(article_stats.avg_brand) }}/10
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Avg fact score</div>
+        <div class="stat-value"
+             style="color:{% if article_stats.avg_fact >= 0.85 %}var(--c-good){% else %}var(--c-warn){% endif %}">
+          {{ "%.0f"|format(article_stats.avg_fact * 100) }}%
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Avg readability</div>
+        <div class="stat-value"
+             style="color:{% if article_stats.avg_read >= 55 %}var(--c-good){% else %}var(--c-warn){% endif %}">
+          {{ "%.0f"|format(article_stats.avg_read) }}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <table class="table" style="width:100%">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th class="text-right">Words</th>
+          <th class="text-right">Brand</th>
+          <th class="text-right">Fact</th>
+          <th class="text-right">Read</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in articles %}
+        <tr>
+          <td style="max-width:260px">
+            <a href="/runs/{{ run.id }}/articles/{{ a.id }}"
+               style="color:var(--c-info);text-decoration:none">
+              {{ a.title or '(untitled)' }}
+            </a>
+          </td>
+          <td class="muted" style="font-size:11px">{{ a.article_type or '—' }}</td>
+          <td>
+            {% if a.status == 'written' %}
+              <span class="pill pill-good" style="font-size:10px">written</span>
+            {% elif a.status == 'needs_human_review' %}
+              <span class="pill pill-warn" style="font-size:10px">review</span>
+            {% elif a.status == 'planned' %}
+              <span class="pill" style="font-size:10px;color:#6b7280">planned</span>
+            {% else %}
+              <span class="pill" style="font-size:10px">{{ a.status or '?' }}</span>
+            {% endif %}
+          </td>
+          <td class="text-right mono">{{ a.word_count or 0 }}</td>
+          <td class="text-right mono"
+              style="color:{% if (a.brand_tone_score or 0) >= 7 %}var(--c-good){% elif a.brand_tone_score %}var(--c-warn){% else %}#555{% endif %}">
+            {{ "%.1f"|format(a.brand_tone_score or 0) if a.brand_tone_score is not none else '—' }}
+          </td>
+          <td class="text-right mono"
+              style="color:{% if (a.fact_check_score or 0) >= 0.85 %}var(--c-good){% elif a.fact_check_score %}var(--c-warn){% else %}#555{% endif %}">
+            {{ "%.0f%%"|format((a.fact_check_score or 0)*100) if a.fact_check_score is not none else '—' }}
+          </td>
+          <td class="text-right mono"
+              style="color:{% if (a.readability_score or 0) >= 55 %}var(--c-good){% elif a.readability_score %}var(--c-warn){% else %}#555{% endif %}">
+            {{ "%.0f"|format(a.readability_score or 0) if a.readability_score is not none else '—' }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card mb-4">
+    <div class="eyebrow mb-2">Articles</div>
+    <p class="muted">No articles yet — run Layer 3 to generate them.</p>
+  </div>
+  {% endif %}
+
+</div>

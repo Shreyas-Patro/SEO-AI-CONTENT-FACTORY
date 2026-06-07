@@ -97,6 +97,13 @@
       <div class="tabs">
         <button class="tab active" data-tab="pipeline">Pipeline</button>
         <button class="tab" data-tab="articles">Articles</button>
+        <button class="tab" data-tab="report"
+                hx-get="/runs/{{ run_id }}/report"
+                hx-target="#tab-report"
+                hx-swap="innerHTML"
+                hx-trigger="click once">
+          📊 Report
+        </button>
         <a class="tab" href="/runs/{{ run_id }}/interlink">Interlink</a>
       </div>
 
@@ -129,6 +136,12 @@
       <div class="tab-panel" id="tab-articles">
         <div hx-get="/runs/{{ run_id }}/articles" hx-trigger="load, every 8s" hx-swap="innerHTML">
           <div class="muted">Loading articles…</div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-report">
+        <div class="muted" style="padding:24px;text-align:center">
+          Click the <strong>📊 Report</strong> tab to load a snapshot.
         </div>
       </div>
 
