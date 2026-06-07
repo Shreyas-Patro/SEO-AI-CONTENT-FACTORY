@@ -81,5 +81,92 @@
     </div>
   {% endif %}
 
+
+  <!-- Fact Lookup by Micromarket -->
+  <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin-top:24px">
+    <h3 style="margin:0 0 4px">🔍 Fact Lookup by Micromarket</h3>
+    <p style="color:#888;font-size:13px;margin:0 0 16px">Search extracted facts by locality name to see what the knowledge base knows.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div>
+        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Micromarket / locality</label>
+        <input id="mm-input" type="text" placeholder="e.g. HSR Layout, Koramangala…"
+               style="padding:8px 12px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;width:260px;font-size:13px"
+               onkeydown="if(event.key==='Enter') searchFacts()">
+      </div>
+      <div>
+        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Category</label>
+        <select id="mm-cat" style="padding:8px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;font-size:13px">
+          <option value="all">All</option>
+          <option value="property">Property</option>
+          <option value="finance">Finance</option>
+          <option value="legal">Legal</option>
+          <option value="lifestyle">Lifestyle</option>
+          <option value="infrastructure">Infrastructure</option>
+          <option value="demographic">Demographic</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;color:#aaa;font-size:12px;margin-bottom:4px">Max results</label>
+        <input id="mm-limit" type="number" value="30" min="5" max="200"
+               style="padding:8px;background:#000;border:1px solid #333;color:#eee;border-radius:4px;width:80px;font-size:13px">
+      </div>
+      <button onclick="searchFacts()" class="btn-primary">Search</button>
+    </div>
+
+    <div id="mm-results" style="margin-top:16px"></div>
+  </div>
+
 </div>
+
+<script>
+const CAT_COLOR = {
+  property:'#3b82f6', legal:'#8b5cf6', finance:'#f59e0b',
+  lifestyle:'#10b981', infrastructure:'#ef4444', demographic:'#06b6d4', other:'#6b7280'
+};
+
+async function searchFacts() {
+  const loc   = document.getElementById('mm-input').value.trim();
+  const cat   = document.getElementById('mm-cat').value;
+  const limit = document.getElementById('mm-limit').value;
+  const box   = document.getElementById('mm-results');
+
+  if (!loc) { box.innerHTML = '<p style="color:#888;font-size:13px">Enter a locality name to search.</p>'; return; }
+
+  box.innerHTML = '<p style="color:#888;font-size:13px">Searching…</p>';
+
+  try {
+    const r = await fetch(`/api/graph/facts?location=${encodeURIComponent(loc)}&category=${cat}&limit=${limit}`);
+    const facts = await r.json();
+
+    if (!facts.length) {
+      box.innerHTML = `<p style="color:#f59e0b;font-size:13px">No facts found for "<strong>${esc(loc)}</strong>". Try a broader name.</p>`;
+      return;
+    }
+
+    let html = `<p style="color:#888;font-size:12px;margin-bottom:12px">${facts.length} fact(s) found for <strong style="color:#eee">${esc(loc)}</strong></p>`;
+    facts.forEach(f => {
+      const color = CAT_COLOR[f.category] || '#6b7280';
+      html += `<div style="background:#111;border:1px solid #2a2a2a;border-left:3px solid ${color};border-radius:6px;padding:12px 14px;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="background:${color};color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.06em">${esc(f.category)}</span>
+          ${f.verified ? '<span style="color:#10b981;font-size:11px">✓ verified</span>' : ''}
+        </div>
+        <div style="color:#e2e8f0;font-size:13px;line-height:1.55;margin-bottom:6px">${esc(f.content)}</div>
+        ${f.verbatim_quote ? `<blockquote style="border-left:2px solid ${color};margin:6px 0 0;padding-left:10px;color:#6b7280;font-size:12px;font-style:italic">${esc(f.verbatim_quote.slice(0,300))}</blockquote>` : ''}
+        <div style="color:#4b5563;font-size:11px;margin-top:6px">
+          ${f.source_title ? `📄 ${esc(f.source_title)}` : ''}
+          ${f.confidence ? ` · confidence: ${(f.confidence*100).toFixed(0)}%` : ''}
+        </div>
+      </div>`;
+    });
+    box.innerHTML = html;
+  } catch(e) {
+    box.innerHTML = `<p style="color:#ef4444;font-size:13px">Error: ${esc(e.message)}</p>`;
+  }
+}
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
 {% endblock %}

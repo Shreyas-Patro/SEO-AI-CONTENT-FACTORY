@@ -1411,6 +1411,35 @@ async def graph_iframe(
             pass
     return HTMLResponse(content=html)
 
+@app.get("/api/graph/facts")
+async def graph_facts_lookup(
+    location: str = "",
+    category: str = "all",
+    limit: int = 30,
+    user=Depends(require_user),
+):
+    """Search KB facts by micromarket / locality name."""
+    from db.sqlite_ops import get_facts
+    facts = get_facts(
+        location=location.strip() if location.strip() else None,
+        category=None if category == "all" else category,
+        limit=min(limit, 200),
+    )
+    return JSONResponse([
+        {
+            "id":             f.get("id", ""),
+            "content":        f.get("content", ""),
+            "category":       f.get("category", "other"),
+            "location":       f.get("location", ""),
+            "verbatim_quote": f.get("verbatim_quote", ""),
+            "source_title":   f.get("source_title", ""),
+            "confidence":     f.get("confidence", 0),
+            "verified":       bool(f.get("verified", 0)),
+        }
+        for f in facts
+    ])
+
+
 # ─── Startup ──────────────────────────────────────────────────────────────
 
 @app.on_event("startup")
