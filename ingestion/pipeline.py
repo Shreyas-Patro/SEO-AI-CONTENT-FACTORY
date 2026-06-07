@@ -84,22 +84,28 @@ If the chunk has no extractable facts, return {"facts": []}.
 """
 
 
-PLAUSIBILITY_SYSTEM = """You are a fact plausibility checker for Bangalore real estate.
+PLAUSIBILITY_SYSTEM = """You are a plausibility checker for Bangalore real estate facts.
 
-Given a fact, assess whether it's plausible. Flag suspicious facts:
-- Numbers way off (e.g. rent of ₹500 in HSR Layout)
-- Impossible dates
-- Contradictions with general knowledge
-- Vague or untestable claims
+You receive a numbered list of facts. For each, flag suspicious ones:
+- Numbers out of range (e.g. rent of ₹500 in HSR Layout, appreciation of 500% in 1 year)
+- Impossible or clearly future dates stated as current facts
+- Internal contradictions
+- Claims that are clearly hallucinated or nonsensical
 
-Output ONLY:
+Return ONLY JSON with one result per input fact in the same order:
 {
-  "plausible": true|false,
-  "confidence": 0.0-1.0,
-  "issue": "description if not plausible, else null",
-  "suggested_correction": "if applicable, else null"
-}
-"""
+  "results": [
+    {
+      "index": 1,
+      "plausible": true,
+      "confidence": 0.9,
+      "issue": null,
+      "suggested_correction": null
+    }
+  ]
+}"""
+
+PLAUSIBILITY_BATCH_SIZE = 10
 
 
 def _preprocess_tables(text: str) -> str:
@@ -327,37 +333,46 @@ def ingest_document(
         "cost_usd": round(extraction_cost, 4),
     }
 
-    # ─── Stage 4: Plausibility check (sample 50 facts max for cost) ───────
+    # ─── Stage 4: Plausibility check (all facts, batched 10 per call) ──────
     _progress("plausibility", 0)
-    sample = all_facts[:50]
     plausibility_cost = 0.0
     flagged = 0
+    checked = 0
 
-    for j, fact in enumerate(sample):
+    for batch_start in range(0, len(all_facts), PLAUSIBILITY_BATCH_SIZE):
+        batch = all_facts[batch_start: batch_start + PLAUSIBILITY_BATCH_SIZE]
+        numbered = "\n".join(
+            f"{i+1}. {f['statement']}" for i, f in enumerate(batch)
+        )
         try:
             result = call_llm_json(
-                f"Check this fact: {fact['statement']}",
+                f"Check plausibility of these Bangalore real estate facts:\n\n{numbered}",
                 system=PLAUSIBILITY_SYSTEM,
                 model_role="bulk",
-                max_tokens=500,
+                max_tokens=150 * len(batch),
             )
             plausibility_cost += result.get("cost_usd", 0)
-            check = result.get("parsed", {})
-            if not check.get("plausible", True):
-                flagged += 1
-                add_to_verification_queue(
-                    fact_id=fact["id"],
-                    claim_text=fact["statement"],
-                    issue_type="implausibility",
-                    suggested_correction=check.get("suggested_correction", ""),
-                )
+            results = (result.get("parsed", {}) or {}).get("results", [])
+            for item in results:
+                idx = item.get("index", 1) - 1
+                if 0 <= idx < len(batch):
+                    fact = batch[idx]
+                    if not item.get("plausible", True):
+                        flagged += 1
+                        add_to_verification_queue(
+                            fact_id=fact["id"],
+                            claim_text=fact["statement"],
+                            issue_type="implausibility",
+                            suggested_correction=item.get("suggested_correction", ""),
+                        )
         except Exception as e:
-            print(f"  ⚠️  Plausibility check failed for fact {j+1}: {e}")
+            print(f"  ⚠️  Plausibility batch {batch_start//PLAUSIBILITY_BATCH_SIZE+1} failed: {e}")
 
-        _progress("plausibility", int((j + 1) / len(sample) * 100) if sample else 100)
+        checked += len(batch)
+        _progress("plausibility", int(checked / len(all_facts) * 100) if all_facts else 100)
 
     summary["stages"]["plausibility"] = {
-        "checked": len(sample),
+        "checked": checked,
         "flagged": flagged,
         "cost_usd": round(plausibility_cost, 4),
     }

@@ -10,6 +10,7 @@ New approach:
 6. score = sourced_count / total_count
 """
 import json
+import re
 from agents.base import AgentBase
 from db.pipeline_state import PipelineState
 from db.sqlite_ops import (
@@ -19,6 +20,29 @@ from db.sqlite_ops import (
 from llm import call_llm_json
 
 BATCH_SIZE = 5  # claims per verification LLM call
+
+# Matches [Source: anything|fid:FACT_ID] tags embedded by the writer
+_FID_PATTERN = re.compile(r'\[Source:[^\]]*\|fid:([^\]|]+)\]')
+
+
+def _extract_prelinked_fids(content_with_citations: str) -> dict:
+    """
+    Parse [Source: ...|fid:xxx] tags from content_md_with_citations.
+
+    Returns a dict: sentence_fragment (first 120 chars of the line) → fact_id.
+    Used to enrich KB-matched claims with the writer's pre-linked fact ID,
+    and to provide traceability for claims the KB search couldn't match.
+    """
+    fid_map = {}
+    for line in content_with_citations.splitlines():
+        m = _FID_PATTERN.search(line)
+        if m:
+            fid = m.group(1).strip()
+            # Key: the line text with the [Source:] tag stripped
+            key = _FID_PATTERN.sub("", line).strip()[:120]
+            if fid and key:
+                fid_map[key] = fid
+    return fid_map
 
 
 def _extract_claims(content: str, title: str, track_llm) -> list:
@@ -98,14 +122,14 @@ class FactVerifierAgent(AgentBase):
         if not article:
             raise ValueError(f"Article {article_id} not found")
 
-        # Prefer citations version for better context
-        content = (
-            article.get("content_md_with_citations")
-            or article.get("content_md")
-            or ""
-        )
+        # Prefer citations version — it has [Source: ...|fid:xxx] tags for traceability
+        content_with_citations = article.get("content_md_with_citations") or ""
+        content = content_with_citations or article.get("content_md") or ""
         if not content:
             raise ValueError("Article has no content")
+
+        # Build pre-linked fid map from writer-embedded [Source:|fid:xxx] tags
+        prelinked_fids = _extract_prelinked_fids(content_with_citations) if content_with_citations else {}
 
         print(f"[fact_verifier] Checking: {article['title']}")
 
@@ -160,6 +184,24 @@ class FactVerifierAgent(AgentBase):
                     res["location"] = batch_claims[j].get("location")
                 all_results.append(res)
 
+        # ── Step 3b: Enrich results with pre-linked fact IDs ────────────────
+        # When the writer cited a specific fact via [Source: ...|fid:xxx], use that
+        # as a fallback fact_id if KB matching didn't find one.
+        if prelinked_fids:
+            for res in all_results:
+                if res.get("kb_fact_id"):
+                    continue  # KB match already found one
+                claim = res.get("claim_text", "")
+                # Try to find a pre-linked fid whose line fragment overlaps the claim
+                for fragment, fid in prelinked_fids.items():
+                    # Simple substring overlap: if 6+ consecutive words match
+                    claim_words = set(claim.lower().split())
+                    frag_words = set(fragment.lower().split())
+                    if len(claim_words & frag_words) >= 4:
+                        res["kb_fact_id"] = fid
+                        res["prelinked"] = True
+                        break
+
         # ── Step 4: Aggregate ───────────────────────────────────────────────
         sourced = sum(1 for r in all_results if r.get("status") == "sourced")
         unsourced = sum(1 for r in all_results if r.get("status") == "unsourced")
@@ -175,27 +217,32 @@ class FactVerifierAgent(AgentBase):
         update_article_fact_claims(article_id, all_results, sourced_pct)
         update_article(article_id, current_stage="fact_verifier")
 
-        # ── Step 5b: Populate fact_citations for sourced claims ──────────────
+        # ── Step 5b: Populate fact_citations for sourced + pre-linked claims ──
         try:
             from db.sqlite_ops import insert_fact_citation, get_fact_by_id
             for res in all_results:
-                if res.get("status") == "sourced" and res.get("kb_fact_id"):
-                    verbatim = ""
-                    source_title = ""
-                    try:
-                        kb_fact = get_fact_by_id(res["kb_fact_id"])
-                        if kb_fact:
-                            verbatim = kb_fact.get("verbatim_quote", "")
-                            source_title = kb_fact.get("source_title", "")
-                    except Exception:
-                        pass
-                    insert_fact_citation(
-                        article_id=article_id,
-                        claim_text=res.get("claim_text", ""),
-                        fact_id=res.get("kb_fact_id"),
-                        source_title=source_title,
-                        verbatim_quote=verbatim,
-                    )
+                fact_id = res.get("kb_fact_id")
+                if not fact_id:
+                    continue
+                # Record citations for sourced claims AND pre-linked claims (writer cited a fid)
+                if res.get("status") not in ("sourced", "conflicting") and not res.get("prelinked"):
+                    continue
+                verbatim = ""
+                source_title = ""
+                try:
+                    kb_fact = get_fact_by_id(fact_id)
+                    if kb_fact:
+                        verbatim = kb_fact.get("verbatim_quote", "")
+                        source_title = kb_fact.get("source_title", "")
+                except Exception:
+                    pass
+                insert_fact_citation(
+                    article_id=article_id,
+                    claim_text=res.get("claim_text", ""),
+                    fact_id=fact_id,
+                    source_title=source_title,
+                    verbatim_quote=verbatim,
+                )
         except Exception as e:
             print(f"  Warning: fact_citations insert failed: {e}")
 

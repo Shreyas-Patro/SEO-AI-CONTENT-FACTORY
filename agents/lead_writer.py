@@ -217,12 +217,12 @@ CRITICAL RULES:
 6. End with the FAQ section if FAQs are provided.
 7. British Indian English: "locality", "flat", "auto", "lakh", "crore", "favourable", "colour".
 8. NO EM-DASHES (—). Use commas or full stops.
-9. Cite every statistic inline: [Source: Name, {current_year()}](URL).
-   For KB facts, use their exact [Source: ...] tag.
-   For general estimates, use: [Source: local market estimate, {current_year()}]
-10. For sections labelled "LIMITED KB COVERAGE": write what you know from general knowledge,
-    but NEVER invent specific report names, exact figures, or exact percentages.
-    Use phrases like "typically", "approximately", "according to local estimates".
+9. Cite every statistic inline using the exact [Source: ...] tag shown next to the fact.
+   Tags may contain a fact ID like [Source: report.md|fid:abc123] — copy the FULL tag verbatim.
+10. For sections labelled "LIMITED KB COVERAGE": write 1-2 sentences stating that
+    detailed research data is not currently available for this topic in our knowledge base.
+    Do NOT draw on training knowledge. Do NOT estimate, approximate, or invent any
+    numbers or percentages. Simply note the data gap and move to the next section.
 11. AEO-friendly: include question H2s like "## What is the average rent in {topic}?".
 
 Write the complete article now."""
@@ -473,12 +473,16 @@ For each section, provide 2-4 specific data points the writer can cite."""
                     out.append(f"  [{label}]")
                     for f in sfacts[:8]:
                         source = f.get("metadata", {}).get("source", "Canvas Homes Research")
-                        out.append(f"  - {f['text']} [Source: {source}]")
+                        fid = f.get("id", "")
+                        tag = f"[Source: {source}|fid:{fid}]" if fid else f"[Source: {source}]"
+                        out.append(f"  - {f['text']} {tag}")
                     out.append("")
             else:
                 for f in kb_facts[:50]:
                     source = f.get("metadata", {}).get("source", "Canvas Homes Research")
-                    out.append(f"- {f['text']} [Source: {source}]")
+                    fid = f.get("id", "")
+                    tag = f"[Source: {source}|fid:{fid}]" if fid else f"[Source: {source}]"
+                    out.append(f"- {f['text']} {tag}")
                 out.append("")
 
         if gap_facts and GAP_FILL_ENABLED:
@@ -491,11 +495,11 @@ For each section, provide 2-4 specific data points the writer can cite."""
             out.append("")
 
         if sections_without_data:
-            out.append("SECTIONS WITH LIMITED KB COVERAGE:")
-            out.append("For the following sections, no research data was found in the knowledge base.")
-            out.append("Write these sections using publicly available general knowledge and clearly")
-            out.append("label any statistics as 'according to local market data' or 'estimated'.")
-            out.append("Do NOT invent specific numbers or report names.")
+            out.append("SECTIONS WITH LIMITED KB COVERAGE (no research data found):")
+            out.append("For the following sections, write 1-2 sentences noting that detailed")
+            out.append("research data is not available for this topic in our knowledge base.")
+            out.append("Do NOT draw on training knowledge. Do NOT estimate, approximate, or")
+            out.append("invent any numbers or percentages. Note the gap and move on.")
             for s in sections_without_data:
                 out.append(f"  - {s}")
             out.append("")
