@@ -93,6 +93,62 @@ Output ONLY:
 """
 
 
+def _preprocess_tables(text: str) -> str:
+    """
+    Convert markdown tables to sentence form before chunking.
+
+    Problem: character-based chunking splits table rows from their headers.
+    Fix: convert each data row to a natural-language sentence that includes
+    the column name, so the fact is self-contained in one chunk.
+
+    Example input:
+        | Location    | 2BHK Rent | YoY Change |
+        |-------------|-----------|------------|
+        | HSR Layout  | ₹28,000   | +9%        |
+
+    Example output:
+        In HSR Layout: 2BHK Rent is ₹28,000, YoY Change is +9%.
+    """
+    import re
+
+    lines = text.split("\n")
+    result_lines = []
+    table_headers = []
+    in_table = False
+
+    for line in lines:
+        stripped = line.strip()
+
+        if stripped.startswith("|") and not re.match(r"^\|[-| :]+\|$", stripped):
+            cells = [c.strip() for c in stripped.split("|") if c.strip()]
+            if not in_table:
+                table_headers = cells
+                in_table = True
+            else:
+                if len(cells) == len(table_headers) and table_headers:
+                    parts = []
+                    for i, (header, val) in enumerate(zip(table_headers, cells)):
+                        if i == 0:
+                            parts.append(f"In {val}:")
+                        else:
+                            parts.append(f"{header} is {val}")
+                    result_lines.append(
+                        " ".join(parts[:1]) + " " + ", ".join(parts[1:]) + "."
+                    )
+                elif cells:
+                    pairs = [f"{h}: {v}" for h, v in zip(table_headers, cells)]
+                    result_lines.append(" | ".join(pairs))
+        elif re.match(r"^\|[-| :]+\|$", stripped):
+            continue  # separator row — skip
+        else:
+            if in_table:
+                in_table = False
+                table_headers = []
+            result_lines.append(line)
+
+    return "\n".join(result_lines)
+
+
 def _fact_already_exists(statement: str) -> bool:
     """Dedup by exact normalised content match. Uses expression index for speed."""
     norm = statement.lower().strip()
@@ -153,8 +209,15 @@ def ingest_document(
 
     # ─── Stage 2: Chunk ───────────────────────────────────────────────────
     _progress("chunk", 0)
-    chunks = chunk_text(text, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
-    summary["stages"]["chunk"] = {"chunk_count": len(chunks)}
+    # Pre-process tables: convert to sentence form so columns aren't split from headers
+    text_processed = _preprocess_tables(text)
+    if len(text_processed) != len(text):
+        print(f"  Table preprocessing: {len(text)} → {len(text_processed)} chars")
+    chunks = chunk_text(text_processed, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    summary["stages"]["chunk"] = {
+        "chunk_count": len(chunks),
+        "table_preprocessing": len(text_processed) != len(text),
+    }
     _progress("chunk", 100)
 
     # ─── Stage 3: Fact extraction (one LLM call per chunk) ────────────────
