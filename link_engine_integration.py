@@ -87,17 +87,28 @@ class InterlinkSnapshot:
     error: Optional[str] = None
 
 
-def _safe_session():
+def _get_db_path(tenant_id: str = "alldoors") -> str:
+    try:
+        from config_loader import get_link_engine_db_path
+        return get_link_engine_db_path(tenant_id)
+    except Exception:
+        return "link_engine.db"
+
+
+def _safe_session(db_path: str = None):
     if not LINK_ENGINE_AVAILABLE:
         return None
-    return get_session_factory()()
+    if db_path is None:
+        db_path = _get_db_path()
+    return get_session_factory(db_path)()
 
 
 def get_snapshot(limit_pending: int = 100,
                  limit_approved: int = 200,
                  limit_injected: int = 200,
                  limit_articles: int = 500,
-                 limit_errors: int = 50) -> InterlinkSnapshot:
+                 limit_errors: int = 50,
+                 tenant_id: str = "alldoors") -> InterlinkSnapshot:
     if not LINK_ENGINE_AVAILABLE:
         return InterlinkSnapshot(
             pending=[], approved=[], injected=[], articles=[], errors=[],
@@ -106,7 +117,7 @@ def get_snapshot(limit_pending: int = 100,
             error=_IMPORT_ERR,
         )
 
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     pending, approved, injected, articles, errors = [], [], [], [], []
 
     try:
@@ -210,10 +221,10 @@ def get_snapshot(limit_pending: int = 100,
     )
 
 
-def approve_anchor(anchor_id: str) -> bool:
+def approve_anchor(anchor_id: str, tenant_id: str = "alldoors") -> bool:
     if not LINK_ENGINE_AVAILABLE:
         return False
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         a = session.get(Anchor, anchor_id)
         if not a:
@@ -225,10 +236,10 @@ def approve_anchor(anchor_id: str) -> bool:
         session.close()
 
 
-def reject_anchor(anchor_id: str) -> bool:
+def reject_anchor(anchor_id: str, tenant_id: str = "alldoors") -> bool:
     if not LINK_ENGINE_AVAILABLE:
         return False
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         a = session.get(Anchor, anchor_id)
         if not a:
@@ -240,10 +251,10 @@ def reject_anchor(anchor_id: str) -> bool:
         session.close()
 
 
-def edit_anchor_text(anchor_id: str, new_text: str) -> bool:
+def edit_anchor_text(anchor_id: str, new_text: str, tenant_id: str = "alldoors") -> bool:
     if not LINK_ENGINE_AVAILABLE or not new_text or not new_text.strip():
         return False
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         a = session.get(Anchor, anchor_id)
         if not a:
@@ -255,12 +266,12 @@ def edit_anchor_text(anchor_id: str, new_text: str) -> bool:
         session.close()
 
 
-def inject_all_approved(dry_run: bool = False) -> dict:
+def inject_all_approved(dry_run: bool = False, tenant_id: str = "alldoors") -> dict:
     if not LINK_ENGINE_AVAILABLE or inject_approved_links is None or LinkRun is None:
         return {"injected": 0, "errors": 0, "skipped": 0,
                 "error": "link_engine not available"}
 
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         approved = (
             session.query(Anchor)
@@ -268,7 +279,7 @@ def inject_all_approved(dry_run: bool = False) -> dict:
             .filter(~Anchor.anchor_id.in_(session.query(Injection.anchor_id)))
             .all()
         )
-        link_run = LinkRun(articles_processed=0)
+        link_run = LinkRun(articles_processed=0, tenant_id=tenant_id)
         session.add(link_run)
         session.flush()
         results = inject_approved_links(approved, session, link_run.run_id, dry_run=dry_run)
@@ -278,9 +289,9 @@ def inject_all_approved(dry_run: bool = False) -> dict:
         session.close()
 
 
-def get_pending_for_review(limit: int = 100) -> list[dict]:
+def get_pending_for_review(limit: int = 100, tenant_id: str = "alldoors") -> list[dict]:
     snap = get_snapshot(limit_pending=limit, limit_approved=0, limit_injected=0,
-                        limit_articles=0, limit_errors=0)
+                        limit_articles=0, limit_errors=0, tenant_id=tenant_id)
     return snap.pending
 
 
@@ -293,6 +304,7 @@ def ingest_single_article(
     url: str = "",
     article_type: str = "",
     overwrite: bool = True,
+    tenant_id: str = "alldoors",
 ) -> dict:
     """Ingest one article from raw fields. Replaces the Streamlit 'Add Article' tab."""
     if not LINK_ENGINE_AVAILABLE or process_single_article is None:
@@ -312,7 +324,7 @@ def ingest_single_article(
 
     file_path.write_text(fm.dumps(fm.Post(body, **meta)), encoding="utf-8")
 
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         summary = process_single_article(file_path, session)
         return {"ok": True, "summary": summary, "file": str(file_path)}
@@ -323,7 +335,8 @@ def ingest_single_article(
 
 
 def ingest_bulk_files(uploaded_files: list[dict], overwrite: bool = True,
-                      progress_cb: Callable[[str, float], None] = None) -> dict:
+                      progress_cb: Callable[[str, float], None] = None,
+                      tenant_id: str = "alldoors") -> dict:
     """
     uploaded_files: list of {"filename": str, "raw": str (utf-8 markdown)}
     Returns the same shape as process_directory.
@@ -333,7 +346,8 @@ def ingest_bulk_files(uploaded_files: list[dict], overwrite: bool = True,
 
     import frontmatter as fm
 
-    session = _safe_session()
+    _db = _get_db_path(tenant_id)
+    session = _safe_session(_db)
     try:
         existing_slugs = {a[0] for a in session.query(LEArticle.slug).all()}
     finally:
@@ -369,7 +383,7 @@ def ingest_bulk_files(uploaded_files: list[dict], overwrite: bool = True,
     if not written:
         return {"ok": False, "error": "nothing written", "skipped": skipped}
 
-    session = _safe_session()
+    session = _safe_session(_db)
     try:
         summary = process_directory(CONTENT_DIR, session, progress_callback=progress_cb)
         return {"ok": True, "summary": summary, "written": written, "skipped": skipped}
@@ -380,7 +394,8 @@ def ingest_bulk_files(uploaded_files: list[dict], overwrite: bool = True,
 
 
 def ingest_bulk_paste(pasted: str, overwrite: bool = True,
-                      progress_cb: Callable[[str, float], None] = None) -> dict:
+                      progress_cb: Callable[[str, float], None] = None,
+                      tenant_id: str = "alldoors") -> dict:
     """Parse one big concatenated markdown blob into separate articles, ingest each."""
     if not LINK_ENGINE_AVAILABLE or split_multi_article_paste is None:
         return {"ok": False, "error": "link_engine not available"}
@@ -395,16 +410,17 @@ def ingest_bulk_paste(pasted: str, overwrite: bool = True,
             "filename": f"{a['slug'] or _slugify(a['title'])}.md",
             "raw": _rebuild_md(a),
         })
-    return ingest_bulk_files(files, overwrite=overwrite, progress_cb=progress_cb)
+    return ingest_bulk_files(files, overwrite=overwrite, progress_cb=progress_cb, tenant_id=tenant_id)
 
 
 def reprocess_corpus(invalidate_phrases: bool = False,
                      invalidate_embeddings: bool = False,
                      invalidate_confidence: bool = False,
-                     progress_cb: Callable[[str, float], None] = None) -> dict:
+                     progress_cb: Callable[[str, float], None] = None,
+                     tenant_id: str = "alldoors") -> dict:
     if not LINK_ENGINE_AVAILABLE or reprocess_all is None:
         return {"ok": False, "error": "link_engine not available"}
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         summary = reprocess_all(
             CONTENT_DIR, session,
@@ -420,10 +436,10 @@ def reprocess_corpus(invalidate_phrases: bool = False,
         session.close()
 
 
-def delete_article_by_id(article_id: str, delete_file: bool = False) -> bool:
+def delete_article_by_id(article_id: str, delete_file: bool = False, tenant_id: str = "alldoors") -> bool:
     if not LINK_ENGINE_AVAILABLE or le_delete_article is None:
         return False
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         article = session.get(LEArticle, article_id)
         if not article:
@@ -440,12 +456,12 @@ def delete_article_by_id(article_id: str, delete_file: bool = False) -> bool:
         session.close()
 
 
-def get_all_articles_with_content(limit: int = 500) -> list[dict]:
+def get_all_articles_with_content(limit: int = 500, tenant_id: str = "alldoors") -> list[dict]:
     """For the 'All Articles' tab — list with chunk count and content preview."""
     if not LINK_ENGINE_AVAILABLE:
         return []
     import frontmatter as fm
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     out = []
     try:
         for art in (session.query(LEArticle)
@@ -495,7 +511,7 @@ def get_all_articles_with_content(limit: int = 500) -> list[dict]:
     return out
 
 
-def get_injected_with_content(limit: int = 200) -> list[dict]:
+def get_injected_with_content(limit: int = 200, tenant_id: str = "alldoors") -> list[dict]:
     """
     For the 'Injected Posts' tab — group injections by article, return article body
     plus the list of links injected, plus backup file path.
@@ -504,7 +520,7 @@ def get_injected_with_content(limit: int = 200) -> list[dict]:
         return []
 
     import frontmatter as fm
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     by_article: dict[str, dict] = {}
 
     try:
@@ -562,11 +578,11 @@ def get_injected_with_content(limit: int = 200) -> list[dict]:
     return list(by_article.values())
 
 
-def restore_article_from_backup(article_id: str) -> bool:
+def restore_article_from_backup(article_id: str, tenant_id: str = "alldoors") -> bool:
     """Restore an article from its backup_path and mark the injections as skipped."""
     if not LINK_ENGINE_AVAILABLE:
         return False
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     try:
         article = session.get(LEArticle, article_id)
         if not article:
@@ -601,10 +617,10 @@ def restore_article_from_backup(article_id: str) -> bool:
         session.close()
 
 
-def get_run_history(limit: int = 20) -> list[dict]:
+def get_run_history(limit: int = 20, tenant_id: str = "alldoors") -> list[dict]:
     if not LINK_ENGINE_AVAILABLE or LinkRun is None:
         return []
-    session = _safe_session()
+    session = _safe_session(_get_db_path(tenant_id))
     out = []
     try:
         for r in (session.query(LinkRun)

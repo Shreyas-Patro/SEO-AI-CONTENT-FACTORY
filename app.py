@@ -1053,7 +1053,7 @@ async def interlink_view(
     run = get_pipeline_run(run_id)
     cluster_id = run.get("cluster_id") if run else None
 
-    snapshot = interlink_snapshot()
+    snapshot = interlink_snapshot(tenant_id=request.state.tenant_id)
     interlink_running = (
         job_manager.is_active(f"{run_id}:interlink_cluster")
         or job_manager.is_active(f"{run_id}:interlink_global")
@@ -1071,34 +1071,36 @@ async def interlink_view(
 
 
 @app.post("/interlink/anchor/{anchor_id}/approve")
-async def interlink_approve(anchor_id: str, user: dict = Depends(require_user)):
-    ok = approve_anchor(anchor_id)
+async def interlink_approve(request: Request, anchor_id: str, user: dict = Depends(require_user)):
+    ok = approve_anchor(anchor_id, tenant_id=request.state.tenant_id)
     return JSONResponse({"ok": ok})
 
 
 @app.post("/interlink/anchor/{anchor_id}/reject")
-async def interlink_reject(anchor_id: str, user: dict = Depends(require_user)):
-    ok = reject_anchor(anchor_id)
+async def interlink_reject(request: Request, anchor_id: str, user: dict = Depends(require_user)):
+    ok = reject_anchor(anchor_id, tenant_id=request.state.tenant_id)
     return JSONResponse({"ok": ok})
 
 
 @app.post("/interlink/anchor/{anchor_id}/edit")
 async def interlink_edit(
+    request: Request,
     anchor_id: str,
     anchor_text: str = Form(...),
     user: dict = Depends(require_user),
 ):
-    ok = edit_anchor_text(anchor_id, anchor_text)
+    ok = edit_anchor_text(anchor_id, anchor_text, tenant_id=request.state.tenant_id)
     return JSONResponse({"ok": ok})
 
 
 @app.post("/runs/{run_id}/interlink/inject")
 async def interlink_inject(
+    request: Request,
     run_id: str,
     dry_run: bool = Form(False),
     user: dict = Depends(require_user),
 ):
-    results = inject_all_approved(dry_run=dry_run)
+    results = inject_all_approved(dry_run=dry_run, tenant_id=request.state.tenant_id)
     return RedirectResponse(
         f"/runs/{run_id}/interlink?tab=injected&injected={results.get('injected', 0)}",
         status_code=303,
@@ -1106,21 +1108,23 @@ async def interlink_inject(
 
 
 @app.post("/interlink/bulk/approve_all")
-async def interlink_bulk_approve(user: dict = Depends(require_user)):
-    snap = interlink_snapshot(limit_pending=10000)
+async def interlink_bulk_approve(request: Request, user: dict = Depends(require_user)):
+    tid = request.state.tenant_id
+    snap = interlink_snapshot(limit_pending=10000, tenant_id=tid)
     n = 0
     for p in snap.pending:
-        if not p.get("error") and approve_anchor(p["anchor_id"]):
+        if not p.get("error") and approve_anchor(p["anchor_id"], tenant_id=tid):
             n += 1
     return JSONResponse({"ok": True, "approved": n})
 
 
 @app.post("/interlink/bulk/reject_all")
-async def interlink_bulk_reject(user: dict = Depends(require_user)):
-    snap = interlink_snapshot(limit_pending=10000)
+async def interlink_bulk_reject(request: Request, user: dict = Depends(require_user)):
+    tid = request.state.tenant_id
+    snap = interlink_snapshot(limit_pending=10000, tenant_id=tid)
     n = 0
     for p in snap.pending:
-        if not p.get("error") and reject_anchor(p["anchor_id"]):
+        if not p.get("error") and reject_anchor(p["anchor_id"], tenant_id=tid):
             n += 1
     return JSONResponse({"ok": True, "rejected": n})
 
@@ -1128,6 +1132,7 @@ async def interlink_bulk_reject(user: dict = Depends(require_user)):
 # ── Single article add ────────────────────────────────────────────────
 @app.post("/interlink/articles/add")
 async def interlink_add_article(
+    request: Request,
     title: str = Form(...),
     body: str = Form(...),
     slug: str = Form(""),
@@ -1138,6 +1143,7 @@ async def interlink_add_article(
     result = ingest_single_article(
         title=title, body=body, slug=slug, url=url,
         article_type=article_type, overwrite=True,
+        tenant_id=request.state.tenant_id,
     )
     return JSONResponse(result)
 
@@ -1160,26 +1166,28 @@ async def interlink_bulk_upload(
     overwrite = (form.get("overwrite") or "true").lower() in ("true", "1", "on")
     if not files:
         return JSONResponse({"ok": False, "error": "no files uploaded"}, status_code=400)
-    result = ingest_bulk_files(files, overwrite=overwrite)
+    result = ingest_bulk_files(files, overwrite=overwrite, tenant_id=request.state.tenant_id)
     return JSONResponse(result)
 
 
 # ── Bulk paste ────────────────────────────────────────────────────────
 @app.post("/interlink/articles/bulk_paste")
 async def interlink_bulk_paste(
+    request: Request,
     pasted: str = Form(...),
     overwrite: bool = Form(True),
     user: dict = Depends(require_user),
 ):
     if not pasted.strip():
         return JSONResponse({"ok": False, "error": "empty paste"}, status_code=400)
-    result = ingest_bulk_paste(pasted, overwrite=overwrite)
+    result = ingest_bulk_paste(pasted, overwrite=overwrite, tenant_id=request.state.tenant_id)
     return JSONResponse(result)
 
 
 # ── Reprocess all ─────────────────────────────────────────────────────
 @app.post("/interlink/reprocess")
 async def interlink_reprocess(
+    request: Request,
     invalidate_phrases: bool = Form(False),
     invalidate_embeddings: bool = Form(False),
     invalidate_confidence: bool = Form(False),
@@ -1189,6 +1197,7 @@ async def interlink_reprocess(
         invalidate_phrases=invalidate_phrases,
         invalidate_embeddings=invalidate_embeddings,
         invalidate_confidence=invalidate_confidence,
+        tenant_id=request.state.tenant_id,
     )
     return JSONResponse(result)
 
@@ -1196,20 +1205,22 @@ async def interlink_reprocess(
 # ── Delete + restore ──────────────────────────────────────────────────
 @app.post("/interlink/articles/{article_id}/delete")
 async def interlink_delete_article(
+    request: Request,
     article_id: str,
     delete_file: bool = Form(False),
     user: dict = Depends(require_user),
 ):
-    ok = delete_article_by_id(article_id, delete_file=delete_file)
+    ok = delete_article_by_id(article_id, delete_file=delete_file, tenant_id=request.state.tenant_id)
     return JSONResponse({"ok": ok})
 
 
 @app.post("/interlink/articles/{article_id}/restore")
 async def interlink_restore_article(
+    request: Request,
     article_id: str,
     user: dict = Depends(require_user),
 ):
-    ok = restore_article_from_backup(article_id)
+    ok = restore_article_from_backup(article_id, tenant_id=request.state.tenant_id)
     return JSONResponse({"ok": ok})
 
 
@@ -1219,7 +1230,7 @@ async def interlink_articles_partial(
     request: Request,
     user: dict = Depends(require_user),
 ):
-    articles = get_all_articles_with_content(limit=500)
+    articles = get_all_articles_with_content(limit=500, tenant_id=request.state.tenant_id)
     return templates.TemplateResponse(request, "_interlink_all_articles.html",
         _ctx(user, request=request, articles=articles))
 
@@ -1229,7 +1240,7 @@ async def interlink_injected_partial(
     request: Request,
     user: dict = Depends(require_user),
 ):
-    injected_articles = get_injected_with_content(limit=200)
+    injected_articles = get_injected_with_content(limit=200, tenant_id=request.state.tenant_id)
     return templates.TemplateResponse(request, "_interlink_injected.html",
         _ctx(user, request=request, injected_articles=injected_articles))
 
@@ -1239,7 +1250,7 @@ async def interlink_runs_partial(
     request: Request,
     user: dict = Depends(require_user),
 ):
-    runs = get_link_run_history(limit=30)
+    runs = get_link_run_history(limit=30, tenant_id=request.state.tenant_id)
     return templates.TemplateResponse(request, "_interlink_runs.html",
         _ctx(user, request=request, link_runs=runs))
 
