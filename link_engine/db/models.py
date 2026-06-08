@@ -30,9 +30,11 @@ def _uuid():
 
 class Article(Base):
     __tablename__ = "articles"
+    __table_args__ = (UniqueConstraint("tenant_id", "slug", name="uq_tenant_slug"),)
 
     article_id = Column(String, primary_key=True)
-    slug = Column(String, unique=True, nullable=False)
+    slug = Column(String, nullable=False)
+    tenant_id = Column(String, nullable=False, default="alldoors")
     title = Column(String)
     url = Column(String)
     file_path = Column(String)
@@ -164,6 +166,7 @@ class Error(Base):
     __tablename__ = "errors"
 
     error_id = Column(String, primary_key=True, default=_uuid)
+    tenant_id = Column(String, nullable=False, default="alldoors")
     run_id = Column(String)
     stage = Column(String)
     article_id = Column(String, ForeignKey("articles.article_id"), nullable=True)
@@ -181,6 +184,7 @@ class Run(Base):
     __tablename__ = "runs"
 
     run_id = Column(String, primary_key=True, default=_uuid)
+    tenant_id = Column(String, nullable=False, default="alldoors")
     started_at = Column(DateTime, default=_now)
     completed_at = Column(DateTime, nullable=True)
     articles_processed = Column(Integer, default=0)

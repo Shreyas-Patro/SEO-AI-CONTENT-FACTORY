@@ -65,7 +65,8 @@ def init_db():
             date_published TEXT,
             date_accessed TEXT,
             source_type TEXT,
-            reliability_score REAL DEFAULT 0.8
+            reliability_score REAL DEFAULT 0.8,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors'
         );
 
         CREATE TABLE IF NOT EXISTS facts (
@@ -84,6 +85,7 @@ def init_db():
             embedding_id TEXT,
             verbatim_quote TEXT DEFAULT '',
             chunk_index INTEGER DEFAULT 0,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors',
             FOREIGN KEY (source_id) REFERENCES sources(id)
         );
 
@@ -99,13 +101,14 @@ def init_db():
             market_intel TEXT DEFAULT '{}',
             cluster_plan TEXT DEFAULT '{}',
             created_at TEXT,
-            updated_at TEXT
+            updated_at TEXT,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors'
         );
 
         CREATE TABLE IF NOT EXISTS articles (
             id TEXT PRIMARY KEY,
             title TEXT,
-            slug TEXT UNIQUE,
+            slug TEXT,
             cluster_id TEXT,
             article_type TEXT,
             status TEXT DEFAULT 'planned',
@@ -132,6 +135,7 @@ def init_db():
             created_at TEXT,
             updated_at TEXT,
             history TEXT DEFAULT '[]',
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors',
             FOREIGN KEY (cluster_id) REFERENCES clusters(id)
         );
 
@@ -149,6 +153,7 @@ def init_db():
             tokens_out INTEGER DEFAULT 0,
             cost_usd REAL DEFAULT 0.0,
             error_log TEXT,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors',
             FOREIGN KEY (cluster_id) REFERENCES clusters(id),
             FOREIGN KEY (article_id) REFERENCES articles(id)
         );
@@ -163,7 +168,8 @@ def init_db():
             status TEXT DEFAULT 'pending',
             resolved_by TEXT,
             created_at TEXT,
-            resolved_at TEXT
+            resolved_at TEXT,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors'
         );
 
         CREATE TABLE IF NOT EXISTS api_cache (
@@ -182,6 +188,7 @@ def init_db():
             verbatim_quote TEXT,
             status TEXT DEFAULT 'auto',
             created_at TEXT,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors',
             FOREIGN KEY (article_id) REFERENCES articles(id),
             FOREIGN KEY (fact_id) REFERENCES facts(id)
         );
@@ -196,6 +203,9 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_agent_runs_cluster ON agent_runs(cluster_id);
         CREATE INDEX IF NOT EXISTS idx_agent_runs_status ON agent_runs(status);
         CREATE INDEX IF NOT EXISTS idx_facts_content_lower ON facts(LOWER(content));
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_articles_tenant_slug ON articles(tenant_id, slug);
+        CREATE INDEX IF NOT EXISTS idx_clusters_tenant ON clusters(tenant_id);
+        CREATE INDEX IF NOT EXISTS idx_topic_queue_tenant ON topic_queue(tenant_id);
 
         CREATE TABLE IF NOT EXISTS topic_queue (
             id TEXT PRIMARY KEY,
@@ -205,9 +215,10 @@ def init_db():
             status TEXT DEFAULT 'queued',
             run_id TEXT,
             started_at TEXT,
-    completed_at TEXT,
-    cost_usd REAL DEFAULT 0
-);
+            completed_at TEXT,
+            cost_usd REAL DEFAULT 0,
+            tenant_id TEXT NOT NULL DEFAULT 'alldoors'
+        );
 
 CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
         """)
@@ -256,6 +267,18 @@ CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
             )
         except Exception:
             pass
+        # Multi-tenant migration — add tenant_id to existing tables
+        _TENANTED_TABLES = [
+            "sources", "facts", "clusters", "articles",
+            "agent_runs", "verification_queue", "fact_citations", "topic_queue",
+        ]
+        for _tbl in _TENANTED_TABLES:
+            try:
+                conn.execute(
+                    f"ALTER TABLE {_tbl} ADD COLUMN tenant_id TEXT NOT NULL DEFAULT 'alldoors'"
+                )
+            except Exception:
+                pass  # column already exists
         conn.commit()
     print(f"Database initialized at {DB_PATH}")
 
@@ -273,23 +296,23 @@ def _uuid():
 
 def insert_fact(content, source_url="", source_title="", source_date="",
                 category="general", location="", confidence=1.0, source_id=None,
-                verbatim_quote="", chunk_index=0):
+                verbatim_quote="", chunk_index=0, tenant_id="alldoors"):
     fact_id = f"fact-{_uuid()}"
     with db_conn() as conn:
         conn.execute("""
             INSERT INTO facts (id, content, source_id, source_url, source_title, source_date,
                               ingestion_date, category, location, confidence,
-                              verbatim_quote, chunk_index)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                              verbatim_quote, chunk_index, tenant_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (fact_id, content, source_id, source_url, source_title, source_date,
-              _now(), category, location, confidence, verbatim_quote, chunk_index))
+              _now(), category, location, confidence, verbatim_quote, chunk_index, tenant_id))
         conn.commit()
     return fact_id
 
 
-def get_facts(category=None, location=None, verified_only=False, limit=100):
-    query = "SELECT * FROM facts WHERE 1=1"
-    params = []
+def get_facts(category=None, location=None, verified_only=False, limit=100, tenant_id="alldoors"):
+    query = "SELECT * FROM facts WHERE tenant_id = ?"
+    params = [tenant_id]
     if category:
         query += " AND category = ?"
         params.append(category)
@@ -333,13 +356,13 @@ def insert_source(url, title, author="", date_published="", source_type="researc
 
 # ─── CLUSTERS CRUD ────────────────────────────────────────────────────────
 
-def create_cluster(name, seed_topic):
+def create_cluster(name, seed_topic, tenant_id="alldoors"):
     cluster_id = f"cl-{_uuid()}"
     with db_conn() as conn:
         conn.execute("""
-            INSERT INTO clusters (id, name, seed_topic, status, created_at, updated_at)
-            VALUES (?, ?, ?, 'planning', ?, ?)
-        """, (cluster_id, name, seed_topic, _now(), _now()))
+            INSERT INTO clusters (id, name, seed_topic, status, created_at, updated_at, tenant_id)
+            VALUES (?, ?, ?, 'planning', ?, ?, ?)
+        """, (cluster_id, name, seed_topic, _now(), _now(), tenant_id))
         conn.commit()
     return cluster_id
 
@@ -359,12 +382,18 @@ def update_cluster(cluster_id, **kwargs):
         conn.commit()
 
 
-def list_clusters(status=None):
+def list_clusters(status=None, tenant_id="alldoors"):
     with db_conn() as conn:
         if status:
-            rows = conn.execute("SELECT * FROM clusters WHERE status = ? ORDER BY created_at DESC", (status,)).fetchall()
+            rows = conn.execute(
+                "SELECT * FROM clusters WHERE tenant_id = ? AND status = ? ORDER BY created_at DESC",
+                (tenant_id, status)
+            ).fetchall()
         else:
-            rows = conn.execute("SELECT * FROM clusters ORDER BY created_at DESC").fetchall()
+            rows = conn.execute(
+                "SELECT * FROM clusters WHERE tenant_id = ? ORDER BY created_at DESC",
+                (tenant_id,)
+            ).fetchall()
     return [dict(r) for r in rows]
 
 
@@ -399,7 +428,8 @@ def _make_unique_slug(slug):
     return f"{slug}-{_uuid()[:6]}"
 
 
-def create_article(title, slug, cluster_id, article_type, target_keywords=None, outline=None):
+def create_article(title, slug, cluster_id, article_type, target_keywords=None, outline=None,
+                   tenant_id="alldoors"):
     """
     Create an article. Auto-suffixes slug on collision rather than raising.
     This prevents the 'UNIQUE constraint failed' cascade we saw on the MG Road run.
@@ -410,11 +440,11 @@ def create_article(title, slug, cluster_id, article_type, target_keywords=None, 
     with db_conn() as conn:
         conn.execute("""
             INSERT INTO articles (id, title, slug, cluster_id, article_type, status,
-                                 target_keywords, outline, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, 'planned', ?, ?, ?, ?)
+                                 target_keywords, outline, created_at, updated_at, tenant_id)
+            VALUES (?, ?, ?, ?, ?, 'planned', ?, ?, ?, ?, ?)
         """, (article_id, title, safe_slug, cluster_id, article_type,
               json.dumps(target_keywords or []), json.dumps(outline or []),
-              _now(), _now()))
+              _now(), _now(), tenant_id))
         conn.commit()
     return article_id
 
@@ -489,14 +519,15 @@ def get_articles_by_cluster(cluster_id, status=None):
 
 # ─── AGENT RUNS CRUD ──────────────────────────────────────────────────────
 
-def start_agent_run(agent_name, cluster_id=None, article_id=None, input_summary=""):
+def start_agent_run(agent_name, cluster_id=None, article_id=None, input_summary="",
+                    tenant_id="alldoors"):
     run_id = f"run-{_uuid()}"
     with db_conn() as conn:
         conn.execute("""
             INSERT INTO agent_runs (id, agent_name, cluster_id, article_id, status,
-                                   input_summary, started_at)
-            VALUES (?, ?, ?, ?, 'running', ?, ?)
-        """, (run_id, agent_name, cluster_id, article_id, input_summary, _now()))
+                                   input_summary, started_at, tenant_id)
+            VALUES (?, ?, ?, ?, 'running', ?, ?, ?)
+        """, (run_id, agent_name, cluster_id, article_id, input_summary, _now(), tenant_id))
         conn.commit()
     return run_id
 
@@ -518,9 +549,9 @@ def fail_agent_run(run_id, error_log=""):
         conn.commit()
 
 
-def get_agent_runs(cluster_id=None, agent_name=None, limit=50):
-    query = "SELECT * FROM agent_runs WHERE 1=1"
-    params = []
+def get_agent_runs(cluster_id=None, agent_name=None, limit=50, tenant_id="alldoors"):
+    query = "SELECT * FROM agent_runs WHERE tenant_id = ?"
+    params = [tenant_id]
     if cluster_id:
         query += " AND cluster_id = ?"
         params.append(cluster_id)
@@ -548,11 +579,12 @@ def add_to_verification_queue(fact_id=None, article_id=None, claim_text="",
     return item_id
 
 
-def get_pending_verifications(limit=50):
+def get_pending_verifications(limit=50, tenant_id="alldoors"):
     with db_conn() as conn:
         rows = conn.execute(
-            "SELECT * FROM verification_queue WHERE status='pending' ORDER BY created_at DESC LIMIT ?",
-            (limit,)
+            "SELECT * FROM verification_queue WHERE tenant_id = ? AND status='pending' "
+            "ORDER BY created_at DESC LIMIT ?",
+            (tenant_id, limit)
         ).fetchall()
     return [dict(r) for r in rows]
 
@@ -589,14 +621,16 @@ def resolve_verification_bulk(item_ids: list, resolved_by: str = "human"):
         conn.commit()
 
 
-def get_verification_queue_summary() -> dict:
+def get_verification_queue_summary(tenant_id="alldoors") -> dict:
     """Quick counts for dashboard badges."""
     with db_conn() as conn:
         pending = conn.execute(
-            "SELECT COUNT(*) FROM verification_queue WHERE status='pending'"
+            "SELECT COUNT(*) FROM verification_queue WHERE tenant_id = ? AND status='pending'",
+            (tenant_id,)
         ).fetchone()[0]
         resolved = conn.execute(
-            "SELECT COUNT(*) FROM verification_queue WHERE status='resolved'"
+            "SELECT COUNT(*) FROM verification_queue WHERE tenant_id = ? AND status='resolved'",
+            (tenant_id,)
         ).fetchone()[0]
     return {"pending": pending, "resolved": resolved}
 
@@ -671,21 +705,22 @@ def cache_clear_for_topic(topic):
 # ─── STATS ────────────────────────────────────────────────────────────────
 # ─── TOPIC QUEUE ─────────────────────────────────────────────────────────
 
-def enqueue_topic(topic: str, submitted_by: str) -> str:
+def enqueue_topic(topic: str, submitted_by: str, tenant_id: str = "alldoors") -> str:
     qid = f"qt-{_uuid()}"
     with db_conn() as conn:
         conn.execute("""
-            INSERT INTO topic_queue (id, topic, submitted_by, submitted_at, status)
-            VALUES (?, ?, ?, ?, 'queued')
-        """, (qid, topic, submitted_by, _now()))
+            INSERT INTO topic_queue (id, topic, submitted_by, submitted_at, status, tenant_id)
+            VALUES (?, ?, ?, ?, 'queued', ?)
+        """, (qid, topic, submitted_by, _now(), tenant_id))
         conn.commit()
     return qid
 
 
-def list_topic_queue(limit=50):
+def list_topic_queue(tenant_id: str = "alldoors", limit: int = 50):
     with db_conn() as conn:
         rows = conn.execute(
-            "SELECT * FROM topic_queue ORDER BY submitted_at DESC LIMIT ?", (limit,)
+            "SELECT * FROM topic_queue WHERE tenant_id = ? ORDER BY submitted_at DESC LIMIT ?",
+            (tenant_id, limit)
         ).fetchall()
     return [dict(r) for r in rows]
 
@@ -696,17 +731,17 @@ def update_topic_queue(qid, **kwargs):
     with db_conn() as conn:
         conn.execute(f"UPDATE topic_queue SET {sets} WHERE id = ?", vals)
         conn.commit()
-def get_stats():
+def get_stats(tenant_id: str = "alldoors"):
     with db_conn() as conn:
         stats = {
-            "total_facts": conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0],
-            "verified_facts": conn.execute("SELECT COUNT(*) FROM facts WHERE verified >= 1").fetchone()[0],
-            "total_articles": conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0],
-            "published_articles": conn.execute("SELECT COUNT(*) FROM articles WHERE status='published'").fetchone()[0],
-            "total_clusters": conn.execute("SELECT COUNT(*) FROM clusters").fetchone()[0],
-            "pending_verifications": conn.execute("SELECT COUNT(*) FROM verification_queue WHERE status='pending'").fetchone()[0],
-            "total_agent_runs": conn.execute("SELECT COUNT(*) FROM agent_runs").fetchone()[0],
-            "total_cost_usd": conn.execute("SELECT COALESCE(SUM(cost_usd), 0) FROM agent_runs").fetchone()[0],
+            "total_facts": conn.execute("SELECT COUNT(*) FROM facts WHERE tenant_id = ?", (tenant_id,)).fetchone()[0],
+            "verified_facts": conn.execute("SELECT COUNT(*) FROM facts WHERE tenant_id = ? AND verified >= 1", (tenant_id,)).fetchone()[0],
+            "total_articles": conn.execute("SELECT COUNT(*) FROM articles WHERE tenant_id = ?", (tenant_id,)).fetchone()[0],
+            "published_articles": conn.execute("SELECT COUNT(*) FROM articles WHERE tenant_id = ? AND status='published'", (tenant_id,)).fetchone()[0],
+            "total_clusters": conn.execute("SELECT COUNT(*) FROM clusters WHERE tenant_id = ?", (tenant_id,)).fetchone()[0],
+            "pending_verifications": conn.execute("SELECT COUNT(*) FROM verification_queue WHERE tenant_id = ? AND status='pending'", (tenant_id,)).fetchone()[0],
+            "total_agent_runs": conn.execute("SELECT COUNT(*) FROM agent_runs WHERE tenant_id = ?", (tenant_id,)).fetchone()[0],
+            "total_cost_usd": conn.execute("SELECT COALESCE(SUM(cost_usd), 0) FROM agent_runs WHERE tenant_id = ?", (tenant_id,)).fetchone()[0],
         }
     return stats
 

@@ -1243,21 +1243,24 @@ async def interlink_runs_partial(
 
 @app.get("/queue", response_class=HTMLResponse)
 async def queue_view(request: Request, user: dict = Depends(require_user)):
-    items = list_topic_queue(limit=100)
+    tenant_id = request.state.tenant_id
+    items = list_topic_queue(tenant_id=tenant_id, limit=100)
     return templates.TemplateResponse(request, "_queue.html", _ctx(user, request=request, items=items))
 
 
 @app.post("/queue/add")
 async def queue_add(
+    request: Request,
     topics: str = Form(...),
     user: dict = Depends(require_user),
 ):
     """Accepts a textarea of newline-separated topics."""
+    tenant_id = request.state.tenant_id
     added = 0
     for t in topics.splitlines():
         t = t.strip()
         if t:
-            enqueue_topic(t, user["username"])
+            enqueue_topic(t, user["username"], tenant_id=tenant_id)
             added += 1
     return RedirectResponse(f"/queue?added={added}", status_code=303)
 
@@ -1374,14 +1377,15 @@ async def artifacts_view(
 async def ingestion_view(request: Request, user: dict = Depends(require_user)):
     # Tolerant imports — these helpers may not all exist yet
     raw_facts, raw_pending = [], []
+    _tenant_id = request.state.tenant_id
     try:
         from db.sqlite_ops import get_facts
-        raw_facts = get_facts(limit=50) or []
+        raw_facts = get_facts(limit=50, tenant_id=_tenant_id) or []
     except Exception as e:
         print(f"[ingestion] get_facts failed: {e}")
     try:
         from db.sqlite_ops import get_pending_verifications
-        raw_pending = get_pending_verifications(limit=20) or []
+        raw_pending = get_pending_verifications(limit=20, tenant_id=_tenant_id) or []
     except Exception as e:
         print(f"[ingestion] get_pending_verifications failed: {e}")
 
@@ -1537,6 +1541,7 @@ async def graph_iframe(
 
 @app.get("/api/graph/facts")
 async def graph_facts_lookup(
+    request: Request,
     location: str = "",
     category: str = "all",
     limit: int = 30,
@@ -1548,6 +1553,7 @@ async def graph_facts_lookup(
         location=location.strip() if location.strip() else None,
         category=None if category == "all" else category,
         limit=min(limit, 200),
+        tenant_id=request.state.tenant_id,
     )
     return JSONResponse([
         {
