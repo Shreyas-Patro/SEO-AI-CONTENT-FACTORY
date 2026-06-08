@@ -3,7 +3,7 @@ import hashlib
 import json
 from datetime import datetime, timedelta
  
-DB_PATH = "./data/canvas.db"
+DB_PATH = "./data/alldoors.db"
  
 topic = "HSR Layout"
 old_key = f"trends_v2:{hashlib.md5(topic.lower().encode()).hexdigest()}"

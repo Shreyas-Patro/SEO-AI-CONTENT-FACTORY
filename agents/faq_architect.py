@@ -9,7 +9,7 @@ from llm import call_llm_json
 from agents.base import AgentBase
 
 
-FAQ_SYSTEM = """You are an AEO specialist for Canvas Homes, a Bangalore real estate platform.
+FAQ_SYSTEM = """You are an AEO specialist for AllDoors, a Bangalore real estate platform.
 
 You MUST generate 5-8 FAQs for EVERY article listed below. Do NOT skip any article.
 

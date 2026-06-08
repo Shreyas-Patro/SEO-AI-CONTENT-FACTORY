@@ -1,4 +1,4 @@
-"""
+﻿"""
 Phase 8 test: Verify that read_back_injections updates SQLite content_md.
 No API calls. Creates a temp article, simulates injection to a temp file,
 and verifies the DB is updated.
@@ -53,10 +53,10 @@ check("Test article created in DB", get_article(test_article_id) is not None)
 
 # 2. Simulate the link engine writing an injected version to a temp file
 injected_body = ("## Introduction\n\n"
-                 "[HSR Layout](https://canvas-homes.com/hsr-layout) is a popular locality in Bangalore.\n\n"
+                 "[HSR Layout](https://alldoors.in/hsr-layout) is a popular locality in Bangalore.\n\n"
                  "## Property Prices\n\n"
                  "Properties in HSR Layout cost around Rs 8,500 per sq ft. "
-                 "See our [property price guide](https://canvas-homes.com/hsr-layout-prices).")
+                 "See our [property price guide](https://alldoors.in/hsr-layout-prices).")
 
 with tempfile.TemporaryDirectory() as tmpdir:
     corpus_dir = Path(tmpdir)
@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory() as tmpdir:
     updated_article = get_article(test_article_id)
     updated_content = updated_article.get("content_md", "")
     check("SQLite content_md now contains injected links",
-          "[HSR Layout]" in updated_content or "canvas-homes.com" in updated_content,
+          "[HSR Layout]" in updated_content or "alldoors.in" in updated_content,
           f"-- content_md still original? {updated_content[:80]}")
 
     link_count = len(re.findall(r'\[([^\]]+)\]\([^)]+\)', updated_content))

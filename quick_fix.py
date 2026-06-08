@@ -1,4 +1,4 @@
-"""
+﻿"""
 quick_fix.py — fixes two things that are blocking your pipeline:
 
 1) Backfills NULL `current_stage` values in pipeline_runs to 'init'
@@ -13,7 +13,7 @@ Run from project root:
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path("data/canvas.db")
+DB_PATH = Path("data/alldoors.db")
 
 def main():
     if not DB_PATH.exists():

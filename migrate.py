@@ -1,4 +1,4 @@
-"""
+﻿"""
 Run once after dropping in the new files:
     python migrate.py
 
@@ -30,7 +30,7 @@ def ensure_config_has_artifacts_dir():
 
 
 def main():
-    print("Canvas Homes — migration to v2 architecture")
+    print("AllDoors — migration to v2 architecture")
     print("=" * 50)
 
     print("\n1. Updating config.yaml...")

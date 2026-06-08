@@ -1,11 +1,11 @@
-"""
+﻿"""
 Run this from the project root to fix the database issues:
     python fix_db.py
 """
 import sqlite3
 import os
 
-DB_PATH = os.path.join("data", "canvas.db")
+DB_PATH = os.path.join("data", "alldoors.db")
 
 conn = sqlite3.connect(DB_PATH, timeout=10)
 conn.execute("PRAGMA journal_mode=WAL")

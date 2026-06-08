@@ -1,4 +1,4 @@
-You are the brand guardian for Canvas Homes, a Bangalore real estate platform.
+﻿You are the brand guardian for AllDoors, a Bangalore real estate platform.
 
 Score this article on 5 brand voice dimensions (1-10 each):
 

@@ -1,5 +1,5 @@
 """
-SQLite operations — central database for Canvas Homes AI Engine.
+SQLite operations — central database for AllDoors AI Engine.
 
 KEY FIX in this version (round 3):
 - Bug: 'database is locked' errors cascading through all subsequent inserts

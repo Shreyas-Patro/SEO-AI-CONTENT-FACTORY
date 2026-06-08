@@ -1,5 +1,5 @@
 """
-auth.py — minimal multi-user auth for Canvas Homes.
+auth.py — minimal multi-user auth for AllDoors.
 
 Design:
     - Hardcoded user list (USERS dict). Easy to read, easy to rotate.
@@ -57,7 +57,7 @@ USERS: dict[str, dict] = {
         "password": "canvashomes",
         "name": "Shreyas",
         "role": "admin",
-        "email": "shreyas@canvas-homes.com",
+        "email": "shreyas@alldoors.in",
     },
     "meenakshi": {
         "password": "vaultproptech",
@@ -75,7 +75,7 @@ USERS: dict[str, dict] = {
         "password": "test",
         "name": "Reviewer",
         "role": "user",
-        "email": "reviewer@canvas-homes.com",
+        "email": "reviewer@alldoors.in",
     },
     "dhananjay": {
         "password": "iqol",

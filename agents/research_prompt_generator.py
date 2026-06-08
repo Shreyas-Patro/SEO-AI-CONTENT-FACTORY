@@ -44,7 +44,7 @@ AUTHORITATIVE_SOURCES = [
 ]
 
 
-SYSTEM_PROMPT = f"""You are a senior research strategist for Canvas Homes (Bangalore real estate platform).
+SYSTEM_PROMPT = f"""You are a senior research strategist for AllDoors (Bangalore real estate platform).
 
 Produce a SINGLE master research prompt for Perplexity (or any deep research tool) that, when answered, will provide every factual claim needed across the entire content cluster — including the FAQs.
 

@@ -43,7 +43,7 @@ def _mark_facts_used_in_article(fact_ids: list, article_id: str) -> None:
 GAP_FILL_ENABLED = False
 
 
-GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for Canvas Homes (Bangalore real estate).
+GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for AllDoors (Bangalore real estate).
 
 You are given a list of outline sections that need supporting facts. For EACH section,
 provide 2-4 specific data points the writer can cite.
@@ -184,7 +184,7 @@ class LeadWriterAgent(AgentBase):
             sections_needing_facts if not GAP_FILL_ENABLED else [],
         )
 
-        prompt = f"""Write a complete article for Canvas Homes in British Indian English.
+        prompt = f"""Write a complete article for AllDoors in British Indian English.
 
 ARTICLE SPEC:
 - Title: {article['title']}
@@ -472,14 +472,14 @@ For each section, provide 2-4 specific data points the writer can cite."""
                              else f"FOR SECTION: {section}")
                     out.append(f"  [{label}]")
                     for f in sfacts[:8]:
-                        source = f.get("metadata", {}).get("source", "Canvas Homes Research")
+                        source = f.get("metadata", {}).get("source", "AllDoors Research")
                         fid = f.get("id", "")
                         tag = f"[Source: {source}|fid:{fid}]" if fid else f"[Source: {source}]"
                         out.append(f"  - {f['text']} {tag}")
                     out.append("")
             else:
                 for f in kb_facts[:50]:
-                    source = f.get("metadata", {}).get("source", "Canvas Homes Research")
+                    source = f.get("metadata", {}).get("source", "AllDoors Research")
                     fid = f.get("id", "")
                     tag = f"[Source: {source}|fid:{fid}]" if fid else f"[Source: {source}]"
                     out.append(f"- {f['text']} {tag}")
@@ -562,7 +562,7 @@ For each section, provide 2-4 specific data points the writer can cite."""
 
     def _fallback_system(self):
         return (
-            f"You write data-backed conversational articles for Canvas Homes "
+            f"You write data-backed conversational articles for AllDoors "
             f"(Bangalore real estate). British Indian English. NO em-dashes. "
             f"Use 'you/your', short paragraphs, H2 every 300-400 words, question-format H2s, "
             f"end with takeaway. Start with H1. Cite every stat inline. Current year: {current_year()}."

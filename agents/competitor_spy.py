@@ -27,7 +27,7 @@ def _get_serpapi_key():
 COMPETITOR_DOMAINS = ["magicbricks.com", "nobroker.in", "housing.com", "99acres.com"]
 
 
-SYSTEM_PROMPT = """You are a competitive intelligence analyst for Canvas Homes (Bangalore real estate).
+SYSTEM_PROMPT = """You are a competitive intelligence analyst for AllDoors (Bangalore real estate).
 
 Given competitor SERP data and per-domain coverage counts, produce structured insights.
 

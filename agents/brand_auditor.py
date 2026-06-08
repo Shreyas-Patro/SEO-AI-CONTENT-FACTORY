@@ -120,7 +120,7 @@ def _deterministic_signals(content_md: str) -> dict:
     }
 
 
-SYSTEM_PROMPT = """You are the brand guardian for Canvas Homes (Bangalore real estate).
+SYSTEM_PROMPT = """You are the brand guardian for AllDoors (Bangalore real estate).
 
 You are given:
 1. The article content

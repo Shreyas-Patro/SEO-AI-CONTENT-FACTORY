@@ -1,5 +1,5 @@
-"""
-SQLite operations — the central database for Canvas Homes AI Engine.
+﻿"""
+SQLite operations — the central database for AllDoors AI Engine.
 All CRUD operations go through this module.
 """
 

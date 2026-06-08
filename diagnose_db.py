@@ -1,4 +1,4 @@
-"""
+﻿"""
 Diagnostic script — shows your current SQLite schema so we can see
 what migration needs to do.
 
@@ -16,7 +16,7 @@ try:
 except Exception as e:
     print(f"Couldn't load config: {e}")
     print("Falling back to common paths...")
-    for p in ["data/canvas.db", "canvas.db", "data/canvas-ai.db"]:
+    for p in ["data/alldoors.db", "alldoors.db", "data/canvas-ai.db"]:
         if Path(p).exists():
             DB_PATH = p
             break

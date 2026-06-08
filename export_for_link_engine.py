@@ -1,5 +1,5 @@
-"""
-Export articles from the Canvas Homes DB as link-engine-ready .md files.
+﻿"""
+Export articles from the AllDoors DB as link-engine-ready .md files.
 
 Two ways to use this:
 

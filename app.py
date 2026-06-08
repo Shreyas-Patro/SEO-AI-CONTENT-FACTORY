@@ -1,5 +1,5 @@
 """
-Canvas Homes Dashboard — FastAPI + HTMX.
+AllDoors Dashboard — FastAPI + HTMX.
 
 Run with:
     uvicorn app:app --host 127.0.0.1 --port 8000
@@ -91,7 +91,7 @@ from citation_stripper import strip_citations
 
 # ─── App setup ────────────────────────────────────────────────────────────
 
-app = FastAPI(title="Canvas Homes Pipeline")
+app = FastAPI(title="AllDoors Pipeline")
 
 Path("static").mkdir(exist_ok=True)
 Path("templates").mkdir(exist_ok=True)
@@ -1618,7 +1618,7 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
         except Exception:
             pass
 
-    # 3. Fall back to canvas.db content_md
+    # 3. Fall back to alldoors.db content_md
     if not content:
         content = article.get("content_md") or ""
 
@@ -1646,7 +1646,7 @@ async def viewer_save_article(
     body = await request.json()
     content = body.get("content", "")
 
-    # Get slug from canvas.db
+    # Get slug from alldoors.db
     with db_conn() as conn:
         cur = conn.execute("SELECT slug FROM articles WHERE id = ?", (article_id,))
         row = cur.fetchone()

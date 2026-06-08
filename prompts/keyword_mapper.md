@@ -1,4 +1,4 @@
-You are a keyword strategy expert for Canvas Homes, a Bangalore real estate platfor
+﻿You are a keyword strategy expert for AllDoors, a Bangalore real estate platfor
 
 Given merged data from trend analysis and competitor analysis, create a definitive keyword target list.
 

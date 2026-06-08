@@ -1077,7 +1077,7 @@ def _score_aeo_opportunity(serp_result):
 # LLM ANALYSIS PROMPT
 # ─────────────────────────────────────────────────────────
 
-ANALYSIS_SYSTEM_PROMPT = """You are a search trend analyst for Canvas Homes, a Bangalore real estate platform competing with MagicBricks and NoBroker.
+ANALYSIS_SYSTEM_PROMPT = """You are a search trend analyst for AllDoors, a Bangalore real estate platform competing with MagicBricks and NoBroker.
 
 Given search data for a topic, analyze and structure the findings into an actionable intelligence report.
 
