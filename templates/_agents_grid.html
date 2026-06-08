@@ -39,37 +39,55 @@
 
   <div class="grid grid-auto mb-4">
     {% for a in layer.agents %}
-      <a href="/runs/{{ run_id }}/agent/{{ a.key }}/view"
-         class="agent-card {{ a.status }}"
-         title="Open {{ a.label }} inspector">
-        <div class="agent-name">{{ a.label }}</div>
-        <div class="agent-meta">
-          {% if a.status == 'done' %}
-            ✓ Complete
-          {% elif a.status == 'failed' %}
-            ✗ Failed
-          {% elif a.status == 'active' %}
-            <span class="dot dot-pulse dot-good"></span> Running
-          {% else %}
-            Pending
-          {% endif %}
-          {% if a.meta.attempts and a.meta.attempts > 1 %}
-            · ×{{ a.meta.attempts }}
-          {% endif %}
-        </div>
-        {% if a.meta.cost_usd %}
-          <div class="agent-cost">
-            ${{ "%.4f"|format(a.meta.cost_usd) }} ·
-            {{ a.meta.duration_seconds|int }}s ·
-            {{ a.meta.llm_calls or 0 }} calls
+      {% if a.key == 'competitor_spy' and a.status == 'done' %}
+        <a href="/runs/{{ run_id }}/intelligence"
+           class="agent-card done agent-card-intel"
+           title="Open SEO Intelligence Report">
+          <div class="agent-name">{{ a.label }}</div>
+          <div class="agent-meta" style="color: var(--accent);">
+            ✓ View Intelligence Report →
           </div>
-        {% endif %}
-        {% if a.meta.validation_problems %}
-          <div class="mt-2">
-            <span class="pill pill-warn">⚠ {{ a.meta.validation_problems|length }} issues</span>
+          {% if a.meta.cost_usd %}
+            <div class="agent-cost">
+              ${{ "%.4f"|format(a.meta.cost_usd) }} ·
+              {{ a.meta.duration_seconds|int }}s ·
+              {{ a.meta.llm_calls or 0 }} calls
+            </div>
+          {% endif %}
+        </a>
+      {% else %}
+        <a href="/runs/{{ run_id }}/agent/{{ a.key }}/view"
+           class="agent-card {{ a.status }}"
+           title="Open {{ a.label }} inspector">
+          <div class="agent-name">{{ a.label }}</div>
+          <div class="agent-meta">
+            {% if a.status == 'done' %}
+              ✓ Complete
+            {% elif a.status == 'failed' %}
+              ✗ Failed
+            {% elif a.status == 'active' %}
+              <span class="dot dot-pulse dot-good"></span> Running
+            {% else %}
+              Pending
+            {% endif %}
+            {% if a.meta.attempts and a.meta.attempts > 1 %}
+              · ×{{ a.meta.attempts }}
+            {% endif %}
           </div>
-        {% endif %}
-      </a>
+          {% if a.meta.cost_usd %}
+            <div class="agent-cost">
+              ${{ "%.4f"|format(a.meta.cost_usd) }} ·
+              {{ a.meta.duration_seconds|int }}s ·
+              {{ a.meta.llm_calls or 0 }} calls
+            </div>
+          {% endif %}
+          {% if a.meta.validation_problems %}
+            <div class="mt-2">
+              <span class="pill pill-warn">⚠ {{ a.meta.validation_problems|length }} issues</span>
+            </div>
+          {% endif %}
+        </a>
+      {% endif %}
     {% endfor %}
   </div>
 {% endfor %}

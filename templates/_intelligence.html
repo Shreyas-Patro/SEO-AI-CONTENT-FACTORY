@@ -1,0 +1,730 @@
+{% extends "base.html" %}
+{% block title %}SEO Intelligence — {{ intel.topic or run_id }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  .intel-section { margin-bottom: var(--s-8); }
+  .intel-section h2 {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    margin-bottom: var(--s-4);
+    padding-bottom: var(--s-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .intel-section h2 .section-num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .disclaimer {
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    color: var(--text-faint);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-2);
+    margin-bottom: var(--s-6);
+  }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 260px;
+  }
+  .serp-grid { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .serp-grid th {
+    background: var(--bg-deep);
+    padding: var(--s-2) var(--s-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .serp-grid td {
+    padding: var(--s-2) var(--s-3);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .serp-grid tr:hover td { background: var(--bg-elevated); }
+  .pos-cell { text-align: center; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .pos-1-3  { background: rgba(100,220,100,0.15); color: var(--c-good); font-weight: 700; border-radius: 3px; padding: 2px 6px; }
+  .pos-4-6  { background: rgba(255,200,50,0.15);  color: var(--c-warn); font-weight: 600; border-radius: 3px; padding: 2px 6px; }
+  .pos-7-10 { background: var(--bg-elevated); color: var(--text-faint); border-radius: 3px; padding: 2px 6px; }
+  .opp-bar { height: 6px; border-radius: 3px; display: inline-block; vertical-align: middle; }
+  .type-hub     { background: var(--accent-dim); color: var(--accent); }
+  .type-spoke   { background: rgba(80,160,255,0.12); color: #5ba3f5; }
+  .type-listing { background: rgba(255,180,50,0.12); color: var(--c-warn); }
+  .type-blog    { background: rgba(180,100,255,0.12); color: #b07ef8; }
+  .type-thin    { background: var(--bg-elevated); color: var(--text-faint); }
+  .gap-card {
+    border: 1px solid var(--border);
+    border-radius: var(--r-2);
+    padding: var(--s-3) var(--s-4);
+    background: var(--bg-card);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .gap-card + .gap-card { margin-top: var(--s-2); }
+  .gap-priority-high  { border-left: 3px solid var(--c-bad); }
+  .gap-priority-medium { border-left: 3px solid var(--c-warn); }
+  .gap-priority-low   { border-left: 3px solid var(--border-strong); }
+  .competitor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-3);
+    padding: var(--s-4);
+  }
+  .competitor-card h3 { font-size: var(--fs-md); margin-bottom: var(--s-2); }
+  .depth-badge {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .depth-hub     { background: var(--accent-dim); color: var(--accent); }
+  .depth-spoke   { background: rgba(80,160,255,0.12); color: #5ba3f5; }
+  .depth-listing { background: rgba(255,180,50,0.12); color: var(--c-warn); }
+  .depth-blog    { background: rgba(180,100,255,0.12); color: #b07ef8; }
+  .depth-thin    { background: var(--bg-elevated); color: var(--text-faint); }
+  .domain-section { margin-bottom: var(--s-6); }
+  .domain-section h3 {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    margin-bottom: var(--s-3);
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+  .url-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .url-table th {
+    background: var(--bg-deep);
+    padding: var(--s-2) var(--s-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .url-table td { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--border); vertical-align: top; }
+  .url-table tr:hover td { background: var(--bg-elevated); }
+  .url-table .url-title a { color: var(--text-strong); font-weight: 500; }
+  .url-table .url-title a:hover { color: var(--accent); }
+  .aeo-score-bar { width: 60px; height: 6px; background: var(--bg-deep); border-radius: 3px; display: inline-block; vertical-align: middle; overflow: hidden; }
+  .aeo-score-fill { height: 100%; border-radius: 3px; }
+  .priority-list li { margin-bottom: var(--s-2); padding-left: var(--s-2); }
+  .summary-highlight {
+    background: var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    padding: var(--s-3) var(--s-4);
+    border-radius: 0 var(--r-2) var(--r-2) 0;
+    font-size: var(--fs-md);
+    color: var(--text-strong);
+    margin-bottom: var(--s-4);
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container container-wide" style="padding-block: var(--s-6);">
+
+  {# ── Header ──────────────────────────────────────────────────────── #}
+  <div class="row row-between mb-4">
+    <div>
+      <a href="/?run_id={{ run_id }}" class="btn btn-sm btn-ghost mb-2">← Pipeline</a>
+      <h1 style="margin:0;">SEO Intelligence
+        <span class="muted" style="font-weight:400;"> — {{ intel.topic or "No topic" }}</span>
+      </h1>
+      <div class="muted fs-sm mono mt-1">run: <code>{{ run_id }}</code></div>
+    </div>
+    <a href="/runs/{{ run_id }}/agent/competitor_spy/detail" class="btn btn-sm btn-ghost">
+      Raw JSON
+    </a>
+  </div>
+
+  <div class="disclaimer">
+    * Impressions are estimates only: CTR(position) × query-volume-proxy (Bangalore long-tail benchmarks).
+    Position CTR from Sistrix 2023 study. These numbers are for relative comparison — not real traffic data.
+  </div>
+
+  {% if not intel or not intel.topic %}
+    <div class="card">
+      <div class="empty">
+        <div class="empty-icon">🕵️</div>
+        <h3>Competitor Spy hasn't run yet.</h3>
+        <p class="muted">Run Layer 1 of the pipeline first, then come back.</p>
+      </div>
+    </div>
+  {% else %}
+
+  {# ── 1. Executive Summary ─────────────────────────────────────────── #}
+  <div class="intel-section">
+    <h2><span class="section-num">01</span> Executive Summary</h2>
+    {% if intel.analysis and intel.analysis.overall_summary %}
+      <div class="summary-highlight">{{ intel.analysis.overall_summary }}</div>
+    {% elif intel.analysis and intel.analysis.summary %}
+      <div class="summary-highlight">{{ intel.analysis.summary }}</div>
+    {% endif %}
+    <div class="grid grid-4 mb-4">
+      <div class="stat">
+        <div class="stat-label">Competitor URLs Found</div>
+        <div class="stat-value">{{ intel.url_inventory | length if intel.url_inventory else 0 }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Est. Competitor Impressions/mo</div>
+        <div class="stat-value">
+          {% set total_imp = namespace(v=0) %}
+          {% if intel.domain_stats %}
+            {% for d, s in intel.domain_stats.items() %}
+              {% set total_imp.v = total_imp.v + (s.total_estimated_impressions or 0) %}
+            {% endfor %}
+          {% endif %}
+          {{ "{:,}".format(total_imp.v) }}
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Uncovered Queries</div>
+        <div class="stat-value" style="color: var(--c-good);">
+          {{ intel.uncovered_queries | length if intel.uncovered_queries else 0 }}
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">AEO Opportunities</div>
+        <div class="stat-value" style="color: var(--accent);">
+          {{ intel.aeo_opportunities | length if intel.aeo_opportunities else 0 }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ── 2. Impressions by Competitor ─────────────────────────────────── #}
+  {% if intel.domain_stats %}
+  <div class="intel-section">
+    <h2><span class="section-num">02</span> Estimated Monthly Impressions by Competitor</h2>
+    <div class="card mb-4">
+      <div class="chart-wrap">
+        <canvas id="chartImpressions"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th>Competitor</th>
+            <th>URLs Found</th>
+            <th>Avg Position</th>
+            <th>Est. Impressions/mo</th>
+            <th>Top Content Type</th>
+            <th>Best Ranking URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for domain, stats in intel.domain_stats.items() | sort(attribute='1.total_estimated_impressions', reverse=True) %}
+          <tr>
+            <td class="strong mono">{{ domain }}</td>
+            <td>{{ stats.total_urls or 0 }}</td>
+            <td>{{ stats.avg_position or "—" }}</td>
+            <td class="strong">{{ "{:,}".format(stats.total_estimated_impressions or 0) }}</td>
+            <td>
+              {% if stats.content_types %}
+                {% set top_type = (stats.content_types.items() | list | sort(attribute='1', reverse=True) | first) %}
+                {% if top_type %}
+                  <span class="pill type-{{ top_type[0] }}">{{ top_type[0] }}</span>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td class="fs-sm">
+              {% if stats.best_ranking_url %}
+                <a href="{{ stats.best_ranking_url }}" target="_blank" rel="noopener"
+                   style="color: var(--text-muted); word-break: break-all;">
+                  {{ stats.best_ranking_url[:70] }}{% if stats.best_ranking_url|length > 70 %}…{% endif %}
+                </a>
+                {% if stats.best_ranking_position %}
+                  <span class="muted"> (pos {{ stats.best_ranking_position }})</span>
+                {% endif %}
+              {% else %}—{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── 3. SERP Ownership Map ────────────────────────────────────────── #}
+  {% if intel.serp_ownership or intel.raw_results %}
+  <div class="intel-section">
+    <h2><span class="section-num">03</span> SERP Ownership Map</h2>
+    <div class="card" style="overflow-x: auto;">
+      {% set domains = intel.domain_stats.keys() | list if intel.domain_stats else [] %}
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th style="min-width:220px;">Query</th>
+            <th>Opportunity</th>
+            {% for d in domains %}
+              <th>{{ d.split('.')[0] }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% if intel.serp_ownership %}
+            {% for row in intel.serp_ownership %}
+            <tr>
+              <td class="fs-sm">{{ row.query }}</td>
+              <td>
+                {% if row.opportunity == 'high' %}
+                  <span class="pill pill-bad">HIGH</span>
+                {% elif row.opportunity == 'medium' %}
+                  <span class="pill pill-warn">MED</span>
+                {% else %}
+                  <span class="pill">LOW</span>
+                {% endif %}
+              </td>
+              {% for d in domains %}
+                <td class="pos-cell">
+                  {% if row.winner == d %}
+                    <span class="{% if row.winner_position <= 3 %}pos-1-3{% elif row.winner_position <= 6 %}pos-4-6{% else %}pos-7-10{% endif %}">
+                      #{{ row.winner_position }}
+                    </span>
+                  {% else %}
+                    {# Check all_rankings if available #}
+                    {% set found = namespace(pos=None) %}
+                    {% if row.all_rankings %}
+                      {% for r in row.all_rankings %}
+                        {% if r.domain == d %}{% set found.pos = r.position %}{% endif %}
+                      {% endfor %}
+                    {% endif %}
+                    {% if found.pos %}
+                      <span class="{% if found.pos <= 3 %}pos-1-3{% elif found.pos <= 6 %}pos-4-6{% else %}pos-7-10{% endif %}">
+                        #{{ found.pos }}
+                      </span>
+                    {% else %}
+                      <span class="muted" style="font-size:var(--fs-2xs);">—</span>
+                    {% endif %}
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          {% elif intel.raw_results %}
+            {% for entry in intel.raw_results[:20] %}
+              {% if entry.results %}
+              <tr>
+                <td class="fs-sm">{{ entry.query }}</td>
+                <td>
+                  {% set covered = namespace(v=False) %}
+                  {% for r in entry.results %}
+                    {% for d in domains %}
+                      {% if d in r.link %}{% set covered.v = True %}{% endif %}
+                    {% endfor %}
+                  {% endfor %}
+                  {% if not covered.v %}
+                    <span class="pill pill-good">OPEN</span>
+                  {% else %}
+                    <span class="pill">—</span>
+                  {% endif %}
+                </td>
+                {% for d in domains %}
+                  <td class="pos-cell">
+                    {% set match = namespace(pos=None) %}
+                    {% for r in entry.results %}
+                      {% if d in (r.link or '') and not match.pos %}
+                        {% set match.pos = r.position %}
+                      {% endif %}
+                    {% endfor %}
+                    {% if match.pos %}
+                      <span class="{% if match.pos <= 3 %}pos-1-3{% elif match.pos <= 6 %}pos-4-6{% else %}pos-7-10{% endif %}">
+                        #{{ match.pos }}
+                      </span>
+                    {% else %}
+                      <span class="muted" style="font-size:var(--fs-2xs);">—</span>
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+    {% if intel.uncovered_queries %}
+    <div class="card mt-3" style="background: rgba(100,220,100,0.05); border-color: var(--c-good);">
+      <div class="row gap-2 mb-2">
+        <span class="dot" style="background: var(--c-good);"></span>
+        <span class="strong">{{ intel.uncovered_queries | length }} uncovered queries — no competitor in top 10</span>
+      </div>
+      <div class="row gap-2" style="flex-wrap: wrap;">
+        {% for q in intel.uncovered_queries %}
+          <span class="pill pill-good fs-sm">{{ q }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {# ── 4. Coverage Gap Analysis ─────────────────────────────────────── #}
+  {% if intel.coverage_gaps %}
+  <div class="intel-section">
+    <h2><span class="section-num">04</span> Coverage Gap Analysis</h2>
+    <div class="grid" style="grid-template-columns: 1fr 2fr; gap: var(--s-4);">
+      <div class="card" style="display:flex; align-items:center; justify-content:center;">
+        <div class="chart-wrap" style="height:220px;">
+          <canvas id="chartGaps"></canvas>
+        </div>
+      </div>
+      <div>
+        {% set high_gaps   = intel.coverage_gaps | selectattr('priority', 'equalto', 'high')   | list %}
+        {% set medium_gaps = intel.coverage_gaps | selectattr('priority', 'equalto', 'medium') | list %}
+        {% set low_gaps    = intel.coverage_gaps | selectattr('priority', 'equalto', 'low')    | list %}
+        {% for gap in high_gaps + medium_gaps + low_gaps %}
+          <div class="gap-card gap-priority-{{ gap.priority }}">
+            <div style="flex:1;">
+              <div class="row gap-2 mb-1">
+                <span class="strong">{{ gap.gap }}</span>
+                {% if gap.priority == 'high' %}
+                  <span class="pill pill-bad">HIGH</span>
+                {% elif gap.priority == 'medium' %}
+                  <span class="pill pill-warn">MED</span>
+                {% else %}
+                  <span class="pill">LOW</span>
+                {% endif %}
+                <span class="pill type-{{ gap.suggested_article_type or 'spoke' }}">{{ gap.suggested_article_type or 'spoke' }}</span>
+              </div>
+              {% if gap.rationale %}
+                <div class="muted fs-sm">{{ gap.rationale }}</div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── 5. Competitor Content Inventory ─────────────────────────────── #}
+  {% if intel.url_inventory %}
+  <div class="intel-section">
+    <h2><span class="section-num">05</span> Competitor Content Inventory</h2>
+    {% set domains = intel.domain_stats.keys() | list if intel.domain_stats else [] %}
+    {% for domain in domains %}
+      {% set domain_urls = intel.url_inventory | selectattr('domain', 'equalto', domain) | list | sort(attribute='position') %}
+      {% if domain_urls %}
+      <div class="domain-section">
+        <h3>{{ domain }}
+          <span class="muted" style="font-weight:400; font-size:var(--fs-sm); font-family:var(--font-sans);">
+            — {{ domain_urls | length }} URLs
+            {% if intel.domain_stats[domain] %}
+              · est. {{ "{:,}".format(intel.domain_stats[domain].total_estimated_impressions or 0) }} impressions/mo
+            {% endif %}
+          </span>
+        </h3>
+        <div class="card" style="overflow-x:auto; padding:0;">
+          <table class="url-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title & URL</th>
+                <th>Query</th>
+                <th style="text-align:center;">Pos</th>
+                <th>Type</th>
+                <th style="text-align:right;">Est. Imp/mo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in domain_urls %}
+              <tr>
+                <td class="muted mono fs-sm">{{ loop.index }}</td>
+                <td class="url-title" style="max-width:300px;">
+                  <a href="{{ u.url }}" target="_blank" rel="noopener">
+                    {{ u.title[:80] }}{% if u.title|length > 80 %}…{% endif %}
+                  </a>
+                  <div class="muted fs-sm" style="word-break:break-all; margin-top:2px;">
+                    {{ u.url[:80] }}{% if u.url|length > 80 %}…{% endif %}
+                  </div>
+                  {% if u.snippet %}
+                    <div class="muted fs-sm" style="margin-top:2px; font-style:italic;">
+                      {{ u.snippet[:120] }}…
+                    </div>
+                  {% endif %}
+                </td>
+                <td class="fs-sm muted" style="max-width:180px;">{{ u.query }}</td>
+                <td class="pos-cell">
+                  <span class="{% if u.position <= 3 %}pos-1-3{% elif u.position <= 6 %}pos-4-6{% else %}pos-7-10{% endif %}">
+                    #{{ u.position }}
+                  </span>
+                </td>
+                <td><span class="pill type-{{ u.content_type }}">{{ u.content_type }}</span></td>
+                <td style="text-align:right;" class="mono fs-sm">{{ "{:,}".format(u.estimated_monthly_impressions or 0) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# ── 6. AEO Opportunity Matrix ────────────────────────────────────── #}
+  {% if intel.aeo_opportunities %}
+  <div class="intel-section">
+    <h2><span class="section-num">06</span> AEO Opportunity Matrix</h2>
+    <div class="card" style="overflow-x:auto; padding:0;">
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Currently Answered By</th>
+            <th>Answer Quality</th>
+            <th>Opportunity</th>
+            <th>Format</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for opp in intel.aeo_opportunities | sort(attribute='opportunity_score', reverse=True) %}
+          <tr>
+            <td class="fs-sm" style="max-width:340px;">{{ opp.question }}</td>
+            <td>
+              {% if not opp.currently_answered_by or opp.currently_answered_by == 'null' %}
+                <span class="pill pill-good">UNCLAIMED</span>
+              {% else %}
+                <span class="mono fs-sm">{{ opp.currently_answered_by }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if opp.answer_quality == 'none' %}
+                <span class="pill pill-good">None</span>
+              {% elif opp.answer_quality == 'thin' %}
+                <span class="pill pill-warn">Thin</span>
+              {% else %}
+                <span class="pill">Strong</span>
+              {% endif %}
+            </td>
+            <td>
+              {% set score = opp.opportunity_score or 0 %}
+              <div class="row gap-2">
+                <span class="strong">{{ score }}/10</span>
+                <div class="aeo-score-bar">
+                  <div class="aeo-score-fill" style="width:{{ (score / 10 * 100) | int }}%; background: {% if score >= 7 %}var(--c-good){% elif score >= 4 %}var(--c-warn){% else %}var(--c-bad){% endif %};"></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              {% if opp.recommended_format %}
+                <span class="pill">{{ opp.recommended_format }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── 7. Strategic Brief ───────────────────────────────────────────── #}
+  <div class="intel-section">
+    <h2><span class="section-num">07</span> Strategic Brief</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--s-4);">
+
+      {% if intel.strategic_brief and intel.strategic_brief.priority_content %}
+      <div class="card">
+        <h3 style="font-size:var(--fs-md); margin-bottom:var(--s-3);">Priority Content to Build</h3>
+        <ol class="priority-list" style="margin:0; padding-left: var(--s-4); color: var(--text);">
+          {% for item in intel.strategic_brief.priority_content %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
+
+      {% if intel.strategic_brief and intel.strategic_brief.quick_wins %}
+      <div class="card">
+        <h3 style="font-size:var(--fs-md); margin-bottom:var(--s-3);">Quick Wins</h3>
+        <ul class="priority-list" style="margin:0; padding-left: var(--s-4); color: var(--text);">
+          {% for item in intel.strategic_brief.quick_wins %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if intel.analysis and intel.analysis.our_advantages %}
+      <div class="card">
+        <h3 style="font-size:var(--fs-md); margin-bottom:var(--s-3);">Our Advantages</h3>
+        <ul style="margin:0; padding-left: var(--s-4); color: var(--text);">
+          {% for item in intel.analysis.our_advantages %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if intel.strategic_brief and intel.strategic_brief.estimated_monthly_traffic_gap %}
+      <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+        <div class="stat-label">Est. Monthly Traffic Gap</div>
+        <div class="stat-value" style="font-size: var(--fs-3xl); color: var(--accent);">
+          {{ "{:,}".format(intel.strategic_brief.estimated_monthly_traffic_gap) }}
+        </div>
+        <div class="muted fs-sm">impressions/month available to capture</div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  {# ── 8. Competitor Deep Dive ──────────────────────────────────────── #}
+  {% if intel.analysis and intel.analysis.competitor_summary %}
+  <div class="intel-section">
+    <h2><span class="section-num">08</span> Competitor Deep Dive</h2>
+    <div class="grid grid-auto">
+      {% for comp in intel.analysis.competitor_summary %}
+      <div class="competitor-card">
+        <div class="row row-between mb-2">
+          <h3 class="mono" style="margin:0;">{{ comp.competitor }}</h3>
+          <span class="depth-badge depth-{{ comp.depth or 'thin' }}">{{ comp.depth or 'unknown' }}</span>
+        </div>
+        {% if intel.domain_stats and comp.competitor in intel.domain_stats %}
+          {% set ds = intel.domain_stats[comp.competitor] %}
+          <div class="row gap-3 mb-3">
+            <span class="muted fs-sm">{{ ds.total_urls }} URLs</span>
+            {% if ds.avg_position %}
+              <span class="muted fs-sm">avg pos {{ ds.avg_position }}</span>
+            {% endif %}
+            <span class="muted fs-sm">~{{ "{:,}".format(ds.total_estimated_impressions or 0) }} imp/mo</span>
+          </div>
+        {% endif %}
+        {% if comp.most_dangerous_url %}
+          <div class="mb-3">
+            <div class="muted fs-sm mb-1">Most dangerous URL:</div>
+            <a href="{{ comp.most_dangerous_url }}" target="_blank" rel="noopener"
+               class="fs-sm" style="color: var(--c-bad); word-break:break-all;">
+              {{ comp.most_dangerous_url[:80] }}{% if comp.most_dangerous_url|length > 80 %}…{% endif %}
+            </a>
+          </div>
+        {% endif %}
+        <div class="stack-2">
+          {% if comp.strengths %}
+            <div>
+              <span class="strong fs-sm" style="color: var(--c-bad);">Strengths: </span>
+              <span class="fs-sm">{{ comp.strengths }}</span>
+            </div>
+          {% endif %}
+          {% if comp.weaknesses %}
+            <div>
+              <span class="strong fs-sm" style="color: var(--c-good);">Weaknesses: </span>
+              <span class="fs-sm">{{ comp.weaknesses }}</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% endif %} {# end if intel.topic #}
+
+</div>
+
+<script>
+(function() {
+  const intel = {{ intel | tojson }};
+
+  // ── Chart 2: Impressions bar chart ──────────────────────────────────
+  const domainStats = intel.domain_stats || {};
+  const domains = Object.keys(domainStats);
+  if (domains.length && document.getElementById('chartImpressions')) {
+    const labels = domains.map(d => d.split('.')[0]);
+    const impressions = domains.map(d => domainStats[d].total_estimated_impressions || 0);
+    const colors = ['#c8ff00','#5ba3f5','#ff7043','#b07ef8','#4db6ac','#ffb74d'];
+    new Chart(document.getElementById('chartImpressions').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Est. Impressions/mo',
+          data: impressions,
+          backgroundColor: domains.map((_, i) => colors[i % colors.length] + '33'),
+          borderColor: domains.map((_, i) => colors[i % colors.length]),
+          borderWidth: 2,
+          borderRadius: 4,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ' ' + ctx.raw.toLocaleString() + ' est. imp/mo'
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255,255,255,0.05)' },
+            ticks: {
+              color: '#888',
+              callback: v => v >= 1000 ? (v/1000).toFixed(1)+'k' : v
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#aaa' }
+          }
+        }
+      }
+    });
+  }
+
+  // ── Chart 4: Coverage gaps doughnut ─────────────────────────────────
+  const gaps = intel.coverage_gaps || [];
+  if (gaps.length && document.getElementById('chartGaps')) {
+    const high   = gaps.filter(g => g.priority === 'high').length;
+    const medium = gaps.filter(g => g.priority === 'medium').length;
+    const low    = gaps.filter(g => g.priority === 'low').length;
+    new Chart(document.getElementById('chartGaps').getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['High Priority', 'Medium', 'Low'],
+        datasets: [{
+          data: [high, medium, low],
+          backgroundColor: ['rgba(255,80,80,0.7)', 'rgba(255,200,50,0.7)', 'rgba(120,120,120,0.4)'],
+          borderColor: ['#ff5050','#ffc832','#666'],
+          borderWidth: 2,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '60%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#aaa', font: { size: 11 }, padding: 12 }
+          }
+        }
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}

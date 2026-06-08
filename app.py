@@ -819,6 +819,47 @@ async def agent_detail(
     ))
 
 
+@app.get("/runs/{run_id}/agent/{agent}/view", response_class=HTMLResponse)
+async def agent_view(
+    request: Request,
+    run_id: str,
+    agent: str,
+    user: dict = Depends(require_user),
+):
+    if agent == "competitor_spy":
+        return RedirectResponse(f"/runs/{run_id}/intelligence", status_code=302)
+    inp = load_agent_input(run_id, agent)
+    out = load_agent_output(run_id, agent)
+    meta = load_agent_metadata(run_id, agent)
+    console = load_agent_console(run_id, agent) or ""
+    return templates.TemplateResponse(request, "_agent_detail.html", _ctx(user, request=request,
+        run_id=run_id,
+        agent=agent,
+        input=json.dumps(inp, indent=2, default=str) if inp else None,
+        output=json.dumps(out, indent=2, default=str) if out else None,
+        meta=meta or {},
+        console=console[-5000:] if console else "",
+    ))
+
+
+@app.get("/runs/{run_id}/intelligence", response_class=HTMLResponse)
+async def intelligence_view(
+    request: Request,
+    run_id: str,
+    user: dict = Depends(require_user),
+):
+    run = get_pipeline_run(run_id)
+    intel = load_agent_output(run_id, "competitor_spy") or {}
+    trend = load_agent_output(run_id, "trend_scout") or {}
+    return templates.TemplateResponse(request, "_intelligence.html", _ctx(user, request=request,
+        run_id=run_id,
+        run=run,
+        intel=intel,
+        trend=trend,
+        active_page="pipeline",
+    ))
+
+
 @app.post("/runs/{run_id}/agent/{agent}/rerun")
 async def agent_rerun_route(
     run_id: str,

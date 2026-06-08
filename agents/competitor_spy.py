@@ -1,18 +1,50 @@
 """
-agents/competitor_spy.py — v4 (SERP + LLM analysis)
+agents/competitor_spy.py — v5 (Full Intelligence Engine)
 
-Combines:
-- v3's SERP-based competitor coverage tracking
-- The old version's LLM analysis layer (so we get insights, not just hit counts)
+Two-phase agent:
+  Phase 1 — SERP: run all probe queries, collect every URL with position/title/snippet
+  Phase 2 — LLM: synthesise everything into a full competitive intelligence brief
+
+New in v5:
+  - Per-URL inventory with content-type classification
+  - Estimated monthly impressions (CTR model × query volume proxy)
+  - SERP ownership map (who ranks for what)
+  - AEO opportunity matrix
+  - Strategic brief with priority content recommendations
+  - domain_stats summary per competitor
+
+Impression estimate method:
+  impressions ≈ CTR(position) × query_volume_proxy
+  - CTR by position from industry research (Sistrix 2023):
+      pos 1=28.4%, 2=14.8%, 3=10.3%, 4=7.3%, 5=5.2%, 6=3.9%, 7=2.8%, 8=2.2%, 9=1.8%, 10=1.5%
+  - Query volume proxy by group (conservative estimates for Bangalore long-tail):
+      core=2000, how_to=1500, comparison=600, faq_paa=800, long_tail=300, default=500
+  These are estimates for relative comparison, not real traffic figures.
 """
 import json
 import os
+from collections import defaultdict
 
 from agents.base import AgentBase
 from db.pipeline_state import StateKeys, PipelineState
 from llm import call_llm_json
 from serpapi import GoogleSearch
 from config_loader import current_year
+
+
+# ── CTR model (Sistrix 2023 study) ──────────────────────────────────────────
+_CTR = {1: 0.284, 2: 0.148, 3: 0.103, 4: 0.073, 5: 0.052,
+        6: 0.039, 7: 0.028, 8: 0.022, 9: 0.018, 10: 0.015}
+
+# ── Query volume proxies (monthly, Bangalore long-tail) ─────────────────────
+_VOL = {
+    "core": 2000, "how_to": 1500, "comparison": 600,
+    "faq_paa": 800, "official_portals": 700, "fees_timeline": 600,
+    "risks_faqs": 500, "long_tail": 300,
+}
+_VOL_DEFAULT = 500
+
+COMPETITOR_DOMAINS = ["magicbricks.com", "nobroker.in", "housing.com", "99acres.com"]
 
 
 def _get_serpapi_key():
@@ -24,42 +56,96 @@ def _get_serpapi_key():
     return os.environ.get("SERPAPI_KEY") or os.environ.get("SERPAPI_API_KEY")
 
 
-COMPETITOR_DOMAINS = ["magicbricks.com", "nobroker.in", "housing.com", "99acres.com"]
+def _estimate_impressions(position: int, query_group: str) -> int:
+    ctr = _CTR.get(position, 0.01)
+    vol = _VOL.get(query_group, _VOL_DEFAULT)
+    return int(ctr * vol)
 
 
-SYSTEM_PROMPT = """You are a competitive intelligence analyst for {company_name}.
+def _classify_content_type(url: str, title: str, snippet: str) -> str:
+    url_l = url.lower()
+    title_l = title.lower()
+    snip_l = snippet.lower()
+    if any(x in url_l for x in ["/property/", "/listings/", "/buy/", "/rent/", "for-sale", "for-rent"]):
+        return "listing"
+    if any(x in url_l for x in ["/guide/", "/how-to/", "/complete-guide", "/ultimate-guide"]):
+        return "hub"
+    if any(x in title_l for x in ["complete guide", "ultimate guide", "everything you need"]):
+        return "hub"
+    if any(x in title_l for x in ["how to", "step by step", "process", "procedure", "checklist"]):
+        return "spoke"
+    if any(x in title_l for x in ["faq", "questions", "what is", "meaning of"]):
+        return "spoke"
+    if len(snip_l) < 80:
+        return "thin"
+    if any(x in url_l for x in ["/blog/", "/articles/", "/news/", "/post/"]):
+        return "blog"
+    return "spoke"
 
-Given competitor SERP data and per-domain coverage counts, produce structured insights.
 
-For each competitor classify:
-- depth: "hub" (comprehensive guides), "spoke" (focused subtopics), "listing" (property listings), "blog" (blog posts), "thin" (low-quality / sparse)
-- strengths and weaknesses
+SYSTEM_PROMPT = """You are the head of competitive intelligence for {company_name}.
 
-Then identify:
-- coverage_gaps: topics they don't cover that we should target first
-- our_advantages: angles where we can win (data freshness, local depth, AEO)
+You have been given full SERP data for "{topic}" — every URL a competitor has ranked for,
+their positions, and estimated impressions.
+
+Your job: produce the most insightful competitive intelligence brief possible.
+
+Analyse:
+1. Per competitor: overall strength, content depth, what they've built, what they're missing
+2. SERP ownership: which queries are locked up, which are contestable
+3. AEO gaps: PAA questions with no strong answer currently in the SERPs
+4. Strategic priorities: exactly what {company_name} should build first and why
+5. Quick wins: queries where competitors rank poorly (position 5+) that we can overtake fast
+
+Be specific. Name actual URLs. Reference actual positions. Give actual priority recommendations.
 
 Return STRICT JSON only — no markdown, no commentary:
 {{
-  "topic": "string",
   "competitor_summary": [
     {{
       "competitor": "magicbricks.com",
-      "result_count": 8,
+      "total_urls": 6,
       "depth": "hub|spoke|listing|blog|thin",
-      "strengths": "string",
-      "weaknesses": "string"
+      "strengths": "specific description",
+      "weaknesses": "specific description",
+      "most_dangerous_url": "https://..."
+    }}
+  ],
+  "serp_ownership": [
+    {{
+      "query": "string",
+      "winner": "domain or null",
+      "winner_position": 1,
+      "opportunity": "high|medium|low",
+      "reason": "one sentence"
+    }}
+  ],
+  "aeo_opportunities": [
+    {{
+      "question": "string",
+      "currently_answered_by": "domain or null",
+      "answer_quality": "strong|thin|none",
+      "opportunity_score": 9,
+      "recommended_format": "how-to|definition|comparison|checklist"
     }}
   ],
   "coverage_gaps": [
     {{
       "gap": "string",
       "priority": "high|medium|low",
-      "suggested_article_type": "hub|spoke|sub_spoke|faq"
+      "suggested_article_type": "hub|spoke|sub_spoke|faq",
+      "rationale": "one sentence"
     }}
   ],
-  "our_advantages": ["string1", "string2"],
-  "summary": "1-2 sentences"
+  "strategic_brief": {{
+    "priority_content": ["string — specific title + why"],
+    "quick_wins": ["string — query + who to beat + their position"],
+    "estimated_monthly_traffic_gap": 0,
+    "total_competitor_impressions": 0,
+    "summary": "2-3 sentences executive summary"
+  }},
+  "our_advantages": ["string"],
+  "overall_summary": "2 sentences"
 }}"""
 
 
@@ -81,21 +167,29 @@ class CompetitorSpyAgent(AgentBase):
 
         api_key = _get_serpapi_key()
         _competitors = getattr(self, "competitors", None) or COMPETITOR_DOMAINS
+
+        # ── Phase 1: SERP collection ─────────────────────────────────────────
         domain_hits = {d: 0 for d in _competitors}
         raw_results = []
+        url_inventory = []   # all competitor URLs found
         uncovered = []
+        seen_urls = set()
 
         if api_key:
             queries = self._build_queries(topic, trend_data)
             print(f"  Built {len(queries)} probe queries")
 
-            for i, q in enumerate(queries, 1):
-                print(f"  [{i}/{len(queries)}] {q}")
+            for i, q_obj in enumerate(queries, 1):
+                query = q_obj["query"] if isinstance(q_obj, dict) else q_obj
+                group = q_obj.get("group", "core") if isinstance(q_obj, dict) else "core"
+                print(f"  [{i}/{len(queries)}] {query}")
                 try:
-                    organic = self._search(q, api_key)
+                    organic = self._search(query, api_key)
                     self.track_serp(cache_hit=False)
-                    raw_results.append({
-                        "query": q,
+
+                    result_entry = {
+                        "query": query,
+                        "group": group,
                         "results": [
                             {
                                 "position": r.get("position"),
@@ -105,82 +199,152 @@ class CompetitorSpyAgent(AgentBase):
                             }
                             for r in organic[:10]
                         ],
-                    })
+                    }
+                    raw_results.append(result_entry)
+
+                    competitor_found = False
                     for r in organic[:10]:
-                        link = r.get("link", "") if isinstance(r, dict) else ""
+                        link = r.get("link", "")
+                        pos = r.get("position", 10)
+                        title = r.get("title", "")
+                        snippet = r.get("snippet", "")
                         for domain in _competitors:
                             if domain in link:
                                 domain_hits[domain] += 1
+                                competitor_found = True
+                                if link not in seen_urls:
+                                    seen_urls.add(link)
+                                    url_inventory.append({
+                                        "url": link,
+                                        "title": title,
+                                        "domain": domain,
+                                        "position": pos,
+                                        "query": query,
+                                        "group": group,
+                                        "snippet": snippet[:200],
+                                        "content_type": _classify_content_type(link, title, snippet),
+                                        "estimated_monthly_impressions": _estimate_impressions(pos, group),
+                                    })
                                 break
+
+                    if not competitor_found:
+                        uncovered.append(query)
+
                 except Exception as e:
                     print(f"    SERP error: {e}")
-                    raw_results.append({"query": q, "error": str(e)})
-
-            for entry in raw_results:
-                if "error" in entry:
-                    continue
-                results = entry.get("results") or []
-                covered = any(
-                    any(
-                        d in (r.get("link", "") if isinstance(r, dict) else "")
-                        for d in _competitors
-                    )
-                    for r in results
-                )
-                if not covered:
-                    uncovered.append(entry["query"])
+                    raw_results.append({"query": query, "group": group, "error": str(e)})
         else:
-            print("  ⚠️  No SerpAPI key — using trend_scout's competitor data only")
+            print("  No SerpAPI key — using trend_scout competitor data only")
             scout_coverage = trend_data.get("competitor_tracker", {}) or {}
             for d in _competitors:
                 domain_hits[d] = scout_coverage.get(d, 0)
 
-        # ── LLM analysis ───────────────────────
-        print("  Running LLM analysis...")
-        compact_serp = []
-        for r in raw_results[:8]:
-            top3 = (r.get("results") or [])[:3]
-            compact_serp.append({
-                "query": r["query"],
-                "top": [{"title": t["title"][:100], "link": t["link"]} for t in top3],
+        # ── Build domain_stats ───────────────────────────────────────────────
+        domain_stats = {}
+        for domain in _competitors:
+            urls = [u for u in url_inventory if u["domain"] == domain]
+            if not urls:
+                domain_stats[domain] = {
+                    "total_urls": 0, "avg_position": None,
+                    "total_estimated_impressions": 0,
+                    "content_types": {}, "best_ranking_url": None,
+                    "best_ranking_position": None,
+                }
+                continue
+            positions = [u["position"] for u in urls if u["position"]]
+            type_counts = defaultdict(int)
+            for u in urls:
+                type_counts[u["content_type"]] += 1
+            best = min(urls, key=lambda u: u["position"] or 999)
+            domain_stats[domain] = {
+                "total_urls": len(urls),
+                "avg_position": round(sum(positions) / len(positions), 1) if positions else None,
+                "total_estimated_impressions": sum(u["estimated_monthly_impressions"] for u in urls),
+                "content_types": dict(type_counts),
+                "best_ranking_url": best["url"],
+                "best_ranking_position": best["position"],
+            }
+
+        # ── Phase 2: LLM synthesis ───────────────────────────────────────────
+        print("  Running LLM intelligence synthesis...")
+
+        paa_questions = []
+        raw_data = trend_data.get("raw_data", {}) or {}
+        for q in (raw_data.get("paa_questions") or trend_data.get("paa_questions") or [])[:15]:
+            paa_questions.append(q.get("question") if isinstance(q, dict) else str(q))
+
+        compact_inventory = []
+        for u in url_inventory[:40]:
+            compact_inventory.append({
+                "domain": u["domain"],
+                "title": u["title"][:100],
+                "url": u["url"],
+                "position": u["position"],
+                "query": u["query"],
+                "content_type": u["content_type"],
+                "est_impressions": u["estimated_monthly_impressions"],
             })
 
-        analysis_prompt = f"""Analyze competitor coverage for "{topic}" in Bangalore.
+        synthesis_prompt = f"""Topic: "{topic}" | Company: {getattr(self, "company_name", "AllDoors")}
 
-DOMAIN HIT COUNTS (out of {len(raw_results)} probe queries):
+DOMAIN HIT COUNTS ({len(raw_results)} probe queries):
 {json.dumps(domain_hits, indent=2)}
 
-UNCOVERED QUERIES (no competitor in top 10):
+DOMAIN STATS:
+{json.dumps(domain_stats, indent=2)}
+
+COMPETITOR URL INVENTORY (top 40 of {len(url_inventory)} total):
+{json.dumps(compact_inventory, indent=2)[:6000]}
+
+UNCOVERED QUERIES ({len(uncovered)} — no competitor in top 10):
 {json.dumps(uncovered[:20], indent=2)}
 
-SAMPLE SERP RESULTS:
-{json.dumps(compact_serp, indent=2)[:5000]}
+PAA QUESTIONS FROM TREND SCOUT:
+{json.dumps(paa_questions[:15], indent=2)}
 
-Provide structured analysis."""
+Total estimated competitor impressions/month: {sum(s['total_estimated_impressions'] for s in domain_stats.values())}
+
+Produce the full intelligence brief."""
 
         wrapper = call_llm_json(
-            analysis_prompt,
-            system=SYSTEM_PROMPT.format(company_name=getattr(self, "company_name", "AllDoors")),
-            model_role="bulk",
-            max_tokens=3000,
-            cache_namespace=f"{topic}:competitor_spy{self._retry_suffix()}",
+            synthesis_prompt,
+            system=SYSTEM_PROMPT.format(
+                company_name=getattr(self, "company_name", "AllDoors"),
+                topic=topic,
+            ),
+            model_role="architect",
+            max_tokens=6000,
+            cache_namespace=f"{topic}:competitor_spy_v5{self._retry_suffix()}",
         )
         self._track_llm(wrapper)
         analysis = wrapper.get("parsed", {}) if isinstance(wrapper, dict) else {}
 
+        total_competitor_impressions = sum(
+            s["total_estimated_impressions"] for s in domain_stats.values()
+        )
+        if isinstance(analysis, dict) and "strategic_brief" in analysis:
+            analysis["strategic_brief"]["total_competitor_impressions"] = total_competitor_impressions
+
         summary = (
             f"{topic!r}: "
             + ", ".join(f"{d.split('.')[0]}={c}" for d, c in domain_hits.items())
-            + f" | {len(uncovered)} uncovered | {len(analysis.get('coverage_gaps', []))} gaps identified"
+            + f" | {len(uncovered)} uncovered | {len(url_inventory)} URLs found"
+            + f" | ~{total_competitor_impressions:,} est. impressions/mo"
         )
-        print(f"  ✅ {summary}")
+        print(f"  {summary}")
 
         return {
             "topic": topic,
             "competitor_coverage": domain_hits,
             "raw_results": raw_results,
             "uncovered_queries": uncovered,
+            "url_inventory": url_inventory,
+            "domain_stats": domain_stats,
             "analysis": analysis,
+            "coverage_gaps": analysis.get("coverage_gaps", []) if isinstance(analysis, dict) else [],
+            "serp_ownership": analysis.get("serp_ownership", []) if isinstance(analysis, dict) else [],
+            "aeo_opportunities": analysis.get("aeo_opportunities", []) if isinstance(analysis, dict) else [],
+            "strategic_brief": analysis.get("strategic_brief", {}) if isinstance(analysis, dict) else {},
             "summary": summary,
         }
 
@@ -193,41 +357,46 @@ Provide structured analysis."""
             builders = classification.get("detected_builders") or [topic]
             builder = builders[0]
             base = [
-                f"{builder} reviews",
-                f"{builder} projects Bangalore",
-                f"{builder} construction quality",
-                f"{builder} delays complaints",
-                f"{builder} vs Sobha",
-                f"{builder} vs Prestige",
-                f"is {builder} a good builder",
+                {"query": f"{builder} reviews", "group": "core"},
+                {"query": f"{builder} projects Bangalore", "group": "core"},
+                {"query": f"{builder} construction quality", "group": "core"},
+                {"query": f"{builder} delays complaints", "group": "risks_faqs"},
+                {"query": f"{builder} vs Sobha", "group": "comparison"},
+                {"query": f"{builder} vs Prestige", "group": "comparison"},
+                {"query": f"is {builder} a good builder", "group": "faq_paa"},
             ]
         elif is_locality:
             locs = classification.get("detected_localities") or [topic]
             loc = locs[0]
             base = [
-                f"{loc} property",
-                f"{loc} apartments",
-                f"{loc} 2bhk for sale",
-                f"buy flat in {loc}",
-                f"{loc} real estate review",
-                f"living in {loc}",
+                {"query": f"{loc} property", "group": "core"},
+                {"query": f"{loc} apartments", "group": "core"},
+                {"query": f"{loc} 2bhk for sale", "group": "core"},
+                {"query": f"buy flat in {loc}", "group": "core"},
+                {"query": f"{loc} real estate review", "group": "core"},
+                {"query": f"living in {loc}", "group": "faq_paa"},
+                {"query": f"{loc} property prices {current_year()}", "group": "core"},
             ]
         else:
             base = [
-                f"{topic} Bangalore",
-                f"{topic} reviews",
-                f"{topic} guide",
-                f"{topic} {current_year()}",
-                f"best {topic}",
+                {"query": f"{topic} Bangalore", "group": "core"},
+                {"query": f"{topic} reviews", "group": "core"},
+                {"query": f"{topic} guide", "group": "how_to"},
+                {"query": f"{topic} {current_year()}", "group": "core"},
+                {"query": f"best {topic}", "group": "comparison"},
+                {"query": f"how to {topic} Bangalore", "group": "how_to"},
+                {"query": f"{topic} process step by step", "group": "how_to"},
+                {"query": f"{topic} documents required", "group": "how_to"},
+                {"query": f"{topic} fees charges", "group": "fees_timeline"},
+                {"query": f"{topic} online apply", "group": "how_to"},
             ]
 
-        raw = trend_data.get("raw_data", {}) or {}
-        paa = raw.get("paa_questions") or trend_data.get("paa_questions") or []
-
-        for q in paa[:2]:
+        raw_data = trend_data.get("raw_data", {}) or {}
+        paa = raw_data.get("paa_questions") or trend_data.get("paa_questions") or []
+        for q in paa[:3]:
             text = q.get("question") if isinstance(q, dict) else str(q)
-            if text and text not in base:
-                base.append(text)
+            if text and text not in [b["query"] for b in base]:
+                base.append({"query": text, "group": "faq_paa"})
 
         return base
 
@@ -242,4 +411,3 @@ Provide structured analysis."""
             "location": "Bangalore, Karnataka, India",
         }
         return GoogleSearch(params).get_dict().get("organic_results", []) or []
-

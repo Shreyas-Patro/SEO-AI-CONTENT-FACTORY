@@ -822,6 +822,13 @@ pre code { background: transparent; border: 0; padding: 0; color: inherit; }
   color: var(--text-muted);
   margin-top: var(--s-1);
 }
+.agent-card-intel.done {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-dim);
+}
+.agent-card-intel.done:hover {
+  box-shadow: 0 0 20px rgba(200, 255, 0, 0.12);
+}
 
 /* Layer banner — the row that introduces each agent layer */
 .layer-banner {
