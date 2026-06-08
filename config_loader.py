@@ -64,3 +64,88 @@ def get_path(name):
 
 def current_year():
     return cfg["defaults"]["current_year"]
+
+
+# ─── Tenant-aware accessors ───────────────────────────────────────────────
+
+def list_tenants() -> list:
+    """Return all configured tenant IDs."""
+    return list(cfg.get("tenants", {}).keys())
+
+
+def get_tenant_config(tenant_id: str) -> dict:
+    """Return the full config block for a tenant. Raises KeyError if unknown."""
+    tenants = cfg.get("tenants", {})
+    if tenant_id not in tenants:
+        raise KeyError(f"Unknown tenant: {tenant_id!r}")
+    return tenants[tenant_id]
+
+
+def get_tenant_display_name(tenant_id: str) -> str:
+    try:
+        return get_tenant_config(tenant_id)["display_name"]
+    except (KeyError, TypeError):
+        return tenant_id
+
+
+def get_anthropic_key(tenant_id: str = None) -> str:
+    if tenant_id:
+        try:
+            key = get_tenant_config(tenant_id).get("anthropic_api_key", "")
+            if key:
+                return key
+        except KeyError:
+            pass
+    key = cfg["anthropic"]["api_key"]
+    if not key:
+        raise RuntimeError("ANTHROPIC_API_KEY missing — check .env")
+    return key
+
+
+def get_serpapi_key(tenant_id: str = None) -> str:
+    if tenant_id:
+        try:
+            key = get_tenant_config(tenant_id).get("serpapi_api_key", "")
+            if key:
+                return key
+        except KeyError:
+            pass
+    key = cfg["serpapi"]["api_key"]
+    if not key:
+        raise RuntimeError("SERPAPI_API_KEY missing — check .env")
+    return key
+
+
+def get_base_url(tenant_id: str) -> str:
+    try:
+        return get_tenant_config(tenant_id)["base_url"]
+    except (KeyError, TypeError):
+        return cfg.get("link_engine", {}).get("base_url", "")
+
+
+def get_link_engine_db_path(tenant_id: str) -> str:
+    try:
+        return get_tenant_config(tenant_id)["link_engine_db"]
+    except (KeyError, TypeError):
+        return cfg.get("paths", {}).get("link_engine_db", "data/link_engine.db")
+
+
+def get_brand_voice_path(tenant_id: str) -> str:
+    try:
+        return get_tenant_config(tenant_id)["brand_voice_file"]
+    except (KeyError, TypeError):
+        return "prompts/brand_voice_alldoors.md"
+
+
+def get_content_domain(tenant_id: str) -> str:
+    try:
+        return get_tenant_config(tenant_id).get("content_domain", "real_estate")
+    except (KeyError, TypeError):
+        return "real_estate"
+
+
+def get_competitors(tenant_id: str) -> list:
+    try:
+        return list(get_tenant_config(tenant_id).get("competitors", []))
+    except (KeyError, TypeError):
+        return list(cfg.get("competitors", []))

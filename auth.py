@@ -1,21 +1,20 @@
 """
-auth.py — minimal multi-user auth for AllDoors.
+auth.py — multi-tenant auth for the IQOL SEO AI platform.
 
 Design:
     - Hardcoded user list (USERS dict). Easy to read, easy to rotate.
     - Itsdangerous-signed session cookie carrying the username.
-    - Two roles: "admin" and "user". Admins see /admin, can manage API keys,
-      and see all users' runs. Users see only their own runs (filtered in
-      the route handlers).
+    - Roles: "admin" (Shreyas — sees all tenants) and "operator"
+      (Prachi/Meenakshi — see only their own tenant's data).
+    - Each user has a `tenants` list controlling which companies they access.
     - Three FastAPI dependencies: require_user, require_admin, optional_user.
-    - The exact import surface app.py already expects:
+    - Tenant helpers: get_user_tenants, can_access_tenant, default_tenant.
+    - The exact import surface app.py expects:
           SESSION_COOKIE, USERS, current_user, login,
           make_session_cookie, require_admin, require_user
 
 Hardening checklist for production:
-    - Replace plaintext passwords with hashed (bcrypt) values. The verify
-      function below already routes through `_verify_password`; just swap
-      the implementation.
+    - Replace plaintext passwords with hashed (bcrypt) values.
     - Set SESSION_SECRET from .env, never commit a real one.
     - Use HTTPS in production so the session cookie can be Secure-flagged.
 """
@@ -47,41 +46,33 @@ _serializer = URLSafeSerializer(SESSION_SECRET, salt="BLOG-AI-session")
 #   username -> {
 #       password: <plaintext now, bcrypt later>,
 #       name:     display name shown in the UI,
-#       role:     "admin" | "user",
-#       email:    optional, surfaces on admin page
+#       role:     "admin" | "operator",
+#       email:    optional, surfaces on admin page,
+#       tenants:  list of tenant_ids this user can access
 #   }
 #
 # To add or remove team members, edit this dict and restart the server.
 USERS: dict[str, dict] = {
-    "admin": {
+    "shreyas": {
         "password": "canvashomes",
         "name": "Shreyas",
         "role": "admin",
         "email": "shreyas@alldoors.in",
+        "tenants": ["alldoors", "vault_proptech"],
+    },
+    "prachi": {
+        "password": "alldoors",
+        "name": "Prachi Sharma",
+        "role": "operator",
+        "email": "prachi@alldoors.in",
+        "tenants": ["alldoors"],
     },
     "meenakshi": {
         "password": "vaultproptech",
-        "name": "Writer One",
-        "role": "Content Writer",
+        "name": "Meenakshi",
+        "role": "operator",
         "email": "meenakshi@vaultproptech.com",
-    },
-    "anubhav": {
-        "password": "paypal",
-        "name": "Anubhav",
-        "role": "Product Manager",
-        "email": "anubhav@truestate.in",
-    },
-    "test": {
-        "password": "test",
-        "name": "Reviewer",
-        "role": "user",
-        "email": "reviewer@alldoors.in",
-    },
-    "dhananjay": {
-        "password": "iqol",
-        "name": "Dhananjay",
-        "role": "user",
-        "email": "dhananjay@truestate.in",
+        "tenants": ["vault_proptech"],
     },
 }
 
@@ -117,6 +108,7 @@ def login(username: str, password: str) -> Optional[dict]:
         "name": user["name"],
         "role": user["role"],
         "email": user.get("email", ""),
+        "tenants": list(user.get("tenants", [])),
     }
 
 
@@ -146,6 +138,7 @@ def _read_session_cookie(value: str) -> Optional[dict]:
         "name": user["name"],
         "role": user["role"],
         "email": user.get("email", ""),
+        "tenants": list(user.get("tenants", [])),
     }
 
 
@@ -201,6 +194,27 @@ def is_admin(user: Optional[dict]) -> bool:
     return bool(user) and user.get("role") == "admin"
 
 
+def get_user_tenants(username: str) -> list:
+    """Return the list of tenant IDs accessible to this username."""
+    user = USERS.get(username, {})
+    return list(user.get("tenants", []))
+
+
+def can_access_tenant(user: Optional[dict], tenant_id: str) -> bool:
+    """True if the user is allowed to view the given tenant's data."""
+    if not user:
+        return False
+    if user.get("role") == "admin":
+        return True
+    return tenant_id in (user.get("tenants") or [])
+
+
+def default_tenant(user: Optional[dict]) -> str:
+    """Return the user's primary (first) tenant, falling back to 'alldoors'."""
+    tenants = (user or {}).get("tenants") or []
+    return tenants[0] if tenants else "alldoors"
+
+
 def list_users() -> list[dict]:
     """Used by the admin page to render the team table."""
     return [
@@ -209,6 +223,7 @@ def list_users() -> list[dict]:
             "name": data["name"],
             "role": data["role"],
             "email": data.get("email", ""),
+            "tenants": data.get("tenants", []),
         }
         for u, data in USERS.items()
     ]

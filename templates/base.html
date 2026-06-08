@@ -47,6 +47,22 @@
         {% endif %}
       </div>
       <div class="topnav-right">
+        {# Tenant switcher (multi-tenant users) or badge (single-tenant) #}
+        {% if available_tenants | length > 1 %}
+          <form method="post" action="/switch-tenant" style="display:inline">
+            <input type="hidden" name="next" value="{{ request.url.path }}">
+            <select name="tenant_id" onchange="this.form.submit()" class="tenant-select"
+                    title="Switch company">
+              {% for t in available_tenants %}
+                <option value="{{ t.id }}" {% if t.id == tenant_id %}selected{% endif %}>
+                  {{ t.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </form>
+        {% elif available_tenants | length == 1 %}
+          <span class="tenant-badge">{{ tenant_display_name }}</span>
+        {% endif %}
         <span class="topnav-user">
           {{ user.name or user.username }}
           <span class="role-tag {% if is_admin %}role-admin{% endif %}">

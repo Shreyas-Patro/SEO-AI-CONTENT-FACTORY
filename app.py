@@ -135,6 +135,35 @@ class AuthRedirectMiddleware(BaseHTTPMiddleware):
 
 app.add_middleware(AuthRedirectMiddleware)
 
+
+class TenantMiddleware(BaseHTTPMiddleware):
+    """
+    Reads the active_tenant cookie and sets request.state.tenant_id.
+    Falls back to the user's first tenant (or 'alldoors') if the cookie
+    is absent or names a tenant the user cannot access.
+    """
+    async def dispatch(self, request: StarletteRequest, call_next):
+        user = current_user(request)
+        if user:
+            from auth import can_access_tenant, default_tenant
+            from config_loader import get_tenant_display_name
+            active_tenant = request.cookies.get("active_tenant", "")
+            if not active_tenant or not can_access_tenant(user, active_tenant):
+                active_tenant = default_tenant(user)
+            request.state.tenant_id = active_tenant
+            try:
+                request.state.tenant_display_name = get_tenant_display_name(active_tenant)
+            except Exception:
+                request.state.tenant_display_name = active_tenant
+        else:
+            request.state.tenant_id = "alldoors"
+            request.state.tenant_display_name = "AllDoors"
+        return await call_next(request)
+
+
+app.add_middleware(TenantMiddleware)
+
+
 @app.get("/favicon.ico", include_in_schema=False)
 async def _favicon():
     return HTMLResponse(content="", status_code=204)
@@ -159,11 +188,32 @@ ALL_AGENTS = [
 
 # ─── Helpers ──────────────────────────────────────────────────────────────
 
-def _ctx(user: dict, **kwargs) -> dict:
-    """Base template context — every template gets user and is_admin."""
+def _ctx(user: dict, request=None, **kwargs) -> dict:
+    """Base template context — every template gets user, is_admin, and tenant context."""
+    from auth import get_user_tenants
+    from config_loader import get_tenant_display_name, list_tenants
+
+    tenant_id = "alldoors"
+    if request is not None:
+        tenant_id = getattr(request.state, "tenant_id", None) or "alldoors"
+
+    try:
+        tenant_display_name = get_tenant_display_name(tenant_id)
+        user_tenant_ids = get_user_tenants((user or {}).get("username", ""))
+        available_tenants = [
+            {"id": t, "name": get_tenant_display_name(t)}
+            for t in list_tenants() if t in user_tenant_ids
+        ]
+    except Exception:
+        tenant_display_name = tenant_id
+        available_tenants = []
+
     return {
         "user": user,
         "is_admin": (user or {}).get("role") == "admin",
+        "tenant_id": tenant_id,
+        "tenant_display_name": tenant_display_name,
+        "available_tenants": available_tenants,
         **kwargs,
     }
 
@@ -273,12 +323,20 @@ async def login_submit(
     user = login(username, password)
     if not user:
         return RedirectResponse("/login?error=invalid", status_code=303)
+    from auth import default_tenant
     response = RedirectResponse("/", status_code=303)
     response.set_cookie(
         key=SESSION_COOKIE,
         value=make_session_cookie(user),
         httponly=True,
         max_age=60 * 60 * 24 * 14,  # 14 days
+        samesite="lax",
+    )
+    response.set_cookie(
+        key="active_tenant",
+        value=default_tenant(user),
+        httponly=False,
+        max_age=60 * 60 * 24 * 14,
         samesite="lax",
     )
     return response
@@ -288,6 +346,29 @@ async def login_submit(
 async def logout():
     response = RedirectResponse("/login", status_code=303)
     response.delete_cookie(SESSION_COOKIE)
+    response.delete_cookie("active_tenant")
+    return response
+
+
+@app.post("/switch-tenant")
+async def switch_tenant(
+    request: Request,
+    tenant_id: str = Form(...),
+    next: str = Form("/"),
+    user: dict = Depends(require_user),
+):
+    from auth import can_access_tenant
+    from config_loader import list_tenants
+    if tenant_id not in list_tenants() or not can_access_tenant(user, tenant_id):
+        raise HTTPException(403, "Not authorized for that tenant")
+    response = RedirectResponse(next, status_code=303)
+    response.set_cookie(
+        key="active_tenant",
+        value=tenant_id,
+        httponly=False,
+        max_age=60 * 60 * 24 * 14,
+        samesite="lax",
+    )
     return response
 
 
@@ -573,7 +654,7 @@ async def home(
     if run_id is None and runs:
         run_id = runs[0]["id"]
     run = get_pipeline_run(run_id) if run_id else None
-    return templates.TemplateResponse(request, "index.html", _ctx(user,
+    return templates.TemplateResponse(request, "index.html", _ctx(user, request=request,
         runs=runs,
         run=run,
         run_id=run_id,
@@ -632,7 +713,7 @@ async def run_layer(run_id: str, layer: str, user: dict = Depends(require_user))
 @app.get("/runs/list", response_class=HTMLResponse)
 async def runs_list_partial(request: Request, user: dict = Depends(require_user)):
     runs = list_pipeline_runs(limit=20)
-    return templates.TemplateResponse(request, "_runs_list.html", _ctx(user, runs=runs))
+    return templates.TemplateResponse(request, "_runs_list.html", _ctx(user, request=request, runs=runs))
 
 
 @app.get("/runs/{run_id}/agents", response_class=HTMLResponse)
@@ -641,7 +722,7 @@ async def agents_partial(
     run_id: str,
     user: dict = Depends(require_user),
 ):
-    return templates.TemplateResponse(request, "_agents_grid.html", _ctx(user,
+    return templates.TemplateResponse(request, "_agents_grid.html", _ctx(user, request=request,
         agents=_agents_grouped(run_id),
         layer3_summary=_layer3_summary(run_id),
         run_id=run_id,
@@ -655,7 +736,7 @@ async def header_partial(
     user: dict = Depends(require_user),
 ):
     run = get_pipeline_run(run_id)
-    return templates.TemplateResponse(request, "_header.html", _ctx(user,
+    return templates.TemplateResponse(request, "_header.html", _ctx(user, request=request,
         run=run,
         run_id=run_id,
         job_state=_job_state_for_run(run_id),
@@ -676,7 +757,7 @@ async def log_partial(
         except Exception:
             text = ""
     text = text[-8000:] if len(text) > 8000 else text
-    return templates.TemplateResponse(request, "_live_log.html", _ctx(user,
+    return templates.TemplateResponse(request, "_live_log.html", _ctx(user, request=request,
         log_text=text or "(no output yet)",
     ))
 
@@ -724,7 +805,7 @@ async def agent_detail(
     out = load_agent_output(run_id, agent)
     meta = load_agent_metadata(run_id, agent)
     console = load_agent_console(run_id, agent) or ""
-    return templates.TemplateResponse(request, "_agent_detail.html", _ctx(user,
+    return templates.TemplateResponse(request, "_agent_detail.html", _ctx(user, request=request,
         run_id=run_id,
         agent=agent,
         input=json.dumps(inp, indent=2, default=str) if inp else None,
@@ -789,7 +870,7 @@ async def articles_partial(
             except Exception:
                 a["canonical_url"] = ""
 
-    return templates.TemplateResponse(request, "_articles.html", _ctx(user,
+    return templates.TemplateResponse(request, "_articles.html", _ctx(user, request=request,
         run_id=run_id,
         articles=articles,
     ))
@@ -806,7 +887,7 @@ async def article_inspector(
     article = get_article(article_id)
     if not article:
         raise HTTPException(404, "Article not found")
-    return templates.TemplateResponse(request, "_article_inspector.html", _ctx(user,
+    return templates.TemplateResponse(request, "_article_inspector.html", _ctx(user, request=request,
         run_id=run_id,
         article=article,
     ))
@@ -845,7 +926,7 @@ async def run_report(
 
     errors = {k: v for k, v in _job_state_for_run(run_id)["errors"].items() if v}
 
-    return templates.TemplateResponse(request, "_report.html", _ctx(user,
+    return templates.TemplateResponse(request, "_report.html", _ctx(user, request=request,
         run=run,
         run_id=run_id,
         agent_rows=agent_rows,
@@ -974,7 +1055,7 @@ async def interlink_view(
         or job_manager.is_active(f"{run_id}:interlink_global")
     )
 
-    return templates.TemplateResponse(request, "_interlink.html", _ctx(user,
+    return templates.TemplateResponse(request, "_interlink.html", _ctx(user, request=request,
         run_id=run_id,
         run=run,
         cluster_id=cluster_id,
@@ -1136,7 +1217,7 @@ async def interlink_articles_partial(
 ):
     articles = get_all_articles_with_content(limit=500)
     return templates.TemplateResponse(request, "_interlink_all_articles.html",
-        _ctx(user, articles=articles))
+        _ctx(user, request=request, articles=articles))
 
 
 @app.get("/interlink/injected", response_class=HTMLResponse)
@@ -1146,7 +1227,7 @@ async def interlink_injected_partial(
 ):
     injected_articles = get_injected_with_content(limit=200)
     return templates.TemplateResponse(request, "_interlink_injected.html",
-        _ctx(user, injected_articles=injected_articles))
+        _ctx(user, request=request, injected_articles=injected_articles))
 
 
 @app.get("/interlink/runs", response_class=HTMLResponse)
@@ -1156,14 +1237,14 @@ async def interlink_runs_partial(
 ):
     runs = get_link_run_history(limit=30)
     return templates.TemplateResponse(request, "_interlink_runs.html",
-        _ctx(user, link_runs=runs))
+        _ctx(user, request=request, link_runs=runs))
 
 # ─── Topic queue ──────────────────────────────────────────────────────────
 
 @app.get("/queue", response_class=HTMLResponse)
 async def queue_view(request: Request, user: dict = Depends(require_user)):
     items = list_topic_queue(limit=100)
-    return templates.TemplateResponse(request, "_queue.html", _ctx(user, items=items))
+    return templates.TemplateResponse(request, "_queue.html", _ctx(user, request=request, items=items))
 
 
 @app.post("/queue/add")
@@ -1222,7 +1303,7 @@ async def admin_page(request: Request, user: dict = Depends(require_admin)):
         "perplexity": _mask(os.getenv("PERPLEXITY_API_KEY", "")),
     }
 
-    return templates.TemplateResponse(request, "_admin.html", _ctx(user,
+    return templates.TemplateResponse(request, "_admin.html", _ctx(user, request=request,
         users=USERS,
         by_user=by_user,
         week_total=week_total,
@@ -1328,7 +1409,7 @@ async def ingestion_view(request: Request, user: dict = Depends(require_user)):
         "article_id": str(_g(p, "article_id", "article")),
     } for p in raw_pending]
 
-    return templates.TemplateResponse(request, "_ingestion.html", _ctx(user,
+    return templates.TemplateResponse(request, "_ingestion.html", _ctx(user, request=request,
         facts=facts,
         pending=pending,
     ))
@@ -1417,7 +1498,7 @@ async def graph_view(
             except OSError:
                 pass
 
-    return templates.TemplateResponse(request, "_graph.html", _ctx(user,
+    return templates.TemplateResponse(request, "_graph.html", _ctx(user, request=request,
         stats=stats,
         type_counts=type_counts,
         filter_type=filter_type,
@@ -1510,7 +1591,7 @@ async def output_viewer_page(
     return templates.TemplateResponse(
         request,
         "output_viewer.html",
-        _ctx(user,
+        _ctx(user, request=request,
             active_page="output_viewer",
             initial_run=run or "",
             initial_article=article or "",
