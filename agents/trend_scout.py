@@ -272,6 +272,154 @@ LOCALITY_NEIGHBORS = {
 
 
 # ─────────────────────────────────────────────────────────
+# VAULT PROPTECH — LEGAL SERVICES TOPIC CATEGORIES
+# (additive — does not change real-estate categories above)
+# ─────────────────────────────────────────────────────────
+
+VAULT_LEGAL_TOPICS = {
+    "property_document": {
+        "signals": [
+            "ekhata", "e-khata", "form 9", "bkhata", "b-khata", "b register",
+            "a register", "khata transfer", "khata extract", "khata certificate",
+            "encumbrance certificate", "ec", "sale deed", "gift deed",
+            "partition deed", "settlement deed", "release deed", "relinquishment deed",
+            "mutation", "patta", "phani", "rtc extract", "revenue records",
+            "title deed", "title search", "title verification", "title certificate",
+            "original documents", "link documents",
+            "occupancy certificate", "oc", "completion certificate",
+            "plan approval", "building plan", "commencement certificate",
+            "possession certificate", "allotment letter",
+        ],
+    },
+    "govt_office_process": {
+        "signals": [
+            "bbmp", "bda", "bmrda", "revenue department", "sub-registrar office",
+            "kaveri online", "kaveri2", "bhoomi", "dishaank",
+            "ward office", "aro office", "tahsildar",
+            "property tax", "bbmp tax", "betterment charges",
+            "khata registration", "khata bifurcation", "khata amalgamation",
+            "layout approval", "dcrp", "zoning", "conversion order",
+            "noc", "no objection certificate", "agriculture to residential",
+            "section 109", "section 79a", "section 79b",
+        ],
+    },
+    "legal_how_to": {
+        "signals": [
+            "how to apply", "how to get", "how to transfer", "how to check",
+            "how to download", "how to register", "how to pay",
+            "documents required", "documents needed", "checklist",
+            "step by step", "process", "procedure", "guide",
+            "online apply", "offline apply", "self apply",
+            "fees", "charges", "stamp duty", "registration charges",
+            "timeline", "how long", "days required", "processing time",
+        ],
+    },
+    "legal_risk": {
+        "signals": [
+            "bkhata risk", "illegal layout", "unapproved layout", "unauthorized",
+            "encroachment", "dispute", "court case", "legal notice",
+            "forged documents", "fake documents", "fraud",
+            "benami", "benamidars", "undisclosed ownership",
+            "loan against property", "mortgage risk",
+            "power of attorney misuse", "poa risks",
+        ],
+    },
+}
+
+VAULT_BANGALORE_SCHEMES = [
+    "pmay", "pradhan mantri awas yojana",
+    "bda sites allotment", "bda flats",
+    "bbmp regularisation scheme", "akrama sakrama",
+    "revenue site regularisation",
+    "karnataka housing board", "khb",
+    "slum clearance board", "kscb",
+    "gruha jyoti", "gruha lakshmi",
+]
+
+
+def classify_topic_vault(topic):
+    """Classify a topic using Vault Proptech's legal-services category set."""
+    topic_lower = topic.lower().strip()
+    matches = []
+
+    for scheme in VAULT_BANGALORE_SCHEMES:
+        if scheme in topic_lower:
+            if "govt_scheme" not in matches:
+                matches.append("govt_scheme")
+
+    for category, config in VAULT_LEGAL_TOPICS.items():
+        for signal in config.get("signals", []):
+            if signal in topic_lower:
+                if category not in matches:
+                    matches.append(category)
+                break
+
+    if not matches:
+        matches.append("legal_how_to")
+
+    return {
+        "categories": matches,
+        "primary_category": matches[0],
+        "detected_localities": [],
+        "detected_builders": [],
+        "is_locality": False,
+        "is_builder": False,
+        "is_cross_cutting": len(matches) > 1,
+    }
+
+
+def _generate_queries_vault_legal(topic, classification):
+    """Generate SERP queries for a Vault Proptech legal topic."""
+    suffix = " Bangalore" if "bangalore" not in topic.lower() else ""
+    return {
+        "core": [
+            f"{topic}{suffix}",
+            f"what is {topic}",
+            f"{topic} meaning",
+            f"{topic} Karnataka",
+        ],
+        "how_to": [
+            f"how to apply for {topic}{suffix}",
+            f"how to get {topic} online",
+            f"{topic} documents required",
+            f"{topic} process step by step",
+        ],
+        "official_portals": [
+            f"{topic} kaveri online",
+            f"{topic} bhoomi portal",
+            f"{topic} BBMP",
+        ],
+        "fees_timeline": [
+            f"{topic} fees charges",
+            f"{topic} stamp duty",
+            f"how long does {topic} take",
+        ],
+        "risks_faqs": [
+            f"{topic} problems issues",
+            f"can i sell without {topic}",
+            f"{topic} required for home loan",
+        ],
+    }
+
+
+def _generate_queries_vault_scheme(topic):
+    """Generate SERP queries for a government scheme topic."""
+    return {
+        "core": [
+            f"{topic} Bangalore",
+            f"{topic} Karnataka",
+            f"{topic} eligibility",
+            f"{topic} how to apply",
+        ],
+        "process": [
+            f"{topic} documents required",
+            f"{topic} application form",
+            f"{topic} status check",
+        ],
+    }
+
+
+# ─────────────────────────────────────────────────────────
 # TOPIC CLASSIFIER
 # ─────────────────────────────────────────────────────────
 
@@ -1151,13 +1299,23 @@ Respond with ONLY this JSON structure:
 # MAIN AGENT
 # ─────────────────────────────────────────────────────────
 
-def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomplete_calls=5):
+def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomplete_calls=5,
+                    tenant_id="alldoors"):
     """
-    Full Trend Scout analysis for any Bangalore real estate topic.
+    Full Trend Scout analysis. Routes to legal-services query generators for Vault Proptech.
     """
+    try:
+        from config_loader import get_content_domain, get_serpapi_key as _get_tenant_serpapi
+        _content_domain = get_content_domain(tenant_id)
+        _serpapi_key = _get_tenant_serpapi(tenant_id) or SERPAPI_KEY
+    except Exception:
+        _content_domain = "real_estate"
+        _serpapi_key = SERPAPI_KEY
+
     run_id = start_agent_run(
         "trend_scout", cluster_id=cluster_id,
-        input_summary=f"Seed topic: {seed_topic} | Max SERP: {max_serp_calls}"
+        input_summary=f"Seed topic: {seed_topic} | Max SERP: {max_serp_calls}",
+        tenant_id=tenant_id,
     )
 
     try:
@@ -1167,15 +1325,29 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
 
         # ── Step 1: Classify the topic ──
         print("  [1/6] Classifying topic...")
-        classification = classify_topic(seed_topic)
+        if _content_domain == "legal_services":
+            classification = classify_topic_vault(seed_topic)
+        else:
+            classification = classify_topic(seed_topic)
         print(f"    Type: {classification['primary_category']}")
         print(f"    Categories: {classification['categories']}")
-        if classification["detected_localities"]:
+        if classification.get("detected_localities"):
             print(f"    Localities: {classification['detected_localities']}")
 
         # ── Step 2: Generate context-aware queries ──
         print(f"  [2/6] Generating queries (budget: {max_serp_calls} SERP calls)...")
-        queries = generate_all_queries(seed_topic, classification, max_serp_calls)
+        if _content_domain == "legal_services":
+            if "govt_scheme" in classification["categories"]:
+                raw_groups = _generate_queries_vault_scheme(seed_topic)
+            else:
+                raw_groups = _generate_queries_vault_legal(seed_topic, classification)
+            queries = [
+                {"query": q, "group": grp, "priority": 1}
+                for grp, qs in raw_groups.items()
+                for q in qs
+            ][:max_serp_calls]
+        else:
+            queries = generate_all_queries(seed_topic, classification, max_serp_calls)
         print(f"    Generated {len(queries)} unique queries across {len(set(q['group'] for q in queries))} groups")
 
         # ── Step 3: Google Trends (free, but rate-limited) ──

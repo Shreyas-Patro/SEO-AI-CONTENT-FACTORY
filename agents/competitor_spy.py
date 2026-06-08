@@ -27,7 +27,7 @@ def _get_serpapi_key():
 COMPETITOR_DOMAINS = ["magicbricks.com", "nobroker.in", "housing.com", "99acres.com"]
 
 
-SYSTEM_PROMPT = """You are a competitive intelligence analyst for AllDoors (Bangalore real estate).
+SYSTEM_PROMPT = """You are a competitive intelligence analyst for {company_name}.
 
 Given competitor SERP data and per-domain coverage counts, produce structured insights.
 
@@ -80,7 +80,8 @@ class CompetitorSpyAgent(AgentBase):
         print(f"[competitor_spy] Analyzing: {topic}")
 
         api_key = _get_serpapi_key()
-        domain_hits = {d: 0 for d in COMPETITOR_DOMAINS}
+        _competitors = getattr(self, "competitors", None) or COMPETITOR_DOMAINS
+        domain_hits = {d: 0 for d in _competitors}
         raw_results = []
         uncovered = []
 
@@ -107,7 +108,7 @@ class CompetitorSpyAgent(AgentBase):
                     })
                     for r in organic[:10]:
                         link = r.get("link", "") if isinstance(r, dict) else ""
-                        for domain in COMPETITOR_DOMAINS:
+                        for domain in _competitors:
                             if domain in link:
                                 domain_hits[domain] += 1
                                 break
@@ -122,7 +123,7 @@ class CompetitorSpyAgent(AgentBase):
                 covered = any(
                     any(
                         d in (r.get("link", "") if isinstance(r, dict) else "")
-                        for d in COMPETITOR_DOMAINS
+                        for d in _competitors
                     )
                     for r in results
                 )
@@ -131,7 +132,7 @@ class CompetitorSpyAgent(AgentBase):
         else:
             print("  ⚠️  No SerpAPI key — using trend_scout's competitor data only")
             scout_coverage = trend_data.get("competitor_tracker", {}) or {}
-            for d in COMPETITOR_DOMAINS:
+            for d in _competitors:
                 domain_hits[d] = scout_coverage.get(d, 0)
 
         # ── LLM analysis ───────────────────────
@@ -159,7 +160,7 @@ Provide structured analysis."""
 
         wrapper = call_llm_json(
             analysis_prompt,
-            system=SYSTEM_PROMPT,
+            system=SYSTEM_PROMPT.format(company_name=getattr(self, "company_name", "AllDoors")),
             model_role="bulk",
             max_tokens=3000,
             cache_namespace=f"{topic}:competitor_spy{self._retry_suffix()}",

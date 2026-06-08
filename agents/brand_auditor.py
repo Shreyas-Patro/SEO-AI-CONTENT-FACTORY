@@ -120,7 +120,7 @@ def _deterministic_signals(content_md: str) -> dict:
     }
 
 
-SYSTEM_PROMPT = """You are the brand guardian for AllDoors (Bangalore real estate).
+_SYSTEM_PROMPT_TEMPLATE = """You are the brand guardian for {company_name}.
 
 You are given:
 1. The article content
@@ -156,6 +156,10 @@ Return STRICT JSON:
 }"""
 
 
+def _build_system_prompt(company_name: str) -> str:
+    return _SYSTEM_PROMPT_TEMPLATE.format(company_name=company_name)
+
+
 class BrandAuditorAgent(AgentBase):
     NAME = "brand_auditor"
     OUTPUT_REQUIRED = ["article_id", "brand_score"]
@@ -177,10 +181,11 @@ class BrandAuditorAgent(AgentBase):
 
         # Part B: LLM editorial review (informed by signals)
         try:
-            brand_voice = open("prompts/brand_voice.md", encoding="utf-8").read()
-            llm_system = f"{SYSTEM_PROMPT}\n\nBRAND VOICE REFERENCE:\n{brand_voice}"
+            bv = getattr(self, "brand_voice", "") or open("prompts/brand_voice.md", encoding="utf-8").read()
+            system_prompt = _build_system_prompt(getattr(self, "company_name", "AllDoors"))
+            llm_system = f"{system_prompt}\n\nBRAND VOICE REFERENCE:\n{bv}"
         except FileNotFoundError:
-            llm_system = SYSTEM_PROMPT
+            llm_system = _build_system_prompt(getattr(self, "company_name", "AllDoors"))
 
         prompt = f"""Audit this article. Use the deterministic signals as your starting point and flag specific failing passages.
 

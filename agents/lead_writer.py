@@ -164,9 +164,9 @@ class LeadWriterAgent(AgentBase):
 
         # ── Build the writing prompt ──
         try:
-            brand_voice = open("prompts/brand_voice.md", encoding="utf-8").read()
+            bv = self.brand_voice if getattr(self, "brand_voice", "") else open("prompts/brand_voice.md", encoding="utf-8").read()
             writer_prompt = open("prompts/lead_writer.md", encoding="utf-8").read()
-            system = f"{writer_prompt}\n\n---\n\n{brand_voice}"
+            system = f"{writer_prompt}\n\n---\n\n{bv}"
         except FileNotFoundError:
             system = self._fallback_system()
 
@@ -184,7 +184,7 @@ class LeadWriterAgent(AgentBase):
             sections_needing_facts if not GAP_FILL_ENABLED else [],
         )
 
-        prompt = f"""Write a complete article for AllDoors in British Indian English.
+        prompt = f"""Write a complete article for {getattr(self, 'company_name', 'AllDoors')} in British Indian English.
 
 ARTICLE SPEC:
 - Title: {article['title']}
@@ -562,7 +562,7 @@ For each section, provide 2-4 specific data points the writer can cite."""
 
     def _fallback_system(self):
         return (
-            f"You write data-backed conversational articles for AllDoors "
+            f"You write data-backed conversational articles for {getattr(self, 'company_name', 'AllDoors')} "
             f"(Bangalore real estate). British Indian English. NO em-dashes. "
             f"Use 'you/your', short paragraphs, H2 every 300-400 words, question-format H2s, "
             f"end with takeaway. Start with H1. Cite every stat inline. Current year: {current_year()}."

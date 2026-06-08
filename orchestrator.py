@@ -30,13 +30,14 @@ init_db()
 init_artifact_tables()
 
 
-def start_pipeline_run(topic, notes="", submitted_by=""):
+def start_pipeline_run(topic, notes="", submitted_by="", tenant_id="alldoors"):
     try:
         run_id = create_pipeline_run(topic, notes=notes, submitted_by=submitted_by)
     except TypeError:
         run_id = create_pipeline_run(topic, notes=notes)
     save_artifact(run_id, "_pipeline", "input", {
         "topic": topic, "notes": notes, "submitted_by": submitted_by,
+        "tenant_id": tenant_id,
     })
     state = PipelineState.load(run_id)
     state.topic = topic
@@ -251,8 +252,17 @@ def rerun_agent(run_id, agent_name, extra_input=None):
     mod = importlib.import_module(module_path)
     AgentClass = getattr(mod, class_name)
 
+    _input_artifact = {}
+    try:
+        from db.artifacts import load_artifact
+        _input_artifact = load_artifact(run_id, "_pipeline", "input") or {}
+    except Exception:
+        pass
+    _tenant_id = _input_artifact.get("tenant_id", "alldoors")
+
     agent = AgentClass(run_id, cluster_id=run.get("cluster_id"),
-                       article_id=(extra_input or {}).get("article_id"))
+                       article_id=(extra_input or {}).get("article_id"),
+                       tenant_id=_tenant_id)
     inp = {"topic": run["topic"]}
     if agent_name == "faq_architect":
         inp["cluster_id"] = run.get("cluster_id")

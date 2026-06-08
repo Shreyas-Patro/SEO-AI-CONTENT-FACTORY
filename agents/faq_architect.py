@@ -9,7 +9,7 @@ from llm import call_llm_json
 from agents.base import AgentBase
 
 
-FAQ_SYSTEM = """You are an AEO specialist for AllDoors, a Bangalore real estate platform.
+FAQ_SYSTEM = """You are an AEO specialist for {company_name}.
 
 You MUST generate 5-8 FAQs for EVERY article listed below. Do NOT skip any article.
 
@@ -112,7 +112,7 @@ Return JSON with faqs_by_article containing ALL {len(articles)} article IDs as k
 
         # Use architect model (Sonnet) for reliability on large structured output
         result = call_llm_json(
-            prompt, system=FAQ_SYSTEM,
+            prompt, system=FAQ_SYSTEM.format(company_name=getattr(self, "company_name", "AllDoors")),
             model_role="architect",
             max_tokens=8000,
             cache_namespace=f"{topic}:faq_v2{self._retry_suffix()}",
@@ -152,7 +152,7 @@ Return JSON with faqs_by_article containing ALL {len(articles)} article IDs as k
 Return JSON with faqs_by_article keyed by these exact IDs.
 """
             gap_result = call_llm_json(
-                gap_prompt, system=FAQ_SYSTEM,
+                gap_prompt, system=FAQ_SYSTEM.format(company_name=getattr(self, "company_name", "AllDoors")),
                 model_role="architect", max_tokens=6000,
                 cache_namespace=f"{topic}:faq_gapfill{self._retry_suffix()}",
             )

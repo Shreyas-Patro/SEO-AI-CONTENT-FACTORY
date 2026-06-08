@@ -670,10 +670,14 @@ async def home(
 
 @app.post("/runs/new")
 async def create_run(
+    request: Request,
     topic: str = Form(...),
     user: dict = Depends(require_user),
 ):
-    run_id = start_pipeline_run(topic, submitted_by=user["username"])
+    run_id = start_pipeline_run(
+        topic, submitted_by=user["username"],
+        tenant_id=request.state.tenant_id,
+    )
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
 
 

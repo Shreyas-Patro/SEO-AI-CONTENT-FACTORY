@@ -75,10 +75,28 @@ class AgentBase:
 
     MAX_VALIDATION_RETRIES = 2
 
-    def __init__(self, pipeline_run_id, cluster_id=None, article_id=None):
+    def __init__(self, pipeline_run_id, cluster_id=None, article_id=None, tenant_id="alldoors"):
         self.run_id = pipeline_run_id
         self.cluster_id = cluster_id
         self.article_id = article_id
+        self.tenant_id = tenant_id
+
+        try:
+            from config_loader import (
+                get_brand_voice_path, get_tenant_display_name,
+                get_anthropic_key, get_competitors, get_content_domain,
+            )
+            self.company_name = get_tenant_display_name(tenant_id)
+            self.brand_voice = open(get_brand_voice_path(tenant_id), encoding="utf-8").read()
+            self.competitors = get_competitors(tenant_id)
+            self.content_domain = get_content_domain(tenant_id)
+            self.anthropic_key = get_anthropic_key(tenant_id)
+        except Exception:
+            self.company_name = "AllDoors"
+            self.brand_voice = ""
+            self.competitors = []
+            self.content_domain = "real_estate"
+            self.anthropic_key = ""
 
         self.serp_calls = 0
         self.serp_cache_hits = 0
@@ -223,6 +241,7 @@ class AgentBase:
                 self.NAME, cluster_id=self.cluster_id,
                 article_id=self.article_id,
                 input_summary=str(list(merged_input.keys()))[:500],
+                tenant_id=getattr(self, "tenant_id", "alldoors"),
             )
         except Exception:
             pass

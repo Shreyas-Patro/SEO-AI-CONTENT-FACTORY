@@ -44,12 +44,12 @@ AUTHORITATIVE_SOURCES = [
 ]
 
 
-SYSTEM_PROMPT = f"""You are a senior research strategist for AllDoors (Bangalore real estate platform).
+SYSTEM_PROMPT = """You are a senior research strategist for {company_name}.
 
 Produce a SINGLE master research prompt for Perplexity (or any deep research tool) that, when answered, will provide every factual claim needed across the entire content cluster — including the FAQs.
 
 The master prompt MUST:
-1. State the topic clearly with current year context ({current_year()}).
+1. State the topic clearly with current year context ({year}).
 2. Demand citations from authoritative sources only — list them explicitly.
 3. Demand freshness: data from the last 18 months unless inherently historical.
 4. Structure the research into sections matching the article cluster.
@@ -66,7 +66,7 @@ Return STRICT JSON:
 {{
   "master_research_prompt": "<2000-4000 word prompt>",
   "research_questions": [
-    {{"section": "Property Prices", "questions": ["What is the average price per sqft for 2BHK in HSR Layout in Q1 {current_year()}?", "..."]}}
+    {{"section": "Property Prices", "questions": ["What is the average price per sqft for 2BHK in HSR Layout in Q1 {year}?", "..."]}}
   ],
   "freshness_requirements": {{"default": "last 18 months", "exceptions": "historical claims may use any era"}},
   "source_priority": ["rera.karnataka.gov.in", "..."],
@@ -138,7 +138,10 @@ Build the master research prompt as JSON.
 """
 
         result = call_llm_json(
-            prompt, system=SYSTEM_PROMPT, model_role="architect",
+            prompt, system=SYSTEM_PROMPT.format(
+                company_name=getattr(self, "company_name", "AllDoors"),
+                year=current_year(),
+            ), model_role="architect",
             max_tokens=8000,
             cache_namespace=f"{topic}:research_prompt{self._retry_suffix()}",
         )
