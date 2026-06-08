@@ -40,27 +40,27 @@ Then identify:
 - our_advantages: angles where we can win (data freshness, local depth, AEO)
 
 Return STRICT JSON only — no markdown, no commentary:
-{
+{{
   "topic": "string",
   "competitor_summary": [
-    {
+    {{
       "competitor": "magicbricks.com",
       "result_count": 8,
       "depth": "hub|spoke|listing|blog|thin",
       "strengths": "string",
       "weaknesses": "string"
-    }
+    }}
   ],
   "coverage_gaps": [
-    {
+    {{
       "gap": "string",
       "priority": "high|medium|low",
       "suggested_article_type": "hub|spoke|sub_spoke|faq"
-    }
+    }}
   ],
   "our_advantages": ["string1", "string2"],
   "summary": "1-2 sentences"
-}"""
+}}"""
 
 
 class CompetitorSpyAgent(AgentBase):

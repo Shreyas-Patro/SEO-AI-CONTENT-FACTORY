@@ -23,15 +23,15 @@ CRITICAL: Your response MUST contain an entry for EVERY article_id provided.
 If you have 12 articles, you must return 12 keys in faqs_by_article.
 
 Return STRICT JSON only — no markdown, no commentary:
-{
-  "faqs_by_article": {
+{{
+  "faqs_by_article": {{
     "art-xxxxx": [
-      {"question": "...", "answer": "...", "target_keyword": "..."}
+      {{"question": "...", "answer": "...", "target_keyword": "..."}}
     ]
-  },
+  }},
   "total_faqs": 72,
   "summary": "..."
-}"""
+}}"""
 
 
 class FAQArchitectAgent(AgentBase):

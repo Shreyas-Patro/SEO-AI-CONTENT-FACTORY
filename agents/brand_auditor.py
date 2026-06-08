@@ -145,15 +145,15 @@ For each FAILED passage (any dimension scoring below threshold), output:
 Composite score = average of 5 dimensions.
 
 Return STRICT JSON:
-{
-  "scores": {"knowledgeable": 8, "conversational": 7, "bangalore_native": 6, "helpful": 9, "specific": 8},
+{{
+  "scores": {{"knowledgeable": 8, "conversational": 7, "bangalore_native": 6, "helpful": 9, "specific": 8}},
   "composite_score": 7.6,
   "pass": true,
   "flagged_passages": [
-    {"original_text": "...", "dimension": "specific", "score": 3, "issue": "...", "suggested_rewrite": "..."}
+    {{"original_text": "...", "dimension": "specific", "score": 3, "issue": "...", "suggested_rewrite": "..."}}
   ],
   "overall_feedback": "1-2 sentences"
-}"""
+}}"""
 
 
 def _build_system_prompt(company_name: str) -> str:
