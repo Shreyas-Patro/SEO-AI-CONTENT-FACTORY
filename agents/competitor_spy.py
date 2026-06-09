@@ -353,6 +353,13 @@ Produce the full intelligence brief."""
         is_builder = classification.get("is_builder", False)
         is_locality = classification.get("is_locality", False)
 
+        # Fallback: if trend scout misclassified, detect locality from the topic
+        # itself by checking whether detected_localities is non-empty
+        if not is_locality and not is_builder:
+            detected = classification.get("detected_localities") or []
+            if detected:
+                is_locality = True
+
         if is_builder:
             builders = classification.get("detected_builders") or [topic]
             builder = builders[0]
