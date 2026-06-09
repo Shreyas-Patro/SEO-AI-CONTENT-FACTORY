@@ -4,10 +4,8 @@
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
     <h3 style="margin:0;color:#9cf">🔍 Inspecting: {{ agent }}</h3>
     <div style="display:flex;gap:8px">
-      {% if agent != 'trend_scout' %}
-        <button onclick="rerunAgent('{{ run_id }}', '{{ agent }}')"
-                class="btn-small" style="background:#1a2a1a;border-color:#5a5">↻ Rerun</button>
-      {% endif %}
+      <button onclick="rerunAgent('{{ run_id }}', '{{ agent }}')"
+              class="btn-small" style="background:#1a2a1a;border-color:#5a5">↻ Rerun</button>
       <button onclick="document.getElementById('agent-inspector').innerHTML=''"
               class="btn-small">✕ Close</button>
     </div>

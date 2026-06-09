@@ -18,12 +18,20 @@
     {% set l2_running = js.get('l2', False) %}
     {% set l3_running = js.get('l3', False) %}
 
-    <form method="post" action="/runs/{{ run.id }}/layer/l1" style="display:inline">
-      <button type="submit" class="btn-primary"
-              {% if l1_running or l1_done or status == 'cancelled' %}disabled{% endif %}>
-        {% if l1_running %}⏳ L1 running…{% elif l1_done %}✓ L1 Done{% else %}▶ Layer 1{% endif %}
-      </button>
-    </form>
+    {% if status == 'cancelled' %}
+      <form method="post" action="/runs/{{ run.id }}/layer/l1/rerun" style="display:inline">
+        <button type="submit" class="btn-warn" {% if l1_running %}disabled{% endif %}>
+          {% if l1_running %}⏳ L1 running…{% else %}↺ Rerun L1{% endif %}
+        </button>
+      </form>
+    {% else %}
+      <form method="post" action="/runs/{{ run.id }}/layer/l1" style="display:inline">
+        <button type="submit" class="btn-primary"
+                {% if l1_running or l1_done %}disabled{% endif %}>
+          {% if l1_running %}⏳ L1 running…{% elif l1_done %}✓ L1 Done{% else %}▶ Layer 1{% endif %}
+        </button>
+      </form>
+    {% endif %}
 
     <form method="post" action="/runs/{{ run.id }}/gate/approve" style="display:inline">
       <button type="submit" class="btn-good" {% if not gate_pending_now %}disabled{% endif %}>

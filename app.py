@@ -699,6 +699,13 @@ async def gate_reject(run_id: str, user: dict = Depends(require_user)):
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
 
 
+@app.post("/runs/{run_id}/layer/l1/rerun")
+async def layer1_rerun(run_id: str, user: dict = Depends(require_user)):
+    update_pipeline_run(run_id, status="running", gate_status="pending", current_stage="init")
+    job_manager.submit(f"{run_id}:l1", run_layer1, run_id)
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
 @app.post("/runs/{run_id}/layer/{layer}")
 async def run_layer(run_id: str, layer: str, user: dict = Depends(require_user)):
     if layer not in ("l1", "l2", "l3"):
@@ -866,8 +873,6 @@ async def agent_rerun_route(
     agent: str,
     user: dict = Depends(require_user),
 ):
-    if agent == "trend_scout":
-        raise HTTPException(400, "trend_scout cannot be rerun standalone")
     job_manager.submit(f"{run_id}:rerun:{agent}", rerun_agent, run_id, agent)
     return JSONResponse({"ok": True})
 
