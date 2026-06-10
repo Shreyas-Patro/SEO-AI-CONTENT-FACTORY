@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+{% block title %}Article Report — {{ article.title or article_id }}{% endblock %}
+
+{% block head_extra %}
+<style>
+  .ar-section { margin-bottom: var(--s-8); }
+  .ar-section h2 {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--s-2);
+    margin-bottom: var(--s-4);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .ar-section h2 .sec-label {
+    font-size: var(--fs-xs);
+    font-family: var(--font-mono);
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .directive-block {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--r-2) var(--r-2) 0;
+    padding: var(--s-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .score-bar-wrap { display: flex; align-items: center; gap: var(--s-3); }
+  .score-bar-track { width: 120px; height: 8px; background: var(--bg-deep); border-radius: 4px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 4px; }
+  .flag-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2);
+    padding: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-2);
+    display: flex;
+    gap: var(--s-4);
+    align-items: flex-start;
+  }
+  .flag-row.resolved { opacity: 0.5; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width: 800px; padding-block: var(--s-6);">
+
+  <a href="/runs/{{ run_id }}/articles" class="btn btn-sm btn-ghost" style="margin-bottom:var(--s-3); display:inline-block;">← Articles</a>
+  <h1 style="margin:0 0 var(--s-1) 0;">{{ article.title or '(untitled)' }}</h1>
+  <div class="muted fs-sm" style="margin-bottom:var(--s-5);">
+    <span class="pill type-{{ article.article_type or 'spoke' }}">{{ article.article_type or 'spoke' }}</span>
+    · run <code>{{ run_id }}</code>
+    {% if article.slug %}· <code>/{{ article.slug }}</code>{% endif %}
+  </div>
+
+  {# ── Section A: Mission Brief ─────────────────────────────────────── #}
+  <div class="ar-section">
+    <h2><span class="sec-label">A</span> Mission Brief</h2>
+
+    {% if seo_brief %}
+    <div class="card">
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s-4); margin-bottom:var(--s-4);">
+        <div class="stat">
+          <div class="stat-label">Monthly Searches</div>
+          <div class="stat-value" style="font-size:var(--fs-xl);">
+            {% set vol = seo_brief.get('volume', {}) or {} %}
+            {{ vol.volume_range or seo_brief.volume_range or '—' }}
+          </div>
+          <div class="muted fs-xs">
+            {% set vol_src = vol.source or seo_brief.volume_source or '' %}
+            {% if vol_src %}via {{ vol_src }}{% endif %}
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Schema Type</div>
+          <div class="stat-value" style="font-size:var(--fs-lg); font-family:var(--font-mono);">
+            {{ seo_brief.recommended_schema or '—' }}
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Snippet Format</div>
+          <div class="stat-value" style="font-size:var(--fs-sm); font-family:var(--font-mono);">
+            {{ seo_brief.snippet_format or '—' }}
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">AEO Score</div>
+          <div class="stat-value">{{ seo_brief.aeo_opportunity_score or 0 }}</div>
+        </div>
+      </div>
+
+      {% set comp = seo_brief.competitor_to_beat %}
+      {% if comp %}
+      <div class="card" style="background:rgba(255,80,80,0.05); border-color:var(--c-bad);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-2);">
+          <span class="strong mono" style="color:var(--c-bad);">{{ comp.domain or '—' }}</span>
+          {% if comp.sniper_score %}
+            <span class="pill {% if comp.sniper_score >= 70 %}pill-bad{% elif comp.sniper_score >= 40 %}pill-warn{% endif %}">
+              Sniper {{ comp.sniper_score }}/100
+            </span>
+          {% endif %}
+        </div>
+        {% if comp.their_snippet %}
+          <div class="muted fs-sm" style="font-style:italic; margin-bottom:var(--s-2);">
+            "{{ comp.their_snippet[:200] }}{% if comp.their_snippet | length > 200 %}…{% endif %}"
+          </div>
+        {% endif %}
+        {% if comp.takeover_strategy or comp.strategy %}
+          <div class="fs-sm" style="color:var(--c-good);">Strategy: {{ comp.takeover_strategy or comp.strategy }}</div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="card muted" style="text-align:center; padding:var(--s-6);">
+      This article was written before the SEO Intelligence Engine was active. No targeting data available.
+    </div>
+    {% endif %}
+  </div>
+
+  {# ── Section B: Keywords Targeted ────────────────────────────────── #}
+  <div class="ar-section">
+    <h2><span class="sec-label">B</span> Keywords Targeted</h2>
+    <div class="card">
+      {% if target_kws and target_kws.primary %}
+        <div style="margin-bottom:var(--s-3);">
+          <div class="muted fs-xs" style="margin-bottom:var(--s-1);">Primary</div>
+          <span class="pill" style="background:var(--accent-dim); color:var(--accent); font-family:var(--font-mono); font-size:var(--fs-sm);">
+            {{ target_kws.primary }}
+          </span>
+        </div>
+        {% if target_kws.secondary %}
+        <div>
+          <div class="muted fs-xs" style="margin-bottom:var(--s-2);">Supporting</div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--s-2);">
+            {% for kw in target_kws.secondary %}
+              <span class="pill mono fs-sm">{{ kw }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      {% elif seo_brief and seo_brief.primary_keyword %}
+        <span class="pill mono" style="background:var(--accent-dim); color:var(--accent);">{{ seo_brief.primary_keyword }}</span>
+        {% if seo_brief.supporting_keywords %}
+          <div style="display:flex; flex-wrap:wrap; gap:var(--s-2); margin-top:var(--s-2);">
+            {% for kw in seo_brief.supporting_keywords %}
+              <span class="pill mono fs-sm">{{ kw }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        <span class="muted">No keyword data recorded.</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {# ── Section C: SEO Directives Given to Writer ────────────────────── #}
+  <div class="ar-section">
+    <h2><span class="sec-label">C</span> SEO Directives Given to Writer</h2>
+
+    {% if seo_brief and seo_brief.snippet_directive %}
+    <div class="directive-block">{{ seo_brief.snippet_directive }}</div>
+
+    {% if seo_brief.paa_questions_to_answer %}
+    <div class="card" style="margin-top:var(--s-3);">
+      <div class="muted fs-xs" style="margin-bottom:var(--s-2);">PAA questions the writer was told to answer as H2 sections:</div>
+      <ol style="margin:0; padding-left:var(--s-5); color:var(--text); font-size:var(--fs-sm);">
+        {% for q in seo_brief.paa_questions_to_answer %}
+          <li style="margin-bottom:var(--s-1);">{{ q }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="card muted" style="text-align:center; padding:var(--s-6);">
+      No SEO directives recorded for this article.
+    </div>
+    {% endif %}
+  </div>
+
+  {# ── Section D: Quality Results ───────────────────────────────────── #}
+  <div class="ar-section">
+    <h2><span class="sec-label">D</span> Quality Results</h2>
+    <div class="card">
+      <div style="display:flex; flex-direction:column; gap:var(--s-4);">
+
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-1);">
+            <span class="muted fs-sm">Fact Check Score <span class="fs-xs">(LLM confidence — real source tracing in next update)</span></span>
+            <span class="strong mono">{{ "%.0f"|format((article.fact_check_score or 0) * 100) }}/100</span>
+          </div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-track">
+              <div class="score-bar-fill" style="width:{{ "%.0f"|format((article.fact_check_score or 0) * 100) }}%;
+                background:{% if (article.fact_check_score or 0) >= 0.8 %}var(--c-good){% elif (article.fact_check_score or 0) >= 0.6 %}var(--c-warn){% else %}var(--c-bad){% endif %};"></div>
+            </div>
+          </div>
+        </div>
+
+        {% if article.brand_tone_score is not none %}
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-1);">
+            <span class="muted fs-sm">Brand Tone Score</span>
+            <span class="strong mono">{{ "%.1f"|format(article.brand_tone_score or 0) }}/10</span>
+          </div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-track">
+              <div class="score-bar-fill" style="width:{{ "%.0f"|format((article.brand_tone_score or 0) * 10) }}%;
+                background:{% if (article.brand_tone_score or 0) >= 7 %}var(--c-good){% elif (article.brand_tone_score or 0) >= 5 %}var(--c-warn){% else %}var(--c-bad){% endif %};"></div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if article.readability_score is not none %}
+        {% set rs_clamped = [article.readability_score or 0, 100] | min %}
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-1);">
+            <span class="muted fs-sm">Readability (Flesch-Kincaid)</span>
+            <span class="strong mono">{{ "%.0f"|format(article.readability_score or 0) }}</span>
+          </div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-track">
+              <div class="score-bar-fill" style="width:{{ rs_clamped }}%;
+                background:{% if (article.readability_score or 0) >= 60 %}var(--c-good){% elif (article.readability_score or 0) >= 40 %}var(--c-warn){% else %}var(--c-bad){% endif %};"></div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <div style="display:flex; justify-content:space-between;">
+          <span class="muted fs-sm">Word count</span>
+          <span class="strong mono">
+            {{ "{:,}".format(article.word_count or 0) }}
+            {% if word_count_target %}
+              <span class="muted"> / {{ "{:,}".format(word_count_target) }} target</span>
+              {% set ratio = (article.word_count or 0) / word_count_target %}
+              <span class="pill {% if ratio >= 0.9 and ratio <= 1.1 %}pill-good{% elif ratio >= 0.8 %}pill-warn{% else %}pill-bad{% endif %} fs-xs">
+                {{ "%.0f"|format(ratio * 100) }}%
+              </span>
+            {% endif %}
+          </span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between;">
+          <span class="muted fs-sm">Rewrite iterations</span>
+          <span class="pill {% if rewrite_count == 0 %}pill-good{% elif rewrite_count <= 2 %}pill-warn{% else %}pill-bad{% endif %} mono">
+            {{ rewrite_count }}{% if rewrite_count == 0 %} — passed first time{% elif rewrite_count == 3 %} — hit limit{% endif %}
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  {# ── Section E: Flagged Items ─────────────────────────────────────── #}
+  <div class="ar-section">
+    <h2><span class="sec-label">E</span> Flagged Items</h2>
+
+    {% if verifications %}
+    {% for v in verifications %}
+    <div class="flag-row {% if v.status == 'resolved' %}resolved{% endif %}">
+      <div style="flex:1;">
+        <div style="display:flex; gap:var(--s-2); margin-bottom:var(--s-1);">
+          <span class="pill {% if v.issue_type == 'unverifiable' %}pill-bad{% else %}pill-warn{% endif %} fs-xs">
+            {{ v.issue_type or 'flag' }}
+          </span>
+          {% if v.status == 'resolved' %}
+            <span class="pill pill-good fs-xs">resolved</span>
+          {% else %}
+            <span class="pill pill-bad fs-xs">pending</span>
+          {% endif %}
+        </div>
+        <div class="fs-sm" style="margin-bottom:var(--s-1);">{{ v.claim_text or '(no claim text)' }}</div>
+        {% if v.suggested_correction %}
+          <div class="muted fs-sm">Suggestion: {{ v.suggested_correction }}</div>
+        {% endif %}
+      </div>
+      {% if v.status != 'resolved' %}
+      <form method="post" action="/verifications/{{ v.id }}/resolve">
+        <button type="submit" class="btn btn-sm" style="background:rgba(100,220,100,0.15); border-color:var(--c-good); color:var(--c-good);">Mark resolved</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="card muted" style="text-align:center; padding:var(--s-6); font-size:var(--fs-sm);">
+      No flagged claims. When the fact verifier redesign ships, per-claim source tracing will appear here.
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
