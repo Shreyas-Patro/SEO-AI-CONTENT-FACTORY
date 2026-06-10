@@ -695,6 +695,55 @@
   </div>
   {% endif %}
 
+  {# ── 10. Schema Vacuums ──────────────────────────────────────────── #}
+  {% if intel_brief and intel_brief.schema_vacuums %}
+  <div class="intel-section">
+    <h2><span class="section-num">10</span> Schema Vacuums — Unclaimed Rich Results</h2>
+    <div class="card mb-3" style="background:rgba(100,220,100,0.05); border-color:var(--c-good);">
+      <span class="strong">{{ intel_brief.schema_vacuums | length }}
+      quer{{ 'y' if intel_brief.schema_vacuums | length == 1 else 'ies' }} with zero structured data</span>
+      <span class="muted"> — publish with correct schema and own the rich result uncontested.</span>
+    </div>
+    <div class="card" style="overflow-x:auto; padding:0;">
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th style="min-width:220px;">Query</th>
+            <th>Schema</th>
+            <th>AEO Score</th>
+            <th>Opportunity</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in intel_brief.schema_vacuums %}
+          <tr>
+            <td class="fs-sm">{{ v.query }}</td>
+            <td><span class="pill mono">{{ v.recommended_schema }}</span></td>
+            <td>
+              {% set score = v.aeo_score or 0 %}
+              <div class="row gap-2">
+                <span class="strong mono fs-sm">{{ score }}</span>
+                <div class="aeo-score-bar">
+                  <div class="aeo-score-fill" style="width:{{ score }}%;
+                    background:{% if score >= 70 %}var(--c-good){% elif score >= 50 %}var(--c-warn){% else %}var(--c-bad){% endif %};"></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              {% if v.opportunity == 'high' %}<span class="pill pill-bad">HIGH</span>
+              {% elif v.opportunity == 'medium' %}<span class="pill pill-warn">MED</span>
+              {% else %}<span class="pill">LOW</span>{% endif %}
+            </td>
+            <td class="fs-sm muted">{{ v.action or '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
   {% endif %} {# end if intel.topic #}
 
 </div>
