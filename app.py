@@ -941,6 +941,7 @@ async def article_report_view(
         run_id=run_id,
         run=run,
         article=article,
+        article_id=article_id,
         seo_brief=seo_brief,
         rewrite_count=rewrite_count,
         target_kws=target_kws,

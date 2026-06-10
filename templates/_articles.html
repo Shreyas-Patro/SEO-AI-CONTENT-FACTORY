@@ -132,14 +132,15 @@
           <div>
             <div style="color:#666; font-size:10px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;">Target</div>
             <code style="color:#9f9; font-size:12px;">{{ brief.primary_keyword or '—' }}</code>
-            {% set vol = brief.get('volume') or {} %}
-            {% if vol and vol.volume_range %}
-              <span style="margin-left:6px; background:{% if (vol.avg_monthly_searches or 0) >= 1000 %}rgba(100,220,100,0.15){% elif (vol.avg_monthly_searches or 0) >= 100 %}rgba(255,200,50,0.15){% else %}rgba(100,100,100,0.2){% endif %};
-                color:{% if (vol.avg_monthly_searches or 0) >= 1000 %}#64dc64{% elif (vol.avg_monthly_searches or 0) >= 100 %}#ffc832{% else %}#888{% endif %};
+            {% set vol_range = brief.volume_range or (brief.get('volume') or {}).get('volume_range') %}
+            {% set vol_searches = brief.est_monthly_searches or (brief.get('volume') or {}).get('avg_monthly_searches') or 0 %}
+            {% if vol_range %}
+              <span style="margin-left:6px; background:{% if vol_searches >= 1000 %}rgba(100,220,100,0.15){% elif vol_searches >= 100 %}rgba(255,200,50,0.15){% else %}rgba(100,100,100,0.2){% endif %};
+                color:{% if vol_searches >= 1000 %}#64dc64{% elif vol_searches >= 100 %}#ffc832{% else %}#888{% endif %};
                 padding:1px 6px; border-radius:3px; font-size:10px; font-family:monospace;">
-                {{ vol.volume_range }}
+                {{ vol_range }}
               </span>
-              <span style="color:#555; font-size:10px; margin-left:4px;">{{ vol.source or 'proxy' }}</span>
+              <span style="color:#555; font-size:10px; margin-left:4px;">{{ brief.volume_source or 'proxy' }}</span>
             {% endif %}
           </div>
 
