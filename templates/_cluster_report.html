@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block title %}Cluster Report — {{ run.topic if run else run_id }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  .report-section { margin-bottom: var(--s-10); }
+  .report-section h2 {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: var(--s-2);
+    margin-bottom: var(--s-5);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .report-section h2 .sec-label {
+    font-size: var(--fs-xs);
+    font-family: var(--font-mono);
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .article-cluster-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-3);
+    padding: var(--s-4);
+    margin-bottom: var(--s-3);
+  }
+  .article-cluster-card.hub-card {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    margin-bottom: var(--s-4);
+  }
+  .inference-block {
+    background: var(--bg-elevated);
+    border-left: 3px solid var(--accent);
+    padding: var(--s-3) var(--s-4);
+    border-radius: 0 var(--r-2) var(--r-2) 0;
+    font-size: var(--fs-sm);
+    margin-bottom: var(--s-3);
+  }
+  .chart-wrap-priority { position: relative; width: 100%; height: 300px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--s-3); }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container container-wide" style="padding-block: var(--s-6);">
+
+  {# Header #}
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--s-6);">
+    <div>
+      <a href="/" class="btn btn-sm btn-ghost" style="margin-bottom:var(--s-2); display:inline-block;">← Pipeline</a>
+      <h1 style="margin:0;">Cluster Intelligence Report</h1>
+      <div class="muted fs-sm" style="margin-top:var(--s-1);">
+        <span class="strong">{{ run.topic if run else '—' }}</span>
+        · run <code>{{ run_id }}</code>
+        {% if run and run.tenant_id %}
+          · <span class="pill fs-sm">{{ run.tenant_id }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div>
+      <a href="/runs/{{ run_id }}/cluster-report?download=1" class="btn btn-sm btn-ghost">⬇ Download HTML</a>
+    </div>
+  </div>
+
+  {# ── Section A: Intelligence Summary ─────────────────────────────── #}
+  <div class="report-section">
+    <h2><span class="sec-label">A</span> Intelligence Summary</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s-4); margin-bottom:var(--s-5);">
+      <div class="stat">
+        <div class="stat-label">High-Priority Snippet Targets</div>
+        <div class="stat-value" style="color:var(--c-bad);">
+          {% set high_sniper = [] %}
+          {% if intel_brief and intel_brief.snippet_sniper %}
+            {% for s in intel_brief.snippet_sniper %}{% if s.sniper_score and s.sniper_score >= 70 %}{% set _ = high_sniper.append(s) %}{% endif %}{% endfor %}
+          {% endif %}
+          {{ high_sniper | length }}
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Schema Vacuums</div>
+        <div class="stat-value" style="color:var(--c-good);">
+          {{ intel_brief.schema_vacuums | length if intel_brief and intel_brief.schema_vacuums else 0 }}
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">AEO Quick Wins</div>
+        <div class="stat-value" style="color:var(--accent);">
+          {{ intel_brief.aeo_quick_wins | length if intel_brief and intel_brief.aeo_quick_wins else 0 }}
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Volume Source</div>
+        <div class="stat-value" style="font-size:var(--fs-sm);">
+          {% if intel_brief and intel_brief.volume_source and 'proxy' not in intel_brief.volume_source %}
+            <span style="color:var(--c-good);">KP ✓</span>
+          {% else %}
+            <span style="color:var(--c-warn);">proxy</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if intel_brief and intel_brief.snippet_sniper %}
+    <div class="card">
+      <h3 style="font-size:var(--fs-md); margin-bottom:var(--s-3);">Top 3 Snippet Targets</h3>
+      {% for s in intel_brief.snippet_sniper[:3] %}
+      <div style="padding:var(--s-2) 0; border-bottom:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:var(--s-3);">
+          <span class="pill {% if s.sniper_score and s.sniper_score >= 70 %}pill-bad{% elif s.sniper_score and s.sniper_score >= 40 %}pill-warn{% endif %} mono" style="font-weight:700; min-width:36px; text-align:center;">{{ s.sniper_score or 0 }}</span>
+          <span class="fs-sm strong">{{ s.query }}</span>
+          <span class="mono fs-sm muted">{{ s.current_owner_domain or '' }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  {# ── Section B: Keyword Priority Decisions ────────────────────────── #}
+  <div class="report-section">
+    <h2><span class="sec-label">B</span> Keyword Priority Decisions</h2>
+
+    {% set signals = intel_brief.content_brief_signals if intel_brief else [] %}
+    {% if signals %}
+    <div class="card mb-4">
+      <div class="chart-wrap-priority">
+        <canvas id="chartPriority"></canvas>
+      </div>
+    </div>
+    <div class="card" style="overflow-x:auto; padding:0;">
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th>Keyword Group</th>
+            <th>Priority</th>
+            <th>Volume</th>
+            <th>Intent</th>
+            <th>Competition</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in signals %}
+          <tr>
+            <td>
+              <div class="strong fs-sm">{{ s.keyword_group or s.primary_keyword }}</div>
+              <div class="muted fs-sm mono">{{ s.primary_keyword }}</div>
+            </td>
+            <td>
+              {% set p = s.priority or 0 %}
+              <div style="display:flex; align-items:center; gap:var(--s-2);">
+                <span class="strong mono">{{ p }}</span>
+                <div style="width:60px; height:6px; background:var(--bg-deep); border-radius:3px; overflow:hidden;">
+                  <div style="width:{{ p }}%; height:100%; background:{% if p >= 80 %}var(--c-good){% elif p >= 60 %}var(--c-warn){% else %}var(--border-strong){% endif %}; border-radius:3px;"></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              {% set vol = s.volume or {} %}
+              <span class="pill mono fs-sm">{{ vol.volume_range if vol else '—' }}</span>
+            </td>
+            <td><span class="pill fs-sm">{{ s.intent or '—' }}</span></td>
+            <td>
+              {% if s.competition == 'low' %}<span class="pill pill-good">low</span>
+              {% elif s.competition == 'high' %}<span class="pill pill-bad">high</span>
+              {% else %}<span class="pill pill-warn">{{ s.competition or '—' }}</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="card muted" style="text-align:center; padding:var(--s-6);">No SEO Intelligence Brief available for this run.</div>
+    {% endif %}
+  </div>
+
+  {# ── Section C: Article Cluster Plan ─────────────────────────────── #}
+  <div class="report-section">
+    <h2><span class="sec-label">C</span> Article Cluster Plan</h2>
+
+    {% set hub_articles = [] %}
+    {% set other_articles = [] %}
+    {% for a in articles %}
+      {% if a.article_type == 'hub' %}{% set _ = hub_articles.append(a) %}
+      {% else %}{% set _ = other_articles.append(a) %}{% endif %}
+    {% endfor %}
+
+    {% for a in hub_articles %}
+    <div class="article-cluster-card hub-card">
+      <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-2);">
+        <div>
+          <span class="pill" style="background:var(--accent); color:#000; font-weight:700;">HUB</span>
+          <span class="strong" style="margin-left:var(--s-2);">{{ a.title or '(untitled)' }}</span>
+        </div>
+        <span class="muted mono fs-sm">{{ a.word_count or 0 }} words</span>
+      </div>
+      {% if a.target_keywords %}
+      <div class="fs-sm" style="margin-top:var(--s-2); color:var(--accent);">
+        🔑 {{ a.target_keywords[:60] }}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    {% if other_articles %}
+    <div class="grid-auto">
+      {% for a in other_articles %}
+      <div class="article-cluster-card">
+        <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-2);">
+          <span class="pill type-{{ a.article_type or 'spoke' }}">{{ a.article_type or 'spoke' }}</span>
+          <span class="muted mono fs-sm">{{ a.word_count or 0 }}w</span>
+        </div>
+        <div class="strong fs-sm">{{ a.title or '(untitled)' }}</div>
+        {% if a.target_keywords %}
+        <div class="muted mono fs-sm" style="margin-top:var(--s-1);">
+          {{ a.target_keywords[:60] }}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if not articles %}
+      <div class="card muted" style="text-align:center; padding:var(--s-6);">No articles in this cluster yet.</div>
+    {% endif %}
+  </div>
+
+  {# ── Section D: What We Inferred From Competitors ─────────────────── #}
+  <div class="report-section">
+    <h2><span class="sec-label">D</span> What We Inferred From Competitors</h2>
+
+    {% set analysis = competitor_data.analysis if competitor_data and competitor_data.analysis else {} %}
+
+    {% if analysis and analysis.coverage_gaps %}
+    <h3 style="font-size:var(--fs-md); margin-bottom:var(--s-3);">Coverage Gaps Found</h3>
+    {% for gap in analysis.coverage_gaps %}
+    <div class="inference-block">
+      <div style="display:flex; align-items:center; gap:var(--s-2); margin-bottom:var(--s-1);">
+        <span class="strong">{{ gap.gap }}</span>
+        <span class="pill {% if gap.priority == 'high' %}pill-bad{% elif gap.priority == 'medium' %}pill-warn{% endif %}">
+          {{ (gap.priority or 'medium') | upper }}
+        </span>
+      </div>
+      {% if gap.rationale %}
+        <div class="muted fs-sm">{{ gap.rationale }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if analysis and analysis.competitor_summary %}
+    <h3 style="font-size:var(--fs-md); margin:var(--s-6) 0 var(--s-3) 0;">Competitor Profiles</h3>
+    {% for comp in analysis.competitor_summary %}
+    <div class="card mb-3">
+      <div style="display:flex; justify-content:space-between; margin-bottom:var(--s-2);">
+        <span class="strong mono">{{ comp.competitor }}</span>
+      </div>
+      <div class="fs-sm">
+        {% if comp.strengths %}
+          <span style="color:var(--c-bad);">Strengths: </span><span class="muted">{{ comp.strengths }}</span><br>
+        {% endif %}
+        {% if comp.weaknesses %}
+          <span style="color:var(--c-good);">Weaknesses: </span><span class="muted">{{ comp.weaknesses }}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if not analysis %}
+      <div class="card muted" style="text-align:center; padding:var(--s-6);">No competitor analysis available for this run.</div>
+    {% endif %}
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const signals = {{ ((intel_brief or {}).content_brief_signals or []) | tojson }};
+  if (signals.length && document.getElementById('chartPriority')) {
+    const labels = signals.map(s => {
+      const label = s.keyword_group || s.primary_keyword || '';
+      return label.length > 30 ? label.slice(0, 27) + '…' : label;
+    });
+    const scores = signals.map(s => s.priority || 0);
+    const bg = scores.map(s => s >= 80 ? 'rgba(100,220,100,0.7)' : s >= 60 ? 'rgba(255,200,50,0.7)' : 'rgba(120,120,120,0.4)');
+    const border = scores.map(s => s >= 80 ? '#64dc64' : s >= 60 ? '#ffc832' : '#666');
+    new Chart(document.getElementById('chartPriority').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{ label: 'Priority Score', data: scores, backgroundColor: bg, borderColor: border, borderWidth: 2, borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' Priority: ' + ctx.raw + '/100' } } },
+        scales: {
+          x: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888' } },
+          y: { grid: { display: false }, ticks: { color: '#aaa', font: { size: 11 } } }
+        }
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}
