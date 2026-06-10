@@ -56,6 +56,12 @@
         {% if l3_running %}⏳ L3 running…{% elif status == 'completed' %}🔁 Re-run L3{% else %}▶ Layer 3{% endif %}
       </button>
     </form>
+
+    {% if l2_done %}
+    <a href="/runs/{{ run.id }}/cluster-report" class="btn btn-sm btn-ghost" style="display:inline-block;">
+      📊 Cluster Report
+    </a>
+    {% endif %}
   </div>
 
   {% set errors = (job_state or {}).get('errors', {}) %}
