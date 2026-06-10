@@ -25,8 +25,9 @@ class ContentArchitectAgent(AgentBase):
     OUTPUT_NON_EMPTY = ["cluster_plan"]
     MAX_VALIDATION_RETRIES = 2
 
-    def __init__(self, pipeline_run_id, cluster_id=None, article_id=None):
+    def __init__(self, pipeline_run_id, cluster_id=None, article_id=None, tenant_id="alldoors"):
         super().__init__(pipeline_run_id, cluster_id, article_id)
+        self.tenant_id = tenant_id
         self._expected_min_articles = 0
 
     def _validate_output(self, output):
