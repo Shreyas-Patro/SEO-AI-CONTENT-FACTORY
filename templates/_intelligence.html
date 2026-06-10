@@ -638,6 +638,63 @@
   </div>
   {% endif %}
 
+  {# ── 09. Snippet Sniper ──────────────────────────────────────────── #}
+  {% if intel_brief and intel_brief.snippet_sniper %}
+  <div class="intel-section">
+    <h2><span class="section-num">09</span> Snippet Sniper — Takeover Targets</h2>
+    <div class="card mb-4">
+      <div class="chart-wrap" id="sniperChartWrap">
+        <canvas id="chartSniper"></canvas>
+      </div>
+    </div>
+    <div class="card" style="overflow-x:auto; padding:0;">
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th style="min-width:200px;">Query</th>
+            <th>Competitor</th>
+            <th>Pos</th>
+            <th>Snippet</th>
+            <th>Score</th>
+            <th>Format</th>
+            <th style="min-width:220px;">Strategy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in intel_brief.snippet_sniper %}
+          <tr class="sniper-row" style="cursor:pointer;">
+            <td class="fs-sm">{{ s.query }}</td>
+            <td class="mono fs-sm">{{ s.current_owner_domain or '—' }}</td>
+            <td class="pos-cell">
+              {% if s.current_owner_position %}
+                <span class="{% if s.current_owner_position <= 3 %}pos-1-3{% elif s.current_owner_position <= 6 %}pos-4-6{% else %}pos-7-10{% endif %}">
+                  #{{ s.current_owner_position }}
+                </span>
+              {% else %}—{% endif %}
+            </td>
+            <td class="mono fs-sm">{{ s.snippet_length or 0 }} ch</td>
+            <td>
+              {% set sc = s.sniper_score or 0 %}
+              <span class="pill {% if sc >= 70 %}pill-bad{% elif sc >= 40 %}pill-warn{% endif %}"
+                    style="font-family:var(--font-mono); font-weight:700; min-width:36px; text-align:center;">
+                {{ sc }}
+              </span>
+            </td>
+            <td><span class="pill fs-sm">{{ s.recommended_format or '—' }}</span></td>
+            <td class="fs-sm">
+              <span class="strategy-short">{{ (s.takeover_strategy or '')[:80] }}{% if (s.takeover_strategy or '')|length > 80 %}… <span class="muted fs-sm">(click)</span>{% endif %}</span>
+              {% if (s.takeover_strategy or '')|length > 80 %}
+                <span class="strategy-full" style="display:none;">{{ s.takeover_strategy }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
   {% endif %} {# end if intel.topic #}
 
 </div>
@@ -645,6 +702,7 @@
 <script>
 (function() {
   const intel = {{ intel | tojson }};
+  const intelBrief = {{ (intel_brief or {}) | tojson }};
 
   // ── Chart 2: Impressions bar chart ──────────────────────────────────
   const domainStats = intel.domain_stats || {};
@@ -725,6 +783,47 @@
       }
     });
   }
+
+  // ── Section 09: Snippet Sniper horizontal bar chart ─────────────────
+  const sniperData = intelBrief.snippet_sniper || [];
+  if (sniperData.length && document.getElementById('chartSniper')) {
+    const wrap = document.getElementById('sniperChartWrap');
+    wrap.style.height = Math.max(200, sniperData.length * 38) + 'px';
+    const labels = sniperData.map(s => s.query.length > 45 ? s.query.slice(0, 42) + '…' : s.query);
+    const scores = sniperData.map(s => s.sniper_score || 0);
+    const bg = scores.map(sc => sc >= 70 ? 'rgba(255,80,80,0.7)' : sc >= 40 ? 'rgba(255,200,50,0.7)' : 'rgba(120,120,120,0.4)');
+    const border = scores.map(sc => sc >= 70 ? '#ff5050' : sc >= 40 ? '#ffc832' : '#666');
+    new Chart(document.getElementById('chartSniper').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{ label: 'Sniper Score', data: scores, backgroundColor: bg, borderColor: border, borderWidth: 2, borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ' Score: ' + ctx.raw + '/100' } }
+        },
+        scales: {
+          x: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888' } },
+          y: { grid: { display: false }, ticks: { color: '#aaa', font: { size: 11 } } }
+        }
+      }
+    });
+  }
+
+  // Row click toggle for strategy text
+  document.querySelectorAll('.sniper-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const full = row.querySelector('.strategy-full');
+      const short = row.querySelector('.strategy-short');
+      if (full) { full.style.display = full.style.display === 'none' ? 'block' : 'none'; }
+      if (short) { short.style.display = short.style.display === 'none' ? 'inline' : 'none'; }
+    });
+  });
 })();
 </script>
 {% endblock %}
