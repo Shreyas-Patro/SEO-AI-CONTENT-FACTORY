@@ -893,6 +893,39 @@ async def agent_save(
     except json.JSONDecodeError as e:
         return JSONResponse({"ok": False, "error": str(e)}, status_code=400)
 
+# ─── Cluster Report ───────────────────────────────────────────────────────
+
+@app.get("/runs/{run_id}/cluster-report", response_class=HTMLResponse)
+async def cluster_report_view(
+    request: Request,
+    run_id: str,
+    download: bool = False,
+    user: dict = Depends(require_user),
+):
+    run = get_pipeline_run(run_id)
+    intel_brief = load_agent_output(run_id, "seo_intelligence_engine") or {}
+    keyword_map = load_agent_output(run_id, "keyword_mapper") or {}
+    competitor_data = load_agent_output(run_id, "competitor_spy") or {}
+    cluster_plan = load_agent_output(run_id, "content_architect") or {}
+    cluster_id = run.get("cluster_id") if run else None
+    articles = get_articles_by_cluster(cluster_id) if cluster_id else []
+
+    response = templates.TemplateResponse(request, "_cluster_report.html", _ctx(user, request=request,
+        run_id=run_id,
+        run=run,
+        intel_brief=intel_brief,
+        keyword_map=keyword_map,
+        competitor_data=competitor_data,
+        cluster_plan=cluster_plan,
+        articles=articles,
+        active_page="pipeline",
+    ))
+    if download:
+        topic_slug = (run.get("topic") or "cluster").replace(" ", "-").lower()[:30] if run else "cluster"
+        filename = f"cluster-report-{topic_slug}-{run_id[:8]}.html"
+        response.headers["Content-Disposition"] = f"attachment; filename={filename}"
+    return response
+
 # ─── Admin: Keyword Planner setup ─────────────────────────────────────────
 
 @app.get("/admin/kp-setup", response_class=HTMLResponse)
