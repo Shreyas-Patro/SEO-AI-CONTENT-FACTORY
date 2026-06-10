@@ -67,7 +67,9 @@ from db.sqlite_ops import (
     add_article_history,
     db_conn,
     enqueue_topic,
+    get_article,
     get_articles_by_cluster,
+    get_verifications_for_article,
     list_topic_queue,
     update_article,
 )
@@ -892,6 +894,60 @@ async def agent_save(
         return JSONResponse({"ok": True})
     except json.JSONDecodeError as e:
         return JSONResponse({"ok": False, "error": str(e)}, status_code=400)
+
+# ─── Article Report ───────────────────────────────────────────────────────
+
+@app.get("/runs/{run_id}/articles/{article_id}/report", response_class=HTMLResponse)
+async def article_report_view(
+    request: Request,
+    run_id: str,
+    article_id: str,
+    user: dict = Depends(require_user),
+):
+    run = get_pipeline_run(run_id)
+    article = get_article(article_id)
+    if not article:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="Article not found")
+
+    history = json.loads(article.get("history") or "[]")
+    rewrite_count = sum(1 for h in history if isinstance(h, dict) and h.get("stage") == "rewriter")
+
+    try:
+        target_kws = json.loads(article.get("target_keywords") or "{}")
+    except Exception:
+        target_kws = {}
+
+    research_data = load_agent_output(run_id, "research_prompt_generator") or {}
+    seo_briefs_list = research_data.get("article_seo_briefs") or []
+    seo_brief = next(
+        (b for b in seo_briefs_list if isinstance(b, dict) and b.get("article_id") == article_id),
+        None,
+    )
+
+    verifications = get_verifications_for_article(article_id)
+
+    word_count_target = 0
+    try:
+        cluster_plan = load_agent_output(run_id, "content_architect") or {}
+        planned = cluster_plan.get("cluster_plan", {}).get("articles") or []
+        match = next((a for a in planned if a.get("db_id") == article_id), None)
+        if match:
+            word_count_target = match.get("word_count_target", 0)
+    except Exception:
+        pass
+
+    return templates.TemplateResponse(request, "_article_report.html", _ctx(user, request=request,
+        run_id=run_id,
+        run=run,
+        article=article,
+        seo_brief=seo_brief,
+        rewrite_count=rewrite_count,
+        target_kws=target_kws,
+        verifications=verifications,
+        word_count_target=word_count_target,
+        active_page="pipeline",
+    ))
 
 # ─── Cluster Report ───────────────────────────────────────────────────────
 
