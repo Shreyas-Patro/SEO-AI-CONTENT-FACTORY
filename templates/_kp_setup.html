@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Keyword Planner Setup{% endblock %}
+
+{% block head_extra %}
+<style>
+  .kp-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-3);
+    padding: var(--s-5);
+    margin-bottom: var(--s-4);
+    position: relative;
+  }
+  .kp-step-num {
+    position: absolute;
+    top: var(--s-3);
+    right: var(--s-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-3xl);
+    font-weight: 700;
+    color: var(--border-strong);
+    line-height: 1;
+  }
+  .kp-step h3 { font-size: var(--fs-md); margin: 0 0 var(--s-2) 0; }
+  .kp-step p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0 0 var(--s-2) 0; }
+  .kp-step pre {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--r-2);
+    padding: var(--s-3) var(--s-4);
+    font-size: var(--fs-xs);
+    overflow-x: auto;
+    margin: var(--s-3) 0 0 0;
+    white-space: pre-wrap;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-2) 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-sm);
+  }
+  .status-row:last-child { border-bottom: none; }
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-ok { background: var(--c-good); }
+  .dot-missing { background: var(--c-bad); }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:760px; padding-block: var(--s-8);">
+  <a href="/" class="btn btn-sm btn-ghost mb-4">← Dashboard</a>
+  <h1 style="margin:0 0 var(--s-2) 0;">Google Keyword Planner Setup</h1>
+  <p class="muted fs-sm" style="margin-bottom: var(--s-6);">
+    One-time setup. After this, every topic run gets real monthly search volumes cached for 30 days.
+    The pipeline runs on proxy estimates until this is complete — no downtime.
+  </p>
+
+  <div class="kp-step">
+    <span class="kp-step-num">1</span>
+    <h3>Google Ads Account</h3>
+    <p>You need a Google Ads account. Zero ad spend is required — a new account at
+      <a href="https://ads.google.com" target="_blank" rel="noopener">ads.google.com</a>
+      is fine. If you have one, proceed to step 2.
+    </p>
+    <p>Note your <strong>Customer ID</strong> — it appears at the top right of Google Ads as
+    a 10-digit number (e.g. <code>123-456-7890</code>). Remove the dashes for the env var.</p>
+  </div>
+
+  <div class="kp-step">
+    <span class="kp-step-num">2</span>
+    <h3>Apply for a Developer Token</h3>
+    <p>In Google Ads: <strong>Tools &amp; Settings → API Centre → Apply for Basic Access</strong>.
+    Approval is typically instant for non-commercial internal use. Copy the token — this is
+    <code>GOOGLE_ADS_DEVELOPER_TOKEN</code>.</p>
+  </div>
+
+  <div class="kp-step">
+    <span class="kp-step-num">3</span>
+    <h3>OAuth 2.0 Credentials in Google Cloud Console</h3>
+    <p>Go to <strong>console.cloud.google.com → APIs &amp; Services → Credentials → Create Credentials → OAuth 2.0 Client ID</strong>.
+    Choose <strong>Desktop app</strong> as the application type. Download the JSON file.
+    From it, copy <code>client_id</code> and <code>client_secret</code>.</p>
+    <p>Make sure the <strong>Google Ads API</strong> is enabled in your Cloud project
+    (APIs &amp; Services → Library → search "Google Ads API" → Enable).</p>
+  </div>
+
+  <div class="kp-step">
+    <span class="kp-step-num">4</span>
+    <h3>Generate a Refresh Token (one-time)</h3>
+    <p>Run the script below once. It opens a browser window for you to authorise the app.
+    After authorising, it prints your <code>refresh_token</code> to the terminal. Save it.</p>
+    <pre># pip install google-auth-oauthlib
+# Save your downloaded JSON as client_secret.json in the same folder, then run:
+
+from google_auth_oauthlib.flow import InstalledAppFlow
+
+flow = InstalledAppFlow.from_client_secrets_file(
+    'client_secret.json',
+    scopes=['https://www.googleapis.com/auth/adwords']
+)
+creds = flow.run_local_server(port=8080)
+print("REFRESH TOKEN:", creds.refresh_token)</pre>
+  </div>
+
+  <div class="kp-step">
+    <span class="kp-step-num">5</span>
+    <h3>Set the 5 Environment Variables &amp; Restart</h3>
+    <p>Add these to your <code>.env</code> file (or Windows environment variables), then restart the server:</p>
+    <pre>GOOGLE_ADS_DEVELOPER_TOKEN=your_developer_token_here
+GOOGLE_ADS_CLIENT_ID=your_client_id_here
+GOOGLE_ADS_CLIENT_SECRET=your_client_secret_here
+GOOGLE_ADS_REFRESH_TOKEN=your_refresh_token_here
+GOOGLE_ADS_CUSTOMER_ID=1234567890</pre>
+    <p style="margin-top:var(--s-3);">Also install the Python library if not done:</p>
+    <pre>pip install google-ads</pre>
+    <p style="margin-top:var(--s-3);">Then restart: <code>start_server.bat</code> (or <code>uvicorn app:app --reload</code>).</p>
+  </div>
+
+  <div class="card mt-4">
+    <h3 style="font-size:var(--fs-md); margin-bottom:var(--s-4);">Live Status</h3>
+    <div id="kp-status-list">
+      <div class="muted fs-sm">Checking…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(async function() {
+  const container = document.getElementById('kp-status-list');
+  try {
+    const res = await fetch('/admin/kp-status');
+    const data = await res.json();
+
+    const rows = [];
+    for (const [name, ok] of Object.entries(data.vars || {})) {
+      rows.push(`<div class="status-row">
+        <span class="status-dot ${ok ? 'dot-ok' : 'dot-missing'}"></span>
+        <span class="mono fs-sm">${name}</span>
+        <span class="${ok ? '' : 'muted'} fs-sm">${ok ? '✓ set' : 'missing'}</span>
+      </div>`);
+    }
+    rows.push(`<div class="status-row">
+      <span class="status-dot ${data.library_installed ? 'dot-ok' : 'dot-missing'}"></span>
+      <span class="mono fs-sm">google-ads library</span>
+      <span class="fs-sm">${data.library_installed ? '✓ installed' : 'run: pip install google-ads'}</span>
+    </div>`);
+
+    container.innerHTML = rows.join('') +
+      (data.all_set
+        ? '<div class="card mt-3" style="background:rgba(100,220,100,0.1);border-color:var(--c-good);"><span class="strong" style="color:var(--c-good);">✓ All set — Keyword Planner is active.</span></div>'
+        : '<div class="card mt-3" style="background:rgba(255,200,50,0.08);border-color:var(--c-warn);"><span class="muted fs-sm">Complete the missing steps above, then restart the server and refresh this page.</span></div>'
+      );
+  } catch (e) {
+    container.innerHTML = '<span class="muted fs-sm">Could not fetch status.</span>';
+  }
+})();
+</script>
+{% endblock %}
