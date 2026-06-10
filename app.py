@@ -893,6 +893,34 @@ async def agent_save(
     except json.JSONDecodeError as e:
         return JSONResponse({"ok": False, "error": str(e)}, status_code=400)
 
+# ─── Admin: Keyword Planner setup ─────────────────────────────────────────
+
+@app.get("/admin/kp-setup", response_class=HTMLResponse)
+async def kp_setup_page(request: Request, user: dict = Depends(require_user)):
+    return templates.TemplateResponse(request, "_kp_setup.html", _ctx(user, request=request,
+        active_page="admin",
+    ))
+
+
+@app.get("/admin/kp-status")
+async def kp_status(user: dict = Depends(require_user)):
+    import os
+    _VARS = [
+        "GOOGLE_ADS_DEVELOPER_TOKEN",
+        "GOOGLE_ADS_CLIENT_ID",
+        "GOOGLE_ADS_CLIENT_SECRET",
+        "GOOGLE_ADS_REFRESH_TOKEN",
+        "GOOGLE_ADS_CUSTOMER_ID",
+    ]
+    var_status = {v: bool(os.environ.get(v)) for v in _VARS}
+    try:
+        import google.ads.googleads  # noqa
+        library_installed = True
+    except ImportError:
+        library_installed = False
+    all_set = all(var_status.values()) and library_installed
+    return JSONResponse({"vars": var_status, "library_installed": library_installed, "all_set": all_set})
+
 
 # ─── Articles ─────────────────────────────────────────────────────────────
 
