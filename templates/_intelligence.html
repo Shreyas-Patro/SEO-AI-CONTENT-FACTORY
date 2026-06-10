@@ -744,6 +744,62 @@
   </div>
   {% endif %}
 
+  {# ── 11. Keyword Volumes ─────────────────────────────────────────── #}
+  {% if intel_brief and intel_brief.keyword_volumes %}
+  <div class="intel-section">
+    <h2>
+      <span class="section-num">11</span> Keyword Volumes
+      {% if intel_brief.volume_source and 'proxy' not in intel_brief.volume_source %}
+        <span class="pill pill-good fs-sm" style="margin-left:var(--s-2);">Google Keyword Planner ✓</span>
+      {% endif %}
+    </h2>
+
+    {% if not intel_brief.volume_source or 'proxy' in (intel_brief.volume_source or '') %}
+    <div class="card mb-3" style="background:rgba(255,200,50,0.08); border-color:var(--c-warn);">
+      <span style="color:var(--c-warn);">⚠</span>
+      <span class="fs-sm"> Volumes are enhanced proxy estimates based on search behaviour benchmarks.
+        <a href="/admin/kp-setup" style="color:var(--accent);">Set up Google Keyword Planner →</a>
+        to replace with real monthly data.
+      </span>
+    </div>
+    {% endif %}
+
+    <div class="card" style="overflow-x:auto; padding:0;">
+      <table class="serp-grid">
+        <thead>
+          <tr>
+            <th style="min-width:240px;">Primary Keyword</th>
+            <th>Volume Range</th>
+            <th>Avg Monthly</th>
+            <th>Competition</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for kw, vol in intel_brief.keyword_volumes.items() %}
+          <tr>
+            <td class="mono fs-sm">{{ kw }}</td>
+            <td><span class="pill mono">{{ vol.volume_range or '—' }}</span></td>
+            <td class="strong mono">{{ "{:,}".format(vol.avg_monthly_searches or 0) }}</td>
+            <td>
+              {% if vol.competition == 'low' %}<span class="pill pill-good">low</span>
+              {% elif vol.competition == 'high' %}<span class="pill pill-bad">high</span>
+              {% elif vol.competition == 'medium' %}<span class="pill pill-warn">medium</span>
+              {% else %}<span class="pill">{{ vol.competition or '—' }}</span>{% endif %}
+            </td>
+            <td>
+              {% set src = vol.source or '' %}
+              {% if 'proxy' in src %}<span class="pill" style="color:var(--c-warn);">proxy</span>
+              {% else %}<span class="pill pill-good">{{ src or 'KP' }}</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
   {% endif %} {# end if intel.topic #}
 
 </div>
