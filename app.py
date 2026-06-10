@@ -950,9 +950,18 @@ async def articles_partial(
             except Exception:
                 a["canonical_url"] = ""
 
+    research_data = load_agent_output(run_id, "research_prompt_generator") or {}
+    seo_briefs_list = research_data.get("article_seo_briefs") or []
+    seo_briefs = {
+        b["article_id"]: b
+        for b in seo_briefs_list
+        if isinstance(b, dict) and b.get("article_id")
+    }
+
     return templates.TemplateResponse(request, "_articles.html", _ctx(user, request=request,
         run_id=run_id,
         articles=articles,
+        seo_briefs=seo_briefs,
     ))
 
 
