@@ -352,6 +352,7 @@ Produce the full intelligence brief."""
         classification = trend_data.get("classification", {}) or {}
         is_builder = classification.get("is_builder", False)
         is_locality = classification.get("is_locality", False)
+        categories = classification.get("categories", []) or []
 
         # Fallback: if trend scout misclassified, detect locality from the topic
         # itself by checking whether detected_localities is non-empty
@@ -359,6 +360,12 @@ Produce the full intelligence brief."""
             detected = classification.get("detected_localities") or []
             if detected:
                 is_locality = True
+
+        # Legal/document topics (Vault Proptech — property_document, govt_office_process, etc.)
+        is_legal_doc = any(c in categories for c in (
+            "property_document", "govt_office_process", "property_tax",
+            "property_finance", "legal_dispute",
+        ))
 
         if is_builder:
             builders = classification.get("detected_builders") or [topic]
@@ -383,6 +390,19 @@ Produce the full intelligence brief."""
                 {"query": f"{loc} real estate review", "group": "core"},
                 {"query": f"living in {loc}", "group": "faq_paa"},
                 {"query": f"{loc} property prices {current_year()}", "group": "core"},
+            ]
+        elif is_legal_doc:
+            base = [
+                {"query": f"{topic} Bangalore", "group": "core"},
+                {"query": f"{topic} registration process", "group": "how_to"},
+                {"query": f"how to get {topic}", "group": "how_to"},
+                {"query": f"{topic} stamp duty Karnataka", "group": "fees_timeline"},
+                {"query": f"{topic} fees charges", "group": "fees_timeline"},
+                {"query": f"{topic} documents required", "group": "how_to"},
+                {"query": f"{topic} online Karnataka", "group": "how_to"},
+                {"query": f"{topic} vs sale deed", "group": "comparison"},
+                {"query": f"{topic} problems issues", "group": "risks_faqs"},
+                {"query": f"{topic} validity legal", "group": "risks_faqs"},
             ]
         else:
             base = [
@@ -417,4 +437,7 @@ Produce the full intelligence brief."""
             "hl": "en",
             "location": "Bangalore, Karnataka, India",
         }
-        return GoogleSearch(params).get_dict().get("organic_results", []) or []
+        result = GoogleSearch(params).get_dict()
+        if result.get("error"):
+            raise RuntimeError(f"SerpAPI: {result['error']}")
+        return result.get("organic_results", []) or []

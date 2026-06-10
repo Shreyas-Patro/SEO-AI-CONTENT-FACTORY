@@ -860,11 +860,11 @@ def generate_all_queries(topic, classification, max_serp_calls=15):
 # SERP FEATURE DETECTION
 # ─────────────────────────────────────────────────────────
 
-def _search_serp_enhanced(query, num_results=10):
+def _search_serp_enhanced(query, num_results=10, tenant_id="alldoors"):
     """
     Enhanced SerpAPI search that also captures SERP features.
     """
-    cache_key = f"serp_v2:{hashlib.md5(query.encode()).hexdigest()}"
+    cache_key = f"serp_v2:{tenant_id}:{hashlib.md5(query.encode()).hexdigest()}"
     cached = cache_get(cache_key)
     if cached:
         return cached
@@ -881,6 +881,10 @@ def _search_serp_enhanced(query, num_results=10):
         }
         search = GoogleSearch(params)
         results = search.get_dict()
+
+        if results.get("error"):
+            print(f"    SerpAPI error for '{query}': {results['error']}")
+            raise RuntimeError(f"SerpAPI: {results['error']}")
 
         organic = [
             {
@@ -943,7 +947,11 @@ def _search_serp_enhanced(query, num_results=10):
             }
 
         competitor_domains = set()
-        competitors = cfg.get("competitors", [])
+        try:
+            from config_loader import get_tenant_config
+            competitors = get_tenant_config(tenant_id).get("competitors", [])
+        except Exception:
+            competitors = []
         for r in organic:
             for comp in competitors:
                 if comp in r.get("domain", ""):
@@ -1198,7 +1206,8 @@ def _score_aeo_opportunity(serp_result):
         score += 15
     else:
         fs_source = serp_result.get("featured_snippet", {}).get("source", "")
-        competitors = cfg.get("competitors", [])
+        # competitor_presence already resolved per-tenant in _search_serp_enhanced
+        competitors = serp_result.get("competitor_presence", [])
         if any(c in fs_source for c in competitors):
             score += 5  # Competitor has it — we can displace them
 
@@ -1372,7 +1381,7 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
             group = q_info["group"]
             print(f"    [{i+1}/{len(queries)}] ({group}) {query}")
 
-            result = _search_serp_enhanced(query)
+            result = _search_serp_enhanced(query, tenant_id=tenant_id)
             all_serp_results.append(result)
 
             for paa in result.get("people_also_ask", []):

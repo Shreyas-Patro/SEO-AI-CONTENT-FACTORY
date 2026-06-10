@@ -996,11 +996,12 @@ async def kp_setup_page(request: Request, user: dict = Depends(require_user)):
 async def kp_status(user: dict = Depends(require_user)):
     import os
     _VARS = [
-        "GOOGLE_ADS_DEVELOPER_TOKEN",
-        "GOOGLE_ADS_CLIENT_ID",
-        "GOOGLE_ADS_CLIENT_SECRET",
-        "GOOGLE_ADS_REFRESH_TOKEN",
-        "GOOGLE_ADS_CUSTOMER_ID",
+        "GOOGLE_DEVELOPER_TOKEN",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_REFRESH_TOKEN",
+        "GOOGLE_LOGIN_CUSTOMER_ID",
+        "GOOGLE_CUSTOMER_IDS",
     ]
     var_status = {v: bool(os.environ.get(v)) for v in _VARS}
     try:

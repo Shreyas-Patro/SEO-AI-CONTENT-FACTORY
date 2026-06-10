@@ -78,7 +78,7 @@
     <h3>Apply for a Developer Token</h3>
     <p>In Google Ads: <strong>Tools &amp; Settings → API Centre → Apply for Basic Access</strong>.
     Approval is typically instant for non-commercial internal use. Copy the token — this is
-    <code>GOOGLE_ADS_DEVELOPER_TOKEN</code>.</p>
+    <code>GOOGLE_DEVELOPER_TOKEN</code>.</p>
   </div>
 
   <div class="kp-step">
@@ -111,13 +111,15 @@ print("REFRESH TOKEN:", creds.refresh_token)</pre>
 
   <div class="kp-step">
     <span class="kp-step-num">5</span>
-    <h3>Set the 5 Environment Variables &amp; Restart</h3>
+    <h3>Set the 6 Environment Variables &amp; Restart</h3>
     <p>Add these to your <code>.env</code> file (or Windows environment variables), then restart the server:</p>
-    <pre>GOOGLE_ADS_DEVELOPER_TOKEN=your_developer_token_here
-GOOGLE_ADS_CLIENT_ID=your_client_id_here
-GOOGLE_ADS_CLIENT_SECRET=your_client_secret_here
-GOOGLE_ADS_REFRESH_TOKEN=your_refresh_token_here
-GOOGLE_ADS_CUSTOMER_ID=1234567890</pre>
+    <pre>GOOGLE_DEVELOPER_TOKEN=your_developer_token_here
+GOOGLE_CLIENT_ID=your_client_id_here
+GOOGLE_CLIENT_SECRET=your_client_secret_here
+GOOGLE_REFRESH_TOKEN=your_refresh_token_here
+GOOGLE_LOGIN_CUSTOMER_ID=1234567890
+GOOGLE_CUSTOMER_IDS=5678901234,9012345678</pre>
+    <p style="margin-top:var(--s-3);"><strong>MCC setup:</strong> <code>GOOGLE_LOGIN_CUSTOMER_ID</code> is your manager/MCC account. <code>GOOGLE_CUSTOMER_IDS</code> is a comma-separated list of child account IDs — the first one is used for Keyword Planner requests.</p>
     <p style="margin-top:var(--s-3);">Also install the Python library if not done:</p>
     <pre>pip install google-ads</pre>
     <p style="margin-top:var(--s-3);">Then restart: <code>start_server.bat</code> (or <code>uvicorn app:app --reload</code>).</p>
