@@ -858,11 +858,13 @@ async def intelligence_view(
     run = get_pipeline_run(run_id)
     intel = load_agent_output(run_id, "competitor_spy") or {}
     trend = load_agent_output(run_id, "trend_scout") or {}
+    intel_brief = load_agent_output(run_id, "seo_intelligence_engine") or {}
     return templates.TemplateResponse(request, "_intelligence.html", _ctx(user, request=request,
         run_id=run_id,
         run=run,
         intel=intel,
         trend=trend,
+        intel_brief=intel_brief,
         active_page="pipeline",
     ))
 
