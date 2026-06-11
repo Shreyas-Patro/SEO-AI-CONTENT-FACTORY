@@ -81,10 +81,36 @@ def chunk_article(article: Article, session) -> List[Chunk]:
     """
     Chunk a single article's body text.
     Deletes old chunks and creates fresh ones.
+    Uses a savepoint so a failure on one article doesn't poison the session
+    for subsequent articles in the same batch.
     """
     # Delete stale chunks for this article
     # Delete stale chunks + their dependents (embeddings, matches, anchors, injections).
     # Must delete children before parent or SQLite's FK constraint blocks us.
+    from link_engine.db.models import Embedding, Match, Anchor, Injection
+
+    # Savepoint: if anything below fails, only this article's work is rolled back.
+    # The outer session transaction remains alive for the next article.
+    sp = session.begin_nested()
+    try:
+        return _chunk_article_inner(article, session)
+    except Exception as e:
+        sp.rollback()
+        try:
+            session.add(Error(
+                stage="chunking",
+                article_id=article.article_id,
+                error_type="chunk_error",
+                message=str(e),
+                rerun_eligible=True,
+            ))
+            session.flush()
+        except Exception:
+            pass
+        return []
+
+
+def _chunk_article_inner(article: Article, session) -> List[Chunk]:
     from link_engine.db.models import Embedding, Match, Anchor, Injection
 
     stale_chunk_ids = [
@@ -128,73 +154,60 @@ def chunk_article(article: Article, session) -> List[Chunk]:
         ).delete(synchronize_session=False)
 
     session.flush()
-    try:
-        # Read the body text (strip frontmatter)
-        import frontmatter as fm
-        raw = open(article.file_path, encoding="utf-8").read()
-        post = fm.loads(raw)
-        body = post.content
+    # Read the body text (strip frontmatter)
+    import frontmatter as fm
+    raw = open(article.file_path, encoding="utf-8").read()
+    post = fm.loads(raw)
+    body = post.content
 
-        # Compute frontmatter offset (chars before body in raw file)
-        # We need char offsets relative to the BODY for injection
-        # Store them relative to body; inject.py adds frontmatter length back
-        sections = _split_into_sections(body)
-        chunks = []
-        position_index = 0
+    # Store char offsets relative to body; inject.py adds frontmatter length back
+    sections = _split_into_sections(body)
+    chunks = []
+    position_index = 0
 
-        for heading, section_text, section_start in sections:
-            word_count = len(section_text.split())
+    for heading, section_text, section_start in sections:
+        word_count = len(section_text.split())
 
-            if word_count <= 300:
-                # Single chunk
-                chunk_text = section_text
-                char_start = section_start
-                char_end = section_start + len(section_text)
+        if word_count <= 300:
+            # Single chunk
+            chunk_text = section_text
+            char_start = section_start
+            char_end = section_start + len(section_text)
+            chunk = Chunk(
+                chunk_id=str(uuid.uuid4()),
+                article_id=article.article_id,
+                heading=heading,
+                text=chunk_text,
+                char_start=char_start,
+                char_end=char_end,
+                word_count=len(chunk_text.split()),
+                chunk_hash=compute_chunk_hash(chunk_text),
+                position_index=position_index,
+            )
+            session.add(chunk)
+            chunks.append(chunk)
+            position_index += 1
+        else:
+            # Split large section into paragraph-based sub-chunks
+            sub_chunks = _split_on_paragraphs(section_text, section_start)
+            for i, (sub_text, sub_start, sub_end) in enumerate(sub_chunks):
                 chunk = Chunk(
                     chunk_id=str(uuid.uuid4()),
                     article_id=article.article_id,
-                    heading=heading,
-                    text=chunk_text,
-                    char_start=char_start,
-                    char_end=char_end,
-                    word_count=len(chunk_text.split()),
-                    chunk_hash=compute_chunk_hash(chunk_text),
+                    heading=heading if i == 0 else f"{heading} (cont.)",
+                    text=sub_text,
+                    char_start=sub_start,
+                    char_end=sub_end,
+                    word_count=len(sub_text.split()),
+                    chunk_hash=compute_chunk_hash(sub_text),
                     position_index=position_index,
                 )
                 session.add(chunk)
                 chunks.append(chunk)
                 position_index += 1
-            else:
-                # Split large section into paragraph-based sub-chunks
-                sub_chunks = _split_on_paragraphs(section_text, section_start)
-                for i, (sub_text, sub_start, sub_end) in enumerate(sub_chunks):
-                    chunk = Chunk(
-                        chunk_id=str(uuid.uuid4()),
-                        article_id=article.article_id,
-                        heading=heading if i == 0 else f"{heading} (cont.)",
-                        text=sub_text,
-                        char_start=sub_start,
-                        char_end=sub_end,
-                        word_count=len(sub_text.split()),
-                        chunk_hash=compute_chunk_hash(sub_text),
-                        position_index=position_index,
-                    )
-                    session.add(chunk)
-                    chunks.append(chunk)
-                    position_index += 1
 
-        session.flush()
-        return chunks
-
-    except Exception as e:
-        session.add(Error(
-            stage="chunking",
-            article_id=article.article_id,
-            error_type="chunk_error",
-            message=str(e),
-            rerun_eligible=True,
-        ))
-        return []
+    session.flush()
+    return chunks
 
 
 def chunk_all_articles(articles: List[Article], session) -> int:
