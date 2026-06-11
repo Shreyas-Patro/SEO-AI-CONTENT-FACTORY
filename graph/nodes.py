@@ -19,11 +19,12 @@ def node_trend_scout(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     from agents.trend_scout import run_trend_scout
     run_id = graph_state["run_id"]
     topic = graph_state["topic"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
 
     update_pipeline_run(run_id, current_stage="layer1_trend_scout")
-    save_artifact(run_id, "trend_scout", "input", {"topic": topic})
+    save_artifact(run_id, "trend_scout", "input", {"topic": topic, "tenant_id": tenant_id})
 
-    result = run_trend_scout(topic, cluster_id=graph_state.get("cluster_id"))
+    result = run_trend_scout(topic, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
 
     save_artifact(run_id, "trend_scout", "output", result)
     save_artifact(run_id, "trend_scout", "metadata", {
@@ -50,9 +51,10 @@ def node_competitor_spy(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     from agents.competitor_spy import CompetitorSpyAgent
     run_id = graph_state["run_id"]
     topic = graph_state["topic"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
 
     update_pipeline_run(run_id, current_stage="layer1_competitor_spy")
-    agent = CompetitorSpyAgent(run_id, cluster_id=graph_state.get("cluster_id"))
+    agent = CompetitorSpyAgent(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
     agent.run({"topic": topic})
     increment_run_counters(run_id, cost=agent.cost_usd, serp_calls=agent.serp_calls, llm_calls=agent.llm_calls)
 
@@ -67,9 +69,27 @@ def node_competitor_spy(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 def node_keyword_mapper(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     from agents.keyword_mapper import KeywordMapperAgent
     run_id = graph_state["run_id"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
 
     update_pipeline_run(run_id, current_stage="layer1_keyword_mapper")
-    agent = KeywordMapperAgent(run_id, cluster_id=graph_state.get("cluster_id"))
+    agent = KeywordMapperAgent(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
+    agent.run({"topic": graph_state["topic"]})
+    increment_run_counters(run_id, cost=agent.cost_usd, llm_calls=agent.llm_calls)
+
+    return {
+        "current_stage": "layer1_seo_intelligence",
+        "total_cost_usd": graph_state.get("total_cost_usd", 0) + agent.cost_usd,
+        "total_llm_calls": graph_state.get("total_llm_calls", 0) + agent.llm_calls,
+    }
+
+
+def node_seo_intelligence_engine(graph_state: Dict[str, Any]) -> Dict[str, Any]:
+    from agents.seo_intelligence_engine import SeoIntelligenceEngine
+    run_id = graph_state["run_id"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
+
+    update_pipeline_run(run_id, current_stage="layer1_seo_intelligence")
+    agent = SeoIntelligenceEngine(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
     agent.run({"topic": graph_state["topic"]})
     increment_run_counters(run_id, cost=agent.cost_usd, llm_calls=agent.llm_calls)
 
@@ -86,9 +106,10 @@ def node_keyword_mapper(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 def node_content_architect(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     from agents.content_architect import ContentArchitectAgent
     run_id = graph_state["run_id"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
 
     update_pipeline_run(run_id, current_stage="layer2_content_architect")
-    agent = ContentArchitectAgent(run_id, cluster_id=graph_state.get("cluster_id"))
+    agent = ContentArchitectAgent(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
     result = agent.run({"topic": graph_state["topic"]})
     cluster_id = result.get("cluster_id")
     update_pipeline_run(run_id, cluster_id=cluster_id)
@@ -109,9 +130,10 @@ def node_faq_architect(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     from agents.faq_architect import FAQArchitectAgent
     run_id = graph_state["run_id"]
     cluster_id = graph_state["cluster_id"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
 
     update_pipeline_run(run_id, current_stage="layer2_faq_architect")
-    agent = FAQArchitectAgent(run_id, cluster_id=cluster_id)
+    agent = FAQArchitectAgent(run_id, cluster_id=cluster_id, tenant_id=tenant_id)
     agent.run({"topic": graph_state["topic"], "cluster_id": cluster_id})
     increment_run_counters(run_id, cost=agent.cost_usd, llm_calls=agent.llm_calls)
 
@@ -125,9 +147,10 @@ def node_faq_architect(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 def node_research_prompt(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     from agents.research_prompt_generator import ResearchPromptGeneratorAgent
     run_id = graph_state["run_id"]
+    tenant_id = graph_state.get("tenant_id", "alldoors")
 
     update_pipeline_run(run_id, current_stage="layer2_research_prompt")
-    agent = ResearchPromptGeneratorAgent(run_id, cluster_id=graph_state.get("cluster_id"))
+    agent = ResearchPromptGeneratorAgent(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
     agent.run({"topic": graph_state["topic"]})
     increment_run_counters(run_id, cost=agent.cost_usd, llm_calls=agent.llm_calls)
 

@@ -7,6 +7,7 @@ from graph.supervisor_node import node_supervisor
 from graph.state import PipelineGraphState
 from graph.nodes import (
     node_trend_scout, node_competitor_spy, node_keyword_mapper,
+    node_seo_intelligence_engine,
     node_content_architect, node_faq_architect, node_research_prompt,
     node_layer3_init, node_lead_writer, node_fact_verifier,
     node_brand_auditor, node_rewriter, node_meta_tagger, node_advance_queue,
@@ -20,10 +21,12 @@ def build_layer1_graph():
     g.add_node("trend_scout", node_trend_scout)
     g.add_node("competitor_spy", node_competitor_spy)
     g.add_node("keyword_mapper", node_keyword_mapper)
+    g.add_node("seo_intelligence_engine", node_seo_intelligence_engine)
     g.set_entry_point("trend_scout")
     g.add_edge("trend_scout", "competitor_spy")
     g.add_edge("competitor_spy", "keyword_mapper")
-    g.add_edge("keyword_mapper", END)
+    g.add_edge("keyword_mapper", "seo_intelligence_engine")
+    g.add_edge("seo_intelligence_engine", END)
     return g.compile(checkpointer=MemorySaver())
 
 

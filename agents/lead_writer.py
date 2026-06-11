@@ -143,6 +143,13 @@ class LeadWriterAgent(AgentBase):
         )
         outline = json.loads(article.get("outline", "[]") or "[]")
 
+        # ── Pull SEO brief for this article (from research_prompt_generator v7) ──
+        seo_brief = self._pull_seo_brief(state, article_id)
+        if seo_brief:
+            print(f"  SEO brief: schema={seo_brief.get('recommended_schema')} | "
+                  f"format={seo_brief.get('snippet_format')} | "
+                  f"PAA questions={len(seo_brief.get('paa_questions_to_answer', []))}")
+
         # ── Pull FAQs (from state OR article.faq_json) ──
         faqs = self._pull_faqs(state, article_id, article)
         print(f"  FAQs to embed: {len(faqs)}")
@@ -184,6 +191,8 @@ class LeadWriterAgent(AgentBase):
             sections_needing_facts if not GAP_FILL_ENABLED else [],
         )
 
+        seo_block = self._build_seo_block(seo_brief)
+
         prompt = f"""Write a complete article for {getattr(self, 'company_name', 'AllDoors')} in British Indian English.
 
 ARTICLE SPEC:
@@ -201,6 +210,8 @@ OUTLINE:
 {facts_block}
 
 {serp_context}
+
+{seo_block}
 
 {link_context}
 {faq_block}
@@ -306,6 +317,83 @@ Write the complete article now."""
 
         print(f"  Done: {clean_word_count} clean words (target: {word_target}, raw was {word_count})")
         return {"article_id": article_id, "word_count": clean_word_count}
+    # ─── SEO brief helpers ─────────────────────────────────────────────
+
+    def _pull_seo_brief(self, state: PipelineState, article_id: str) -> dict:
+        """
+        Retrieve the per-article SEO brief written by research_prompt_generator v7.
+        Returns {} if not available (graceful fallback for older runs).
+        """
+        research_data = state.get(StateKeys.RESEARCH_PROMPT, {}) or {}
+        briefs = research_data.get("article_seo_briefs") or []
+        for brief in briefs:
+            if isinstance(brief, dict) and brief.get("article_id") == article_id:
+                return brief
+        return {}
+
+    def _build_seo_block(self, seo_brief: dict) -> str:
+        """
+        Format the SEO brief into a prompt block for the writing LLM.
+        Returns empty string when no brief is available.
+        """
+        if not seo_brief:
+            return ""
+
+        lines = ["SEO DIRECTIVES (follow these exactly — they determine whether this article",
+                 "wins a featured snippet and AEO citations):"]
+
+        # Schema + format
+        schema = seo_brief.get("recommended_schema", "")
+        fmt = seo_brief.get("snippet_format", "")
+        if schema:
+            lines.append(f"- Schema type to implement: {schema}")
+        if fmt:
+            lines.append(f"- Snippet format: {fmt}")
+
+        # Snippet directive (plain-English instruction from intelligence engine)
+        directive = seo_brief.get("snippet_directive", "")
+        if directive:
+            lines.append(f"- Snippet strategy: {directive}")
+
+        # Volume context
+        vol_range = seo_brief.get("volume_range", "")
+        searches = seo_brief.get("est_monthly_searches", 0)
+        if vol_range and vol_range != "unknown":
+            searches_str = f" (~{searches:,}/mo)" if searches else ""
+            lines.append(f"- Target keyword volume: {vol_range}{searches_str}")
+
+        # PAA questions — must appear as dedicated H2/H3 sections
+        paa = seo_brief.get("paa_questions_to_answer") or []
+        if paa:
+            lines.append(
+                "- People Also Ask questions — each MUST appear as its own H2 or H3 section "
+                "with a direct answer as the first sentence:"
+            )
+            for q in paa[:5]:
+                lines.append(f"    ## {q}")
+
+        # Schema vacuum — free win
+        if seo_brief.get("has_schema_vacuum"):
+            lines.append(
+                f"- SCHEMA VACUUM: no competitor uses {schema} structured data for these queries. "
+                "Adding correct schema markup is a zero-competition rich-result win."
+            )
+
+        # Competitor to beat
+        comp = seo_brief.get("competitor_to_beat")
+        if comp and comp.get("domain"):
+            sniper = comp.get("sniper_score", 0)
+            their_snippet = (comp.get("their_snippet") or "")[:150]
+            lines.append(
+                f"- Competitor target: {comp['domain']} at position {comp.get('position')} "
+                f"(takeover score {sniper}/100)."
+            )
+            if their_snippet:
+                lines.append(f"  Their current snippet: \"{their_snippet}\"")
+                lines.append("  Write a materially better, more complete answer.")
+
+        return "\n".join(lines)
+
     # ─── Helpers ──────────────────────────────────────────────────────
     def _find_spec(self, cluster_plan, article):
         for a in cluster_plan.get("articles", []):

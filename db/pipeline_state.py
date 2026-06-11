@@ -114,5 +114,8 @@ class StateKeys:
     INGESTED_FACT_IDS = "ingested_fact_ids"
     DRAFTS = "drafts"                        # writer agent outputs
 
+    # SEO Intelligence (between keyword_mapper and content_architect)
+    INTELLIGENCE_BRIEF = "intelligence_brief"  # SEO Intelligence Engine output
+
     # Cross-cutting
     OPPORTUNITY_MATRIX = "opportunity_matrix"  # for the 2-axis viz

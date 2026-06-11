@@ -7,8 +7,8 @@ from link_engine.db.models import Article, Chunk, Error
 from link_engine.db.session import get_session
 
 
-def compute_chunk_hash(text: str) -> str:
-    return md5(text.encode()).hexdigest()
+def compute_chunk_hash(text: str, position_index: int = 0) -> str:
+    return md5(f"{position_index}:{text}".encode()).hexdigest()
 
 
 def _split_into_sections(body: str) -> List[Tuple[Optional[str], str, int]]:
@@ -181,7 +181,7 @@ def _chunk_article_inner(article: Article, session) -> List[Chunk]:
                 char_start=char_start,
                 char_end=char_end,
                 word_count=len(chunk_text.split()),
-                chunk_hash=compute_chunk_hash(chunk_text),
+                chunk_hash=compute_chunk_hash(chunk_text, position_index),
                 position_index=position_index,
             )
             session.add(chunk)
@@ -199,7 +199,7 @@ def _chunk_article_inner(article: Article, session) -> List[Chunk]:
                     char_start=sub_start,
                     char_end=sub_end,
                     word_count=len(sub_text.split()),
-                    chunk_hash=compute_chunk_hash(sub_text),
+                    chunk_hash=compute_chunk_hash(sub_text, position_index),
                     position_index=position_index,
                 )
                 session.add(chunk)

@@ -55,10 +55,18 @@ def reject_gate(run_id):
 
 def _build_initial_state(run_id):
     run = get_pipeline_run(run_id)
+    # Recover tenant_id saved at run-creation time
+    try:
+        from db.artifacts import load_artifact
+        _input = load_artifact(run_id, "_pipeline", "input") or {}
+    except Exception:
+        _input = {}
+    tenant_id = _input.get("tenant_id", "alldoors")
     return {
         "run_id": run_id,
         "topic": run["topic"],
         "cluster_id": run.get("cluster_id"),
+        "tenant_id": tenant_id,
         "current_stage": run.get("current_stage", "init"),
         "gate_status": run.get("gate_status", "pending"),
         "layer1_done": False,
@@ -223,6 +231,7 @@ def rerun_agent(run_id, agent_name, extra_input=None):
     AGENT_MAP = {
         "competitor_spy": "agents.competitor_spy:CompetitorSpyAgent",
         "keyword_mapper": "agents.keyword_mapper:KeywordMapperAgent",
+        "seo_intelligence_engine": "agents.seo_intelligence_engine:SeoIntelligenceEngine",
         "content_architect": "agents.content_architect:ContentArchitectAgent",
         "faq_architect": "agents.faq_architect:FAQArchitectAgent",
         "research_prompt_generator": "agents.research_prompt_generator:ResearchPromptGeneratorAgent",
@@ -239,7 +248,14 @@ def rerun_agent(run_id, agent_name, extra_input=None):
     if agent_name == "trend_scout":
         from agents.trend_scout import run_trend_scout
         state = PipelineState.load(run_id)
-        result = run_trend_scout(run["topic"], cluster_id=run.get("cluster_id"))
+        _input_artifact_ts = {}
+        try:
+            from db.artifacts import load_artifact as _la
+            _input_artifact_ts = _la(run_id, "_pipeline", "input") or {}
+        except Exception:
+            pass
+        _tid = _input_artifact_ts.get("tenant_id", "alldoors")
+        result = run_trend_scout(run["topic"], cluster_id=run.get("cluster_id"), tenant_id=_tid)
         save_artifact(run_id, "trend_scout", "output", result)
         state.set(StateKeys.TREND_DATA, result)
         return result
@@ -298,7 +314,7 @@ def get_full_run_state(run_id):
         "outputs": {}, "metadata": {}, "consoles": {},
     }
     for agent in [
-        "trend_scout","competitor_spy","keyword_mapper",
+        "trend_scout","competitor_spy","keyword_mapper","seo_intelligence_engine",
         "content_architect","faq_architect","research_prompt_generator",
         "lead_writer","fact_verifier","brand_auditor","rewriter","meta_tagger",
     ]:

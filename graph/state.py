@@ -30,6 +30,7 @@ class PipelineGraphState(TypedDict, total=False):
     run_id: str
     topic: str
     cluster_id: Optional[str]
+    tenant_id: str
 
     # Stage tracking
     current_stage: str
