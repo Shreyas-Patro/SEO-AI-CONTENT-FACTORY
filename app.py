@@ -1193,6 +1193,18 @@ def _run_global_pass(cluster_id: str, run_id: str):
     print(f"[interlink] global pass done: {len(result.get('report', []))} candidates")
 
 
+@app.post("/runs/{run_id}/interlink/reingest")
+async def reingest_for_interlink(run_id: str, user: dict = Depends(require_user)):
+    """Re-run the post-L3 export+ingest step without regenerating articles."""
+    from orchestrator import _post_layer3_hook
+    job_manager.submit(
+        f"{run_id}:reingest",
+        _post_layer3_hook,
+        run_id,
+    )
+    return RedirectResponse(f"/runs/{run_id}/interlink", status_code=303)
+
+
 @app.post("/runs/{run_id}/interlink/cluster")
 async def run_cluster_interlink(run_id: str, user: dict = Depends(require_user)):
     run = get_pipeline_run(run_id)

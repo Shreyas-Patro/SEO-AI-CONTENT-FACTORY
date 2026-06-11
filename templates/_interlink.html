@@ -23,6 +23,11 @@
       </div>
     </div>
     <div class="row gap-2">
+      <form method="post" action="/runs/{{ run_id }}/interlink/reingest" style="display:inline">
+        <button type="submit" class="btn btn-sm" title="Re-export articles and re-ingest into link engine (no article regeneration)">
+          ↺ Re-ingest
+        </button>
+      </form>
       <form method="post" action="/runs/{{ run_id }}/interlink/cluster" style="display:inline">
         <button type="submit" class="btn btn-primary" {% if interlink_running %}disabled{% endif %}>
           {% if interlink_running %}⏳ Running…{% else %}▶ Cluster pass{% endif %}
