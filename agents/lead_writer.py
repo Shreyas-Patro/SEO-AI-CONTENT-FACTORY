@@ -155,7 +155,7 @@ class LeadWriterAgent(AgentBase):
         print(f"  FAQs to embed: {len(faqs)}")
 
         # ── Pull KB facts ──
-        kb_facts = self._pull_kb_facts(article, primary_kw, topic, outline)
+        kb_facts = self._pull_kb_facts(article, primary_kw, topic, outline, state)
         print(f"  KB facts retrieved: {len(kb_facts)}")
 
         # ── Identify gaps ──
@@ -414,7 +414,7 @@ Write the complete article now."""
         except Exception:
             return []
 
-    def _pull_kb_facts(self, article, primary_kw, topic, outline):
+    def _pull_global_kb_facts(self, article, primary_kw, topic, outline):
         """
         Per-section ChromaDB lookup.
 
@@ -473,6 +473,116 @@ Write the complete article now."""
         self._kb_facts_by_section = facts_by_section
         print(f"  KB facts: {len(facts)} total across {len(facts_by_section)} sections")
         return facts
+
+    def _pull_kb_facts(self, article, primary_kw, topic, outline, state=None):
+        """
+        Dispatcher: uses run-scoped mode if INGESTED_FACT_IDS is in state,
+        otherwise falls back to global ChromaDB KB (legacy mode).
+        """
+        if state is None:
+            from db.pipeline_state import PipelineState
+            state = PipelineState.load(self.run_id)
+
+        from db.pipeline_state import StateKeys
+        if state.get(StateKeys.INGESTED_FACT_IDS):
+            return self._pull_run_scoped_facts(article, outline, state)
+        return self._pull_global_kb_facts(article, primary_kw, topic, outline)
+
+    def _pull_run_scoped_facts(self, article, outline, state):
+        """
+        Run-scoped mode: one SQL query for doc facts + dict lookup for
+        supplementary facts pre-computed by ClusterGapAnalysisAgent.
+        No ChromaDB queries.
+        """
+        from db.sqlite_ops import get_facts_by_run
+        from db.pipeline_state import StateKeys
+
+        tenant_id = getattr(self, "tenant_id", "alldoors")
+        facts_raw = get_facts_by_run(self.run_id, tenant_id)
+
+        # Supplementary facts from ClusterGapAnalysisAgent (may be absent on skip)
+        supplementary = state.get(StateKeys.SUPPLEMENTARY_FACTS) or {}
+        article_supp = supplementary.get(article.get("slug", ""), {})
+
+        # Section-based assignment
+        facts_by_section = self._organize_facts_by_section(facts_raw, outline)
+
+        # Merge supplementary facts into the section map
+        for heading, supp_list in article_supp.items():
+            section_facts = facts_by_section.setdefault(heading, [])
+            for text in supp_list:
+                section_facts.append({
+                    "id": "",
+                    "text": text,
+                    "metadata": {"source": "gap_analysis_synthesised"},
+                    "distance": 0,
+                    "_section": heading,
+                })
+
+        # Flatten for downstream consumers + mark sections
+        result = []
+        seen = set()
+        for section, sfacts in facts_by_section.items():
+            for f in sfacts:
+                txt = f.get("text", "")
+                if txt and txt not in seen:
+                    seen.add(txt)
+                    f["_section"] = section
+                    result.append(f)
+
+        self._kb_facts_by_section = facts_by_section
+        doc_count = len(facts_raw)
+        supp_count = sum(len(v) for v in article_supp.values())
+        print(f"  [run-scoped] {len(result)} facts -- {doc_count} from doc, {supp_count} supplementary")
+        return result
+
+    def _organize_facts_by_section(self, facts_raw: list, outline: list) -> dict:
+        """
+        Assign each fact to the first outline section whose heading keywords
+        appear in the fact content. Facts matching no heading go to 'general'.
+        Pure local string matching -- no embeddings, no API calls.
+        """
+        headings = [
+            h.replace("H2: ", "").replace("H3: ", "").strip()
+            for h in outline
+        ]
+        facts_by_section = {"general": []}
+
+        for f in facts_raw:
+            text_lower = f["content"].lower()
+            assigned = False
+            for heading in headings:
+                if not heading:
+                    continue
+                kws = [w.lower() for w in heading.split() if len(w) > 3]
+                if any(kw in text_lower for kw in kws):
+                    entry = {
+                        "id": f["id"],
+                        "text": f["content"],
+                        "metadata": {
+                            "source": f.get("source_title", ""),
+                            "category": f.get("category", ""),
+                            "location": f.get("location", ""),
+                        },
+                        "distance": 0,
+                    }
+                    facts_by_section.setdefault(heading, []).append(entry)
+                    assigned = True
+                    break
+
+            if not assigned:
+                facts_by_section["general"].append({
+                    "id": f["id"],
+                    "text": f["content"],
+                    "metadata": {
+                        "source": f.get("source_title", ""),
+                        "category": f.get("category", ""),
+                        "location": f.get("location", ""),
+                    },
+                    "distance": 0,
+                })
+
+        return facts_by_section
 
     def _identify_fact_gaps(self, outline, kb_facts):
         if not outline or not kb_facts:
