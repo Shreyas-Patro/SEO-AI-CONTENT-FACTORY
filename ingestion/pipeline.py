@@ -164,12 +164,13 @@ def _preprocess_tables(text: str) -> str:
     return "\n".join(result_lines)
 
 
-def _fact_already_exists(statement: str) -> bool:
-    """Dedup by exact normalised content match. Uses expression index for speed."""
+def _fact_already_exists(statement: str, tenant_id: str = "alldoors") -> bool:
+    """Dedup by exact normalised content match within the same tenant."""
     norm = statement.lower().strip()
     with db_conn() as conn:
         row = conn.execute(
-            "SELECT 1 FROM facts WHERE LOWER(TRIM(content)) = ? LIMIT 1", (norm,)
+            "SELECT 1 FROM facts WHERE LOWER(TRIM(content)) = ? AND tenant_id = ? LIMIT 1",
+            (norm, tenant_id),
         ).fetchone()
     return row is not None
 
@@ -182,6 +183,7 @@ def ingest_document(
     chunk_size: int = 800,
     chunk_overlap: int = 100,
     progress_cb=None,
+    tenant_id: str = "alldoors",
 ) -> dict:
     """
     Full ingestion. Returns a summary dict.
@@ -269,7 +271,7 @@ def ingest_document(
                 statement = fact.get("statement", "").strip()
                 if not statement or len(statement) < 10:
                     continue
-                if _fact_already_exists(statement):
+                if _fact_already_exists(statement, tenant_id=tenant_id):
                     duplicates += 1
                     continue
 
@@ -291,9 +293,11 @@ def ingest_document(
                     confidence=fact.get("confidence", 0.8),
                     verbatim_quote=verbatim,
                     chunk_index=i,
+                    tenant_id=tenant_id,
+                    run_id=run_id,
                 )
 
-                # Embed in ChromaDB — verbatim_quote stored in metadata for traceability
+                # Embed in ChromaDB — run_id in metadata enables run-scoped vector search
                 store_fact_embedding(
                     fact_id, statement,
                     metadata={
@@ -302,7 +306,9 @@ def ingest_document(
                         "source": p.name,
                         "verbatim_quote": verbatim[:500],
                         "chunk_index": i,
+                        "tenant_id": tenant_id,
                     },
+                    run_id=run_id,
                 )
 
                 # Add to graph
@@ -393,5 +399,15 @@ def ingest_document(
             "serp_calls": 0,
             "cost_usd": summary["total_cost_usd"],
         })
+
+        # Update run state with ingested fact IDs for run-scoped KB mode
+        try:
+            from db.pipeline_state import PipelineState, StateKeys
+            state = PipelineState.load(run_id)
+            existing_ids = state.get(StateKeys.INGESTED_FACT_IDS) or []
+            new_ids = [f["id"] for f in all_facts]
+            state.set(StateKeys.INGESTED_FACT_IDS, existing_ids + new_ids)
+        except Exception as e:
+            print(f"  Warning: could not update run state with fact IDs: {e}")
 
     return summary
