@@ -60,7 +60,9 @@ from db.artifacts import (
     get_pipeline_run,
     list_artifacts,
     list_pipeline_runs,
+    load_artifact,
     load_state,
+    save_artifact,
     update_pipeline_run,
 )
 from db.sqlite_ops import (
@@ -83,6 +85,7 @@ from orchestrator import (
     load_agent_output,
     reject_gate,
     rerun_agent,
+    run_gap_analysis,
     run_layer1,
     run_layer2,
     run_layer3,
@@ -279,10 +282,12 @@ def _job_state_for_run(run_id: str) -> dict:
         "l1": job_manager.is_active(f"{run_id}:l1"),
         "l2": job_manager.is_active(f"{run_id}:l2"),
         "l3": job_manager.is_active(f"{run_id}:l3"),
+        "gap": job_manager.is_active(f"{run_id}:gap"),
         "errors": {
             "l1": job_manager.get_error(f"{run_id}:l1"),
             "l2": job_manager.get_error(f"{run_id}:l2"),
             "l3": job_manager.get_error(f"{run_id}:l3"),
+            "gap": job_manager.get_error(f"{run_id}:gap"),
         },
     }
 
@@ -749,10 +754,34 @@ async def header_partial(
     user: dict = Depends(require_user),
 ):
     run = get_pipeline_run(run_id)
+    ingestion_summary = None
+    gap_analysis_result = None
+    cluster_size = 0
+    try:
+        ingestion_summary = load_artifact(run_id, "ingestion_doc", "summary")
+    except Exception:
+        pass
+    try:
+        gap_analysis_result = load_artifact(run_id, "gap_analysis", "output")
+    except Exception:
+        pass
+    if run and run.get("cluster_id"):
+        try:
+            from db.sqlite_ops import get_cluster
+            cluster = get_cluster(run["cluster_id"])
+            if cluster:
+                hub = json.loads(cluster.get("hub_article_ids", "[]") or "[]")
+                spoke = json.loads(cluster.get("spoke_article_ids", "[]") or "[]")
+                cluster_size = len(hub) + len(spoke)
+        except Exception:
+            pass
     return templates.TemplateResponse(request, "_header.html", _ctx(user, request=request,
         run=run,
         run_id=run_id,
         job_state=_job_state_for_run(run_id),
+        ingestion_summary=ingestion_summary,
+        gap_analysis_result=gap_analysis_result,
+        cluster_size=cluster_size,
     ))
 
 
@@ -1649,11 +1678,13 @@ async def ingestion_upload(
         tmp.write(content)
         tmp_path = tmp.name
 
+    tenant_id = getattr(request.state, "tenant_id", "alldoors") or "alldoors"
     try:
         summary = ingest_document(
             tmp_path,
             topic=topic,
             source_url=source_url,
+            tenant_id=tenant_id,
         )
     finally:
         try:
@@ -1662,6 +1693,96 @@ async def ingestion_upload(
             pass
 
     return JSONResponse({"ok": True, "summary": summary})
+
+
+
+# ─── Run-scoped research doc ingestion ─────────────────────────────────────
+
+@app.post("/runs/{run_id}/ingest")
+async def run_ingest_doc(
+    request: Request,
+    run_id: str,
+    user: dict = Depends(require_user),
+):
+    """Ingest a research doc scoped to a specific run. Sets run stage to research_doc_ingested."""
+    from fastapi import UploadFile
+    import tempfile
+    from ingestion.pipeline import ingest_document
+
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise HTTPException(404, "Run not found")
+
+    form = await request.form()
+    upload = form.get("file")
+    source_url = (form.get("source_url") or "").strip()
+
+    if not upload:
+        raise HTTPException(400, "No file uploaded")
+
+    suffix = Path(upload.filename or "").suffix.lower() or ".txt"
+    if suffix not in (".md", ".txt", ".pdf", ".docx"):
+        raise HTTPException(400, f"Unsupported file type: {suffix}")
+
+    tenant_id = getattr(request.state, "tenant_id", "alldoors") or "alldoors"
+
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        content = await upload.read()
+        tmp.write(content)
+        tmp_path = tmp.name
+
+    try:
+        summary = ingest_document(
+            tmp_path,
+            run_id=run_id,
+            topic=run.get("topic", ""),
+            source_url=source_url,
+            tenant_id=tenant_id,
+        )
+    finally:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+
+    update_pipeline_run(run_id, current_stage="research_doc_ingested")
+    save_artifact(run_id, "ingestion_doc", "summary", {
+        "source_name": upload.filename,
+        "total_facts": summary.get("total_facts", 0),
+        "stages": summary.get("stages", {}),
+    })
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
+@app.post("/runs/{run_id}/analyze-gaps")
+async def analyze_gaps_route(run_id: str, user: dict = Depends(require_user)):
+    """Trigger ClusterGapAnalysisAgent as a background job."""
+    update_pipeline_run(run_id, current_stage="gap_analysis_running")
+    job_manager.submit(f"{run_id}:gap", run_gap_analysis, run_id)
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
+@app.post("/runs/{run_id}/skip-doc")
+async def skip_research_doc(run_id: str, user: dict = Depends(require_user)):
+    """Skip doc ingestion -- Layer 3 will use global KB (legacy mode)."""
+    update_pipeline_run(run_id, current_stage="layer3_ready")
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
+@app.get("/runs/{run_id}/gap-analysis", response_class=HTMLResponse)
+async def gap_analysis_report(
+    request: Request,
+    run_id: str,
+    user: dict = Depends(require_user),
+):
+    """Show the gap analysis artifact as a human-readable report."""
+    result = None
+    try:
+        result = load_artifact(run_id, "gap_analysis", "output") or {}
+    except Exception:
+        result = {}
+    return templates.TemplateResponse(request, "_gap_analysis_report.html",
+        _ctx(user, request=request, run_id=run_id, result=result))
 
 
 # ─── Knowledge Graph ──────────────────────────────────────────────────────
@@ -1933,7 +2054,11 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
 async def viewer_save_article(
     article_id: str, request: Request, user=Depends(require_user)
 ):
-    body = await request.json()
+    from starlette.requests import ClientDisconnect as _ClientDisconnect
+    try:
+        body = await request.json()
+    except _ClientDisconnect:
+        return JSONResponse({"ok": False, "error": "client_disconnected"}, status_code=499)
     content = body.get("content", "")
 
     # Get slug from alldoors.db
