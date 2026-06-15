@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<div style="max-width:860px;margin:2rem auto;padding:0 1rem;">
+  <h2>Gap Analysis Report</h2>
+  <p><a href="/?run_id={{ run_id }}">&#8592; Back to run</a></p>
+
+  {% if not result %}
+    <p style="color:#6b7280;">No gap analysis data found for this run.</p>
+  {% else %}
+    <div style="display:flex;gap:2rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+      <div style="background:#f9fafb;padding:1rem 1.5rem;border-radius:8px;min-width:120px;">
+        <div style="font-size:1.5rem;font-weight:700;">{{ result.get('facts_from_doc', 0) }}</div>
+        <div style="font-size:0.8rem;color:#6b7280;">Facts from Doc</div>
+      </div>
+      <div style="background:#f9fafb;padding:1rem 1.5rem;border-radius:8px;min-width:120px;">
+        <div style="font-size:1.5rem;font-weight:700;">{{ result.get('gaps_found', 0) }}</div>
+        <div style="font-size:0.8rem;color:#6b7280;">Gap Sections Found</div>
+      </div>
+      <div style="background:#f9fafb;padding:1rem 1.5rem;border-radius:8px;min-width:120px;">
+        <div style="font-size:1.5rem;font-weight:700;">{{ result.get('sections_gap_filled', 0) }}</div>
+        <div style="font-size:0.8rem;color:#6b7280;">Sections Gap-Filled</div>
+      </div>
+    </div>
+
+    {% set supp = result.get('supplementary_facts', {}) %}
+    {% if supp %}
+      <h3>Supplementary Facts by Article</h3>
+      {% for slug, sections in supp.items() %}
+        <details style="margin-bottom:1rem;border:1px solid #e5e7eb;border-radius:6px;">
+          <summary style="padding:0.75rem 1rem;cursor:pointer;font-weight:600;">
+            {{ slug }}
+          </summary>
+          <div style="padding:0.75rem 1rem;">
+            {% for heading, facts in sections.items() %}
+              <p style="font-weight:600;margin:0.75rem 0 0.25rem;color:#374151;">{{ heading }}</p>
+              <ul style="margin:0;padding-left:1.25rem;">
+                {% for fact in facts %}
+                  <li style="font-size:0.875rem;margin-bottom:0.25rem;">{{ fact }}</li>
+                {% endfor %}
+              </ul>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+    {% else %}
+      <p style="color:#6b7280;">No supplementary facts were needed &#8212; research document had full coverage.</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

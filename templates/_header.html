@@ -11,7 +11,8 @@
     {% set gate = run.gate_status or 'pending' %}
     {% set status = run.status or 'running' %}
     {% set l1_done = stage in ['gate_pending', 'gate_approved', 'layer2_content_architect', 'layer2_faq_architect', 'layer2_research_prompt', 'layer2_done', 'layer3_writing', 'done'] %}
-    {% set l2_done = stage in ['layer2_done', 'layer3_writing', 'done'] %}
+    {% set l2_done = stage in ['layer2_done', 'awaiting_research_doc', 'research_doc_ingested', 'gap_analysis_running', 'layer3_ready', 'layer3_writing', 'done', 'interlink_ready', 'interlink_export_failed', 'interlink_ingest_failed'] %}
+    {% set l3_ready = stage in ['layer3_ready', 'layer2_done'] or status == 'completed' %}
     {% set gate_pending_now = stage == 'gate_pending' and gate == 'pending' %}
     {% set js = job_state or {} %}
     {% set l1_running = js.get('l1', False) %}
@@ -52,8 +53,12 @@
 
     <form method="post" action="/runs/{{ run.id }}/layer/l3" style="display:inline">
       <button type="submit" class="btn-primary"
-              {% if l3_running or not run.cluster_id or status == 'cancelled' %}disabled{% endif %}>
-        {% if l3_running %}⏳ L3 running…{% elif status == 'completed' %}🔁 Re-run L3{% else %}▶ Layer 3{% endif %}
+              {% if l3_running or not run.cluster_id or status == 'cancelled' or not l3_ready %}disabled{% endif %}>
+        {% if l3_running %}⏳ L3 running…
+        {% elif status == 'completed' %}🔁 Re-run L3
+        {% elif not l3_ready %}⏸ Awaiting doc
+        {% else %}▶ Layer 3
+        {% endif %}
       </button>
     </form>
 
@@ -73,4 +78,6 @@
     </div>
     {% endif %}
   {% endfor %}
+
+  {% include "_research_doc_panel.html" %}
 </div>

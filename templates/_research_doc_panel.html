@@ -1,0 +1,72 @@
+{% set rdoc_stage = run.current_stage or '' %}
+{% set rdoc_stages = ['awaiting_research_doc', 'research_doc_ingested', 'gap_analysis_running', 'layer3_ready'] %}
+{% if rdoc_stage in rdoc_stages %}
+<div class="card" style="margin-top:1rem;padding:1rem 1.25rem;border-left:3px solid #6366f1;">
+  <h4 style="margin:0 0 0.75rem;font-size:0.95rem;color:#6366f1;">Research Document</h4>
+
+  {% if rdoc_stage == 'awaiting_research_doc' %}
+    <p style="margin:0 0 0.75rem;font-size:0.85rem;color:#6b7280;">
+      Upload a research document to constrain article writing to its extracted facts.
+      Facts from this document will be used exclusively during Layer 3 writing.
+    </p>
+    <form method="post" action="/runs/{{ run.id }}/ingest" enctype="multipart/form-data"
+          style="display:flex;flex-direction:column;gap:0.5rem;">
+      <input type="file" name="file" accept=".pdf,.docx,.md,.txt" required
+             style="font-size:0.85rem;">
+      <input type="text" name="source_url" placeholder="Source URL (optional)"
+             style="font-size:0.85rem;padding:0.35rem 0.5rem;border:1px solid #d1d5db;border-radius:4px;">
+      <div style="display:flex;gap:0.5rem;margin-top:0.25rem;">
+        <button type="submit" class="btn-primary" style="font-size:0.85rem;">
+          Ingest Document
+        </button>
+      </div>
+    </form>
+    <form method="post" action="/runs/{{ run.id }}/skip-doc" style="margin-top:0.5rem;">
+      <button type="submit" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:0.8rem;text-decoration:underline;padding:0;">
+        Skip &#8594; Use Global KB instead
+      </button>
+    </form>
+
+  {% elif rdoc_stage == 'research_doc_ingested' %}
+    {% set ing = ingestion_summary or {} %}
+    <p style="margin:0 0 0.75rem;font-size:0.85rem;">
+      &#10003; <strong>{{ ing.get('source_name', 'Document') }}</strong> &#8212;
+      {{ ing.get('total_facts', 0) }} facts extracted
+    </p>
+    <form method="post" action="/runs/{{ run.id }}/analyze-gaps">
+      <button type="submit" class="btn-primary" style="font-size:0.85rem;"
+              {% if (job_state or {}).get('gap') %}disabled{% endif %}>
+        {% if (job_state or {}).get('gap') %}
+          &#9203; Analysing gaps&#8230;
+        {% else %}
+          Analyse Gaps &amp; Prepare Writing
+        {% endif %}
+      </button>
+    </form>
+
+  {% elif rdoc_stage == 'gap_analysis_running' %}
+    <p style="margin:0;font-size:0.85rem;color:#6b7280;">
+      &#9203; Analysing gaps across {{ cluster_size or '?' }} articles&#8230;
+    </p>
+    {% set gap_err = ((job_state or {}).get('errors') or {}).get('gap') %}
+    {% if gap_err %}
+    <div style="margin-top:0.5rem;padding:0.5rem;background:#fef2f2;border-radius:4px;font-size:0.8rem;color:#dc2626;">
+      &#10060; Gap analysis failed: {{ gap_err.get('error', 'unknown error') if gap_err is mapping else gap_err }}
+    </div>
+    {% endif %}
+
+  {% elif rdoc_stage == 'layer3_ready' %}
+    {% set gr = gap_analysis_result or {} %}
+    <p style="margin:0 0 0.5rem;font-size:0.85rem;">&#10003; Gap Analysis Complete</p>
+    <ul style="margin:0 0 0.75rem;padding-left:1.25rem;font-size:0.82rem;color:#374151;">
+      <li>{{ gr.get('facts_from_doc', 0) }} facts from research document</li>
+      <li>{{ gr.get('sections_gap_filled', 0) }} sections gap-filled by Claude</li>
+      <li>{{ gr.get('gaps_found', 0) }} total gap sections identified</li>
+    </ul>
+    <a href="/runs/{{ run.id }}/gap-analysis"
+       style="font-size:0.82rem;color:#6366f1;text-decoration:underline;">
+      View Gap Report &#8594;
+    </a>
+  {% endif %}
+</div>
+{% endif %}
