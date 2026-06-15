@@ -279,6 +279,15 @@ CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
                 )
             except Exception:
                 pass  # column already exists
+        # Local KB migration — add run_id to facts for run-scoped retrieval
+        try:
+            conn.execute("ALTER TABLE facts ADD COLUMN run_id TEXT DEFAULT NULL")
+        except Exception:
+            pass  # column already exists
+        try:
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_facts_run ON facts(run_id)")
+        except Exception:
+            pass
         conn.commit()
     print(f"Database initialized at {DB_PATH}")
 
@@ -296,16 +305,17 @@ def _uuid():
 
 def insert_fact(content, source_url="", source_title="", source_date="",
                 category="general", location="", confidence=1.0, source_id=None,
-                verbatim_quote="", chunk_index=0, tenant_id="alldoors"):
+                verbatim_quote="", chunk_index=0, tenant_id="alldoors", run_id=None):
     fact_id = f"fact-{_uuid()}"
     with db_conn() as conn:
         conn.execute("""
             INSERT INTO facts (id, content, source_id, source_url, source_title, source_date,
                               ingestion_date, category, location, confidence,
-                              verbatim_quote, chunk_index, tenant_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                              verbatim_quote, chunk_index, tenant_id, run_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (fact_id, content, source_id, source_url, source_title, source_date,
-              _now(), category, location, confidence, verbatim_quote, chunk_index, tenant_id))
+              _now(), category, location, confidence, verbatim_quote, chunk_index,
+              tenant_id, run_id))
         conn.commit()
     return fact_id
 
@@ -339,6 +349,16 @@ def update_fact(fact_id, **kwargs):
     with db_conn() as conn:
         conn.execute(f"UPDATE facts SET {sets} WHERE id = ?", vals)
         conn.commit()
+
+
+def get_facts_by_run(run_id: str, tenant_id: str = "alldoors") -> list:
+    """Retrieve all facts tagged to a specific pipeline run."""
+    with db_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM facts WHERE run_id = ? AND tenant_id = ?",
+            (run_id, tenant_id)
+        ).fetchall()
+    return [dict(r) for r in rows]
 
 
 # ─── SOURCES CRUD ─────────────────────────────────────────────────────────
