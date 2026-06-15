@@ -6,6 +6,7 @@ PUBLIC API (unchanged so the dashboard keeps working):
 - run_layer1(run_id) → executes the layer1 graph
 - approve_gate(run_id), reject_gate(run_id)
 - run_layer2(run_id), run_layer3(run_id, article_ids=None)
+- run_gap_analysis(run_id) → runs ClusterGapAnalysisAgent, sets stage to layer3_ready
 - rerun_agent(run_id, agent_name) — single-node rerun
 - load_agent_output / load_agent_input / load_agent_metadata / load_agent_console
 - edit_agent_output, edit_state_key, get_full_run_state
@@ -119,6 +120,8 @@ def run_layer2(run_id):
         for node_name, node_output in event.items():
             print(f"  ✓ Node done: {node_name}")
             final_state = node_output
+    # Pause for research doc ingestion before Layer 3 begins
+    update_pipeline_run(run_id, current_stage="awaiting_research_doc")
     return final_state
 
 
@@ -156,6 +159,39 @@ def run_layer3(run_id, article_ids=None):
         # Don't re-raise — L3 success is what matters; interlinking can be retried manually.
 
     return final_state
+
+
+def run_gap_analysis(run_id):
+    """
+    Triggered by POST /runs/{run_id}/analyze-gaps after a research doc is ingested.
+    Runs ClusterGapAnalysisAgent (one Claude call for the whole cluster),
+    then sets run stage to 'layer3_ready'.
+    """
+    from agents.cluster_gap_analysis import ClusterGapAnalysisAgent
+
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise ValueError(f"Run {run_id} not found")
+
+    try:
+        _input = load_artifact(run_id, "_pipeline", "input") or {}
+    except Exception:
+        _input = {}
+    tenant_id = _input.get("tenant_id", "alldoors")
+
+    update_pipeline_run(run_id, current_stage="gap_analysis_running")
+
+    agent = ClusterGapAnalysisAgent(
+        run_id,
+        cluster_id=run.get("cluster_id"),
+        tenant_id=tenant_id,
+    )
+    state = PipelineState.load(run_id)
+    result = agent.run({"topic": run["topic"]})
+
+    update_pipeline_run(run_id, current_stage="layer3_ready")
+    print(f"[gap_analysis] Run {run_id} -> layer3_ready")
+    return result
 
 
 def _post_layer3_hook(run_id):
