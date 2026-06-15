@@ -57,16 +57,22 @@
 
   {% elif rdoc_stage == 'layer3_ready' %}
     {% set gr = gap_analysis_result or {} %}
-    <p style="margin:0 0 0.5rem;font-size:0.85rem;">&#10003; Gap Analysis Complete</p>
-    <ul style="margin:0 0 0.75rem;padding-left:1.25rem;font-size:0.82rem;color:#374151;">
-      <li>{{ gr.get('facts_from_doc', 0) }} facts from research document</li>
-      <li>{{ gr.get('sections_gap_filled', 0) }} sections gap-filled by Claude</li>
-      <li>{{ gr.get('gaps_found', 0) }} total gap sections identified</li>
-    </ul>
-    <a href="/runs/{{ run.id }}/gap-analysis"
-       style="font-size:0.82rem;color:#6366f1;text-decoration:underline;">
-      View Gap Report &#8594;
-    </a>
+    {% if gr %}
+      <p style="margin:0 0 0.5rem;font-size:0.85rem;">&#10003; Gap Analysis Complete</p>
+      <ul style="margin:0 0 0.75rem;padding-left:1.25rem;font-size:0.82rem;color:#374151;">
+        <li>{{ gr.get('facts_from_doc', 0) }} facts from research document</li>
+        <li>{{ gr.get('sections_gap_filled', 0) }} sections gap-filled by Claude</li>
+        <li>{{ gr.get('gaps_found', 0) }} total gap sections identified</li>
+      </ul>
+      <a href="/runs/{{ run.id }}/gap-analysis"
+         style="font-size:0.82rem;color:#6366f1;text-decoration:underline;">
+        View Gap Report &#8594;
+      </a>
+    {% else %}
+      <p style="margin:0;font-size:0.85rem;color:#6b7280;">
+        &#10003; Using Global Knowledge Base for writing.
+      </p>
+    {% endif %}
   {% endif %}
 </div>
 {% endif %}

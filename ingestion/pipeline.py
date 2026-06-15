@@ -271,7 +271,7 @@ def ingest_document(
                 statement = fact.get("statement", "").strip()
                 if not statement or len(statement) < 10:
                     continue
-                if _fact_already_exists(statement, tenant_id=tenant_id):
+                if not run_id and _fact_already_exists(statement, tenant_id=tenant_id):
                     duplicates += 1
                     continue
 

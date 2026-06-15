@@ -186,7 +186,6 @@ def run_gap_analysis(run_id):
         cluster_id=run.get("cluster_id"),
         tenant_id=tenant_id,
     )
-    state = PipelineState.load(run_id)
     result = agent.run({"topic": run["topic"]})
 
     update_pipeline_run(run_id, current_stage="layer3_ready")

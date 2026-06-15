@@ -70,8 +70,9 @@ class ClusterGapAnalysisAgent(AgentBase):
         state.set(StateKeys.SUPPLEMENTARY_FACTS, supplementary)
 
         supp_count = sum(
-            len(headings)
-            for headings in supplementary.values()
+            len(fact_list)
+            for heading_dict in supplementary.values()
+            for fact_list in heading_dict.values()
         )
         sections_filled = sum(
             sum(1 for facts_list in headings.values() if facts_list)

@@ -1705,7 +1705,6 @@ async def run_ingest_doc(
     user: dict = Depends(require_user),
 ):
     """Ingest a research doc scoped to a specific run. Sets run stage to research_doc_ingested."""
-    from fastapi import UploadFile
     import tempfile
     from ingestion.pipeline import ingest_document
 
@@ -1757,6 +1756,11 @@ async def run_ingest_doc(
 @app.post("/runs/{run_id}/analyze-gaps")
 async def analyze_gaps_route(run_id: str, user: dict = Depends(require_user)):
     """Trigger ClusterGapAnalysisAgent as a background job."""
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise HTTPException(404, "Run not found")
+    if run.get("current_stage") != "research_doc_ingested":
+        raise HTTPException(400, f"Run must be in research_doc_ingested stage (currently: {run.get('current_stage')})")
     update_pipeline_run(run_id, current_stage="gap_analysis_running")
     job_manager.submit(f"{run_id}:gap", run_gap_analysis, run_id)
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
