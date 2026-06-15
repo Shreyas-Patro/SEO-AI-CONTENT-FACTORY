@@ -109,10 +109,11 @@ class StateKeys:
     FAQ_PLAN = "faq_plan"                    # deduplicated FAQ allocation
     RESEARCH_PROMPT = "research_prompt"      # for Perplexity
 
-    # Layer 3 (future)
-    RESEARCH_DOC = "research_doc"            # ingested research output
-    INGESTED_FACT_IDS = "ingested_fact_ids"
-    DRAFTS = "drafts"                        # writer agent outputs
+    # Layer 3 — run-scoped KB mode
+    RESEARCH_DOC = "research_doc"
+    INGESTED_FACT_IDS = "ingested_fact_ids"     # list[str] — fact IDs from run-scoped ingestion
+    SUPPLEMENTARY_FACTS = "supplementary_facts"  # dict — {article_slug: {heading: [fact_str, ...]}}
+    DRAFTS = "drafts"                            # writer agent outputs
 
     # SEO Intelligence (between keyword_mapper and content_architect)
     INTELLIGENCE_BRIEF = "intelligence_brief"  # SEO Intelligence Engine output
