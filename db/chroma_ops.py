@@ -46,11 +46,13 @@ def init_collections():
     return client
 
 
-def store_fact_embedding(fact_id, fact_text, metadata=None):
+def store_fact_embedding(fact_id, fact_text, metadata=None, run_id=None):
     """Store a fact in the vector DB for semantic retrieval."""
     client = get_client()
     collection = client.get_or_create_collection("facts", embedding_function=ef)
     meta = metadata or {}
+    if run_id is not None:
+        meta["run_id"] = run_id
     # ChromaDB metadata values must be str, int, float, or bool
     clean_meta = {k: str(v) if not isinstance(v, (int, float, bool)) else v
                   for k, v in meta.items()}
