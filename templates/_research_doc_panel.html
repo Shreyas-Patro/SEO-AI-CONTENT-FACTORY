@@ -1,10 +1,10 @@
 {% set rdoc_stage = run.current_stage or '' %}
-{% set rdoc_stages = ['awaiting_research_doc', 'research_doc_ingested', 'gap_analysis_running', 'layer3_ready'] %}
+{% set rdoc_stages = ['layer2_done', 'awaiting_research_doc', 'research_doc_ingested', 'gap_analysis_running', 'layer3_ready'] %}
 {% if rdoc_stage in rdoc_stages %}
 <div class="card" style="margin-top:1rem;padding:1rem 1.25rem;border-left:3px solid #6366f1;">
   <h4 style="margin:0 0 0.75rem;font-size:0.95rem;color:#6366f1;">Research Document</h4>
 
-  {% if rdoc_stage == 'awaiting_research_doc' %}
+  {% if rdoc_stage in ['awaiting_research_doc', 'layer2_done'] %}
     <p style="margin:0 0 0.75rem;font-size:0.85rem;color:#6b7280;">
       Upload a research document to constrain article writing to its extracted facts.
       Facts from this document will be used exclusively during Layer 3 writing.
