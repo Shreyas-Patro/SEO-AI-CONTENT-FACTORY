@@ -297,6 +297,31 @@ Write the complete article now."""
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"({clean_word_count} clean words vs {word_count} raw)")
 
+        # ── Semantic gap fill ──
+        semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
+        sem_coverage = semantic["coverage_pct"]
+        missing_terms = semantic["missing_terms"]
+        print(f"  Semantic coverage: {sem_coverage}% ({semantic['total_expected']} terms, "
+              f"{len(missing_terms)} missing)")
+        if missing_terms and sem_coverage < self._SEMANTIC_COVERAGE_THRESHOLD:
+            top_missing = missing_terms[:8]
+            print(f"  Semantic gap fill: inserting {len(top_missing)} missing terms")
+            gap_fill = call_llm(
+                f"The article is missing these semantically important terms: {', '.join(top_missing)}.\n"
+                f"Add 1-2 SHORT paragraphs (50-80 words each) that naturally incorporate these terms. "
+                f"Keep British Indian English. NO em-dashes. Return ONLY the new paragraphs in markdown:\n\n"
+                f"{content_clean[:4000]}",
+                system=system, model_role="writer",
+                max_tokens=600, temperature=0.3, use_cache=False,
+            )
+            self._track_llm(gap_fill)
+            gap_text = _strip_em_dashes(gap_fill["text"])
+            gap_text = _enforce_british_indian_english(gap_text)
+            content_clean = content_clean.rstrip() + "\n\n" + gap_text
+            clean_word_count = len(content_clean.split())
+            semantic_after = self._check_semantic_coverage(content_clean, keywords, seo_brief)
+            print(f"  Semantic coverage after fill: {semantic_after['coverage_pct']}%")
+
         # ── Persist BOTH versions ──
         update_article(
             article_id,
@@ -341,7 +366,11 @@ Write the complete article now."""
             pass
 
         print(f"  Done: {clean_word_count} clean words (target: {word_target}, raw was {word_count})")
-        return {"article_id": article_id, "word_count": clean_word_count}
+        return {
+            "article_id": article_id,
+            "word_count": clean_word_count,
+            "semantic_coverage_pct": sem_coverage,
+        }
     # ─── SEO brief helpers ─────────────────────────────────────────────
 
     def _pull_seo_brief(self, state: PipelineState, article_id: str) -> dict:
@@ -480,6 +509,26 @@ Write the complete article now."""
         lines.append("Do NOT stuff keywords — every use must read naturally in context.")
 
         return "\n".join(lines)
+
+    _SEMANTIC_COVERAGE_THRESHOLD = 60  # % of LSI terms that must appear; below this triggers gap fill
+
+    def _check_semantic_coverage(self, text: str, keywords: dict, seo_brief: dict) -> dict:
+        text_lower = text.lower()
+        lsi_terms = keywords.get("lsi", keywords.get("supporting", [])) or []
+        secondary = keywords.get("secondary", []) or []
+        # Include secondary keywords in coverage check
+        all_terms = list(dict.fromkeys(lsi_terms + secondary))  # dedup, preserve order
+        if not all_terms:
+            return {"coverage_pct": 100, "missing_terms": [], "present_terms": [], "total_expected": 0}
+        missing = [t for t in all_terms if t.lower() not in text_lower]
+        present = [t for t in all_terms if t.lower() in text_lower]
+        coverage_pct = round(len(present) / len(all_terms) * 100)
+        return {
+            "coverage_pct": coverage_pct,
+            "missing_terms": missing,
+            "present_terms": present,
+            "total_expected": len(all_terms),
+        }
 
     # ─── Helpers ──────────────────────────────────────────────────────
     def _find_spec(self, cluster_plan, article):
