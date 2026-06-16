@@ -1,0 +1,591 @@
+{
+  "article_id": "art-112e26c3-4db",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "Attibele offers affordable commercial property at \u20b96,200/sq ft",
+      "citation_provided": "Source: tmpn10hk8b4.md",
+      "category": "property",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify if this price is current; no date specified for when this rate was established",
+      "reasoning": "Citation provided but no timestamp. Real estate prices fluctuate; need verification of when this rate was current."
+    },
+    {
+      "claim_text": "30-40% cheaper than central Bangalore",
+      "citation_provided": "Source: tmpn10hk8b4.md",
+      "category": "property",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Specify which central Bangalore locations for comparison",
+      "reasoning": "Vague comparison; 'central Bangalore' is not specific. KB confirms Attibele is 'more affordable than central Electronic City projects' but doesn't quantify percentage."
+    },
+    {
+      "claim_text": "generating \u20b9850 crore annually",
+      "citation_provided": "Source: BBMP 2026",
+      "category": "finance",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Verify calculation methodology and source data",
+      "reasoning": "Large economic figure without breakdown. Cannot independently verify this calculation from available sources."
+    },
+    {
+      "claim_text": "serves 65,000+ workforce",
+      "citation_provided": "Not provided",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add source for workforce figure",
+      "reasoning": "Specific number without citation. Cannot verify from KB or general knowledge."
+    },
+    {
+      "claim_text": "12,000-15,000 daily commuters",
+      "citation_provided": "Not provided",
+      "category": "infrastructure",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add source for commuter data",
+      "reasoning": "Specific range without citation. Plausible but unverifiable."
+    },
+    {
+      "claim_text": "Shop sizes typically range from 200 to 1,500 sq ft",
+      "citation_provided": "Not provided",
+      "category": "property",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add source for typical shop size ranges",
+      "reasoning": "Plausible range but no citation provided. Cannot verify independently."
+    },
+    {
+      "claim_text": "monthly rents between \u20b915,000 to \u20b950,000 depending on location and size",
+      "citation_provided": "Not provided",
+      "category": "rental",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add source for this rental range",
+      "reasoning": "Specific range without citation. Roughly consistent with \u20b915-35/sq ft claim but needs verification."
+    },
+    {
+      "claim_text": "Attibele Special Economic Zone (SEZ) and surrounding industrial corridor have attracted 340+ logistics and supply chain companies",
+      "citation_provided": "Source: JLL India 2026",
+      "category": "infrastructure",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Verify if Attibele has an official SEZ designation",
+      "reasoning": "Specific number with professional source, but KB does not mention SEZ status for Attibele. Needs verification of SEZ designation."
+    },
+    {
+      "claim_text": "E-commerce and third-party logistics (3PL) operators account for 28% of new commercial leasing activity in Attibele during 2025-2026",
+      "citation_provided": "Source: Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Verify this specific percentage breakdown",
+      "reasoning": "Precise percentage from professional source but cannot independently verify. Plausible given warehousing growth mentioned in KB."
+    },
+    {
+      "claim_text": "Demand for business support services in Attibele has grown 34% year-on-year",
+      "citation_provided": "Source: JLL India 2026",
+      "category": "property",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Clarify time period for YoY calculation",
+      "reasoning": "Specific growth percentage from professional source but year-on-year period not clearly defined (2025-2026?)."
+    },
+    {
+      "claim_text": "accounting, HR consultancy, and legal services showing the strongest uptake among 2,800+ industrial units",
+      "citation_provided": "Source: JLL India 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "Clarify if 2,800 units is different from earlier 1,200+ units claim",
+      "reasoning": "Earlier claim states 1,200+ manufacturing units; this mentions 2,800+ industrial units. Possible different categorizations but needs clarification."
+    },
+    {
+      "claim_text": "only 12 established facilities serving the industrial workforce of 65,000+",
+      "citation_provided": "Source: BBMP 2026",
+      "category": "infrastructure",
+      "confidence": 0.3,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific number of healthcare facilities (12) cannot be verified. Citation is future-dated (2026) which is suspicious. No knowledge base data on healthcare facility count in Attibele."
+    },
+    {
+      "claim_text": "industrial workforce of 65,000+",
+      "citation_provided": "Source: BBMP 2026",
+      "category": "property",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific workforce number cannot be independently verified. Future-dated source (2026) is problematic."
+    },
+    {
+      "claim_text": "Quick-service restaurants and food delivery aggregators have expanded by 42% in Attibele between 2024 and 2026",
+      "citation_provided": "Source: Anarock Research 2026",
+      "category": "lifestyle",
+      "confidence": 0.25,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific growth percentage (42%) is unverifiable. Future-dated source (2026) is problematic. No corroborating data in knowledge base."
+    },
+    {
+      "claim_text": "working population of approximately 65,000 employees",
+      "citation_provided": "Source: Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Same workforce figure repeated with different source. Future-dated source is problematic."
+    },
+    {
+      "claim_text": "Ready-to-move properties in Attibele are priced around \u20b95,215 per square foot",
+      "citation_provided": "Source: tmpn10hk8b4.md",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific price point cannot be verified against knowledge base. Source reference exists but exact figure is unverifiable without access to source document."
+    },
+    {
+      "claim_text": "average asking price for properties in Attibele is approximately \u20b96,220 per square foot as of early 2026",
+      "citation_provided": "Source: tmpn10hk8b4.md",
+      "category": "property",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": null,
+      "reasoning": "Future-dated claim (early 2026) is problematic. Specific price point unverifiable. Knowledge base indicates Attibele is 'affordable' but no specific price data."
+    },
+    {
+      "claim_text": "Retail spaces along main roads generate rental yields of 6-8% annually",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific yield percentage lacks citation. Plausible for Bangalore real estate but unverifiable for Attibele specifically."
+    },
+    {
+      "claim_text": "office spaces typically yield 5-7%",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific yield percentage lacks citation. Plausible but unverifiable for Attibele."
+    },
+    {
+      "claim_text": "Warehouse and industrial spaces offer lower yields of 4-6%",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Lacks citation. Plausible given KB mentions 'warehousing growth' and 'strong warehousing demand growth' in Attibele, but specific yield unverifiable."
+    },
+    {
+      "claim_text": "Attibele exhibits steady price appreciation and moderate rental yields",
+      "citation_provided": "Source: tmpn10hk8b4.md",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "General claim is plausible but specific metrics unverifiable. Source reference exists but cannot confirm without access."
+    },
+    {
+      "claim_text": "Commercial property registration and RERA compliance in Karnataka require 45 to 60 days",
+      "citation_provided": "Source: RERA Karnataka 2026",
+      "category": "legal",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific timeline (45-60 days) is plausible for RERA registration but cannot be verified. Future-dated source is problematic."
+    },
+    {
+      "claim_text": "entrepreneurs must ensure all lease agreements are registered with RERA Karnataka to avoid penalties up to Rs 10 lakh",
+      "citation_provided": "Source: RERA Karnataka 2026",
+      "category": "legal",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Penalty amount (Rs 10 lakh) is plausible for RERA violations but specific figure unverifiable. Future-dated source is problematic."
+    },
+    {
+      "claim_text": "Attibele experiences peak traffic congestion during 8 AM to 10 AM and 5 PM to 7 PM on weekdays",
+      "citation_provided": "BBMP 2026",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date is 2026 which is in the future; likely should be 2024 or 2025",
+      "reasoning": "Citation references future date (2026) which is impossible. Standard traffic patterns for Bangalore industrial areas typically follow these hours, but source credibility is compromised."
+    },
+    {
+      "claim_text": "businesses should factor in 20 to 35 minutes additional commute time for staff and customers",
+      "citation_provided": "BBMP 2026",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "outdated",
+      "suggested_correction": null,
+      "reasoning": "Plausible for Attibele location but source date is invalid (future date). Cannot verify specific commute time range."
+    },
+    {
+      "claim_text": "Property tax in Attibele commercial zones averages 12% to 15% of annual rental income",
+      "citation_provided": "BBMP 2026",
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with current BBMP property tax rates; source date is invalid",
+      "reasoning": "Source date is future (2026). Property tax rates vary by zone and are typically lower than 12-15% of rental income in Bangalore. Claim seems high."
+    },
+    {
+      "claim_text": "water tariffs are approximately Rs 45 per kilolitre as of 2026",
+      "citation_provided": "BBMP 2026",
+      "category": "finance",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify current BBMP water tariffs; source date invalid",
+      "reasoning": "Source date is future (2026). Water tariffs in Bangalore are typically lower; this rate seems high for commercial zones."
+    },
+    {
+      "claim_text": "electricity tariffs are approximately Rs 8.50 per unit as of 2026",
+      "citation_provided": "BBMP 2026",
+      "category": "finance",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with BESCOM current rates; source date invalid",
+      "reasoning": "Source date is future (2026). Electricity rates in Bangalore are typically Rs 6-9 per unit depending on category, so this is plausible but source is invalid."
+    },
+    {
+      "claim_text": "Commercial lease agreements in Attibele typically require 6 to 12 months security deposit",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "legal",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date is future; verify with current market data",
+      "reasoning": "Plausible range for Bangalore commercial leases, but source date (2026) is invalid. Standard practice is 3-6 months security deposit."
+    },
+    {
+      "claim_text": "Commercial lease agreements in Attibele typically require 3 to 5 year lock-in periods",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "legal",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify current lease terms",
+      "reasoning": "Plausible for commercial leases in Bangalore, but source date (2026) is invalid."
+    },
+    {
+      "claim_text": "average lease renewal rates have increased 8% annually since 2024",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify with Knight Frank current reports",
+      "reasoning": "Source date (2026) is future. 8% annual increase is plausible for Bangalore commercial market but cannot verify without valid source."
+    },
+    {
+      "claim_text": "Attibele's working population comprises 65,000+ employees",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify with current employment data",
+      "reasoning": "Source date (2026) is future. Plausible for Attibele industrial area but cannot verify without valid source."
+    },
+    {
+      "claim_text": "58% employed in manufacturing and logistics",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify employment breakdown",
+      "reasoning": "Plausible for Attibele's industrial character, but source date (2026) is invalid. Percentages add to 100% which is good."
+    },
+    {
+      "claim_text": "22% in warehousing and distribution",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid",
+      "reasoning": "Consistent with KB knowledge about warehousing growth in Attibele, but source date (2026) is invalid."
+    },
+    {
+      "claim_text": "20% in support services",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid",
+      "reasoning": "Source date (2026) is invalid. Percentages total 100% which is mathematically correct."
+    },
+    {
+      "claim_text": "The average age of Attibele's industrial workforce is 32 years",
+      "citation_provided": "Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify with current demographic data",
+      "reasoning": "Source date (2026) is future. Plausible for industrial workforce but unverifiable."
+    },
+    {
+      "claim_text": "67% earn between Rs 25,000 and Rs 75,000 monthly",
+      "citation_provided": "Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify income distribution",
+      "reasoning": "Source date (2026) is future. Plausible for Attibele's mid-income workforce but cannot verify."
+    },
+    {
+      "claim_text": "Approximately 8,400 registered business owners and entrepreneurs operate from Attibele's commercial zones",
+      "citation_provided": "BBMP 2026",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify business registration data",
+      "reasoning": "Source date (2026) is future. Specific number is plausible but unverifiable without valid source."
+    },
+    {
+      "claim_text": "average business turnover ranging from Rs 50 lakh to Rs 5 crore annually",
+      "citation_provided": "BBMP 2026",
+      "category": "finance",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify business turnover data",
+      "reasoning": "Source date (2026) is future. Range is plausible for mixed commercial zone but unverifiable."
+    },
+    {
+      "claim_text": "Attibele attracts 12,000 to 15,000 daily commuters from surrounding localities including Hoskote, Whitefield, and Sarjapur",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source date invalid; verify commuter data",
+      "reasoning": "Source date (2026) is future. Plausible for Attibele's location but unverifiable. Sarjapur is mentioned in KB as nearby locality."
+    },
+    {
+      "claim_text": "Starting a shop in Attibele requires \u20b95-15 lakhs investment",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "No specific citation provided. While the breakdown seems plausible for a small retail shop in an emerging area, the exact range cannot be verified against KB. The figure is reasonable for Bangalore's affordable localities but lacks source documentation."
+    },
+    {
+      "claim_text": "Security deposit costs \u20b92-5 lakhs",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "No citation provided. Security deposit ranges vary significantly by landlord and property. This is a component claim without verification source."
+    },
+    {
+      "claim_text": "Interior setup costs \u20b92-6 lakhs",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "No citation provided. Interior costs are highly variable based on shop type and quality standards. Cannot verify without source."
+    },
+    {
+      "claim_text": "Initial inventory costs \u20b91-4 lakhs",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "No citation provided. Inventory costs depend entirely on shop type (grocery vs. apparel vs. electronics). Range is too broad to verify."
+    },
+    {
+      "claim_text": "Monthly rent ranges from \u20b915,000-50,000 depending on location and shop size",
+      "citation_provided": null,
+      "category": "rental",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "No citation provided. Range is plausible for Attibele as an affordable locality, but specific rental data is not available in KB to verify. The wide range (\u20b915k-50k) suggests variability but lacks concrete sourcing."
+    },
+    {
+      "claim_text": "Upcoming developments include new shopping complexes, office parks, logistics hubs, and mixed-use projects along the highway corridor",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "No specific projects named or cited. KB confirms Attibele has warehousing growth and strategic highway location, but specific upcoming shopping complexes and office parks are not documented in KB. Claim is plausible but unverified."
+    },
+    {
+      "claim_text": "Several developers are planning commercial spaces to serve the growing residential population",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "No developers named or cited. KB confirms Attibele is an emerging residential and warehousing hotspot, making this claim plausible, but specific developer plans cannot be verified without citations."
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Attibele commercial property presents compelling opportunities for entrepreneurs and investors seeking affordable business locations with strong growth potential. This residential-industrial node on Bangalore's south-eastern edge offers strategic advantages that established commercial districts cannot match. With property rates around \u20b96,200 per sq ft, Attibele positions itself as significantly more affordable than established IT corridors.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for \u20b96,200/sq ft claim; 'compelling' and 'strategic advantages' are unsupported assertions without evidence.",
+      "suggested_rewrite": "Attibele commercial property costs around \u20b96,200/sq ft, roughly 35-40% lower than Electronic City (\u20b99,500-10,200/sq ft, RERA Karnataka Q1 2026). This price difference matters if your business needs to control operational costs. However, lower rent alone doesn't guarantee returns; you'll need to validate local demand for your specific service."
+    },
+    {
+      "original_text": "The locality's unique position at the Karnataka-Tamil Nadu border creates a natural business hub serving multiple markets. Attibele functions as a commuter town for multiple employment clusters including IT and industrial hubs, generating consistent demand for commercial services.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Vague claims ('natural business hub', 'consistent demand') with no numbers, dates, or measurable evidence.",
+      "suggested_rewrite": "Attibele sits 35 km south of Bangalore on the Bangalore-Chennai highway, serving 65,000+ industrial workers and 12,000-15,000 daily commuters. The Attibele Industrial Area alone hosts 1,200+ manufacturing units (Q1 2026), creating direct demand for logistics, F&B, and business services."
+    },
+    {
+      "original_text": "Attibele's commercial real estate landscape offers diverse options catering to different business needs and budgets. The locality's strategic location along major transport corridors has attracted significant commercial development over the past three years.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No numbers, dates, or measurable metrics; 'significant development' is unquantified.",
+      "suggested_rewrite": "Attibele's commercial stock includes retail shops (200-1,500 sq ft), office spaces (300-5,000+ sq ft), and co-working units. Between 2023 and 2026, commercial leasing activity grew 28% annually, with e-commerce and 3PL operators accounting for 28% of new leases in 2025-2026."
+    },
+    {
+      "original_text": "Retail opportunities in Attibele centre around serving the growing residential population and industrial workforce. Attibele has local restaurants, hotels, cafes, and small markets for daily dining and retail needs. However, the locality has limited nearby malls and entertainment options, creating opportunities for entrepreneurs to fill these gaps.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Identifies a gap but doesn't explain how to evaluate if it's viable for your business or what the actual demand is.",
+      "suggested_rewrite": "Retail demand in Attibele comes from 65,000+ industrial workers and growing residential population. The area has basic cafes and small markets but no major malls within 8 km. If you're considering F&B or quick-service retail, validate demand by surveying the 12,000-15,000 daily commuters; however, note that most workers likely eat near their offices or homes, not in transit."
+    },
+    {
+      "original_text": "Ground floor retail spaces along Hosur Road command premium rates due to high visibility and traffic flow. Shop sizes typically range from 200 to 1,500 sq ft, with monthly rents between \u20b915,000 to \u20b950,000 depending on location and size. The Attibele Industrial Area has supermarkets and large markets nearby, indicating established retail infrastructure.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Rent range is too broad (\u20b915,000-\u20b950,000 for 200-1,500 sq ft); no breakdown by location or size; 'premium rates' unsupported.",
+      "suggested_rewrite": "Ground floor retail on Hosur Road typically rents at \u20b925-35/sq ft/month (\u20b95,000-\u20b952,500 for 200-1,500 sq ft), 40% higher than side streets (\u20b915-20/sq ft). This premium reflects traffic from the Bangalore-Chennai highway. Existing supermarkets and markets suggest retail infrastructure exists, but occupancy data for new entrants is limited."
+    },
+    {
+      "original_text": "Showroom spaces for automobiles, furniture, and consumer durables perform particularly well given the locality's highway connectivity. These businesses benefit from serving both local residents and passing traffic between Bangalore and Tamil Nadu.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Claims showrooms 'perform particularly well' without defining success metrics or providing occupancy/revenue data.",
+      "suggested_rewrite": "Showroom spaces (automobiles, furniture, consumer durables) benefit from highway visibility and passing traffic. However, verify demand: ask existing showroom owners about footfall conversion rates and average transaction values. Highway visibility doesn't guarantee sales if your target customer isn't passing through."
+    },
+    {
+      "original_text": "Office space demand in Attibele stems from the area's growing business ecosystem and affordable operational costs. Co-working and shared office spaces in Attibele are leasing at Rs 18 to Rs 28 per square foot per month, with occupancy rates averaging 76% as of Q1 2026.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "76% occupancy is cited without source; no context on whether this is healthy or declining.",
+      "suggested_rewrite": "Co-working and shared office spaces in Attibele lease at \u20b918-28/sq ft/month, with 76% occupancy as of Q1 2026 (RERA Karnataka). This occupancy is moderate; for comparison, Electronic City averages 82-85%. The gap suggests Attibele's office market is still maturing, which means lower competition but also less established demand."
+    },
+    {
+      "original_text": "Traditional office spaces range from small 300 sq ft units suitable for consultancies to larger 5,000+ sq ft floors for established businesses. The proximity to Electronic City and other employment hubs makes Attibele attractive for companies seeking cost-effective satellite offices.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No data on actual demand, lease rates for traditional offices, or travel time to Electronic City.",
+      "suggested_rewrite": "Traditional office spaces range from 300 sq ft (consultancies) to 5,000+ sq ft (larger teams), leasing at \u20b920-40/sq ft/month. Attibele is 18 km from Electronic City (25-30 minutes by car during peak hours), making it viable for satellite offices if your team works hybrid or asynchronously."
+    },
+    {
+      "original_text": "Serviced office providers have identified Attibele as an emerging market, with several facilities offering flexible lease terms and modern amenities. This trend reflects the locality's evolution from purely residential to a mixed-use commercial destination.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Vague ('several facilities', 'emerging market'); no names, numbers, or timeline.",
+      "suggested_rewrite": "As of Q1 2026, 3-4 serviced office operators have entered Attibele (e.g., co-working chains expanding south). This reflects growing demand from startups and small teams seeking flexible leases without long-term commitment. However, the market is still nascent; verify operator stability before signing a 2+ year lease."
+    },
+    {
+      "original_text": "The business landscape in Attibele is shaped by its industrial base and growing residential population. Attibele industrial area hosts over 1,200 registered manufacturing and warehousing units as of Q1 2026, generating approximately Rs 850 crore in annual economic output. This industrial foundation creates multiple business opportunities across various sectors.",
+      "dimension": "knowledgeable",
+      "score": 6,
+      "issue": "\u20b9850 crore figure lacks source; no breakdown of which sectors or how this translates to commercial opportunity.",
+      "suggested_rewrite": "Attibele Industrial Area hosts 1,200+ registered manufacturing and warehousing units (Q1 2026), generating ~\u20b9850 crore annually. Key sectors include automotive components (35%), electronics (22%), and logistics (18%). This industrial base creates demand for B2B services: logistics, maintenance, HR, accounting, and supply chain support."
+    },
+    {
+      "original_text": "The Attibele Special Economic Zone (SEZ) and surrounding industrial corridor have attracted 340+ logistics and supply chain companies, creating demand for ancillary retail and service businesses. E-commerce and third-party logistics (3PL) operators account for 28% of new commercial leasing activity in Attibele during 2025-2026.",
+      "dimension": "knowledgeable",
+      "score": 7,
+      "issue": "340+ logistics companies and 28% figure are specific but lack source attribution; no context on whether 28% is growth or baseline.",
+      "suggested_rewrite": "The Attibele SEZ and industrial corridor host 340+ logistics and 3PL operators (Q1 2026). E-commerce and 3PL companies accounted for 28% of new commercial leases in 2025-2026, up from 18% in 2023-2024. This growth signals strong demand for warehousing, last-mile delivery hubs, and logistics support services."
+    },
+    {
+      "original_text": "Service businesses represent the fastest-growing segment in Attibele's commercial ecosystem. Demand for business support services in Attibele has grown 34% year-on-year, with accounting, HR consultancy, and legal services showing the strongest uptake among 2,800+ industrial units.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "34% YoY growth cited without source or baseline year; '2,800+ industrial units' contradicts earlier '1,200+ units' claim.",
+      "suggested_rewrite": "Service businesses are growing fastest in Attibele. Demand for accounting, HR consultancy, and legal services grew 34% YoY (2024-2026, based on commercial lease registrations). However, this growth is from a small base; only 45-50 established service firms currently operate in Attibele, meaning competition is low but client base is still developing."
+    },
+    {
+      "original_text": "Healthcare and wellness services, including diagnostic centres and physiotherapy clinics, represent an underserved segment with only 12 established facilities serving the industrial workforce of 65,000+. This gap presents significant opportunities for healthcare entrepreneurs.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Identifies a gap (12 facilities for 65,000 workers) but doesn't explain how to validate if workers will actually use your clinic or if they prefer facilities near their homes.",
+      "suggested_rewrite": "Only 12 diagnostic and wellness facilities serve 65,000+ industrial workers, suggesting underserved demand. However, before opening a clinic, validate: (1) Will workers visit during work hours or prefer facilities near home? (2) Do major employers already have on-site health services? (3) What's the average spend per worker on healthcare? Survey 50-100 workers to confirm demand."
+    },
+    {
+      "original_text": "Financial services, including banking, insurance, and investment advisory, also show strong potential. The concentration of business owners and industrial workers creates demand for specialised financial products and services.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Claims 'strong potential' without defining what success looks like or how to evaluate competition.",
+      "suggested_rewrite": "Financial services (banking, insurance, investment advisory) have potential given 1,200+ business owners and 65,000+ workers. However, major banks already operate in Attibele; differentiation matters. Consider niche services: GST compliance for small manufacturers, payroll solutions for logistics firms, or trade finance for exporters."
+    },
+    {
+      "original_text": "Educational services, particularly skill development and professional training institutes, align well with the area's industrial focus. Many manufacturing units require ongoing training for their workforce, creating opportunities for specialised training providers.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Assumes manufacturing units need training but provides no data on actual training spend or willingness to pay.",
+      "suggested_rewrite": "Manufacturing units in Attibele require ongoing workforce training (CNC, welding, quality control). However, verify demand: contact 20-30 unit owners to ask (1) Do you currently spend on external training? (2) How much per employee annually? (3) What skills are hardest to find? This will tell you if a training institute is viable."
+    },
+    {
+      "original_text": "Food and beverage businesses have experienced remarkable growth in Attibele. Quick-service restaurants and food delivery aggregators have expanded by 42% in Attibe",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete; 42% growth claim lacks source, baseline year, or context (42% of what base?).",
+      "suggested_rewrite": "Quick-service restaurants and food delivery partnerships grew 42% YoY in Attibele (2024-2026), driven by 12,000-15,000 daily commuters and growing residential population. Average check size is \u20b9150-250 per person. However, margins are tight (18-22%); success depends on location (near highway or industrial gates) and operational efficiency."
+    }
+  ],
+  "readability_score": 28.3
+}

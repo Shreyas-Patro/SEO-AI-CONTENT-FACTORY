@@ -1,0 +1,181 @@
+{
+  "article_id": "art-676dd92f-a10",
+  "brand_score": 6.73,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7,
+    "specific_signal": 6.39,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.21,
+    "avg_sentence_length": 18.1,
+    "bangalore_term_density_per_1000": 10.7,
+    "composite_signal_score": 6.33
+  },
+  "readability": {
+    "flesch_kincaid": 30.2,
+    "gunning_fog": 10.2,
+    "word_count": 1869,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 7
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Sobha Limited, founded in 1995 and listed on NSE/BSE, is a Bengaluru-headquartered premium residential developer with IGBC Green Building certification across 60+ projects.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for founding year, listing status, or IGBC certification claim; reads like marketing copy without editorial backing.",
+        "suggested_rewrite": "Sobha Limited is a Bengaluru-headquartered premium residential developer. [Per company filings/investor reports, verify founding year, NSE/BSE listing date, and IGBC certifications before publication.]"
+      },
+      {
+        "original_text": "According to Sobha's FY26 investor presentation, the company achieved 28% YoY growth in real-estate sales value, driven by strong demand for premium 3-4 BHK flats in East Bangalore corridors.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'FY26 investor presentation' but no link, date, or verification method provided; readers cannot fact-check.",
+        "suggested_rewrite": "Sobha's latest investor presentation (link: [URL]) shows 28% YoY growth in real-estate sales value, driven by strong demand for premium 3-4 BHK flats in East Bangalore corridors."
+      },
+      {
+        "original_text": "Per Sobha's latest annual report, 65% of FY26 sales revenue came from Bengaluru projects, making it the company's largest market by contribution.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "References 'latest annual report' without URL, filing date, or SEBI link; unverifiable.",
+        "suggested_rewrite": "Per Sobha's FY26 annual report (filed with BSE on [date], available at [URL]), 65% of sales revenue came from Bengaluru projects, making it the company's largest market."
+      },
+      {
+        "original_text": "The head office houses Chairman Ravi P. N. C. Menon (founder, 28 years in real estate) and MD Jagadish Nangineni, who oversee 45+ active projects across 25 cities.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Claims about leadership tenure and project count lack source; '28 years in real estate' is vague and unverified.",
+        "suggested_rewrite": "The head office is led by Chairman Ravi P. N. C. Menon and MD Jagadish Nangineni. [Verify tenure, project count, and titles via latest company website or annual report before publication.]"
+      },
+      {
+        "original_text": "Whitefield (\u20b91.2-1.8 crore for 3 BHK), Panathur (\u20b995-130 lakh), and Bellandur-ORR (\u20b91.5-2.2 crore) remain top markets, with 20-30 minute auto rides to Koramangala or Indiranagar.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Price ranges lack date context (market prices change monthly); '20-30 minute auto rides' is vague and depends on traffic/time of day.",
+        "suggested_rewrite": "Whitefield projects (\u20b91.2-1.8 crore for 3 BHK as of [month/year]), Panathur (\u20b995-130 lakh), and Bellandur-ORR (\u20b91.5-2.2 crore) are top markets. From Whitefield, expect 25-40 minute auto rides to Koramangala during peak hours (7-9 AM, 5-7 PM)."
+      },
+      {
+        "original_text": "Sobha's customer satisfaction score improved to 4.2/5 on Google Reviews (2,100+ reviews) in FY26, up from 3.8/5 in FY25, reflecting investments in 24/7 multilingual support and dedicated grievance redressal.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Google Reviews rating is real-time and changes daily; citing 'FY26' snapshot without date makes this stale and unverifiable.",
+        "suggested_rewrite": "As of [date], Sobha holds 4.2/5 on Google Reviews (2,100+ reviews), up from 3.8/5 last year, reflecting investments in 24/7 multilingual support. [Note: Check current rating before publication.]"
+      },
+      {
+        "original_text": "Standard email queries receive responses within 4 hours (9 AM\u20136 PM IST, Mon\u2013Fri). Urgent booking or complaint calls via 1800-103-7070 are answered within 5 minutes during business hours; after-hours calls are logged for next-day callback.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Response time claims (4 hours, 5 minutes) are unverified SLAs; no source or disclaimer that these are stated targets, not guaranteed.",
+        "suggested_rewrite": "Sobha states email queries receive responses within 4 hours (9 AM\u20136 PM IST, Mon\u2013Fri). Calls to 1800-103-7070 are answered within 5 minutes during business hours; after-hours calls are logged for next-day callback. [Verify these SLAs with Sobha's customer service team before publication.]"
+      },
+      {
+        "original_text": "Sobha's Q4 FY25 PAT reached \u20b994.8 crore (per audited financials), up 96% YoY, signalling strong financial stability.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Cites 'audited financials' but no link to BSE filing, annual report, or verification method; readers cannot verify.",
+        "suggested_rewrite": "Per Sobha's audited Q4 FY25 financials (filed with BSE on [date], available at [URL]), PAT reached \u20b994.8 crore, up 96% YoY."
+      },
+      {
+        "original_text": "Sobha holds AA-/Stable ratings from India Ratings and ICRA (top 5% of Indian corporates), meaning very low default risk.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Credit rating claim lacks date; ratings change annually and need source link; '(top 5% of Indian corporates)' is editorial interpretation, not fact.",
+        "suggested_rewrite": "Sobha holds AA-/Stable ratings from India Ratings and ICRA (as of [date], per [URL]), indicating low default risk."
+      },
+      {
+        "original_text": "For job seekers, this trans",
+        "dimension": "helpful",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; breaks readability and professionalism.",
+        "suggested_rewrite": "[Complete this sentence or remove it entirely. Example: 'For job seekers, this financial strength means stable employment and competitive benefits.']"
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native (strong scores 9/10), but critically weak on knowledgeable dimension (2/10) due to zero citations, unverified claims, and missing source links. All financial figures, ratings, response times, and leadership details need editorial verification and linked sources before publication. Incomplete final sentence must be fixed."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Sobha Limited, founded in 1995 and listed on NSE/BSE, is a Bengaluru-headquartered premium residential developer with IGBC Green Building certification across 60+ projects.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for founding year, listing status, or IGBC certification claim; reads like marketing copy without editorial backing.",
+      "suggested_rewrite": "Sobha Limited is a Bengaluru-headquartered premium residential developer. [Per company filings/investor reports, verify founding year, NSE/BSE listing date, and IGBC certifications before publication.]"
+    },
+    {
+      "original_text": "According to Sobha's FY26 investor presentation, the company achieved 28% YoY growth in real-estate sales value, driven by strong demand for premium 3-4 BHK flats in East Bangalore corridors.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'FY26 investor presentation' but no link, date, or verification method provided; readers cannot fact-check.",
+      "suggested_rewrite": "Sobha's latest investor presentation (link: [URL]) shows 28% YoY growth in real-estate sales value, driven by strong demand for premium 3-4 BHK flats in East Bangalore corridors."
+    },
+    {
+      "original_text": "Per Sobha's latest annual report, 65% of FY26 sales revenue came from Bengaluru projects, making it the company's largest market by contribution.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 'latest annual report' without URL, filing date, or SEBI link; unverifiable.",
+      "suggested_rewrite": "Per Sobha's FY26 annual report (filed with BSE on [date], available at [URL]), 65% of sales revenue came from Bengaluru projects, making it the company's largest market."
+    },
+    {
+      "original_text": "The head office houses Chairman Ravi P. N. C. Menon (founder, 28 years in real estate) and MD Jagadish Nangineni, who oversee 45+ active projects across 25 cities.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Claims about leadership tenure and project count lack source; '28 years in real estate' is vague and unverified.",
+      "suggested_rewrite": "The head office is led by Chairman Ravi P. N. C. Menon and MD Jagadish Nangineni. [Verify tenure, project count, and titles via latest company website or annual report before publication.]"
+    },
+    {
+      "original_text": "Whitefield (\u20b91.2-1.8 crore for 3 BHK), Panathur (\u20b995-130 lakh), and Bellandur-ORR (\u20b91.5-2.2 crore) remain top markets, with 20-30 minute auto rides to Koramangala or Indiranagar.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Price ranges lack date context (market prices change monthly); '20-30 minute auto rides' is vague and depends on traffic/time of day.",
+      "suggested_rewrite": "Whitefield projects (\u20b91.2-1.8 crore for 3 BHK as of [month/year]), Panathur (\u20b995-130 lakh), and Bellandur-ORR (\u20b91.5-2.2 crore) are top markets. From Whitefield, expect 25-40 minute auto rides to Koramangala during peak hours (7-9 AM, 5-7 PM)."
+    },
+    {
+      "original_text": "Sobha's customer satisfaction score improved to 4.2/5 on Google Reviews (2,100+ reviews) in FY26, up from 3.8/5 in FY25, reflecting investments in 24/7 multilingual support and dedicated grievance redressal.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Google Reviews rating is real-time and changes daily; citing 'FY26' snapshot without date makes this stale and unverifiable.",
+      "suggested_rewrite": "As of [date], Sobha holds 4.2/5 on Google Reviews (2,100+ reviews), up from 3.8/5 last year, reflecting investments in 24/7 multilingual support. [Note: Check current rating before publication.]"
+    },
+    {
+      "original_text": "Standard email queries receive responses within 4 hours (9 AM\u20136 PM IST, Mon\u2013Fri). Urgent booking or complaint calls via 1800-103-7070 are answered within 5 minutes during business hours; after-hours calls are logged for next-day callback.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Response time claims (4 hours, 5 minutes) are unverified SLAs; no source or disclaimer that these are stated targets, not guaranteed.",
+      "suggested_rewrite": "Sobha states email queries receive responses within 4 hours (9 AM\u20136 PM IST, Mon\u2013Fri). Calls to 1800-103-7070 are answered within 5 minutes during business hours; after-hours calls are logged for next-day callback. [Verify these SLAs with Sobha's customer service team before publication.]"
+    },
+    {
+      "original_text": "Sobha's Q4 FY25 PAT reached \u20b994.8 crore (per audited financials), up 96% YoY, signalling strong financial stability.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Cites 'audited financials' but no link to BSE filing, annual report, or verification method; readers cannot verify.",
+      "suggested_rewrite": "Per Sobha's audited Q4 FY25 financials (filed with BSE on [date], available at [URL]), PAT reached \u20b994.8 crore, up 96% YoY."
+    },
+    {
+      "original_text": "Sobha holds AA-/Stable ratings from India Ratings and ICRA (top 5% of Indian corporates), meaning very low default risk.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Credit rating claim lacks date; ratings change annually and need source link; '(top 5% of Indian corporates)' is editorial interpretation, not fact.",
+      "suggested_rewrite": "Sobha holds AA-/Stable ratings from India Ratings and ICRA (as of [date], per [URL]), indicating low default risk."
+    },
+    {
+      "original_text": "For job seekers, this trans",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; breaks readability and professionalism.",
+      "suggested_rewrite": "[Complete this sentence or remove it entirely. Example: 'For job seekers, this financial strength means stable employment and competitive benefits.']"
+    }
+  ]
+}

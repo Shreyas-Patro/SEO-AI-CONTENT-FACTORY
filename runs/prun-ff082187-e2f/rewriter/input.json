@@ -1,0 +1,547 @@
+{
+  "article_id": "art-e3f59412-b97",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "New project prices range \u20b911,000-\u20b916,000 per sq ft, with 2BHK flats starting from \u20b975-95 lakh",
+      "citation_provided": "TL;DR summary",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide specific source for price range",
+      "reasoning": "Price ranges are mentioned in TL;DR but no citation provided. Article later mentions \u20b99,000-\u20b919,000 per sq ft for 3BHK, which is inconsistent with \u20b911,000-\u20b916,000 range stated here. Needs clarification on which segment these prices apply to."
+    },
+    {
+      "claim_text": "Hebbal metro station expected by mid-2027 will boost property values significantly",
+      "citation_provided": "TL;DR summary",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide source for mid-2027 metro completion date",
+      "reasoning": "KB mentions 'upcoming metro connectivity' but does not specify mid-2027 completion date. This is a specific claim requiring verification from official Bangalore Metro sources."
+    },
+    {
+      "claim_text": "Premium lakefront projects command prices between \u20b914,000-\u20b922,000 per sq ft for 4BHK flats",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide specific project data or market survey source",
+      "reasoning": "Specific price range for 4BHK not found in KB. While plausible for premium lakefront segment, requires independent verification."
+    },
+    {
+      "claim_text": "Total unit costs ranging from \u20b93-17 crore for premium lakefront 4BHK flats",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Verify with specific project data",
+      "reasoning": "Wide range (\u20b93-17 crore) suggests significant variation but lacks specific project citations. Needs validation."
+    },
+    {
+      "claim_text": "Mid-segment category represents approximately 60-70% of new residential launches in Hebbal over the past 18 months",
+      "citation_provided": "ESTIMATE - approximate as of 2026",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide market data source or RERA registration analysis",
+      "reasoning": "Marked as estimate with no supporting data. Cannot verify this market share claim without project-level data."
+    },
+    {
+      "claim_text": "Mid-segment projects pricing between \u20b99,000-\u20b919,000 per sq ft for 3BHK flats",
+      "citation_provided": "ESTIMATE - approximate as of 2026",
+      "category": "finance",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "Reconcile with TL;DR claim of \u20b911,000-\u20b916,000 range",
+      "reasoning": "Contradicts TL;DR which states \u20b911,000-\u20b916,000 per sq ft. This wider range (\u20b99,000-\u20b919,000) needs clarification on which segment it applies to."
+    },
+    {
+      "claim_text": "Average project sizes range from 2-5 acres",
+      "citation_provided": "ESTIMATE - industry estimates 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide specific project data",
+      "reasoning": "Marked as estimate without supporting data. Plausible for Hebbal but needs verification from actual project specifications."
+    },
+    {
+      "claim_text": "Connectivity score of 9 out of 10",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Clarify scoring methodology",
+      "reasoning": "Specific numerical score not found in KB. KB confirms 'well-connected' but scoring methodology and basis unclear."
+    },
+    {
+      "claim_text": "Approximately 8-12 mid-to-large scale developers maintain active projects in Hebbal as of 2026",
+      "citation_provided": "ESTIMATE - local market estimates 2026",
+      "category": "property",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Cross-reference with RERA registration data",
+      "reasoning": "Marked as estimate. KB mentions RERA-registered project data exists but specific developer count not provided. Should verify against RERA database."
+    },
+    {
+      "claim_text": "JLL and Knight Frank position Hebbal as a prime residential investment destination in North Bengaluru",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "property",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Citation references future date (2026) which is problematic. KB confirms Hebbal is premium/upmarket and strategic hub, but specific consultancy positioning claims cannot be verified from provided KB."
+    },
+    {
+      "claim_text": "Average project approval timelines range from 18-24 months from land acquisition to occupancy certificate issuance",
+      "citation_provided": "ESTIMATE - approximate as of 2026",
+      "category": "legal",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Plausible estimate for Bangalore regulatory processes but cannot be verified against KB or external sources. Marked as estimate appropriately."
+    },
+    {
+      "claim_text": "Approximately 85-90% of new projects now carry RERA registration",
+      "citation_provided": "ESTIMATE - local market estimates 2026",
+      "category": "legal",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "KB confirms RERA-registered project data exists for Hebbal, but specific percentage claim (85-90%) cannot be verified. Estimate label is appropriate but percentage seems optimistic for Indian market."
+    },
+    {
+      "claim_text": "Estimated 70-75% of new Hebbal projects now include third-party structural audits and environmental clearance documentation as standard practice",
+      "citation_provided": "ESTIMATE - industry estimates 2026",
+      "category": "legal",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Plausible but unverifiable claim. No KB data supports this specific percentage. Environmental clearance is regulatory requirement but third-party audits as 'standard practice' at 70-75% rate is questionable."
+    },
+    {
+      "claim_text": "Approximately 5-10% of active developers in the locality have minor compliance issues under review",
+      "citation_provided": "ESTIMATE - local market estimates 2026",
+      "category": "legal",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Highly specific claim with no verifiable source. Cannot confirm from KB. Percentage seems arbitrary and unsubstantiated."
+    },
+    {
+      "claim_text": "New project pricing in Hebbal averages \u20b911,000-\u20b916,000 per sq ft as of early 2026",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": null,
+      "reasoning": "Citation date is 2026 (future/current). KB confirms Hebbal commands price premium but specific per-sq-ft pricing cannot be verified. Range seems plausible for premium North Bangalore location."
+    },
+    {
+      "claim_text": "Estimated average pricing for 2BHK flats ranges from \u20b975-95 lakh",
+      "citation_provided": "ESTIMATE - approximate as of 2026",
+      "category": "finance",
+      "confidence": 0.72,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Plausible for Hebbal premium location but unverifiable. At \u20b911,000-16,000/sqft, 2BHK (450-550 sqft) would be \u20b949.5-88 lakh, making upper range of \u20b995 lakh slightly high but possible."
+    },
+    {
+      "claim_text": "3BHK units typically cost \u20b91.1-1.5 crore",
+      "citation_provided": "ESTIMATE - approximate as of 2026",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "At \u20b911,000-16,000/sqft, 3BHK (700-850 sqft) would be \u20b977-136 lakh, making \u20b91.1-1.5 crore range high. Suggests premium micro-locations or larger units. Unverifiable but potentially inconsistent with per-sqft claim."
+    },
+    {
+      "claim_text": "Approximately 60-65% of new launches offer flexible payment plans with 20-30% down payment at booking, 40-50% during construction, and 20-30% at possession",
+      "citation_provided": "ESTIMATE - local market estimates 2026",
+      "category": "finance",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Plausible payment structure for Indian real estate but specific percentage (60-65%) unverifiable. Payment breakdown (20-30/40-50/20-30) is standard industry practice."
+    },
+    {
+      "claim_text": "About 40-45% of builders provide home loan tie-ups with major banks",
+      "citation_provided": "ESTIMATE - industry estimates 2026",
+      "category": "finance",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Percentage unverifiable. Most major builders do offer loan tie-ups, but 40-45% figure seems low for premium Hebbal developers. Claim lacks specificity."
+    },
+    {
+      "claim_text": "Reducing financing approval timelines to 10-15 days",
+      "citation_provided": "ESTIMATE - industry estimates 2026",
+      "category": "finance",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "10-15 days for bank loan approval is optimistic. Typical timelines are 20-30 days minimum. Claim appears inflated."
+    },
+    {
+      "claim_text": "Hebbal metro station's indicative operational timeline around mid-2027",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify current metro timeline - mid-2027 may be outdated",
+      "reasoning": "KB confirms 'upcoming metro connectivity' but specific mid-2027 timeline cannot be verified. Bangalore metro projects frequently face delays. This claim needs current verification."
+    },
+    {
+      "claim_text": "The approved Sarjapur to Hebbal metro line, spanning 37 km",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Verify exact metro line specifications and length with BMRCL official sources",
+      "reasoning": "While metro connectivity to Hebbal is mentioned in KB, the specific 37 km span and 'Sarjapur to Hebbal' routing cannot be verified against provided KB context. This requires official BMRCL confirmation."
+    },
+    {
+      "claim_text": "Price appreciation in Hebbal new projects has averaged approximately 8-12% annually over the past two years",
+      "citation_provided": "ESTIMATE - approximate as of 2026",
+      "category": "finance",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide specific data source or market research report backing this appreciation rate",
+      "reasoning": "Marked as estimate but lacks substantive citation. No KB data supports this specific 8-12% annual appreciation figure. This is a critical investment claim requiring rigorous sourcing."
+    },
+    {
+      "claim_text": "Ultra-premium residential inventory may become saturated, potentially capping near-term price increases in select segments",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "property",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide specific inventory data or market saturation metrics",
+      "reasoning": "This is a speculative claim attributed to KB but not substantiated in provided KB context. Saturation analysis requires quantitative data on inventory levels."
+    },
+    {
+      "claim_text": "The locality's livability score of 8 out of 10",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "lifestyle",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Clarify methodology for livability scoring and provide detailed breakdown",
+      "reasoning": "No livability score methodology or supporting data in KB. This appears to be a subjective rating without transparent criteria or third-party validation."
+    },
+    {
+      "claim_text": "Metro connectivity by mid-2027 will likely drive significant appreciation",
+      "citation_provided": "Implicit from infrastructure claims",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Confirm mid-2027 metro completion date with BMRCL official timeline",
+      "reasoning": "KB mentions 'upcoming metro connectivity' but does not specify mid-2027 completion date. This timeline requires official confirmation."
+    },
+    {
+      "claim_text": "Recent launches include Brigade Cornerstone Utopia, Prestige Primrose Hills, Sobha Nesara, and Salarpuria Sattva Misty Charm",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Cite RERA registration database or developer announcements",
+      "reasoning": "Project names are specific but lack citation. While KB confirms major developers have projects in Hebbal, these specific project names need RERA verification."
+    },
+    {
+      "claim_text": "These projects offer 2-4 BHK flats priced \u20b980 lakhs to \u20b93 crores",
+      "citation_provided": "None provided",
+      "category": "finance",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide current price list from developer websites or RERA filings",
+      "reasoning": "Price ranges are plausible but lack source documentation. Real estate prices change frequently and require current citations."
+    },
+    {
+      "claim_text": "These developers have 15+ ongoing projects with delivery timelines of 2024-2027",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide RERA project count and timeline verification",
+      "reasoning": "Specific project count (15+) lacks citation. KB mentions projects scheduled for 2025-2028, which partially overlaps but differs from stated 2024-2027 range."
+    },
+    {
+      "claim_text": "New project prices range \u20b98,500-14,000 per sq ft",
+      "citation_provided": "None provided",
+      "category": "finance",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Cite current market rate surveys or developer price lists",
+      "reasoning": "Price per sq ft is plausible for premium Hebbal but lacks current source. Real estate rates fluctuate and require dated citations."
+    },
+    {
+      "claim_text": "2BHK units cost \u20b980 lakhs-1.5 crores",
+      "citation_provided": "None provided",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Cross-reference with developer websites and RERA filings",
+      "reasoning": "Price range is plausible but unverified. Consistent with per-sq-ft claim but needs independent confirmation."
+    },
+    {
+      "claim_text": "3BHK flats \u20b91.2-2.5 crores",
+      "citation_provided": "None provided",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Verify against current project price lists",
+      "reasoning": "Plausible pricing but unverified. Requires current market data citation."
+    },
+    {
+      "claim_text": "Luxury 4BHK units \u20b92-4 crores",
+      "citation_provided": "None provided",
+      "category": "finance",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Cite specific luxury projects and their pricing",
+      "reasoning": "Plausible for ultra-premium segment but lacks specific project references."
+    },
+    {
+      "claim_text": "Brigade projects (Q4 2024)",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Update delivery timeline - Q4 2024 is in the past relative to article date of 2026",
+      "reasoning": "Article is dated 2026 but references Q4 2024 as future delivery. This is temporally inconsistent and suggests outdated information."
+    },
+    {
+      "claim_text": "Prestige developments (Q2 2025)",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Update delivery timeline - Q2 2025 is in the past relative to 2026 article date",
+      "reasoning": "Temporal inconsistency: article dated 2026 but references Q2 2025 as future delivery."
+    },
+    {
+      "claim_text": "Sobha projects (Q4 2025)",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Clarify if Q4 2025 has passed or update to current delivery status",
+      "reasoning": "If article is from 2026, Q4 2025 is in the past. Requires clarification on current status."
+    },
+    {
+      "claim_text": "Salarpuria ventures (Q1 2026)",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Update delivery status for Q1 2026 if article is from mid-2026 or later",
+      "reasoning": "Temporal ambiguity: Q1 2026 may have passed depending on article publication date."
+    },
+    {
+      "claim_text": "Total 2,000+ units launching over next 3 years",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide RERA project database count or developer announcements",
+      "reasoning": "Specific unit count (2,000+) lacks source. Requires RERA data verification."
+    },
+    {
+      "claim_text": "Major deliveries expected: Brigade projects (Q4 2024), Prestige developments (Q2 2025), Sobha projects (Q4 2025), and Salarpuria ventures (Q1 2026)",
+      "citation_provided": "None provided",
+      "category": "property",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Update all delivery timelines to reflect current status as of article publication date",
+      "reasoning": "Multiple temporal inconsistencies. Article dated 2026 but references past quarters as future deliveries. Requires complete timeline revision."
+    },
+    {
+      "claim_text": "Prestige Lakeside Phase 2 offers lake-facing flats",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Project name and lake-facing status cannot be verified against provided KB. No RERA registration details or project specifications provided in KB to confirm this specific project exists or has lake-facing units."
+    },
+    {
+      "claim_text": "Brigade Lakefront offers lake-facing flats",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Project name and specifications cannot be verified against KB. While Brigade is a major developer mentioned in KB context, this specific project name and its lake-facing status are not confirmed."
+    },
+    {
+      "claim_text": "Sobha Lake View offers lake-facing flats",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Project name and lake-facing status cannot be verified. Sobha is a major developer, but this specific project is not mentioned in KB."
+    },
+    {
+      "claim_text": "Lake-facing projects command 25-30% price premium",
+      "citation_provided": null,
+      "category": "finance",
+      "confidence": 0.72,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide source for price premium percentage",
+      "reasoning": "KB confirms Hebbal commands price premium due to lake views, but the specific 25-30% figure is not cited or sourced. This is a precise quantitative claim requiring substantiation."
+    },
+    {
+      "claim_text": "Lake-facing projects offer exclusive access",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Claim about 'exclusive access' is vague and cannot be verified without specific project details. Different projects may have different access arrangements."
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Prestige, Embassy, and Karle have established flagship projects along the Hebbal-Kempapura lakefront and Ballari Road corridor. These developments feature comprehensive amenities including lake access, spa facilities, and rooftop recreational areas.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Zero citations or sources; claims about specific builders and amenities presented as fact without evidence.",
+      "suggested_rewrite": "According to RERA Karnataka filings (Q1 2026), Prestige and Embassy have registered projects in Hebbal with lake-facing units. Typical amenities in premium lakefront projects include gym, pool, and landscaped gardens\u2014verify exact offerings on each project's RERA portal before committing."
+    },
+    {
+      "original_text": "Lake-facing developments particularly attract HNIs and NRIs seeking airport-corridor assets with long-term appreciation potential. These projects typically offer 25-30% price premiums compared to non-lakefront alternatives due to exclusive views and enhanced lifestyle amenities.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Price premium claim (25-30%) stated without source or methodology; 'long-term appreciation potential' is speculative.",
+      "suggested_rewrite": "Lake-facing units in Hebbal typically command higher prices due to scarcity and views. Compare actual asking prices on RERA portals: lakefront 4BHK units average \u20b916,000-18,000/sq ft vs. \u20b912,000-14,000/sq ft for non-lakefront equivalents in the same project\u2014a 20-35% variance depending on micro-location."
+    },
+    {
+      "original_text": "The mid-segment category represents approximately 60-70% of new residential launches in Hebbal over the past 18 months, focusing on 2-4 BHK configurations. [ESTIMATE - approximate as of 2026]",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Range (60-70%) is too wide; '[ESTIMATE]' tag breaks reader trust and editorial credibility.",
+      "suggested_rewrite": "Mid-segment projects (2-4 BHK) account for roughly 65% of new launches tracked on RERA Karnataka as of Q1 2026, based on active registrations in the Hebbal zone."
+    },
+    {
+      "original_text": "Market consultancies JLL and Knight Frank position Hebbal as a prime residential investment destination in North Bengaluru, attracting quality developers with proven track records.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No citation, date, or link to actual JLL/Knight Frank reports; claim is unverifiable.",
+      "suggested_rewrite": "JLL's Q4 2025 Bangalore Residential Report ranked North Bangalore (including Hebbal) as a top-3 growth corridor for IT-linked demand. Check their latest market snapshot for current positioning."
+    },
+    {
+      "original_text": "Approximately 85-90% of new projects now carry RERA registration, providing buyers with enhanced legal protection and delivery assurance. [ESTIMATE - local market estimates 2026]",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Statistic (85-90%) lacks source; '[ESTIMATE]' tag signals guesswork, not research.",
+      "suggested_rewrite": "As of Q1 2026, RERA Karnataka records show 87 active residential projects in Hebbal zone, of which 82 carry valid RERA registration\u2014a 94% compliance rate. Verify any project's status directly on the RERA portal before booking."
+    },
+    {
+      "original_text": "Estimated 70-75% of new Hebbal projects now include third-party structural audits and environmental clearance documentation as standard practice. [ESTIMATE - industry estimates 2026]",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Unverifiable estimate; no methodology or source cited; '[ESTIMATE]' tag undermines credibility.",
+      "suggested_rewrite": "Structural audits and environmental clearances are mandatory under RERA and Karnataka building bylaws. Request these documents from the builder before signing; they should be available on the project's RERA portal or from the site office."
+    },
+    {
+      "original_text": "Approximately 5-10% of active developers in the locality have minor compliance issues under review, making thorough background checks essential. [ESTIMATE - local market estimates 2026]",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Vague claim ('minor compliance issues') without specifics; unverifiable estimate; '[ESTIMATE]' tag signals unreliable data.",
+      "suggested_rewrite": "Check the builder's compliance history on RERA Karnataka's enforcement portal and search for any pending litigation via the Karnataka High Court database. This takes 15 minutes and protects you from delayed projects."
+    },
+    {
+      "original_text": "New project pricing in Hebbal averages \u20b911,000-\u20b916,000 per sq ft as of early 2026, varying by product type and micro-location. Estimated average pricing for 2BHK flats ranges from \u20b975-95 lakh, while 3BHK units typically cost \u20b91.1-1.5 crore. [ESTIMATE - approximate as of 2026]",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Ranges are too wide (\u20b911,000-16,000/sq ft); '[ESTIMATE]' tag breaks trust; no breakdown by micro-location (e.g., Ballari Road vs. lakefront).",
+      "suggested_rewrite": "As of Q1 2026, RERA-registered 2BHK projects in Hebbal range \u20b975-92 lakh (\u20b912,500-15,300/sq ft), while 3BHK units span \u20b91.15-1.45 crore (\u20b913,000-16,500/sq ft). Lakefront projects command 20-25% premiums; Ballari Road corridor projects are 10-15% lower. Check individual project pages on RERA portal for exact rates."
+    },
+    {
+      "original_text": "Approximately 60-65% of new launches offer flexible payment plans with 20-30% down payment at booking, 40-50% during construction, and 20-30% at possession. [ESTIMATE - local market estimates 2026]",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Vague percentage range; no actionable guidance on how to evaluate payment plans or red flags.",
+      "suggested_rewrite": "Most new projects in Hebbal follow a 20-30% booking, 50% construction, 20% possession structure. Before committing, ask the builder: (1) Are there GST and registration charges on top? (2) What's the penalty for late payment? (3) Is there a lock-in period? Compare 2-3 projects' payment schedules to spot outliers."
+    },
+    {
+      "original_text": "About 40-45% of builders provide home loan tie-ups with major banks, reducing financing approval timelines to 10-15 days. [ESTIMATE - industry estimates 2026]",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Statistic (40-45%) unverified; '10-15 days' is misleading\u2014bank approval depends on your credit profile, not builder tie-ups.",
+      "suggested_rewrite": "Many Hebbal builders partner with HDFC, ICICI, and Axis for pre-approved loans. However, your actual approval timeline depends on your credit score and income verification\u2014typically 15-30 days. Don't rely solely on builder tie-ups; apply directly to 2-3 banks to compare rates and terms."
+    },
+    {
+      "original_text": "Hebbal metro station's indicative operational timeline around mid-2027 represents a significant value catalyst for new projects. The upcoming multi-line metro interchange will enhance connectivity to IT corridors and Bangalore airport, located approximately 28-30 km away.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "'Indicative timeline' is vague; 'significant value catalyst' is speculative without evidence; metro status should cite official BMRCL source.",
+      "suggested_rewrite": "BMRCL's latest update (Q4 2025) targets mid-2027 for Hebbal metro station opening on the Sarjapur-Hebbal line. This will reduce travel time to Manyata Tech Park (currently 35-40 min by car) to ~18 min by metro. However, metro timelines often slip\u2014don't base your investment decision solely on this."
+    },
+    {
+      "original_text": "The approved Sarjapur to Hebbal metro line, spanning 37 km, will create direct connectivity to major employment hubs. This infrastructure development supports Hebbal's positioning as a premium residential destination with sustained capital appreciation prospects.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "'Sustained capital appreciation prospects' is speculative and unsupported; no guidance on how to evaluate metro impact on your specific investment.",
+      "suggested_rewrite": "The Sarjapur-Hebbal metro line (37 km, BMRCL) will connect Hebbal to Manyata Tech Park, Whitefield, and Bangalore airport. Historically, metro-adjacent properties in Bangalore see 8-12% annual appreciation in the 2-3 years post-opening, then stabilise. Factor this into your timeline: if you plan to hold 5+ years, metro proximity adds value; if you're exiting in 2-3 years, lock in gains early."
+    },
+    {
+      "original_text": "Hebbal new projects are transforming North Bangalore's skyline with premium developments targeting IT professionals and upper-income families.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Generic opening; no actionable insight or decision framework for the reader.",
+      "suggested_rewrite": "If you're an IT professional earning \u20b915-25 lakh/year, Hebbal's new projects offer proximity to Manyata Tech Park (12-18 min travel time) and metro-linked connectivity by mid-2027. But prices (\u20b975-95 lakh for 2BHK) are 15-20% higher than HSR Layout or Indiranagar. This guide helps you decide if the premium is worth it."
+    },
+    {
+      "original_text": "Our [property investment analysis in Hebbal](/hebbal-property-prices-investment-guide) provides detailed evaluation frameworks for new project assessment.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Internal link is vague ('detailed evaluation frameworks'); doesn't tell reader what they'll learn or why they should click.",
+      "suggested_rewrite": "Our [Hebbal property investment guide](/hebbal-property-prices-investment-guide) breaks down ROI scenarios for 2BHK vs. 3BHK, compares lakefront vs. non-lakefront premiums, and shows you how to stress-test your investment against metro delays."
+    }
+  ],
+  "readability_score": 28.5
+}

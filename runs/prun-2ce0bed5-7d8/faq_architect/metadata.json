@@ -1,0 +1,28 @@
+{
+  "agent": "faq_architect",
+  "status": "completed",
+  "validation_passed": true,
+  "validation_problems": [],
+  "problems_history": [
+    [
+      "Only 2 articles have FAQs \u2014 expected at least 6. LLM likely truncated. Will retry with stronger prompt."
+    ]
+  ],
+  "reads_state": [
+    "keyword_map",
+    "cluster_plan"
+  ],
+  "writes_state": [
+    "faq_plan"
+  ],
+  "serp_calls": 0,
+  "serp_cache_hits": 0,
+  "llm_calls": 3,
+  "llm_cache_hits": 0,
+  "tokens_in": 2207,
+  "tokens_out": 8300,
+  "cost_usd": 0.12673,
+  "duration_seconds": 401.78,
+  "completed_at": "2026-06-10T16:09:22.929498",
+  "attempts": 2
+}

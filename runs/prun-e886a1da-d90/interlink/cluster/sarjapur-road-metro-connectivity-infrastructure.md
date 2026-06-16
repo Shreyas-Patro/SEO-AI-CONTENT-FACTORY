@@ -14,69 +14,69 @@ The locality currently relies on alternative transport modes while awaiting prom
 
 ## What is the Current Metro Connectivity to Sarjapur Road?
 
-Sarjapur Road currently lacks direct metro connectivity, creating a significant gap in public transport infrastructure for one of Bangalore's busiest commercial corridors. The nearest operational metro station is approximately 4-5 kilometres away on the Purple Line extension [Source: BMRCL 2026]. This distance forces daily commuters to depend on alternative transport modes to access metro services.
+Sarjapur Road currently lacks direct metro connectivity, creating a significant gap in public transport infrastructure for one of Bangalore's busiest commercial corridors. The nearest operational metro station is approximately 4-5 kilometres away on the Purple Line extension. This distance forces daily commuters to depend on alternative transport modes to access metro services.
 
-As of Q1 2026, metro services on Sarjapur Road remain in planning phase with no active construction on the ground [Source: RERA Karnataka 2026]. The absence of metro connectivity particularly impacts IT professionals working in the numerous tech parks along the corridor, who must navigate traffic congestion or use multiple transport modes for their daily commute.
+As of Q1 2026, metro services on Sarjapur Road remain in planning phase with no active construction on the ground. The absence of metro connectivity particularly impacts IT professionals working in the numerous tech parks along the corridor, who must navigate traffic congestion or use multiple transport modes for their daily commute.
 
-Residents and commercial establishments on Sarjapur Road depend on BMTC bus services and private transport for connectivity to existing metro stations [Source: BBMP 2026]. If you're considering a property here, factor in an extra ₹3,000-5,000 monthly for auto/cab costs to metro, or plan for 45-50 minutes total travel time during peak hours. This matters most if your workplace is in central Bangalore (MG Road, Whitefield).
+Residents and commercial establishments on Sarjapur Road depend on BMTC bus services and private transport for connectivity to existing metro stations. If you're considering a property here, factor in an extra ₹3,000-5,000 monthly for auto/cab costs to metro, or plan for 45-50 minutes total travel time during peak hours. This matters most if your workplace is in central Bangalore (MG Road, Whitefield).
 
 ### Nearest Metro Stations
 
-Silk Board Junction metro station on the Purple Line is the closest operational station, serving Sarjapur Road commuters at approximately 4 kilometres distance [Source: BMRCL 2026]. This station provides connectivity to central Bangalore areas including MG Road, Cubbon Park, and Vidhana Soudha, making it the primary metro access point for Sarjapur Road residents.
+Silk Board Junction metro station on the Purple Line is the closest operational station, serving Sarjapur Road commuters at approximately 4 kilometres distance. This station provides connectivity to central Bangalore areas including MG Road, Cubbon Park, and Vidhana Soudha, making it the primary metro access point for Sarjapur Road residents.
 
-Wipro metro station on the Purple Line extension is approximately 5-6 kilometres from central Sarjapur Road and provides an alternative connectivity option [Source: BMRCL 2026]. However, the additional distance makes this station less convenient for daily commuters, particularly those living in the eastern sections of Sarjapur Road.
+Wipro metro station on the Purple Line extension is approximately 5-6 kilometres from central Sarjapur Road and provides an alternative connectivity option. However, the additional distance makes this station less convenient for daily commuters, particularly those living in the eastern sections of Sarjapur Road.
 
-The proposed Sarjapur Road metro station would reduce dependency on these distant stations once operational [Source: RERA Karnataka 2026]. This direct connectivity would eliminate the need for feeder transport services and significantly reduce total travel time for metro commuters.
+The proposed Sarjapur Road metro station would reduce dependency on these distant stations once operational. This direct connectivity would eliminate the need for feeder transport services and significantly reduce total travel time for metro commuters.
 
 ### Distance and Travel Time
 
-Travel time from Sarjapur Road to Silk Board metro station ranges from 15-20 minutes by auto-rickshaw during off-peak hours (9 AM-4 PM) [Source: Knight Frank Q1 2026]. During peak hours (7-9 AM, 5-7 PM), the same journey stretches to 30-40 minutes due to traffic on Sarjapur Road and Hosur Road.
+Travel time from Sarjapur Road to Silk Board metro station ranges from 15-20 minutes by auto-rickshaw during off-peak hours (9 AM-4 PM). During peak hours (7-9 AM, 5-7 PM), the same journey stretches to 30-40 minutes due to traffic on Sarjapur Road and Hosur Road.
 
-During peak traffic hours, commute time to nearest metro stations can extend to 30-40 minutes, impacting daily commuter convenience [Source: JLL India 2026]. The extended travel time often makes metro connectivity less attractive compared to direct bus services or private transport options for many commuters.
+During peak traffic hours, commute time to nearest metro stations can extend to 30-40 minutes, impacting daily commuter convenience. The extended travel time often makes metro connectivity less attractive compared to direct bus services or private transport options for many commuters.
 
-BMTC bus services cover Sarjapur Road with regular connectivity to Silk Board metro station depending on route and traffic conditions [Source: BBMP 2026]. These bus services provide a more predictable alternative to auto-rickshaws, though journey times remain subject to traffic variations.
+BMTC bus services cover Sarjapur Road with regular connectivity to Silk Board metro station depending on route and traffic conditions. These bus services provide a more predictable alternative to auto-rickshaws, though journey times remain subject to traffic variations.
 
 ## Will Metro Come to Sarjapur Road in the Future?
 
-Bangalore Metro Rail Corporation Limited has identified Sarjapur Road as a potential corridor for future metro expansion under Phase 3 planning [Source: BMRCL 2026]. This recognition acknowledges the strategic importance of the corridor and the growing demand for metro connectivity from residents and businesses.
+Bangalore Metro Rail Corporation Limited has identified Sarjapur Road as a potential corridor for future metro expansion under Phase 3 planning. This recognition acknowledges the strategic importance of the corridor and the growing demand for metro connectivity from residents and businesses.
 
-The proposed Sarjapur Road metro line is part of long-term connectivity plans to serve the growing IT and residential clusters in the locality [Source: RERA Karnataka 2026]. The concentration of major employers including Wipro, Infosys, and numerous other IT companies along the corridor creates strong justification for metro investment.
+The proposed Sarjapur Road metro line is part of long-term connectivity plans to serve the growing IT and residential clusters in the locality. The concentration of major employers including Wipro, Infosys, and numerous other IT companies along the corridor creates strong justification for metro investment.
 
-Metro demand studies show strong potential for connectivity on Sarjapur Road given the concentration of commercial establishments and residential developments [Source: Anarock Research 2026]. These studies provide the technical and economic foundation necessary for project approval and funding allocation.
+Metro demand studies show strong potential for connectivity on Sarjapur Road given the concentration of commercial establishments and residential developments. These studies provide the technical and economic foundation necessary for project approval and funding allocation.
 
 ### Planned Metro Extensions
 
-The proposed Sarjapur Road metro corridor is planned to extend from Silk Board Junction southeastward, covering key commercial and residential zones [Source: BMRCL 2026]. This extension would create seamless connectivity between Sarjapur Road and the existing metro network, eliminating the current gap in public transport coverage.
+The proposed Sarjapur Road metro corridor is planned to extend from Silk Board Junction southeastward, covering key commercial and residential zones. This extension would create seamless connectivity between Sarjapur Road and the existing metro network, eliminating the current gap in public transport coverage.
 
-Planned stations on the Sarjapur Road extension would include stops at Wipro Tech Park (5 km from Silk Board), Sarjapur Junction (8 km), and proposed residential zones near Dommasandra (12 km) [Source: RERA Karnataka 2026]. These placements would serve the 40,000+ IT professionals working in the corridor and 15,000+ residential units planned by 2028.
+Planned stations on the Sarjapur Road extension would include stops at Wipro Tech Park (5 km from Silk Board), Sarjapur Junction (8 km), and proposed residential zones near Dommasandra (12 km). These placements would serve the 40,000+ IT professionals working in the corridor and 15,000+ residential units planned by 2028.
 
-The extension is expected to integrate with existing Purple Line infrastructure, creating seamless connectivity to central Bangalore [Source: BMRCL 2026]. If you work at Infosys Bangalore or MG Road offices, this direct link would cut your current 45-50 minute commute (via Silk Board + transfer) to approximately 25-30 minutes once operational, saving ₹150-200 monthly in transport costs.
+The extension is expected to integrate with existing Purple Line infrastructure, creating seamless connectivity to central Bangalore. If you work at Infosys Bangalore or MG Road offices, this direct link would cut your current 45-50 minute commute (via Silk Board + transfer) to approximately 25-30 minutes once operational, saving ₹150-200 monthly in transport costs.
 
 ### Timeline and Development Updates
 
-As of Q1 2026, BMRCL has not announced a formal construction start date for Sarjapur Road metro. Feasibility studies are expected to conclude by Q3 2026, with project approval potentially following in 2027 [Source: BMRCL 2026]. The regulatory approval process typically requires 12-18 months before construction activities can begin.
+As of Q1 2026, BMRCL has not announced a formal construction start date for Sarjapur Road metro. Feasibility studies are expected to conclude by Q3 2026, with project approval potentially following in 2027. The regulatory approval process typically requires 12-18 months before construction activities can begin.
 
-Industry analysts project potential metro construction on Sarjapur Road could commence between 2027-2029, subject to regulatory approvals and funding allocation [Source: Knight Frank Q1 2026]. The timeline depends on various factors including land acquisition, environmental clearances, and budgetary approvals from state and central governments.
+Industry analysts project potential metro construction on Sarjapur Road could commence between 2027-2029, subject to regulatory approvals and funding allocation. The timeline depends on various factors including land acquisition, environmental clearances, and budgetary approvals from state and central governments.
 
-Expected completion timeline for Sarjapur Road metro extension is estimated at 5-7 years from construction commencement, targeting operational status by 2032-2034 [Source: Anarock Research 2026]. This timeline aligns with typical metro construction schedules in Bangalore, considering the technical complexity and urban challenges involved.
+Expected completion timeline for Sarjapur Road metro extension is estimated at 5-7 years from construction commencement, targeting operational status by 2032-2034. This timeline aligns with typical metro construction schedules in Bangalore, considering the technical complexity and urban challenges involved.
 
 ## How is the Road Infrastructure on Sarjapur Road?
 
-Sarjapur Road is a major arterial road serving as a critical connectivity corridor for IT parks, commercial establishments, and residential developments [Source: BBMP 2026]. The road connects multiple important areas including Bellandur, Marathahalli, and extends towards Hosur Road, making it one of Bangalore's key transportation arteries.
+Sarjapur Road is a major arterial road serving as a critical connectivity corridor for IT parks, commercial establishments, and residential developments. The road connects multiple important areas including Bellandur, Marathahalli, and extends towards Hosur Road, making it one of Bangalore's key transportation arteries.
 
-Road widening and infrastructure improvement projects have been undertaken in phases, with significant portions of the road currently featuring 4-6 lane configurations [Source: BBMP 2026]. These improvements have enhanced traffic flow capacity, though certain stretches still require additional widening to handle peak hour volumes effectively.
+Road widening and infrastructure improvement projects have been undertaken in phases, with significant portions of the road currently featuring 4-6 lane configurations. These improvements have enhanced traffic flow capacity, though certain stretches still require additional widening to handle peak hour volumes effectively.
 
-Drainage and stormwater management infrastructure on Sarjapur Road has been upgraded to handle monsoon challenges and reduce waterlogging incidents [Source: BBMP 2026]. These improvements address historical flooding issues that previously caused significant traffic disruptions during heavy rainfall periods.
+Drainage and stormwater management infrastructure on Sarjapur Road has been upgraded to handle monsoon challenges and reduce waterlogging incidents. These improvements address historical flooding issues that previously caused significant traffic disruptions during heavy rainfall periods.
 
 ### Current Road Conditions
 
-Sarjapur Road experiences moderate to heavy traffic congestion during peak hours (8-10 AM and 5-7 PM), with vehicle speeds reducing significantly [Source: JLL India 2026]. The congestion primarily occurs at major junctions including Bellandur Cross, Marathahalli Bridge, and areas near large IT campuses.
+Sarjapur Road experiences moderate to heavy traffic congestion during peak hours (8-10 AM and 5-7 PM), with vehicle speeds reducing significantly. The congestion primarily occurs at major junctions including Bellandur Cross, Marathahalli Bridge, and areas near large IT campuses.
 
-Road surface quality on Sarjapur Road varies across different sections, with central stretches generally maintained better than peripheral areas [Source: BBMP 2026]. The variation in road quality reflects different phases of construction and maintenance schedules across the lengthy corridor.
+Road surface quality on Sarjapur Road varies across different sections, with central stretches generally maintained better than peripheral areas. The variation in road quality reflects different phases of construction and maintenance schedules across the lengthy corridor.
 
-Traffic management measures including signal optimisation and lane discipline enforcement have improved traffic flow compared to previous years [Source: Knight Frank Q1 2026]. These improvements demonstrate the impact of systematic traffic management on overall corridor performance.
+Traffic management measures including signal optimisation and lane discipline enforcement have improved traffic flow compared to previous years. These improvements demonstrate the impact of systematic traffic management on overall corridor performance.
 
-Footpath and pedestrian infrastructure on Sarjapur Road remains inconsistent, with limited sections featuring dedicated pedestrian pathways [Source: BBMP 2026]. This gap in pedestrian infrastructure creates safety concerns and limits walkability for residents and office workers.
+Footpath and pedestrian infrastructure on Sarjapur Road remains inconsistent, with limited sections featuring dedicated pedestrian pathways. This gap in pedestrian infrastructure creates safety concerns and limits walkability for residents and office workers.
 
 ### Sarjapur Road Widening Projects
 
@@ -88,9 +88,9 @@ The widening projects also incorporate dedicated bus lanes and cycling tracks to
 
 ## What are the Traffic Conditions Like on Sarjapur Road?
 
-Peak hour traffic on Sarjapur Road creates significant challenges for daily commuters, with journey times often doubling during rush hours [Source: JLL India 2026]. The stretch can take considerable time depending on traffic conditions and specific route taken.
+Peak hour traffic on Sarjapur Road creates significant challenges for daily commuters, with journey times often doubling during rush hours. The stretch can take considerable time depending on traffic conditions and specific route taken.
 
-Major bottlenecks occur at Bellandur Cross, where multiple roads converge, and near large IT campuses during shift change timings [Source: BBMP 2026]. These congestion points create ripple effects that impact traffic flow across the entire corridor.
+Major bottlenecks occur at Bellandur Cross, where multiple roads converge, and near large IT campuses during shift change timings. These congestion points create ripple effects that impact traffic flow across the entire corridor.
 
 ### Peak Hour Traffic Analysis
 

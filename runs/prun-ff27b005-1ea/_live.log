@@ -1,0 +1,49 @@
+[bg] starting orchestrator.run_layer2 args=('prun-ff27b005-1ea',)
+
+============================================================
+[Pipeline prun-ff27b005-1ea] Layer 2 (LangGraph)
+============================================================
+
+┌─ [content_architect] starting (run=prun-ff27b005-1ea)
+
+[content_architect] Designing cluster for: sattva
+  8 keyword groups, expecting ≥5 articles
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Inserted 11/11 articles
+  Note: LLM declared 12, inserted 11 — using actual count
+└─ [content_architect] complete in 103.52s ($0.1290, 0 SERP, 1 LLM)
+  ✓ Node done: content_architect
+
+┌─ [faq_architect] starting (run=prun-ff27b005-1ea)
+[faq_architect] Generating FAQs for cluster cl-0a9082f3-25e
+  Found 11 articles in DB
+  Done: 66 FAQs across 11/11 articles
+└─ [faq_architect] complete in 135.84s ($0.1140, 0 SERP, 1 LLM)
+  ✓ Node done: faq_architect
+
+┌─ [research_prompt_generator] starting (run=prun-ff27b005-1ea)
+[research_prompt_generator] Building research prompt for: 'sattva' (SEO-enriched)
+  Articles: 11 | SEO-matched: 0 | With competitor target: 0 | With PAA questions: 11
+└─ [research_prompt_generator] complete in 46.76s ($0.0504, 0 SERP, 1 LLM)
+  ✓ Node done: research_prompt
+[bg] completed orchestrator.run_layer2
+Process SpawnProcess-1:1:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

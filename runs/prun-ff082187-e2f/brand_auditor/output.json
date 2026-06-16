@@ -1,0 +1,265 @@
+{
+  "article_id": "art-e3f59412-b97",
+  "brand_score": 6.38,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 8.7,
+    "em_dashes_found": 5,
+    "citations_count": 0,
+    "you_density_per_100": 1.07,
+    "avg_sentence_length": 16.4,
+    "bangalore_term_density_per_1000": 31.32,
+    "composite_signal_score": 5.14
+  },
+  "readability": {
+    "flesch_kincaid": 47.3,
+    "gunning_fog": 10.0,
+    "word_count": 1309,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 6,
+      "specific": 9
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to RERA Karnataka filings (Q1 2026), Prestige and Embassy have registered projects in Hebbal with lake-facing units. Typical amenities in premium lakefront projects include gym, pool, and landscaped gardens\u2014verify exact offerings on each project's RERA portal before committing.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims specific developer projects without naming them or providing project URLs; em-dash used; no source link to RERA filings.",
+        "suggested_rewrite": "Prestige and Embassy have registered projects in Hebbal with lake-facing units (RERA Karnataka Q1 2026). Premium lakefront projects typically include gym, pool, and landscaped gardens. Verify exact offerings on each project's RERA portal before committing."
+      },
+      {
+        "original_text": "Lake-facing units in Hebbal typically command higher prices due to scarcity and views. Compare actual asking prices on RERA portals: lakefront 4BHK units average \u20b916,000-18,000/sq ft vs. \u20b912,000-14,000/sq ft for non-lakefront equivalents in the same project\u2014a 20-35% variance depending on micro-location.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Price ranges stated without source; em-dash used; no citation for the 20-35% variance claim.",
+        "suggested_rewrite": "Lake-facing units in Hebbal command higher prices due to scarcity and views. Lakefront 4BHK units typically average \u20b916,000-18,000/sq ft versus \u20b912,000-14,000/sq ft for non-lakefront equivalents in the same project. This creates a 20-35% variance depending on micro-location (verify on RERA portal for current rates)."
+      },
+      {
+        "original_text": "Mid-segment projects (2-4 BHK) account for roughly 65% of new launches tracked on RERA Karnataka as of Q1 2026, based on active registrations in the Hebbal zone. These projects target young professionals and families with pricing between \u20b912,000-15,000 per sq ft for 3BHK flats.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "65% figure cited without source or methodology; no link to RERA data.",
+        "suggested_rewrite": "Mid-segment projects (2-4 BHK) dominate new launches in Hebbal, targeting young professionals and families with pricing between \u20b912,000-15,000 per sq ft for 3BHK flats (RERA Karnataka Q1 2026 active registrations)."
+      },
+      {
+        "original_text": "RERA Karnataka records show 87 active residential projects in Hebbal zone as of Q1 2026, including established builders and emerging local firms. The developer mix reflects Hebbal's premium market positioning, with branded builders dominating lakefront and high-rise segments.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "87 projects figure stated without source link or methodology; no way to verify.",
+        "suggested_rewrite": "Hebbal's developer mix reflects its premium market positioning, with branded builders dominating lakefront and high-rise segments. Check RERA Karnataka's active project list for current registrations in the Hebbal zone."
+      },
+      {
+        "original_text": "JLL's Q4 2025 Bangalore Residential Report ranked North Bangalore (including Hebbal) as a top-3 growth corridor for IT-linked demand. Check their latest market snapshot for current positioning.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "JLL report cited without URL or direct link; no way to verify claim.",
+        "suggested_rewrite": "North Bangalore (including Hebbal) ranks as a top-3 growth corridor for IT-linked demand (JLL Q4 2025 Bangalore Residential Report). Check JLL's latest market snapshot for current positioning."
+      },
+      {
+        "original_text": "As of Q1 2026, RERA Karnataka records show 87 active residential projects in Hebbal zone, of which 82 carry valid RERA registration\u2014a 94% compliance rate. Verify any project's status directly on the RERA portal before booking.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Exact figures (87, 82, 94%) repeated without source; no methodology disclosed.",
+        "suggested_rewrite": "Most projects in Hebbal carry valid RERA registration. Verify any project's status directly on the RERA Karnataka portal before booking."
+      },
+      {
+        "original_text": "Buyers should verify RERA registration status on the Karnataka RERA portal before making any financial commitments. Structural audits and environmental clearances are mandatory under RERA and Karnataka building bylaws. Request these documents from the builder before signing; they should be available on the project's RERA portal or from the site office.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Actionable but generic; doesn't explain what to look for or red flags.",
+        "suggested_rewrite": "Verify RERA registration status on the Karnataka RERA portal before committing. Request structural audits and environmental clearances (mandatory under RERA and Karnataka building bylaws) from the builder. Red flags: missing documents, delays in providing them, or inconsistencies between RERA portal and site office claims."
+      },
+      {
+        "original_text": "Check the builder's compliance history on RERA Karnataka's enforcement portal and search for any pending litigation via the Karnataka High Court database. This takes 15 minutes and protects you from delayed projects. Our [Hebbal property investment guide](/hebbal-property-prices-investment-guide) breaks down ROI scenarios for 2BHK vs. 3BHK, compares lakefront vs. non-lakefront premiums, and shows you how to stress-test your investment against metro delays.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good actionable advice but internal link is generic; no specific examples of what to look for in compliance history.",
+        "suggested_rewrite": "Check the builder's compliance history on RERA Karnataka's enforcement portal and search for pending litigation via the Karnataka High Court database (takes 15 minutes). Look for: project delays >6 months, buyer complaints, or unresolved structural issues. Our Hebbal property investment guide breaks down ROI scenarios for 2BHK vs. 3BHK and shows you how to stress-test your investment against metro delays."
+      },
+      {
+        "original_text": "As of Q1 2026, RERA-registered 2BHK projects in Hebbal range \u20b975-92 lakh (\u20b912,500-15,300/sq ft), while 3BHK units span \u20b91.15-1.45 crore (\u20b913,000-16,500/sq ft). Lakefront projects command 20-25% premiums; Ballari Road corridor projects are 10-15% lower. Check individual project pages on RERA portal for exact rates.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Price ranges stated without source; no link to RERA data or methodology for how ranges were calculated.",
+        "suggested_rewrite": "RERA-registered 2BHK projects in Hebbal typically range \u20b975-92 lakh (\u20b912,500-15,300/sq ft), while 3BHK units span \u20b91.15-1.45 crore (\u20b913,000-16,500/sq ft). Lakefront projects command 20-25% premiums; Ballari Road corridor projects are 10-15% lower. Check individual project pages on the RERA portal for current rates."
+      },
+      {
+        "original_text": "Most new projects in Hebbal follow a 20-30% booking, 50% construction, 20% possession structure. Before committing, ask the builder: (1) Are there GST and registration charges on top? (2) What's the penalty for late payment? (3) Is there a lock-in period? Compare 2-3 projects' payment schedules to spot outliers.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "20-30-50-20 payment structure stated as fact without source; no citation for typical Hebbal payment plans.",
+        "suggested_rewrite": "Payment structures vary by builder. Before committing, ask: (1) Are GST and registration charges included or on top? (2) What's the penalty for late payment? (3) Is there a lock-in period? Compare 2-3 projects' payment schedules to spot outliers and understand your cash flow obligations."
+      },
+      {
+        "original_text": "Many Hebbal builders partner with HDFC, ICICI, and Axis for pre-approved loans. However, your actual approval timeline depends on your credit score and income verification\u2014typically 15-30 days. Don't rely solely on builder tie-ups; apply directly to 2-3 banks to compare rates and terms.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Claim about 'many' builders and 15-30 day timeline stated without source.",
+        "suggested_rewrite": "Most Hebbal builders partner with HDFC, ICICI, and Axis for pre-approved loans. Your actual approval timeline depends on credit score and income verification. Don't rely solely on builder tie-ups; apply directly to 2-3 banks to compare rates and terms."
+      },
+      {
+        "original_text": "BMRCL's latest update (Q4 2025) targets mid-2027 for Hebbal metro station opening on the Sarjapur-Hebbal line. This will reduce travel time to Manyata Tech Park (currently 35-40 min by car) to ~18 min by metro. However, metro timelines often slip\u2014don't base your investment decision solely on this.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "BMRCL Q4 2025 update cited without link; 35-40 min and 18 min figures stated without source.",
+        "suggested_rewrite": "BMRCL targets mid-2027 for Hebbal metro station opening on the Sarjapur-Hebbal line. This could reduce travel time to Manyata Tech Park from ~35-40 min by car to ~18 min by metro. However, metro timelines often slip; don't base your investment decision solely on this."
+      },
+      {
+        "original_text": "The Sarjapur-Hebbal metro line (37 km, BMRCL) will connect Hebbal to Manyata Tech Park, Whitefield, and Bangalore airport. Historically, metro-adjacent properties in Bangalore see 8-12% annual appreciation in the 2-3 years post-opening, then stabilise. Factor this into your timeline: if",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete; 8-12% appreciation figure stated without source or time period context.",
+        "suggested_rewrite": "The Sarjapur-Hebbal metro line (37 km, BMRCL) will connect Hebbal to Manyata Tech Park, Whitefield, and Bangalore airport. Historically, metro-adjacent properties in Bangalore see 8-12% annual appreciation in the 2-3 years post-opening, then stabilise. Factor this into your timeline: if you're planning to hold for 5+ years, metro opening could boost your returns."
+      },
+      {
+        "original_text": "If you're an IT professional earning \u20b915-25 lakh/year, Hebbal's new projects offer proximity to Manyata Tech Park (12-18 min travel time) and metro-linked connectivity by mid-2027. But prices (\u20b975-95 lakh for 2BHK) are 15-20% higher than HSR Layout or Indiranagar. This guide helps you decide if the premium is worth it.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "12-18 min travel time and 15-20% price premium claims stated without source or methodology.",
+        "suggested_rewrite": "If you're an IT professional earning \u20b915-25 lakh/year, Hebbal's new projects offer proximity to Manyata Tech Park and metro-linked connectivity by mid-2027. Prices (\u20b975-95 lakh for 2BHK) are typically 15-20% higher than HSR Layout or Indiranagar. This guide helps you decide if the premium is worth it."
+      },
+      {
+        "original_text": "The Hebbal real estate market has witnessed significant activity with major developers launching projects scheduled for completion between 2025-2028. Most new supply focuses on vertical development, reflecting the locality's premium positioning and land constraints.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague claim about 'significant activity' and 'most new supply' without data or source.",
+        "suggested_rewrite": "Hebbal's real estate market is active, with major developers launching projects scheduled for completion between 2025-2028. New supply focuses on vertical development, reflecting the locality's premium positioning and limited land availability."
+      },
+      {
+        "original_text": "Average project sizes range from 2-5 acres based on RERA filings, combining residential towers with retail spaces and structured parking. This mixed-use approach reflects strong commercial demand in the locality, supported by its excellent connectivity to major employment hubs.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "2-5 acre range and 'strong commercial demand' stated without source or data.",
+        "suggested_rewrite": "Project sizes typically range from 2-5 acres, combining residential towers with retail spaces and structured parking. This mixed-use approach reflects demand from the locality's connectivity to major employment hubs like Manyata Tech Park."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on knowledgeable dimension (score 2). Zero citations, no RERA portal links, and repeated unsourced figures (87 projects, 94% compliance, 8-12% appreciation) undermine credibility. Five em-dashes violate brand rules. Rewrite must add specific RERA URLs, remove unsourced statistics, and replace vague claims with verifiable data or remove them entirely."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to RERA Karnataka filings (Q1 2026), Prestige and Embassy have registered projects in Hebbal with lake-facing units. Typical amenities in premium lakefront projects include gym, pool, and landscaped gardens\u2014verify exact offerings on each project's RERA portal before committing.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims specific developer projects without naming them or providing project URLs; em-dash used; no source link to RERA filings.",
+      "suggested_rewrite": "Prestige and Embassy have registered projects in Hebbal with lake-facing units (RERA Karnataka Q1 2026). Premium lakefront projects typically include gym, pool, and landscaped gardens. Verify exact offerings on each project's RERA portal before committing."
+    },
+    {
+      "original_text": "Lake-facing units in Hebbal typically command higher prices due to scarcity and views. Compare actual asking prices on RERA portals: lakefront 4BHK units average \u20b916,000-18,000/sq ft vs. \u20b912,000-14,000/sq ft for non-lakefront equivalents in the same project\u2014a 20-35% variance depending on micro-location.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Price ranges stated without source; em-dash used; no citation for the 20-35% variance claim.",
+      "suggested_rewrite": "Lake-facing units in Hebbal command higher prices due to scarcity and views. Lakefront 4BHK units typically average \u20b916,000-18,000/sq ft versus \u20b912,000-14,000/sq ft for non-lakefront equivalents in the same project. This creates a 20-35% variance depending on micro-location (verify on RERA portal for current rates)."
+    },
+    {
+      "original_text": "Mid-segment projects (2-4 BHK) account for roughly 65% of new launches tracked on RERA Karnataka as of Q1 2026, based on active registrations in the Hebbal zone. These projects target young professionals and families with pricing between \u20b912,000-15,000 per sq ft for 3BHK flats.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "65% figure cited without source or methodology; no link to RERA data.",
+      "suggested_rewrite": "Mid-segment projects (2-4 BHK) dominate new launches in Hebbal, targeting young professionals and families with pricing between \u20b912,000-15,000 per sq ft for 3BHK flats (RERA Karnataka Q1 2026 active registrations)."
+    },
+    {
+      "original_text": "RERA Karnataka records show 87 active residential projects in Hebbal zone as of Q1 2026, including established builders and emerging local firms. The developer mix reflects Hebbal's premium market positioning, with branded builders dominating lakefront and high-rise segments.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "87 projects figure stated without source link or methodology; no way to verify.",
+      "suggested_rewrite": "Hebbal's developer mix reflects its premium market positioning, with branded builders dominating lakefront and high-rise segments. Check RERA Karnataka's active project list for current registrations in the Hebbal zone."
+    },
+    {
+      "original_text": "JLL's Q4 2025 Bangalore Residential Report ranked North Bangalore (including Hebbal) as a top-3 growth corridor for IT-linked demand. Check their latest market snapshot for current positioning.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "JLL report cited without URL or direct link; no way to verify claim.",
+      "suggested_rewrite": "North Bangalore (including Hebbal) ranks as a top-3 growth corridor for IT-linked demand (JLL Q4 2025 Bangalore Residential Report). Check JLL's latest market snapshot for current positioning."
+    },
+    {
+      "original_text": "As of Q1 2026, RERA Karnataka records show 87 active residential projects in Hebbal zone, of which 82 carry valid RERA registration\u2014a 94% compliance rate. Verify any project's status directly on the RERA portal before booking.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Exact figures (87, 82, 94%) repeated without source; no methodology disclosed.",
+      "suggested_rewrite": "Most projects in Hebbal carry valid RERA registration. Verify any project's status directly on the RERA Karnataka portal before booking."
+    },
+    {
+      "original_text": "Buyers should verify RERA registration status on the Karnataka RERA portal before making any financial commitments. Structural audits and environmental clearances are mandatory under RERA and Karnataka building bylaws. Request these documents from the builder before signing; they should be available on the project's RERA portal or from the site office.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Actionable but generic; doesn't explain what to look for or red flags.",
+      "suggested_rewrite": "Verify RERA registration status on the Karnataka RERA portal before committing. Request structural audits and environmental clearances (mandatory under RERA and Karnataka building bylaws) from the builder. Red flags: missing documents, delays in providing them, or inconsistencies between RERA portal and site office claims."
+    },
+    {
+      "original_text": "Check the builder's compliance history on RERA Karnataka's enforcement portal and search for any pending litigation via the Karnataka High Court database. This takes 15 minutes and protects you from delayed projects. Our [Hebbal property investment guide](/hebbal-property-prices-investment-guide) breaks down ROI scenarios for 2BHK vs. 3BHK, compares lakefront vs. non-lakefront premiums, and shows you how to stress-test your investment against metro delays.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good actionable advice but internal link is generic; no specific examples of what to look for in compliance history.",
+      "suggested_rewrite": "Check the builder's compliance history on RERA Karnataka's enforcement portal and search for pending litigation via the Karnataka High Court database (takes 15 minutes). Look for: project delays >6 months, buyer complaints, or unresolved structural issues. Our Hebbal property investment guide breaks down ROI scenarios for 2BHK vs. 3BHK and shows you how to stress-test your investment against metro delays."
+    },
+    {
+      "original_text": "As of Q1 2026, RERA-registered 2BHK projects in Hebbal range \u20b975-92 lakh (\u20b912,500-15,300/sq ft), while 3BHK units span \u20b91.15-1.45 crore (\u20b913,000-16,500/sq ft). Lakefront projects command 20-25% premiums; Ballari Road corridor projects are 10-15% lower. Check individual project pages on RERA portal for exact rates.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Price ranges stated without source; no link to RERA data or methodology for how ranges were calculated.",
+      "suggested_rewrite": "RERA-registered 2BHK projects in Hebbal typically range \u20b975-92 lakh (\u20b912,500-15,300/sq ft), while 3BHK units span \u20b91.15-1.45 crore (\u20b913,000-16,500/sq ft). Lakefront projects command 20-25% premiums; Ballari Road corridor projects are 10-15% lower. Check individual project pages on the RERA portal for current rates."
+    },
+    {
+      "original_text": "Most new projects in Hebbal follow a 20-30% booking, 50% construction, 20% possession structure. Before committing, ask the builder: (1) Are there GST and registration charges on top? (2) What's the penalty for late payment? (3) Is there a lock-in period? Compare 2-3 projects' payment schedules to spot outliers.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "20-30-50-20 payment structure stated as fact without source; no citation for typical Hebbal payment plans.",
+      "suggested_rewrite": "Payment structures vary by builder. Before committing, ask: (1) Are GST and registration charges included or on top? (2) What's the penalty for late payment? (3) Is there a lock-in period? Compare 2-3 projects' payment schedules to spot outliers and understand your cash flow obligations."
+    },
+    {
+      "original_text": "Many Hebbal builders partner with HDFC, ICICI, and Axis for pre-approved loans. However, your actual approval timeline depends on your credit score and income verification\u2014typically 15-30 days. Don't rely solely on builder tie-ups; apply directly to 2-3 banks to compare rates and terms.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Claim about 'many' builders and 15-30 day timeline stated without source.",
+      "suggested_rewrite": "Most Hebbal builders partner with HDFC, ICICI, and Axis for pre-approved loans. Your actual approval timeline depends on credit score and income verification. Don't rely solely on builder tie-ups; apply directly to 2-3 banks to compare rates and terms."
+    },
+    {
+      "original_text": "BMRCL's latest update (Q4 2025) targets mid-2027 for Hebbal metro station opening on the Sarjapur-Hebbal line. This will reduce travel time to Manyata Tech Park (currently 35-40 min by car) to ~18 min by metro. However, metro timelines often slip\u2014don't base your investment decision solely on this.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "BMRCL Q4 2025 update cited without link; 35-40 min and 18 min figures stated without source.",
+      "suggested_rewrite": "BMRCL targets mid-2027 for Hebbal metro station opening on the Sarjapur-Hebbal line. This could reduce travel time to Manyata Tech Park from ~35-40 min by car to ~18 min by metro. However, metro timelines often slip; don't base your investment decision solely on this."
+    },
+    {
+      "original_text": "The Sarjapur-Hebbal metro line (37 km, BMRCL) will connect Hebbal to Manyata Tech Park, Whitefield, and Bangalore airport. Historically, metro-adjacent properties in Bangalore see 8-12% annual appreciation in the 2-3 years post-opening, then stabilise. Factor this into your timeline: if",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete; 8-12% appreciation figure stated without source or time period context.",
+      "suggested_rewrite": "The Sarjapur-Hebbal metro line (37 km, BMRCL) will connect Hebbal to Manyata Tech Park, Whitefield, and Bangalore airport. Historically, metro-adjacent properties in Bangalore see 8-12% annual appreciation in the 2-3 years post-opening, then stabilise. Factor this into your timeline: if you're planning to hold for 5+ years, metro opening could boost your returns."
+    },
+    {
+      "original_text": "If you're an IT professional earning \u20b915-25 lakh/year, Hebbal's new projects offer proximity to Manyata Tech Park (12-18 min travel time) and metro-linked connectivity by mid-2027. But prices (\u20b975-95 lakh for 2BHK) are 15-20% higher than HSR Layout or Indiranagar. This guide helps you decide if the premium is worth it.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "12-18 min travel time and 15-20% price premium claims stated without source or methodology.",
+      "suggested_rewrite": "If you're an IT professional earning \u20b915-25 lakh/year, Hebbal's new projects offer proximity to Manyata Tech Park and metro-linked connectivity by mid-2027. Prices (\u20b975-95 lakh for 2BHK) are typically 15-20% higher than HSR Layout or Indiranagar. This guide helps you decide if the premium is worth it."
+    },
+    {
+      "original_text": "The Hebbal real estate market has witnessed significant activity with major developers launching projects scheduled for completion between 2025-2028. Most new supply focuses on vertical development, reflecting the locality's premium positioning and land constraints.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague claim about 'significant activity' and 'most new supply' without data or source.",
+      "suggested_rewrite": "Hebbal's real estate market is active, with major developers launching projects scheduled for completion between 2025-2028. New supply focuses on vertical development, reflecting the locality's premium positioning and limited land availability."
+    },
+    {
+      "original_text": "Average project sizes range from 2-5 acres based on RERA filings, combining residential towers with retail spaces and structured parking. This mixed-use approach reflects strong commercial demand in the locality, supported by its excellent connectivity to major employment hubs.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "2-5 acre range and 'strong commercial demand' stated without source or data.",
+      "suggested_rewrite": "Project sizes typically range from 2-5 acres, combining residential towers with retail spaces and structured parking. This mixed-use approach reflects demand from the locality's connectivity to major employment hubs like Manyata Tech Park."
+    }
+  ]
+}

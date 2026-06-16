@@ -117,6 +117,14 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
             word_count=new_word_count,
             current_stage="rewriter",
         )
+
+        # ── Validate no citations leaked into the clean version ──
+        from citation_stripper import validate_no_citations
+        try:
+            validate_no_citations(new_content_clean, article_id)
+        except ValueError as e:
+            print(f"  [rewriter] WARNING: {e}")
+
         add_article_history(
             article_id, "rewriter",
             f"Applied {len(fact_issues)} fact + {len(brand_issues)} brand fixes "

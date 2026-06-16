@@ -1,0 +1,599 @@
+[bg] starting orchestrator.run_layer3 args=('prun-c5bd3fed-c85',)
+
+============================================================
+[Pipeline prun-c5bd3fed-c85] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 7 planned/draft articles
+  ✓ Node done: layer3_init
+[lead_writer] article=art-9d48ca9b-343 iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 24
+  Citation stripper: removed 28 markers (2680 clean words vs 2825 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2680 clean words (target: 2000, raw was 2825)
+└─ [lead_writer] complete in 94.11s ($0.0862, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.72 | 30 ok / 23 flagged / 24 unverifiable
+└─ [fact_verifier] complete in 70.11s ($0.0499, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide
+  Readability: 30.6
+  Signals: composite=6.47, em_dashes=0, cites=0
+  Final brand score: 6.79 (signals: 6.47, LLM: 7.0)
+└─ [brand_auditor] complete in 23.7s ($0.0146, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide — 47 fact issues, 16 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2548 words
+└─ [rewriter] complete in 78.87s ($0.0883, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.74 | 41 ok / 16 flagged / 28 unverifiable
+└─ [fact_verifier] complete in 67.91s ($0.0479, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide
+  Readability: 31.7
+  Signals: composite=6.29, em_dashes=0, cites=0
+  Final brand score: 6.6 (signals: 6.29, LLM: 6.8)
+└─ [brand_auditor] complete in 29.91s ($0.0185, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Whitefield Property Prices: Complete Analysis of Rates, Trends & Investment Guide
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.21s ($0.0119, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-3f053fbc-0b4 iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 24
+  Citation stripper: removed 41 markers (3286 clean words vs 3513 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 3286 clean words (target: 2200, raw was 3513)
+└─ [lead_writer] complete in 124.09s ($0.1033, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.67 | 27 ok / 13 flagged / 44 unverifiable
+└─ [fact_verifier] complete in 64.27s ($0.0464, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience
+  Readability: 21.0
+  Signals: composite=5.9, em_dashes=0, cites=0
+  Final brand score: 6.08 (signals: 5.9, LLM: 6.2)
+└─ [brand_auditor] complete in 20.65s ($0.0133, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience — 57 fact issues, 20 brand issues
+  Citation stripper: removed 8 markers from rewrite
+  ✅ Rewrite complete — 3270 words
+└─ [rewriter] complete in 93.97s ($0.0935, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.76 | 45 ok / 26 flagged / 22 unverifiable
+└─ [fact_verifier] complete in 68.76s ($0.0508, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience
+  Readability: 24.1
+  Signals: composite=5.35, em_dashes=0, cites=0
+  Final brand score: 5.5 (signals: 5.35, LLM: 5.6)
+└─ [brand_auditor] complete in 22.5s ($0.0139, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Living in Whitefield Bangalore: Honest Review of Pros, Cons & Life Experience
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 14.58s ($0.0114, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-a3063dc2-fe1 iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 28
+  Citation stripper: removed 42 markers (3019 clean words vs 3131 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 3019 clean words (target: 1900, raw was 3131)
+└─ [lead_writer] complete in 103.08s ($0.0912, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.71 | 49 ok / 14 flagged / 26 unverifiable
+└─ [fact_verifier] complete in 79.46s ($0.0544, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis
+  Readability: 36.6
+  Signals: composite=6.24, em_dashes=0, cites=0
+  Final brand score: 6.46 (signals: 6.24, LLM: 6.6)
+└─ [brand_auditor] complete in 21.25s ($0.0122, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis — 40 fact issues, 10 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2866 words
+└─ [rewriter] complete in 81.84s ($0.0881, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.79 | 59 ok / 2 flagged / 29 unverifiable
+└─ [fact_verifier] complete in 74.45s ($0.0503, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis
+  Readability: 37.5
+  Signals: composite=5.93, em_dashes=0, cites=0
+  Final brand score: 6.45 (signals: 5.93, LLM: 6.8)
+└─ [brand_auditor] complete in 19.05s ($0.0126, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Whitefield Connectivity Guide: Metro, Transport Options & Distance Analysis
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 16.2s ($0.0117, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-39acd2e6-6f2 iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 18
+  Citation stripper: removed 16 markers (3009 clean words vs 3055 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 3009 clean words (target: 2100, raw was 3055)
+└─ [lead_writer] complete in 103.08s ($0.0833, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.62 | 24 ok / 19 flagged / 44 unverifiable
+└─ [fact_verifier] complete in 77.85s ($0.0534, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services
+  Readability: 29.8
+  Signals: composite=5.9, em_dashes=0, cites=0
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Final brand score: 6.08 (signals: 5.9, LLM: 6.2)
+└─ [brand_auditor] complete in 35.97s ($0.0009, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services — 63 fact issues, 1 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2843 words
+└─ [rewriter] complete in 81.47s ($0.0810, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.74 | 43 ok / 16 flagged / 28 unverifiable
+└─ [fact_verifier] complete in 64.94s ($0.0479, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services
+  Readability: 26.7
+  Signals: composite=4.71, em_dashes=0, cites=0
+  Final brand score: 4.76 (signals: 4.71, LLM: 4.8)
+└─ [brand_auditor] complete in 28.58s ($0.0166, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Whitefield Amenities Guide: Hospitals, Schools, Shopping & Essential Services
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 13.03s ($0.0105, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-96013866-dcf iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Whitefield New Projects: Latest Residential Developments & Investment Opportunities
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 27
+  Citation stripper: removed 29 markers (2666 clean words vs 2789 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2666 clean words (target: 1800, raw was 2789)
+└─ [lead_writer] complete in 99.46s ($0.0913, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield New Projects: Latest Residential Developments & Investment Opportunities (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.68 | 39 ok / 28 flagged / 11 unverifiable
+└─ [fact_verifier] complete in 76.11s ($0.0503, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield New Projects: Latest Residential Developments & Investment Opportunities
+  Readability: 31.0
+  Signals: composite=5.97, em_dashes=0, cites=0
+  Final brand score: 5.99 (signals: 5.97, LLM: 6.0)
+└─ [brand_auditor] complete in 29.68s ($0.0178, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Whitefield New Projects: Latest Residential Developments & Investment Opportunities — 39 fact issues, 16 brand issues
+  Citation stripper: removed 17 markers from rewrite
+  ✅ Rewrite complete — 2700 words
+└─ [rewriter] complete in 93.05s ($0.0960, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield New Projects: Latest Residential Developments & Investment Opportunities (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  ✅ Score: 0.68 | 17 ok / 38 flagged / 0 unverifiable
+└─ [fact_verifier] complete in 83.39s ($0.0336, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield New Projects: Latest Residential Developments & Investment Opportunities
+  Readability: 30.9
+  Signals: composite=6.0, em_dashes=0, cites=0
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Final brand score: 6.24 (signals: 6.0, LLM: 6.4)
+└─ [brand_auditor] complete in 32.08s ($0.0009, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Whitefield New Projects: Latest Residential Developments & Investment Opportunities
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.56s ($0.0117, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-0df04a40-e29 iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 24
+  Citation stripper: removed 27 markers (2321 clean words vs 2404 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2321 clean words (target: 1400, raw was 2404)
+└─ [lead_writer] complete in 73.03s ($0.0702, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.66 | 42 ok / 22 flagged / 17 unverifiable
+└─ [fact_verifier] complete in 60.29s ($0.0453, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment
+  Readability: 25.5
+  Signals: composite=4.5, em_dashes=0, cites=0
+  Final brand score: 4.44 (signals: 4.5, LLM: 4.4)
+└─ [brand_auditor] complete in 15.57s ($0.0098, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment — 39 fact issues, 12 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2319 words
+└─ [rewriter] complete in 57.92s ($0.0681, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.71 | 45 ok / 7 flagged / 29 unverifiable
+└─ [fact_verifier] complete in 60.21s ($0.0446, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment
+  Readability: 27.9
+  Signals: composite=4.58, em_dashes=0, cites=0
+  Final brand score: 4.59 (signals: 4.58, LLM: 4.6)
+└─ [brand_auditor] complete in 32.05s ($0.0177, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Things to Do in Whitefield: Complete Guide to Attractions, Activities & Entertainment
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.13s ($0.0114, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-db0b987c-7b7 iter=0
+
+┌─ [lead_writer] starting (run=prun-c5bd3fed-c85)
+[lead_writer] Writing: Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 28
+  Citation stripper: removed 44 markers (1961 clean words vs 2091 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1961 clean words (target: 1500, raw was 2091)
+└─ [lead_writer] complete in 70.56s ($0.0718, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.64 | 30 ok / 19 flagged / 29 unverifiable
+└─ [fact_verifier] complete in 70.34s ($0.0473, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living
+  Readability: 23.5
+  Signals: composite=5.27, em_dashes=0, cites=0
+  Final brand score: 5.83 (signals: 5.27, LLM: 6.2)
+└─ [brand_auditor] complete in 26.71s ($0.0170, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c5bd3fed-c85)
+[rewriter] Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living — 48 fact issues, 20 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 1965 words
+└─ [rewriter] complete in 50.87s ($0.0690, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c5bd3fed-c85)
+[fact_verifier] Checking: Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.72 | 34 ok / 27 flagged / 18 unverifiable
+└─ [fact_verifier] complete in 60.46s ($0.0452, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c5bd3fed-c85)
+[brand_auditor] Auditing: Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living
+  Readability: 31.5
+  Signals: composite=5.31, em_dashes=0, cites=0
+  Final brand score: 5.84 (signals: 5.31, LLM: 6.2)
+└─ [brand_auditor] complete in 23.91s ($0.0157, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c5bd3fed-c85)
+[meta_tagger] Tagging: Whitefield vs Marathahalli: Complete Comparison for Property Investment & Living
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.38s ($0.0114, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+
+============================================================
+[Pipeline prun-c5bd3fed-c85] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 8 articles to data\published_articles\cl-d0b7202e-89e
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 8 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 10 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=8 changed=0 unchanged=0 matches=10 anchors_passed=10
+[post-L3] Cluster cl-d0b7202e-89e ready for interlink review.
+[bg] completed orchestrator.run_layer3

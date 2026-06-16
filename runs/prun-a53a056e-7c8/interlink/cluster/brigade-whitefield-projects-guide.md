@@ -146,7 +146,7 @@ Brigade Whitefield projects offer competitive pricing within premium residential
 
 [Average price per sq ft in Brigade Whitefield projects stands at Rs 6,500-7,800, representing a 12-15% premium over broader Whitefield micromarket average of Rs 5,800-6,500 per sq ft](Source: Anarock Research 2026). Premium pricing reflects superior construction quality, amenities, and brand value.
 
-Whitefield micromarket saw significant transaction volumes in 2025 with Brigade accounting for substantial portion of total sales [Source: Anarock Research 2026]. This market share demonstrates Brigade's leadership position and strong buyer preference for the brand.
+Whitefield micromarket saw significant transaction volumes in 2025 with Brigade accounting for substantial portion of total sales. This market share demonstrates Brigade's leadership position and strong buyer preference for the brand.
 
 ### Price appreciation trends
 
@@ -154,7 +154,7 @@ Whitefield micromarket has experienced steady price appreciation over recent yea
 
 Brigade Whitefield projects launched in recent years show consistent appreciation trends. Completion of nearby infrastructure projects and increased IT sector employment drive growth. Consistent appreciation provides confidence for both investors and end-users regarding long-term value retention.
 
-Price appreciation in Whitefield is expected to continue through 2027-2028 supported by metro connectivity completion [Source: Anarock Research 2026]. Commercial expansion across the corridor adds to growth momentum. Projected growth makes Brigade Whitefield projects attractive for medium to long-term investment strategies.
+Price appreciation in Whitefield is expected to continue through 2027-2028 supported by metro connectivity completion. Commercial expansion across the corridor adds to growth momentum. Projected growth makes Brigade Whitefield projects attractive for medium to long-term investment strategies.
 
 ### ROI and rental yields
 

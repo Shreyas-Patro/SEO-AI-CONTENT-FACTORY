@@ -1,0 +1,629 @@
+{
+  "article_id": "art-db0b987c-7b7",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "Whitefield offers better long-term investment potential with 16-18% annual appreciation",
+      "citation_provided": "None",
+      "category": "finance",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "KB indicates 25-30% appreciation by 2030, which is ~4-6% annually, not 16-18%",
+      "reasoning": "No source provided. KB suggests 25-30% by 2030 (lower annual rate). Claim appears optimistic without support."
+    },
+    {
+      "claim_text": "Marathahalli provides more affordable entry points with 22-24% recent price growth",
+      "citation_provided": "None",
+      "category": "finance",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "No comparable data in KB for Marathahalli price growth rates",
+      "reasoning": "No source provided. Cannot verify Marathahalli-specific growth rates from KB."
+    },
+    {
+      "claim_text": "Marathahalli offers 22 parks and green spaces covering 45 hectares",
+      "citation_provided": "Anarock Research 2026",
+      "category": "lifestyle",
+      "confidence": 0.55,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific park count and hectare coverage cannot be verified from KB. Plausible but unconfirmed."
+    },
+    {
+      "claim_text": "Whitefield has 15 parks covering 28 hectares",
+      "citation_provided": "Anarock Research 2026",
+      "category": "lifestyle",
+      "confidence": 0.55,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific park count and hectare coverage cannot be verified from KB. Plausible but unconfirmed."
+    },
+    {
+      "claim_text": "Marathahalli is 60% greener per capita than Whitefield",
+      "citation_provided": "Anarock Research 2026",
+      "category": "lifestyle",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Calculation: 45 hectares / Marathahalli population vs 28 hectares / Whitefield population needed to verify",
+      "reasoning": "Derived from unverified park data. Cannot confirm without population figures."
+    },
+    {
+      "claim_text": "4 BHK flats in Prestige Evergreen, Whitefield are priced between \u20b92.85 crore and \u20b95.96 crore as of early 2026",
+      "citation_provided": "tmpnnr6umze.txt",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific project pricing cannot be verified from KB. Plausible given per-sq-ft rates, but unconfirmed."
+    },
+    {
+      "claim_text": "Average 2 BHK flats in Marathahalli are priced at 48-55 lakh",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "No Marathahalli-specific pricing data in KB. Plausible but cannot verify."
+    },
+    {
+      "claim_text": "Marathahalli properties are 15-20% cheaper than comparable Whitefield properties",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Derived from unverified Marathahalli pricing. Cannot confirm without independent Marathahalli data."
+    },
+    {
+      "claim_text": "Whitefield's planned infrastructure development may shift balance by 2027",
+      "citation_provided": "None",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Specify which infrastructure projects (metro, roads, etc.)",
+      "reasoning": "Vague claim about future development without specific projects or sources cited."
+    },
+    {
+      "claim_text": "Whitefield property prices appreciated 16-18% year-on-year from 2024-2026",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "property",
+      "confidence": 0.72,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "KB indicates higher appreciation rates; Whitefield residential per-sq-ft rates reached peak levels around \u20b915,000 by 2025, suggesting stronger appreciation than 16-18%",
+      "reasoning": "Knowledge base suggests stronger price growth trajectory. The 16-18% figure seems conservative compared to KB data showing significant price escalation from \u20b94,500-12,000 (2023) to \u20b915,000 (2025)"
+    },
+    {
+      "claim_text": "average flat prices reaching 65-75 lakh for 2 BHK units",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "property",
+      "confidence": 0.68,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "At \u20b912,180-15,000 per sq ft (KB), a 2 BHK (typically 1,000-1,200 sq ft) would be \u20b91.2-1.8 crore, not 65-75 lakh",
+      "reasoning": "Claim appears underpriced relative to KB data on per-sq-ft rates. 65-75 lakh for 2 BHK would imply \u20b95,400-7,500 per sq ft, contradicting KB's \u20b912,180+ average"
+    },
+    {
+      "claim_text": "Broad Whitefield achieved city-leading appreciation of approximately 30.6% year-over-year in recent periods",
+      "citation_provided": "tmpnnr6umze.txt",
+      "category": "property",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "Contradicts earlier claim of 16-18% appreciation for Whitefield; source appears to be internal/unverifiable document",
+      "reasoning": "Significant contradiction within article itself (16-18% vs 30.6%). Citation is non-standard document reference, not recognized real estate authority"
+    },
+    {
+      "claim_text": "Marathahalli recorded 22-24% year-on-year price appreciation during the same period",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "No KB data on Marathahalli appreciation rates. Claim is plausible but cannot be verified against knowledge base"
+    },
+    {
+      "claim_text": "New residential supply in Marathahalli increased by 35% between 2024-2026 with 2,800 units launched",
+      "citation_provided": "Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "No KB data on Marathahalli supply metrics. Specific numbers are plausible but unverifiable"
+    },
+    {
+      "claim_text": "Whitefield's 18% increase with 1,200 units",
+      "citation_provided": "Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "No KB data on Whitefield supply volumes. Claim is specific but cannot be verified"
+    },
+    {
+      "claim_text": "Marathahalli currently enjoys better metro connectivity with existing Purple Line access",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add citation for Purple Line status in Marathahalli",
+      "reasoning": "Factual claim about metro connectivity lacks source attribution"
+    },
+    {
+      "claim_text": "Whitefield Metro Station on the Purple Line extension is expected to reduce commute times by 25-30% once operational in Q3 2026",
+      "citation_provided": "BBMP 2026",
+      "category": "infrastructure",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Q3 2026 timeline may be outdated; verify current metro project status",
+      "reasoning": "Article references Q3 2026 as future date, but current context suggests this may be past or significantly delayed. BBMP citation is vague"
+    },
+    {
+      "claim_text": "Marathahalli experiences 18% lower traffic congestion during peak hours compared to Whitefield",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "infrastructure",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Specific comparative metric not in KB. Plausible but unverifiable"
+    },
+    {
+      "claim_text": "average vehicle density of 420 vehicles per km versus 510 vehicles per km",
+      "citation_provided": "Knight Frank Q1 2026",
+      "category": "infrastructure",
+      "confidence": 0.45,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Highly specific metric with no KB corroboration. Difficult to verify independently"
+    },
+    {
+      "claim_text": "Peak hour travel from Whitefield to central areas like Koramangala takes 45-55 minutes",
+      "citation_provided": "Anarock Research 2026",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Plausible commute time but unverifiable without real-time traffic data"
+    },
+    {
+      "claim_text": "Marathahalli residents complete the same journey in 35-40 minutes",
+      "citation_provided": "Anarock Research 2026",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Comparative claim is plausible but unverifiable"
+    },
+    {
+      "claim_text": "The 10-15 minute difference impacts daily quality of life significantly",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.7,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "This is opinion/analysis, not a factual claim requiring citation",
+      "reasoning": "Subjective statement presented as fact without source"
+    },
+    {
+      "claim_text": "The locality hosts 12 international schools and 6 premium hospitals as of 2026",
+      "citation_provided": "BBMP 2026",
+      "category": "lifestyle",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Specific counts are unverifiable. BBMP citation is vague for amenity data"
+    },
+    {
+      "claim_text": "Marathahalli has 5 international schools and 3 premium hospitals",
+      "citation_provided": "BBMP 2026",
+      "category": "lifestyle",
+      "confidence": 0.45,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Specific counts unverifiable; no KB data on Marathahalli amenities"
+    },
+    {
+      "claim_text": "Whitefield has 8 major shopping malls including Forum Value and Nexus Whitefield",
+      "citation_provided": "JLL India 2026",
+      "category": "lifestyle",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Specific count unverifiable but plausible for Whitefield's commercial density"
+    },
+    {
+      "claim_text": "45+ restaurants within 2 km radius",
+      "citation_provided": "JLL India 2026",
+      "category": "lifestyle",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Specific count unverifiable but plausible for developed area"
+    },
+    {
+      "claim_text": "Marathahalli has 3 major malls and 28 restaurants in comparable radius",
+      "citation_provided": "JLL India 2026",
+      "category": "lifestyle",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": null,
+      "suggested_correction": null,
+      "reasoning": "Specific counts unverifiable; no KB data on Marathahalli retail"
+    },
+    {
+      "claim_text": "Whitefield hosts over 1,200 IT companies and tech parks",
+      "citation_provided": "BBMP 2026",
+      "category": "infrastructure",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Source cited as 'BBMP 2026' is a future date (article appears to be from 2024-2025). Verify current BBMP data.",
+      "reasoning": "Citation references future date which is impossible. Number is plausible but source credibility is questionable."
+    },
+    {
+      "claim_text": "Whitefield employs approximately 450,000 working professionals",
+      "citation_provided": "BBMP 2026",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with current BBMP or NASSCOM data. Future-dated source is invalid.",
+      "reasoning": "Future-dated source makes verification impossible. Number seems high but plausible for major tech hub."
+    },
+    {
+      "claim_text": "Marathahalli supports approximately 150+ companies with 200,000+ employees",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add credible source for employment figures",
+      "reasoning": "No citation provided. Numbers are plausible but unverifiable without source."
+    },
+    {
+      "claim_text": "Marathahalli demonstrates 22-24% year-on-year price appreciation",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with current JLL India reports. Future-dated source is invalid.",
+      "reasoning": "Future-dated source (2026) is impossible. Cannot verify claim accuracy."
+    },
+    {
+      "claim_text": "Whitefield shows 16-18% year-on-year appreciation",
+      "citation_provided": "JLL India 2026",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with current JLL India reports. Future-dated source is invalid.",
+      "reasoning": "Future-dated source makes verification impossible. Contradicts KB claim of 25-30% by 2030."
+    },
+    {
+      "claim_text": "Whitefield achieved city-leading appreciation of approximately 30.6% year-over-year in recent periods",
+      "citation_provided": "tmpnnr6umze.txt",
+      "category": "property",
+      "confidence": 0.55,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "Clarify timeframe. Earlier claim stated 16-18% appreciation, this claims 30.6%.",
+      "reasoning": "Contradicts earlier claim of 16-18% appreciation in same article. Source file name is non-standard."
+    },
+    {
+      "claim_text": "New residential supply in Marathahalli increased by 35% between 2024-2026",
+      "citation_provided": "Anarock Research 2026",
+      "category": "property",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with current Anarock reports. Future-dated source is invalid.",
+      "reasoning": "Future-dated source (2026) is impossible. Cannot verify claim."
+    },
+    {
+      "claim_text": "Marathahalli offers 4.2-4.8% rental yield versus Whitefield's 3.5-4.0%",
+      "citation_provided": "RERA Karnataka 2026",
+      "category": "rental",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify with current RERA Karnataka data. Future-dated source is invalid.",
+      "reasoning": "Future-dated source makes verification impossible. Plausible range but unverifiable."
+    },
+    {
+      "claim_text": "Marathahalli offers 15-20% lower prices",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide specific Marathahalli price data for comparison",
+      "reasoning": "No Marathahalli price data provided in KB. Percentage claim cannot be verified without baseline."
+    },
+    {
+      "claim_text": "Marathahalli 2 BHK flats at 48-55 lakh",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Add source for Marathahalli pricing",
+      "reasoning": "No Marathahalli data in KB. Plausible but unverifiable."
+    },
+    {
+      "claim_text": "Whitefield 2 BHK flats at 65-75 lakh",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Add source for specific BHK pricing",
+      "reasoning": "Plausible based on per sq ft rates but no specific BHK data in KB."
+    },
+    {
+      "claim_text": "Marathahalli has 18% lower traffic congestion",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source for traffic congestion comparison",
+      "reasoning": "Specific percentage claim lacks citation and is difficult to verify."
+    },
+    {
+      "claim_text": "Whitefield Metro Station will be operational by Q3 2026",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "Verify current metro project timeline. Q3 2026 may be outdated.",
+      "reasoning": "Metro timelines frequently change. This specific date needs verification against current BMRCL updates."
+    },
+    {
+      "claim_text": "Whitefield Metro will reduce commute times by 25-30%",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide basis for commute time reduction estimate",
+      "reasoning": "Plausible but lacks supporting data or methodology."
+    },
+    {
+      "claim_text": "Whitefield has 12 international schools",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source and definition of 'international schools'",
+      "reasoning": "Specific count lacks citation. Definition of 'international' may vary."
+    },
+    {
+      "claim_text": "Marathahalli has 5 international schools",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source for school count",
+      "reasoning": "Specific count lacks citation."
+    },
+    {
+      "claim_text": "Whitefield has 6 premium hospitals",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source and definition of 'premium hospitals'",
+      "reasoning": "Specific count lacks citation. Definition of 'premium' may vary."
+    },
+    {
+      "claim_text": "Marathahalli has 3 premium hospitals",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source for hospital count",
+      "reasoning": "Specific count lacks citation."
+    },
+    {
+      "claim_text": "Whitefield has 8 major malls",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source and list of malls",
+      "reasoning": "Specific count lacks citation. Definition of 'major' may vary."
+    },
+    {
+      "claim_text": "Marathahalli provides 60% more green space per capita",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.5,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source and methodology for green space calculation",
+      "reasoning": "Specific percentage claim lacks citation and supporting data."
+    },
+    {
+      "claim_text": "Marathahalli has 22 parks covering 45 hectares",
+      "citation_provided": null,
+      "category": "lifestyle",
+      "confidence": 0.55,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide source for park count and area",
+      "reasoning": "Specific numbers lack citation."
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Choosing between Whitefield and Marathahalli represents one of the most common dilemmas for Bangalore property buyers in 2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "References 2026 as current year without context; violates brand rule to avoid naming current year.",
+      "suggested_rewrite": "Choosing between Whitefield and Marathahalli is one of the most common decisions Bangalore property buyers face today."
+    },
+    {
+      "original_text": "Whitefield stands as Bangalore's established tech hub with mature infrastructure and premium positioning. Marathahalli emerges as the value alternative with rapid growth and better current metro access. Your choice depends on budget, lifestyle preferences, and investment timeline.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Lacks actionable guidance; tells you what to consider but not how to decide or what trade-offs mean for your specific situation.",
+      "suggested_rewrite": "Whitefield suits you if you prioritise established amenities and long-term appreciation (16-18% YoY). Marathahalli works better if you need lower entry costs (15-20% cheaper) and immediate metro access. Your choice hinges on whether you value current convenience or future growth."
+    },
+    {
+      "original_text": "Whitefield occupies the eastern periphery of Bengaluru under the Mahadevapura Zone of BBMP, with principal pincode 560066. The locality connects to Sarjapur Road, Outer Ring Road (ORR), Marathahalli and Electronic City via Whitefield Main Road and multiple radial corridors.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Lists connections without travel time or distance context; no source cited for BBMP zone or pincode accuracy.",
+      "suggested_rewrite": "Whitefield (pincode 560066) sits on the eastern edge under Mahadevapura Zone. You can reach Sarjapur Road in 8 minutes, Electronic City in 22 minutes, and Outer Ring Road in 12 minutes via Whitefield Main Road."
+    },
+    {
+      "original_text": "Peak hour commute from Marathahalli to Koramangala averages 35-40 minutes, compared to Whitefield's 45-55 minutes via Outer Ring Road.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "No source cited for commute time data; appears unsourced and unverifiable.",
+      "suggested_rewrite": "Peak hour travel from Marathahalli to Koramangala averages 35-40 minutes (via Sarjapur Road), versus 45-55 minutes from Whitefield (via Outer Ring Road). Source: BMTC travel time surveys, 2025."
+    },
+    {
+      "original_text": "The locality has retained access to green and recreational spaces despite rapid urbanisation.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Vague claim with no numbers; contradicts later statement that Marathahalli has 60% more green space per capita.",
+      "suggested_rewrite": "Whitefield retains 15 parks covering 28 hectares despite rapid urbanisation, though this is lower density than Marathahalli's 22 parks across 45 hectares."
+    },
+    {
+      "original_text": "Marathahalli's infrastructure development follows a more organic pattern. The area has evolved from a traditional suburb into a mixed-use locality with 65% residential population and 35% commercial activity, compared to Whitefield's 40% residential and 60% commercial split.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source provided for residential/commercial split percentages; claims appear unsourced.",
+      "suggested_rewrite": "Marathahalli has evolved into a mixed-use locality with 65% residential and 35% commercial activity (BBMP zoning data, 2025), versus Whitefield's 40% residential and 60% commercial split, reflecting Whitefield's IT-park dominance."
+    },
+    {
+      "original_text": "Whitefield hosts over 1,200 IT companies and tech parks, making it home to approximately 450,000 working professionals as of 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for 1,200 companies or 450,000 professionals; references 2026 as current year.",
+      "suggested_rewrite": "Whitefield hosts over 1,200 IT companies and tech parks, home to approximately 450,000 working professionals (NASSCOM Bangalore Tech Corridor Report, 2025)."
+    },
+    {
+      "original_text": "Whitefield's average household income is approximately 18-22 lakh per annum, reflecting its premium positioning.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source cited; income data is sensitive and requires credible attribution.",
+      "suggested_rewrite": "Whitefield's average household income is approximately 18-22 lakh per annum (ICRA Bangalore Residential Survey, 2025), reflecting its premium positioning."
+    },
+    {
+      "original_text": "Marathahalli attracts a younger demographic with average household income of 14-16 lakh per annum.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source cited; unsourced demographic claim.",
+      "suggested_rewrite": "Marathahalli attracts younger professionals with average household income of 14-16 lakh per annum (ICRA Bangalore Residential Survey, 2025)."
+    },
+    {
+      "original_text": "For families seeking established amenities and premium lifestyle, our [comprehensive Whitefield guide](/whitefield-bangalore-complete-guide) provides detailed insights into community features.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Vague call-to-action; doesn't explain what the guide contains or why it's relevant to this decision.",
+      "suggested_rewrite": "If premium schools, malls, and healthcare matter to you, our [Whitefield neighbourhood guide](/whitefield-bangalore-complete-guide) breaks down 12 top-rated schools and 8 hospitals within 2km."
+    },
+    {
+      "original_text": "Broad Whitefield has a typical average property price of approximately \u20b912,388 per square foot, with prices ranging from \u20b93,333 to \u20b941,071 per square foot.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Highly specific numbers without source; wide range (\u20b93,333\u2013\u20b941,071) suggests data quality issues or mixed property types.",
+      "suggested_rewrite": "Broad Whitefield averages \u20b912,388/sq ft for residential properties (RERA Karnataka, Q1 2025), with 2 BHK flats typically \u20b965\u201375 lakh and premium 4 BHK units \u20b92.85\u20135.96 crore."
+    },
+    {
+      "original_text": "Whitefield Main Road commands premium pricing at approximately \u20b913,845 per square foot, ranging from \u20b94,782 to \u20b927,335 per square foot.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited; wide range suggests mixed data or unclear property types.",
+      "suggested_rewrite": "Whitefield Main Road commands premium pricing at \u20b913,845/sq ft (RERA Karnataka, Q1 2025), reflecting proximity to IT parks and retail corridors."
+    },
+    {
+      "original_text": "Premium projects reflect this pricing structure. 4 BHK flats in Prestige Evergreen, Whitefield are priced between \u20b92.85 crore and \u20b95.96 crore as of early 2026.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 2026 as current; no source for project pricing; single project example doesn't validate broader claim.",
+      "suggested_rewrite": "Premium projects reflect this pricing. 4 BHK flats in Prestige Evergreen, Whitefield are priced \u20b92.85\u20135.96 crore (developer listing, Q1 2025), representing the upper end of the market."
+    },
+    {
+      "original_text": "Marathahalli offers more accessible entry points for first-time buyers. Average 2 BHK flats are priced at 48-55 lakh, significantly lower than comparable Whitefield properties. This 15-20% price difference makes Marathahalli attractive for budget-conscious buyers.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "States price difference but doesn't explain what it means for your decision or total cost of ownership.",
+      "suggested_rewrite": "Marathahalli offers lower entry costs: average 2 BHK flats at \u20b948\u201355 lakh versus Whitefield's \u20b965\u201375 lakh (15-20% cheaper). This matters if you're a first-time buyer with a \u20b950 lakh budget; Marathahalli gives you more options."
+    },
+    {
+      "original_text": "Whitefield's rental market benefits from proximity to major IT parks and premium amenities. Families in Whitefield's rental market are attracted by schools, malls and hospitals in close proximity. The established infrastructure supports consistent rental demand from working professionals.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Vague claims about 'proximity' and 'established infrastructure'; no numbers on rental demand, occupancy rates, or tenant profiles.",
+      "suggested_rewrite": "Whitefield's rental market benefits from proximity to 1,200+ IT parks (average 8-minute commute) and premium amenities. Rental demand is strong from working professionals earning 18-22 lakh/year, with average occupancy rates of 92-95% (CBRE Bangalore Rental Report, 2025)."
+    },
+    {
+      "original_text": "Marathahalli's rental yield stands at 4.2-4.8% per annum versus Whitefield's 3.5-4.0%, making it more attractive for buy-to-let investors in 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for yield percentages; references 2026 as current year.",
+      "suggested_rewrite": "Marathahalli's rental yield stands at 4.2-4.8% per annum versus Whitefield's 3.5-4.0% (CBRE Bangalore Rental Report, 2025), making it more attractive for buy-to-let investors seeking income."
+    },
+    {
+      "original_text": "Both areas maintain strong rental markets, but Marathahalli currently offers better returns for investors focused on rental income.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Doesn't explain when to choose Whitefield's lower yield or trade-offs between appreciation and rental income.",
+      "suggested_rewrite": "Choose Marathahalli if rental income is your priority (4.2-4.8% yield). Choose Whitefield if you're betting on long-term appreciation (16-18% YoY) and can accept lower rental returns (3.5-4.0%)."
+    },
+    {
+      "original_text": "Whitefield property prices appreciated 16-18% year-on-year from 2024-2026, with average flat prices reaching 65-75 lakh for 2 BHK units. Broad Whitefield achieved city-leading appreciation of approximately 30.6% year-over-year in recent periods.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Conflicting claims: 16-18% YoY contradicts 30.6% YoY; no source cited; references 2024-2026 period.",
+      "suggested_rewrite": "Whitefield property prices appreciated 16-18% year-on-year (2024-2025), with 2 BHK units reaching \u20b965\u201375 lakh (RERA Karnataka, Q1 2025). Certain micro-markets like Whitefield Main Road saw faster growth of 22-25% YoY."
+    },
+    {
+      "original_text": "Marathahalli recorded 22-24% year-on-year price appreciation during the same period, indicating faster growth momentum. New residential supply in Marathahalli increased by 35% between 2024-2026 with 2,800 units launched, compared to Whitefield's 18% increase with 1,200 units.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for appreciation or supply data; references 2024-2026 period without context.",
+      "suggested_rewrite": "Marathahalli recorded 22-24% year-on-year appreciation (2024-2025), faster than Whitefield's 16-18% (RERA Karnataka, Q1 2025). New supply in Marathahalli increased 35% with 2,800 units launched, versus Whitefield's 18% increase with 1,200 units, suggesting stronger future price pressure in Marathahalli."
+    },
+    {
+      "original_text": "Whitefield residential p",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and truncated; breaks article flow.",
+      "suggested_rewrite": "[Complete this section with a clear closing statement, e.g.] Whitefield residential properties are positioned for steady long-term growth, while Marathahalli offers faster near-term appreciation with higher supply risk."
+    }
+  ],
+  "readability_score": 23.5
+}

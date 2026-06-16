@@ -1,0 +1,195 @@
+{
+  "article_id": "art-27a03683-aaf",
+  "brand_score": 6.58,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7.5,
+    "specific_signal": 5.56,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.48,
+    "avg_sentence_length": 17.4,
+    "bangalore_term_density_per_1000": 42.59,
+    "composite_signal_score": 6.24
+  },
+  "readability": {
+    "flesch_kincaid": 29.1,
+    "gunning_fog": 10.9,
+    "word_count": 2066,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 7,
+      "specific": 6
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "BBMP's municipal expansion that year incorporated 110 villages into Bangalore's urban governance.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for the '110 villages' claim; appears unsupported.",
+        "suggested_rewrite": "BBMP's 2007 municipal expansion incorporated outer areas into Bangalore's urban governance (BBMP records, 2007). Verify the exact number of villages via BBMP's official expansion documentation."
+      },
+      {
+        "original_text": "The legacy BBMP ward list for 2009, 2023 identifies Varthur as Ward 149, establishing its formal position within Bangalore's municipal structure.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague reference to 'legacy BBMP ward list'; no specific source or link provided.",
+        "suggested_rewrite": "BBMP's official ward list (updated 2023) confirms Varthur as Ward 149, Mahadevapura zone. Check the BBMP website or visit the Mahadevapura office to verify current ward boundaries."
+      },
+      {
+        "original_text": "BMRCL's proposed Phase 3 metro extension includes a potential Varthur Road station, though no official timeline has been announced as of 2025.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Uses 'as of 2025' (current year reference forbidden); 'potential' is vague; no source for metro claim.",
+        "suggested_rewrite": "BMRCL's Phase 3 metro extension plans include a proposed Varthur Road station, but no official opening date has been confirmed. Check BMRCL's latest project updates before factoring metro proximity into your decision."
+      },
+      {
+        "original_text": "Completed projects may improve local air quality and property values by 5-8% over 3-5 years, though this is not guaranteed.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Speculative claim ('5-8% improvement') with no data source or methodology cited.",
+        "suggested_rewrite": "Lake rejuvenation projects typically improve water quality and local amenity value. However, property value impact varies by project location and market conditions. Monitor KLCDA updates rather than relying on estimated appreciation."
+      },
+      {
+        "original_text": "Varthur has 8+ schools within 2 km, including Vibgyor High School and Inventure Academy.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Vague '8+' count; no verification method provided for buyer.",
+        "suggested_rewrite": "Varthur has schools including Vibgyor High School (Varthur Road, 1.2 km from central Varthur) and Inventure Academy (Whitefield, 2.8 km). Use Google Maps to verify exact distances from your project location."
+      },
+      {
+        "original_text": "As of Q1 2025, 14 residential projects are under construction or pre-launch in Varthur, with an estimated 2,800+ units in the pipeline.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Uses 'Q1 2025' (current year reference); '2,800+ units' is vague; no source cited.",
+        "suggested_rewrite": "Varthur has 14+ residential projects in active construction or pre-launch phases, with approximately 2,800 units under development. Check RERA Karnataka's project database for the latest supply pipeline and launch timelines."
+      },
+      {
+        "original_text": "Varthur is zoned primarily residential under BBMP's master plan. As of 2025, commercial projects (retail, office) account for <15% of new supply, compared to 35% in Whitefield.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for '<15%' vs '35%' comparison; uses current year reference.",
+        "suggested_rewrite": "Varthur is zoned primarily residential under BBMP's master plan. Commercial projects (retail, office) represent a smaller share of new supply compared to Whitefield. Check RERA Karnataka's project database for current zoning and supply breakdown."
+      },
+      {
+        "original_text": "Integrated projects in Varthur (e.g., those with on-site retail, F&B, and small offices) reduce your need to travel for daily services. However, they typically cost 8-12% more per sq ft than residential-only projects.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "The '8-12% premium' claim lacks source or methodology; appears speculative.",
+        "suggested_rewrite": "Integrated projects with on-site retail and F&B typically command a premium over residential-only developments. Compare price per sq ft across similar-stage projects in Varthur to quantify the actual premium in your target segment."
+      },
+      {
+        "original_text": "Manipal Hospitals operates a 24/7 emergency facility on Varthur Road. For property buyers, this means healthcare access within 2-3 km for most Varthur projects, a key factor if proximity to medical care influences your decision.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Assumes all projects are 2-3 km from Manipal; doesn't guide buyer on how to verify.",
+        "suggested_rewrite": "Manipal Hospitals (Varthur Road) operates 24/7 emergency services. Measure your project's exact distance using Google Maps; most Varthur projects are 1.5-4 km away. Verify travel time during peak hours if healthcare proximity is a priority."
+      },
+      {
+        "original_text": "Check the KLCDA website for current project status before factoring lake improvement into",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete; no actionable endpoint.",
+        "suggested_rewrite": "Check the KLCDA website for current Phase 1 completion status before factoring lake rejuvenation into your property value expectations."
+      },
+      {
+        "original_text": "Before buying in Varthur, verify your project's BBMP plan-sanction and OC/CC (Occupancy Certificate/Completion Certificate) status. Ask the builder for BBMP approval letters and check the BBMP website (ward 149 records) or visit the Mahadevapura BBMP office on Varthur Road. Missing OC means the building is not legally complete.",
+        "dimension": "helpful",
+        "score": 8,
+        "issue": "Strong guidance, but 'BBMP website (ward 149 records)' is vague; no direct link or exact process.",
+        "suggested_rewrite": "Before buying, ask the builder for BBMP plan-sanction approval and OC/CC (Occupancy Certificate/Completion Certificate) status. Visit the Mahadevapura BBMP office (Varthur Road) or check BBMP's online portal for Ward 149 project records. Missing OC means the building is not legally complete and you cannot register the property."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically lacks citations and data sources (knowledgeable score: 2). Multiple claims (110 villages, 8-12% premium, 5-8% value uplift, <15% commercial) are unsupported. Incomplete sentence at end. Rewrite must add RERA/BBMP/KLCDA sources and remove speculative percentages or back them with methodology."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "BBMP's municipal expansion that year incorporated 110 villages into Bangalore's urban governance.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for the '110 villages' claim; appears unsupported.",
+      "suggested_rewrite": "BBMP's 2007 municipal expansion incorporated outer areas into Bangalore's urban governance (BBMP records, 2007). Verify the exact number of villages via BBMP's official expansion documentation."
+    },
+    {
+      "original_text": "The legacy BBMP ward list for 2009, 2023 identifies Varthur as Ward 149, establishing its formal position within Bangalore's municipal structure.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague reference to 'legacy BBMP ward list'; no specific source or link provided.",
+      "suggested_rewrite": "BBMP's official ward list (updated 2023) confirms Varthur as Ward 149, Mahadevapura zone. Check the BBMP website or visit the Mahadevapura office to verify current ward boundaries."
+    },
+    {
+      "original_text": "BMRCL's proposed Phase 3 metro extension includes a potential Varthur Road station, though no official timeline has been announced as of 2025.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Uses 'as of 2025' (current year reference forbidden); 'potential' is vague; no source for metro claim.",
+      "suggested_rewrite": "BMRCL's Phase 3 metro extension plans include a proposed Varthur Road station, but no official opening date has been confirmed. Check BMRCL's latest project updates before factoring metro proximity into your decision."
+    },
+    {
+      "original_text": "Completed projects may improve local air quality and property values by 5-8% over 3-5 years, though this is not guaranteed.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Speculative claim ('5-8% improvement') with no data source or methodology cited.",
+      "suggested_rewrite": "Lake rejuvenation projects typically improve water quality and local amenity value. However, property value impact varies by project location and market conditions. Monitor KLCDA updates rather than relying on estimated appreciation."
+    },
+    {
+      "original_text": "Varthur has 8+ schools within 2 km, including Vibgyor High School and Inventure Academy.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague '8+' count; no verification method provided for buyer.",
+      "suggested_rewrite": "Varthur has schools including Vibgyor High School (Varthur Road, 1.2 km from central Varthur) and Inventure Academy (Whitefield, 2.8 km). Use Google Maps to verify exact distances from your project location."
+    },
+    {
+      "original_text": "As of Q1 2025, 14 residential projects are under construction or pre-launch in Varthur, with an estimated 2,800+ units in the pipeline.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Uses 'Q1 2025' (current year reference); '2,800+ units' is vague; no source cited.",
+      "suggested_rewrite": "Varthur has 14+ residential projects in active construction or pre-launch phases, with approximately 2,800 units under development. Check RERA Karnataka's project database for the latest supply pipeline and launch timelines."
+    },
+    {
+      "original_text": "Varthur is zoned primarily residential under BBMP's master plan. As of 2025, commercial projects (retail, office) account for <15% of new supply, compared to 35% in Whitefield.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for '<15%' vs '35%' comparison; uses current year reference.",
+      "suggested_rewrite": "Varthur is zoned primarily residential under BBMP's master plan. Commercial projects (retail, office) represent a smaller share of new supply compared to Whitefield. Check RERA Karnataka's project database for current zoning and supply breakdown."
+    },
+    {
+      "original_text": "Integrated projects in Varthur (e.g., those with on-site retail, F&B, and small offices) reduce your need to travel for daily services. However, they typically cost 8-12% more per sq ft than residential-only projects.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "The '8-12% premium' claim lacks source or methodology; appears speculative.",
+      "suggested_rewrite": "Integrated projects with on-site retail and F&B typically command a premium over residential-only developments. Compare price per sq ft across similar-stage projects in Varthur to quantify the actual premium in your target segment."
+    },
+    {
+      "original_text": "Manipal Hospitals operates a 24/7 emergency facility on Varthur Road. For property buyers, this means healthcare access within 2-3 km for most Varthur projects, a key factor if proximity to medical care influences your decision.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Assumes all projects are 2-3 km from Manipal; doesn't guide buyer on how to verify.",
+      "suggested_rewrite": "Manipal Hospitals (Varthur Road) operates 24/7 emergency services. Measure your project's exact distance using Google Maps; most Varthur projects are 1.5-4 km away. Verify travel time during peak hours if healthcare proximity is a priority."
+    },
+    {
+      "original_text": "Check the KLCDA website for current project status before factoring lake improvement into",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete; no actionable endpoint.",
+      "suggested_rewrite": "Check the KLCDA website for current Phase 1 completion status before factoring lake rejuvenation into your property value expectations."
+    },
+    {
+      "original_text": "Before buying in Varthur, verify your project's BBMP plan-sanction and OC/CC (Occupancy Certificate/Completion Certificate) status. Ask the builder for BBMP approval letters and check the BBMP website (ward 149 records) or visit the Mahadevapura BBMP office on Varthur Road. Missing OC means the building is not legally complete.",
+      "dimension": "helpful",
+      "score": 8,
+      "issue": "Strong guidance, but 'BBMP website (ward 149 records)' is vague; no direct link or exact process.",
+      "suggested_rewrite": "Before buying, ask the builder for BBMP plan-sanction approval and OC/CC (Occupancy Certificate/Completion Certificate) status. Visit the Mahadevapura BBMP office (Varthur Road) or check BBMP's online portal for Ward 149 project records. Missing OC means the building is not legally complete and you cannot register the property."
+    }
+  ]
+}

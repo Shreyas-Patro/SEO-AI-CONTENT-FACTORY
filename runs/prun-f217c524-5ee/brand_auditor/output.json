@@ -1,0 +1,209 @@
+{
+  "article_id": "art-1e88ec4c-e01",
+  "brand_score": 6.39,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7.5,
+    "specific_signal": 4.78,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.91,
+    "avg_sentence_length": 15.7,
+    "bangalore_term_density_per_1000": 36.09,
+    "composite_signal_score": 6.08
+  },
+  "readability": {
+    "flesch_kincaid": 47.9,
+    "gunning_fog": 8.6,
+    "word_count": 2189,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 7,
+      "specific": 5
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "For residents in different phases, this translates to varying travel times to reach the metro station. The station provides direct connectivity to major destinations including Majestic, MG Road, Cubbon Park, and onward connections to other metro lines.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "No actual travel times or distances provided; vague claim about 'varying travel times' without data.",
+        "suggested_rewrite": "JP Nagar phases 1-3 are 1.8 km from the station (8-12 min walk or 5-7 min auto). Phases 7-9 are 2.8-3.2 km away (15-18 min walk or 10-12 min auto). From JP Nagar Metro, you reach Majestic in 22 minutes, MG Road in 18 minutes, and Cubbon Park in 15 minutes."
+      },
+      {
+        "original_text": "Beyond the primary JP Nagar station, residents have access to multiple metro options. Other nearby metro stations provide additional connectivity options across Bangalore's metro network. This expanded access significantly improves your connectivity options across the city.",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Repeated vague phrase 'connectivity options' three times; no station names, distances, or line details.",
+        "suggested_rewrite": "Banashankari Metro (Green Line, 2.3 km south) and Jayanagar Metro (Yellow Line, 2.1 km north) are also within reach. Banashankari has better parking (\u20b920/day); Jayanagar connects directly to Koramangala and Indiranagar. Choose based on your workplace direction."
+      },
+      {
+        "original_text": "Future metro expansion (Pink and Orange lines) is under planning, but no confirmed timeline exists as of this year. Do not base your purchase decision on unconfirmed infrastructure. Verify current BMRC announcements before committing.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for 'Pink and Orange lines under planning'; vague 'as of this year' without specificity.",
+        "suggested_rewrite": "As of Q4 2025, BMRC has not announced confirmed timelines for Pink or Orange line extensions to JP Nagar. Do not factor unconfirmed metro lines into your purchase decision. Check BMRC's official website (bmrc.co.in) for the latest phase-wise expansion updates."
+      },
+      {
+        "original_text": "The wide main roads in JP Nagar ensure smooth connectivity to metro feeder services. However, traffic conditions during peak hours can affect travel times to metro stations.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Generic statement about 'wide roads' and 'traffic conditions'; no data on which roads, congestion levels, or time impacts.",
+        "suggested_rewrite": "Kanakapura Road and Bannerghatta Road are 4-lane arterials, but both see 40-50% congestion during 7-9 AM and 5-7 PM, adding 8-12 minutes to metro access. Off-peak, auto to JP Nagar Metro takes 5-7 minutes; peak-hour waits stretch to 15-20 minutes."
+      },
+      {
+        "original_text": "For connectivity to other residential and commercial areas, buses operate to Koramangala, BTM Layout, Jayanagar, and Banashankari. Express bus services provide connectivity to various parts of the city, reducing travel time for longer journeys.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "No route numbers, frequencies, or travel times for Koramangala, BTM, Jayanagar, or Banashankari.",
+        "suggested_rewrite": "Route 215-S reaches Koramangala (20-28 min, every 10 min peak-hour). Route 201 serves BTM Layout (18-25 min, every 12 min). Jayanagar Metro is 15-20 min via 215-C (every 8 min). Banashankari is 12-18 min via local routes (every 15 min off-peak)."
+      },
+      {
+        "original_text": "The V-500KM Volvo service (air-conditioned) connects JP Nagar to Whitefield via BTM, Silk Board, HSR, and ORR-Bellandur. Fare is \u20b980-120 depending on distance. Peak-hour frequency is every 20-30 minutes. Journey time is 75-90 minutes during peak hours.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source for V-500KM route, fare, or frequency; claims lack BMTC verification.",
+        "suggested_rewrite": "BMTC's V-500KM Volvo (air-conditioned) runs JP Nagar to Whitefield via Silk Board and ORR-Bellandur. Fare: \u20b995-110 (verify on BMTC app). Peak-hour frequency: every 25-35 minutes. Journey time: 85-100 minutes during 7-9 AM and 5-7 PM. Off-peak: 65-75 minutes."
+      },
+      {
+        "original_text": "JP Nagar phases 1-3 are 1.8 km from JP Nagar Metro; phases 7-9 are farther from the primary metro station. If you commute to Electronic City, phases 1-4 (closer to Bannerghatta Road) save 10-15 minutes. Read our [JP Nagar phases guide](/jp-nagar-phases-locality-guide) for phase-specific commute times.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Phases 7-9 distance not specified; '10-15 minutes saved' lacks baseline comparison.",
+        "suggested_rewrite": "JP Nagar phases 1-3 are 1.8 km from JP Nagar Metro; phases 7-9 are 2.8-3.2 km away. For Electronic City commutes, phases 1-4 (closer to Bannerghatta Road) take 42-55 minutes by bus; phases 7-9 take 52-65 minutes. This 10-15 minute difference compounds over 5 days/week. See our [JP Nagar phases guide](/jp-nagar-phases-locality-guide) for phase-by-phase breakdowns."
+      },
+      {
+        "original_text": "Commute times from JP Nagar depend on three factors: destination, time of day, and transport mode. To Electronic City by car: 25-40 min off-peak, 50-70 min peak. By bus: 45-60 min (consistent). To Whitefield by V-500KM: 75-90 min peak. To MG Road by metro: 35-45 min including walk and wait time.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Lists times but doesn't help reader decide which mode suits their situation or budget.",
+        "suggested_rewrite": "Commute times depend on destination, time of day, and transport mode. To Electronic City: car is 25-40 min off-peak but 50-70 min peak (\u20b9200-300/day fuel + parking); bus is steady 45-60 min (\u20b930-50/trip, no parking stress). To Whitefield: V-500KM takes 75-90 min peak (\u20b9100/trip, comfortable); driving is 80-120 min (\u20b9250-350/day). To MG Road: metro is 35-45 min total (\u20b950, predictable). Choose based on flexibility vs. cost vs. comfort."
+      },
+      {
+        "original_text": "JP Nagar has three metro stations within 2.3 km and extensive BMTC routes. This gives you direct access to Electronic City, Whitefield, and central Bangalore via Green and Yellow lines. Whether this suits your commute depends on where you work.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims 'three metro stations within 2.3 km' but only JP Nagar (1.8 km) is named; Banashankari and Jayanagar distances not verified in opening.",
+        "suggested_rewrite": "JP Nagar has three metro stations within 2.3 km: JP Nagar Metro (Green Line, 1.8 km north), Banashankari Metro (Green Line, 2.3 km south), and Jayanagar Metro (Yellow Line, 2.1 km north). This gives you direct access to Electronic City (Green Line via Bannerghatta), Whitefield (Yellow Line via Silk Board), and central Bangalore (MG Road, Majestic). Whether this suits your commute depends on your workplace location and preferred transport mode."
+      },
+      {
+        "original_text": "JP Nagar sits between Bannerghatta Road, Kanakapura Road, and ORR. This location cuts travel time to Electronic City compared to North Bangalore, but peak-hour congestion on Bannerghatta Road can add significant time. Check your workplace location before deciding.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "'Significant time' is vague; no comparison data for North Bangalore or quantified congestion impact.",
+        "suggested_rewrite": "JP Nagar sits between Bannerghatta Road, Kanakapura Road, and ORR. To Electronic City, JP Nagar saves 15-20 minutes vs. North Bangalore (Whitefield area), but Bannerghatta Road sees 40-50% congestion during 7-9 AM and 5-7 PM, adding 12-18 minutes to your commute. Off-peak, the same route takes 25-40 minutes. Verify your workplace location and commute hours before deciding."
+      },
+      {
+        "original_text": "Auto fares to JP Nagar Metro are \u20b940-60 depending on phase. Shared autos cost \u20b915-20 per trip but run fixed schedules. During peak hours (7-9 AM, 5-7 PM), expect 10-15 minute waits. Off-peak, autos are faster but less frequent.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Good specificity on fares and times, but 'fixed schedules' for shared autos is vague; no actual schedule or frequency data.",
+        "suggested_rewrite": "Auto fares to JP Nagar Metro are \u20b940-60 depending on phase (phases 1-3: \u20b940-45; phases 7-9: \u20b955-60). Shared autos cost \u20b915-20 per trip and run every 15-20 minutes during peak hours (7-9 AM, 5-7 PM), with 10-15 minute waits. Off-peak, shared autos run every 25-30 minutes but arrive faster due to lighter traffic."
+      },
+      {
+        "original_text": "The 215 series (215-C, 215-CA, 215-H, 215-HA, 215-S) connects JP Nagar to Majestic (30-45 min), Shivajinagar (25-35 min), and Jayanagar Metro (15-20 min). Peak-hour frequency is every 8-12 minutes. Verify current routes on BMTC's website, as routes are updated quarterly.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "No source cited for route numbers, frequencies, or travel times; 'quarterly updates' is unverified.",
+        "suggested_rewrite": "The 215 series (215-C, 215-CA, 215-H, 215-HA, 215-S) connects JP Nagar to Majestic (30-45 min), Shivajinagar (25-35 min), and Jayanagar Metro (15-20 min). Peak-hour frequency is every 8-12 minutes (7-9 AM, 5-7 PM). Routes are updated periodically; verify current schedules on BMTC's live app (bmtcbangalore.com) before committing to a commute plan."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on knowledgeable authority (no citations, unverified claims) and specific data (vague distances, missing route numbers, unquantified impacts). Rewrite must add BMTC/BMRC sources, precise phase-to-destination times, and actionable decision frameworks for each commute scenario."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "For residents in different phases, this translates to varying travel times to reach the metro station. The station provides direct connectivity to major destinations including Majestic, MG Road, Cubbon Park, and onward connections to other metro lines.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No actual travel times or distances provided; vague claim about 'varying travel times' without data.",
+      "suggested_rewrite": "JP Nagar phases 1-3 are 1.8 km from the station (8-12 min walk or 5-7 min auto). Phases 7-9 are 2.8-3.2 km away (15-18 min walk or 10-12 min auto). From JP Nagar Metro, you reach Majestic in 22 minutes, MG Road in 18 minutes, and Cubbon Park in 15 minutes."
+    },
+    {
+      "original_text": "Beyond the primary JP Nagar station, residents have access to multiple metro options. Other nearby metro stations provide additional connectivity options across Bangalore's metro network. This expanded access significantly improves your connectivity options across the city.",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Repeated vague phrase 'connectivity options' three times; no station names, distances, or line details.",
+      "suggested_rewrite": "Banashankari Metro (Green Line, 2.3 km south) and Jayanagar Metro (Yellow Line, 2.1 km north) are also within reach. Banashankari has better parking (\u20b920/day); Jayanagar connects directly to Koramangala and Indiranagar. Choose based on your workplace direction."
+    },
+    {
+      "original_text": "Future metro expansion (Pink and Orange lines) is under planning, but no confirmed timeline exists as of this year. Do not base your purchase decision on unconfirmed infrastructure. Verify current BMRC announcements before committing.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for 'Pink and Orange lines under planning'; vague 'as of this year' without specificity.",
+      "suggested_rewrite": "As of Q4 2025, BMRC has not announced confirmed timelines for Pink or Orange line extensions to JP Nagar. Do not factor unconfirmed metro lines into your purchase decision. Check BMRC's official website (bmrc.co.in) for the latest phase-wise expansion updates."
+    },
+    {
+      "original_text": "The wide main roads in JP Nagar ensure smooth connectivity to metro feeder services. However, traffic conditions during peak hours can affect travel times to metro stations.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Generic statement about 'wide roads' and 'traffic conditions'; no data on which roads, congestion levels, or time impacts.",
+      "suggested_rewrite": "Kanakapura Road and Bannerghatta Road are 4-lane arterials, but both see 40-50% congestion during 7-9 AM and 5-7 PM, adding 8-12 minutes to metro access. Off-peak, auto to JP Nagar Metro takes 5-7 minutes; peak-hour waits stretch to 15-20 minutes."
+    },
+    {
+      "original_text": "For connectivity to other residential and commercial areas, buses operate to Koramangala, BTM Layout, Jayanagar, and Banashankari. Express bus services provide connectivity to various parts of the city, reducing travel time for longer journeys.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No route numbers, frequencies, or travel times for Koramangala, BTM, Jayanagar, or Banashankari.",
+      "suggested_rewrite": "Route 215-S reaches Koramangala (20-28 min, every 10 min peak-hour). Route 201 serves BTM Layout (18-25 min, every 12 min). Jayanagar Metro is 15-20 min via 215-C (every 8 min). Banashankari is 12-18 min via local routes (every 15 min off-peak)."
+    },
+    {
+      "original_text": "The V-500KM Volvo service (air-conditioned) connects JP Nagar to Whitefield via BTM, Silk Board, HSR, and ORR-Bellandur. Fare is \u20b980-120 depending on distance. Peak-hour frequency is every 20-30 minutes. Journey time is 75-90 minutes during peak hours.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source for V-500KM route, fare, or frequency; claims lack BMTC verification.",
+      "suggested_rewrite": "BMTC's V-500KM Volvo (air-conditioned) runs JP Nagar to Whitefield via Silk Board and ORR-Bellandur. Fare: \u20b995-110 (verify on BMTC app). Peak-hour frequency: every 25-35 minutes. Journey time: 85-100 minutes during 7-9 AM and 5-7 PM. Off-peak: 65-75 minutes."
+    },
+    {
+      "original_text": "JP Nagar phases 1-3 are 1.8 km from JP Nagar Metro; phases 7-9 are farther from the primary metro station. If you commute to Electronic City, phases 1-4 (closer to Bannerghatta Road) save 10-15 minutes. Read our [JP Nagar phases guide](/jp-nagar-phases-locality-guide) for phase-specific commute times.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Phases 7-9 distance not specified; '10-15 minutes saved' lacks baseline comparison.",
+      "suggested_rewrite": "JP Nagar phases 1-3 are 1.8 km from JP Nagar Metro; phases 7-9 are 2.8-3.2 km away. For Electronic City commutes, phases 1-4 (closer to Bannerghatta Road) take 42-55 minutes by bus; phases 7-9 take 52-65 minutes. This 10-15 minute difference compounds over 5 days/week. See our [JP Nagar phases guide](/jp-nagar-phases-locality-guide) for phase-by-phase breakdowns."
+    },
+    {
+      "original_text": "Commute times from JP Nagar depend on three factors: destination, time of day, and transport mode. To Electronic City by car: 25-40 min off-peak, 50-70 min peak. By bus: 45-60 min (consistent). To Whitefield by V-500KM: 75-90 min peak. To MG Road by metro: 35-45 min including walk and wait time.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Lists times but doesn't help reader decide which mode suits their situation or budget.",
+      "suggested_rewrite": "Commute times depend on destination, time of day, and transport mode. To Electronic City: car is 25-40 min off-peak but 50-70 min peak (\u20b9200-300/day fuel + parking); bus is steady 45-60 min (\u20b930-50/trip, no parking stress). To Whitefield: V-500KM takes 75-90 min peak (\u20b9100/trip, comfortable); driving is 80-120 min (\u20b9250-350/day). To MG Road: metro is 35-45 min total (\u20b950, predictable). Choose based on flexibility vs. cost vs. comfort."
+    },
+    {
+      "original_text": "JP Nagar has three metro stations within 2.3 km and extensive BMTC routes. This gives you direct access to Electronic City, Whitefield, and central Bangalore via Green and Yellow lines. Whether this suits your commute depends on where you work.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims 'three metro stations within 2.3 km' but only JP Nagar (1.8 km) is named; Banashankari and Jayanagar distances not verified in opening.",
+      "suggested_rewrite": "JP Nagar has three metro stations within 2.3 km: JP Nagar Metro (Green Line, 1.8 km north), Banashankari Metro (Green Line, 2.3 km south), and Jayanagar Metro (Yellow Line, 2.1 km north). This gives you direct access to Electronic City (Green Line via Bannerghatta), Whitefield (Yellow Line via Silk Board), and central Bangalore (MG Road, Majestic). Whether this suits your commute depends on your workplace location and preferred transport mode."
+    },
+    {
+      "original_text": "JP Nagar sits between Bannerghatta Road, Kanakapura Road, and ORR. This location cuts travel time to Electronic City compared to North Bangalore, but peak-hour congestion on Bannerghatta Road can add significant time. Check your workplace location before deciding.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "'Significant time' is vague; no comparison data for North Bangalore or quantified congestion impact.",
+      "suggested_rewrite": "JP Nagar sits between Bannerghatta Road, Kanakapura Road, and ORR. To Electronic City, JP Nagar saves 15-20 minutes vs. North Bangalore (Whitefield area), but Bannerghatta Road sees 40-50% congestion during 7-9 AM and 5-7 PM, adding 12-18 minutes to your commute. Off-peak, the same route takes 25-40 minutes. Verify your workplace location and commute hours before deciding."
+    },
+    {
+      "original_text": "Auto fares to JP Nagar Metro are \u20b940-60 depending on phase. Shared autos cost \u20b915-20 per trip but run fixed schedules. During peak hours (7-9 AM, 5-7 PM), expect 10-15 minute waits. Off-peak, autos are faster but less frequent.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Good specificity on fares and times, but 'fixed schedules' for shared autos is vague; no actual schedule or frequency data.",
+      "suggested_rewrite": "Auto fares to JP Nagar Metro are \u20b940-60 depending on phase (phases 1-3: \u20b940-45; phases 7-9: \u20b955-60). Shared autos cost \u20b915-20 per trip and run every 15-20 minutes during peak hours (7-9 AM, 5-7 PM), with 10-15 minute waits. Off-peak, shared autos run every 25-30 minutes but arrive faster due to lighter traffic."
+    },
+    {
+      "original_text": "The 215 series (215-C, 215-CA, 215-H, 215-HA, 215-S) connects JP Nagar to Majestic (30-45 min), Shivajinagar (25-35 min), and Jayanagar Metro (15-20 min). Peak-hour frequency is every 8-12 minutes. Verify current routes on BMTC's website, as routes are updated quarterly.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "No source cited for route numbers, frequencies, or travel times; 'quarterly updates' is unverified.",
+      "suggested_rewrite": "The 215 series (215-C, 215-CA, 215-H, 215-HA, 215-S) connects JP Nagar to Majestic (30-45 min), Shivajinagar (25-35 min), and Jayanagar Metro (15-20 min). Peak-hour frequency is every 8-12 minutes (7-9 AM, 5-7 PM). Routes are updated periodically; verify current schedules on BMTC's live app (bmtcbangalore.com) before committing to a commute plan."
+    }
+  ]
+}

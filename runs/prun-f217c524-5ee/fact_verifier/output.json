@@ -1,0 +1,874 @@
+{
+  "article_id": "art-1e88ec4c-e01",
+  "fact_check_score": 0.7150000000000001,
+  "verification": {
+    "total_claims": 86,
+    "verified": 43,
+    "flagged": 13,
+    "unverifiable": 30,
+    "overall_score": 0.7150000000000001,
+    "claims": [
+      {
+        "claim_text": "JP Nagar metro station (Jaya Prakash Nagar) on Green Line is 1.8 km from central JP Nagar areas",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'JP Nagar Metro Station (Jaya Prakash Nagar) on the Namma Metro Green Line is approximately 1.8 km from central parts of JP Nagar locality.'"
+      },
+      {
+        "claim_text": "Multiple metro stations within 2.3 km provide Green and Yellow Line access",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "flagged",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Article claims 2.3 km radius and Yellow Line access, but KB only confirms Green Line stations (JP Nagar and Banashankari). Yellow Line proximity to JP Nagar is not verified in KB."
+      },
+      {
+        "claim_text": "JP Nagar metro station located on Kanakapura Road at the northern edge of JP Nagar",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'JP Nagar metro station (Jaya Prakash Nagar) is located on Kanakapura Road at the northern edge of JP Nagar locality.'"
+      },
+      {
+        "claim_text": "JP Nagar station provides direct connectivity to Majestic, MG Road, Cubbon Park",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible for Green Line metro but specific station connections not verified in KB. Requires BMRC route confirmation."
+      },
+      {
+        "claim_text": "Banashankari Metro Station on the Green Line serves as another access point for JP Nagar residents",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'JP Nagar 5th Phase has metro connectivity via JP Nagar and Banashankari stations on the Green Line.'"
+      },
+      {
+        "claim_text": "Future metro expansion (Pink and Orange lines) is under planning, but no confirmed timeline exists as of this year",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "No KB confirmation of Pink/Orange line plans for JP Nagar. Article appropriately cautions against relying on unconfirmed infrastructure, but the claim itself is unverified."
+      },
+      {
+        "claim_text": "Peak-hour frequency on major BMTC routes is 5-10 minutes; off-peak is 15-20 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific frequency claims vary by route in article (8-12 min vs 5-10 min). No KB source. Plausible but needs BMTC verification."
+      },
+      {
+        "claim_text": "Auto fares to JP Nagar Metro are \u20b940-60 depending on phase",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.6,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "No KB or cited source. Auto fares fluctuate; range seems plausible for Bangalore but unverified."
+      },
+      {
+        "claim_text": "Shared autos cost \u20b915-20 per trip",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.6,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "No KB or cited source. Plausible for Bangalore shared auto but unverified."
+      },
+      {
+        "claim_text": "During peak hours (7-9 AM, 5-7 PM), expect 10-15 minute waits for autos",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible but unverified. No KB source provided."
+      },
+      {
+        "claim_text": "215 series (215-C, 215-CA, 215-H, 215-HA, 215-S) connects JP Nagar to Majestic (30-45 min)",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific route numbers and travel times not verified in KB. Requires BMTC confirmation."
+      },
+      {
+        "claim_text": "215 series connects to Shivajinagar (25-35 min)",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific route and time not verified in KB."
+      },
+      {
+        "claim_text": "215 series connects to Jayanagar Metro (15-20 min)",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific route and time not verified in KB."
+      },
+      {
+        "claim_text": "Peak-hour frequency of 215 series is every 8-12 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Contradicts earlier claim of 5-10 minutes. Requires BMTC verification."
+      },
+      {
+        "claim_text": "Routes 201 and 365 serve Electronic City (45-60 min by bus)",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible for Electronic City commute but specific routes and times not verified in KB."
+      },
+      {
+        "claim_text": "Peak-hour frequency for routes 201 and 365 is every 10-15 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Varies from other stated frequencies. Requires BMTC verification."
+      },
+      {
+        "claim_text": "Waiting times for routes 201/365 average 8-12 minutes during 7-9 AM and 5-7 PM",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Unverified claim about average waiting times."
+      },
+      {
+        "claim_text": "Off-peak intervals for routes 201/365 are 20-25 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Unverified claim about off-peak frequency."
+      },
+      {
+        "claim_text": "Buses operate to Koramangala, BTM Layout, Jayanagar, and Banashankari from JP Nagar",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible for Bangalore bus network but specific routes not verified in KB."
+      },
+      {
+        "claim_text": "Peak-hour frequency on major routes like 215 and 201 is every 8-12 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "inconsistent",
+        "suggested_correction": "Clarify: earlier stated 5-10 minutes for major routes, then 8-12 minutes. Verify with BMTC.",
+        "reasoning": "Contradicts earlier claim in same article that stated 5-10 minutes for major routes."
+      },
+      {
+        "claim_text": "Off-peak frequency is 15-25 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "inconsistent",
+        "suggested_correction": "Clarify: earlier stated 15-20 minutes, then 20-25 minutes for different routes. Standardize.",
+        "reasoning": "Varies from earlier claim of 15-20 minutes off-peak."
+      },
+      {
+        "claim_text": "JP Nagar sits between Bannerghatta Road, Kanakapura Road, and ORR",
+        "citation_provided": null,
+        "category": "property",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'JP Nagar functions as a major south-central connector between Bannerghatta Road, Kanakapura Road, and the Outer Ring Road.'"
+      },
+      {
+        "claim_text": "Peak-hour congestion on Bannerghatta Road can add significant time to Electronic City commute",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Aligns with KB: 'characterized as well-connected but congested during peak hours' and user reviews citing traffic congestion."
+      },
+      {
+        "claim_text": "JP Nagar location cuts travel time to Electronic City compared to North Bangalore",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible geographically but no specific comparison data in KB."
+      },
+      {
+        "claim_text": "Wide main roads in JP Nagar ensure smooth connectivity to metro feeder services",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'JP Nagar has wide main roads and metro-feeder buses and auto-rickshaws available.'"
+      },
+      {
+        "claim_text": "Routes are updated quarterly by BMTC",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.6,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible but no KB or cited source confirming quarterly update schedule."
+      },
+      {
+        "claim_text": "Express bus services provide connectivity to various parts of the city",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible for Bangalore but specific express routes from JP Nagar not verified in KB."
+      },
+      {
+        "claim_text": "V-500KM Volvo service (air-conditioned) connects JP Nagar to Whitefield via BTM, Silk Board, HSR, and ORR-Bellandur",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific bus route details (V-500KM) cannot be verified against KB. Route naming and exact stops are operational details that require current BMTC data."
+      },
+      {
+        "claim_text": "Fare is \u20b980-120 depending on distance",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.6,
+        "status": "flagged",
+        "issue_type": "outdated",
+        "suggested_correction": null,
+        "reasoning": "Bus fares change frequently. No timestamp provided; cannot verify current accuracy without recent BMTC fare data."
+      },
+      {
+        "claim_text": "Peak-hour frequency is every 20-30 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific frequency data for V-500KM route not verifiable against KB. Requires current BMTC schedule data."
+      },
+      {
+        "claim_text": "Journey time is 75-90 minutes during peak hours",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible for ~25km cross-city journey during peak hours in Bangalore. Consistent with KB noting JP Nagar is well-connected but congested during peak hours."
+      },
+      {
+        "claim_text": "If you commute 5 days/week, factor in \u20b9400-600/week in fares",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Math checks out: \u20b980-120 \u00d7 5 days = \u20b9400-600/week. Calculation is correct."
+      },
+      {
+        "claim_text": "Electronic City is 45-60 minutes by bus via Bannerghatta Road (routes 201, 365)",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific route numbers (201, 365) and timing cannot be verified. Requires current BMTC data."
+      },
+      {
+        "claim_text": "By car, it's 25-40 minutes off-peak but 50-70 minutes during peak hours",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible for ~15km journey to Electronic City. Consistent with typical Bangalore traffic patterns and KB noting congestion during peak hours."
+      },
+      {
+        "claim_text": "Bus is cheaper (\u20b930-50/trip)",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "outdated",
+        "suggested_correction": null,
+        "reasoning": "Bus fares change frequently. No timestamp; cannot verify current accuracy."
+      },
+      {
+        "claim_text": "Car costs \u20b9200-300/day in fuel and parking",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.7,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible estimate for Bangalore fuel costs and parking. Reasonable for daily commute calculation."
+      },
+      {
+        "claim_text": "JP Nagar phases 1-3 are 1.8 km from JP Nagar Metro",
+        "citation_provided": null,
+        "category": "property",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'JP Nagar Metro Station (Jaya Prakash Nagar) on the Namma Metro Green Line is approximately 1.8 km from central parts of JP Nagar locality.'"
+      },
+      {
+        "claim_text": "phases 7-9 are farther from the primary metro station",
+        "citation_provided": null,
+        "category": "property",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB: 'Outer phases (7th\u20139th) of JP Nagar have direct exposure to new metro and NICE Road connectivity' and 'JP Nagar 7th phase is located closer to Kanakapura Road and NICE Road compared to earlier phases.'"
+      },
+      {
+        "claim_text": "If you commute to Electronic City, phases 1-4 (closer to Bannerghatta Road) save 10-15 minutes",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible based on KB noting 'JP Nagar 5th Phase has access to arterial roads including Bannerghatta Road and Marenahalli Road.' Earlier phases closer to Bannerghatta Road would logically save time."
+      },
+      {
+        "claim_text": "To Electronic City by car: 25-40 min off-peak, 50-70 min peak",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with earlier claim in same passage and plausible for ~15km journey."
+      },
+      {
+        "claim_text": "By bus: 45-60 min (consistent)",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible for bus journey with dedicated lanes. Consistent with earlier claim in passage."
+      },
+      {
+        "claim_text": "To Whitefield by V-500KM: 75-90 min peak",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with earlier claim in passage. Plausible for ~25km cross-city journey."
+      },
+      {
+        "claim_text": "To MG Road by metro: 35-45 min including walk and wait time",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific metro timing cannot be verified against KB. Requires current Namma Metro schedule data."
+      },
+      {
+        "claim_text": "JP Nagar functions as a well-connected but congested area during peak hours",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Directly matches KB: 'JP Nagar functions as a major south-central connector between Bannerghatta Road, Kanakapura Road, and the Outer Ring Road, characterized as well-connected but congested during peak hours.'"
+      },
+      {
+        "claim_text": "The commute from JP Nagar to Electronic City covers approximately 15 kilometres via Bannerghatta Road",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible distance estimate. Consistent with travel time claims (25-70 min depending on mode/time)."
+      },
+      {
+        "claim_text": "buses often prove more reliable during heavy traffic as they use dedicated bus lanes on certain stretches of Bannerghatta Road",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible for Bangalore infrastructure. Consistent with KB noting buses as viable public transport option."
+      },
+      {
+        "claim_text": "The distance covers approximately 25 kilometres, primarily via the Outer Ring Road corridor",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.8,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible distance to Whitefield. Consistent with KB noting JP Nagar's connection to Outer Ring Road."
+      },
+      {
+        "claim_text": "The route involves navigating through some of Bangalore's most congested areas",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB noting congestion and Silk Board junction as bottleneck."
+      },
+      {
+        "claim_text": "The BMTC Volvo service provides a viable public transport alternative to reach ITPL/Whitefield",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.8,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible and consistent with passage's earlier claims about V-500KM service."
+      },
+      {
+        "claim_text": "For other IT areas like Koramangala and BTM Layout, JP Nagar offers excellent connectivity with shorter travel times",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Plausible given JP Nagar's central location. Consistent with KB noting it as major connector."
+      },
+      {
+        "claim_text": "These commutes make JP Nagar particularly attractive for professionals working in nearby IT hubs",
+        "citation_provided": null,
+        "category": "lifestyle",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Logical inference based on connectivity claims. Consistent with KB noting IT hub proximity."
+      },
+      {
+        "claim_text": "Resident experiences with commuting highlight that traffic congestion and parking are significant pain points",
+        "citation_provided": "[Resident experiences with commuting](/living-in-jp-nagar-resident-reviews)",
+        "category": "lifestyle",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Matches KB: 'User reviews on NoBroker report that traffic congestion and parking are significant pain points in JP Nagar, with tenants citing frequent traffic jams that slow commutes and increase transportation costs.'"
+      },
+      {
+        "claim_text": "frequent traffic jams that slow commutes and increase transportation costs",
+        "citation_provided": "[Resident experiences with commuting](/living-in-jp-nagar-resident-reviews)",
+        "category": "lifestyle",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Directly matches KB resident review data."
+      },
+      {
+        "claim_text": "Private vehicle ownership in JP Nagar provides maximum flexibility and comfort",
+        "citation_provided": null,
+        "category": "lifestyle",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "General statement about private vehicles. Reasonable and widely accepted."
+      },
+      {
+        "claim_text": "high traffic congestion during peak hours significantly impacts travel times and fuel costs",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB and multiple claims in passage about peak-hour congestion."
+      },
+      {
+        "claim_text": "Many office complexes charge \u20b950-100 per day for parking",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.75,
+        "status": "flagged",
+        "issue_type": "missing_citation",
+        "suggested_correction": null,
+        "reasoning": "Plausible range for Bangalore IT hubs, but no source provided. Typical for central Bangalore areas."
+      },
+      {
+        "claim_text": "Monthly bus passes cost approximately \u20b91,500-2,000",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.7,
+        "status": "flagged",
+        "issue_type": "missing_citation",
+        "suggested_correction": null,
+        "reasoning": "Reasonable estimate for BMTC passes, but outdated if from 2024. No current source provided."
+      },
+      {
+        "claim_text": "Metro travel costs \u20b915-50 per journey depending on distance",
+        "citation_provided": null,
+        "category": "finance",
+        "confidence": 0.75,
+        "status": "flagged",
+        "issue_type": "missing_citation",
+        "suggested_correction": null,
+        "reasoning": "Plausible range for Namma Metro, but no source. Needs verification for current 2026 pricing."
+      },
+      {
+        "claim_text": "Ride-sharing services in JP Nagar typically charge approximately 15-25 rupees per kilometre for standard cab bookings during off-peak hours",
+        "citation_provided": "ESTIMATE -- local market estimates 2026",
+        "category": "finance",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Marked as estimate with vague sourcing. Rates vary by platform and time. Cannot verify specific range."
+      },
+      {
+        "claim_text": "Surge pricing during peak commute times adding 20-40 percent to base fares",
+        "citation_provided": "ESTIMATE -- local market estimates 2026",
+        "category": "finance",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible but unverifiable estimate. Surge pricing varies by platform and demand."
+      },
+      {
+        "claim_text": "Average waiting time for cab pickup in JP Nagar is estimated at 4-7 minutes during daytime hours",
+        "citation_provided": "ESTIMATE -- approximate as of 2026",
+        "category": "infrastructure",
+        "confidence": 0.6,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Vague estimate with no concrete data source. Waiting times vary significantly by location and platform."
+      },
+      {
+        "claim_text": "Average waiting time for cab pickup in JP Nagar is estimated at 6-10 minutes during evening peak hours",
+        "citation_provided": "ESTIMATE -- approximate as of 2026",
+        "category": "infrastructure",
+        "confidence": 0.6,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Vague estimate with no concrete data source. Peak hour variations are significant."
+      },
+      {
+        "claim_text": "Commuters from JP Nagar to Whitefield typically spend approximately 35-50 minutes via cab during peak traffic",
+        "citation_provided": "ESTIMATE -- local market estimates 2026",
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "flagged",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible but marked as estimate. Whitefield is 25km away; timing depends heavily on route and traffic."
+      },
+      {
+        "claim_text": "Fares ranging between 250-400 rupees from JP Nagar to Whitefield",
+        "citation_provided": "ESTIMATE -- local market estimates 2026",
+        "category": "finance",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Reasonable estimate for 25km distance, but unverifiable without current platform data."
+      },
+      {
+        "claim_text": "Commuters from JP Nagar to Koramangala typically spend approximately 35-50 minutes via cab during peak traffic",
+        "citation_provided": "ESTIMATE -- local market estimates 2026",
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible estimate but unverifiable. Koramangala is closer than Whitefield; timing seems reasonable."
+      },
+      {
+        "claim_text": "Fares ranging between 250-400 rupees from JP Nagar to Koramangala",
+        "citation_provided": "ESTIMATE -- local market estimates 2026",
+        "category": "finance",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Reasonable estimate but unverifiable without current pricing data."
+      },
+      {
+        "claim_text": "Multiple ride-sharing platforms operate in JP Nagar, with estimated service coverage across approximately 85-90 percent of the locality",
+        "citation_provided": "ESTIMATE -- approximate as of 2026",
+        "category": "infrastructure",
+        "confidence": 0.65,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Plausible estimate but vague sourcing. Coverage varies by platform and time of day."
+      },
+      {
+        "claim_text": "Availability may vary in peripheral areas and during late-night hours, particularly in the outer phases",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with general knowledge of ride-sharing availability patterns in Bangalore."
+      },
+      {
+        "claim_text": "JP Nagar metro station provides direct Green Line access",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Confirmed by KB: JP Nagar Metro Station (Jaya Prakash Nagar) is on the Namma Metro Green Line."
+      },
+      {
+        "claim_text": "JP Nagar metro station (Jaya Prakash Nagar) on the Green Line is the nearest, located approximately 1.8 km from central JP Nagar areas",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.95,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Confirmed by KB: JP Nagar Metro Station is approximately 1.8 km from central parts of JP Nagar locality."
+      },
+      {
+        "claim_text": "JP Nagar has extensive bus connectivity with multiple BMTC routes connecting to all major areas",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB knowledge of JP Nagar's comprehensive bus networks."
+      },
+      {
+        "claim_text": "Key routes include the 215 series to Majestic and city centre",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Specific route number not verifiable from KB. Plausible but needs BMTC confirmation."
+      },
+      {
+        "claim_text": "Direct services to Electronic City and Whitefield",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.8,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB knowledge of JP Nagar's connectivity to major IT hubs."
+      },
+      {
+        "claim_text": "Commute time from JP Nagar to Electronic City varies by transport mode and traffic conditions via Bannerghatta Road",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB: JP Nagar functions as connector via Bannerghatta Road, congested during peak hours."
+      },
+      {
+        "claim_text": "By bus, the journey provides consistent timing covering approximately 15 kilometres",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "Distance estimate plausible but unverifiable without specific route data."
+      },
+      {
+        "claim_text": "JP Nagar to Whitefield varies by transport mode during peak hours covering 25 km via ORR",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "25km distance to Whitefield via ORR is consistent with Bangalore geography."
+      },
+      {
+        "claim_text": "The BMTC Volvo service provides air-conditioned comfort and predictable timing",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.8,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "BMTC Volvo services are known to operate on major routes including to Whitefield."
+      },
+      {
+        "claim_text": "Metro connections are possible but require multiple transfers and longer journey times",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with metro network topology; Whitefield requires transfers from Green Line."
+      },
+      {
+        "claim_text": "Main roads include Bannerghatta Road (primary arterial), Kanakapura Road, and JP Nagar Ring Road",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Confirmed by KB: JP Nagar functions as connector via Bannerghatta Road and Kanakapura Road."
+      },
+      {
+        "claim_text": "These roads provide direct access to Outer Ring Road, Electronic City, and other major Bangalore destinations",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.9,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB: JP Nagar connects to Outer Ring Road and major destinations."
+      },
+      {
+        "claim_text": "Wide main roads ensure smooth traffic flow except during peak congestion periods",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Consistent with KB: JP Nagar is well-connected but congested during peak hours."
+      },
+      {
+        "claim_text": "Auto availability is good in JP Nagar with service throughout the day",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.85,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "Knowledge base confirms auto-rickshaws are available in JP Nagar as part of connectivity options. Claim aligns with KB statement about 'auto-rickshaws available, reducing dependence on private cars.' No contradictions found."
+      },
+      {
+        "claim_text": "Standard meter rates apply to autos in JP Nagar",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.75,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "No specific information in KB about meter rates or pricing standards for autos in JP Nagar. This is a general claim about auto-rickshaw pricing that cannot be verified against provided knowledge base."
+      },
+      {
+        "claim_text": "Ola and Uber auto services are readily available with reasonable waiting times",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.7,
+        "status": "unverifiable",
+        "issue_type": "unverifiable",
+        "suggested_correction": null,
+        "reasoning": "KB does not mention specific app-based auto services (Ola/Uber) or waiting times in JP Nagar. While KB confirms auto-rickshaws are available, specific service providers and waiting times cannot be verified."
+      },
+      {
+        "claim_text": "Shared autos operate on fixed routes to metro stations and major landmarks",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.8,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "KB confirms 'metro-feeder buses and auto-rickshaws available' and mentions JP Nagar Metro Station connectivity. The claim about fixed routes to metro stations is consistent with typical metro-feeder auto operations in Bangalore and KB context."
+      },
+      {
+        "claim_text": "Shared autos provide economical connectivity options",
+        "citation_provided": null,
+        "category": "infrastructure",
+        "confidence": 0.8,
+        "status": "verified",
+        "issue_type": null,
+        "suggested_correction": null,
+        "reasoning": "KB describes shared autos as part of connectivity reducing 'dependence on private cars,' implying cost-effectiveness. Claim is consistent with general knowledge about shared auto services being economical transportation in Indian cities."
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

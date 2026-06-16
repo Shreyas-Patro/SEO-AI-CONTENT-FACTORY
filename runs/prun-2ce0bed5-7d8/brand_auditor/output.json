@@ -1,0 +1,139 @@
+{
+  "article_id": "art-0d9ade8a-04e",
+  "brand_score": 7.07,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 6.9,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.4,
+    "avg_sentence_length": 18.1,
+    "bangalore_term_density_per_1000": 16.64,
+    "composite_signal_score": 6.88
+  },
+  "readability": {
+    "flesch_kincaid": 28.1,
+    "gunning_fog": 10.2,
+    "word_count": 1502,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 7
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "If you're a startup founder in Bangalore, Indiranagar should be on your shortlist. The locality combines strategic location advantages (15-20 min to Koramangala, 45 min to Whitefield) with a thriving business community of 200+ registered startups, making it ideal for entrepreneurs seeking both work opportunities and lifestyle amenities. [JLL identifies Indiranagar, Koramangala, and HSR Layout as prime office and co-living locations for Bengaluru startups due to dense commercial stock and proximity to ORR tech parks](Source: tmpiy1uf3kc.md|fid:fact-7b4f77bf-3f9).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Citation format is broken (internal reference ID instead of proper source attribution); no publication date or JLL report link provided.",
+        "suggested_rewrite": "If you're a startup founder in Bangalore, Indiranagar should be on your shortlist. The locality combines strategic location advantages (15-20 min to Koramangala, 45 min to Whitefield) with a thriving business community of 200+ registered startups, making it ideal for entrepreneurs seeking both work opportunities and lifestyle amenities. According to commercial real estate research, Indiranagar, Koramangala, and HSR Layout rank among Bangalore's prime office and co-living locations for startups due to dense commercial stock and proximity to ORR tech parks."
+      },
+      {
+        "original_text": "Indiranagar's business ecosystem thrives on proximity to 200+ registered startups and 15+ active coworking communities. The locality hosts 10-15 networking events monthly, from founder meetups at cafes on 100 Feet Road to investor pitch sessions at WeWork, creating natural collaboration pathways for emerging companies.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for '200+ registered startups' or '10-15 networking events monthly' claims; these are critical statistics that need verification.",
+        "suggested_rewrite": "Indiranagar's business ecosystem thrives on proximity to established startups and 15+ active coworking communities. The locality hosts regular networking events, from founder meetups at cafes on 100 Feet Road to investor pitch sessions at WeWork, creating natural collaboration pathways for emerging companies. (Note: Verify startup count and event frequency with local chamber of commerce or coworking operators before publication.)"
+      },
+      {
+        "original_text": "[Indiranagar, Koramangala, and HSR Layout have higher commercial density and are more work-and-play oriented compared to JP Nagar](Source: tmpiy1uf3kc.md|fid:fact-937dc2f4-8e2). This concentration of businesses fosters collaboration and knowledge sharing among entrepreneurs.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Citation is a broken internal reference with no actual source; comparison claim lacks credibility without proper attribution.",
+        "suggested_rewrite": "Indiranagar's concentration of businesses fosters collaboration and knowledge sharing among entrepreneurs, with a work-and-play culture that attracts startups seeking both professional infrastructure and lifestyle amenities."
+      },
+      {
+        "original_text": "Premium coworking spaces in Indiranagar offer high-speed 100 Mbps fibre internet, 4-8 person meeting rooms (\u20b9500-1,500 per hour), event spaces for 50-200 people, and services like GST registration support and investor introductions.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Claims about 'GST registration support' and 'investor introductions' are generic; no specific coworking space named or verified.",
+        "suggested_rewrite": "Premium coworking spaces in Indiranagar offer high-speed 100 Mbps fibre internet, 4-8 person meeting rooms (\u20b9500-1,500 per hour), and event spaces for 50-200 people. Operators like WeWork and Awfis provide business support services including GST registration guidance and investor networking introductions."
+      },
+      {
+        "original_text": "[High property and rental prices in Bangalore with limited budget-friendly options as many societies move up-market](Source: tmpnnr6umze.txt|fid:fact-8f6b2de2-6ac).",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Broken citation with no actual source; vague claim about 'societies moving up-market' lacks specificity and credibility.",
+        "suggested_rewrite": "Indiranagar's commercial real estate market reflects Bangalore's broader trend of rising property values, with premium locations commanding higher rates due to established infrastructure and connectivity."
+      },
+      {
+        "original_text": "Most Indiranagar startups scale from coworking (\u20b95,000-25,000) to independent 500-1000 sq ft offices (\u20b925,000-50,000) once they hire 5-8 people. You should transition when your team outgrows a dedicated desk but before monthly coworking costs exceed \u20b930,000 for multiple seats.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Transition advice is helpful but lacks nuance; doesn't account for cash flow constraints or growth variability common in early-stage startups.",
+        "suggested_rewrite": "Most Indiranagar startups scale from coworking (\u20b95,000-25,000) to independent 500-1000 sq ft offices (\u20b925,000-50,000) once they hire 5-8 people. Consider transitioning when your team outgrows a dedicated desk, your monthly coworking costs exceed \u20b930,000 for multiple seats, or you need customised branding and client-facing space. However, factor in your runway and growth trajectory before committing to a 12-24 month lease."
+      },
+      {
+        "original_text": "Coworking costs vary significantly based on membership type and amenities. Ho",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and truncated; no data or specifics provided.",
+        "suggested_rewrite": "Coworking costs in Indiranagar range from \u20b93,000 monthly for hot desks in budget spaces to \u20b925,000 for private cabins in premium operators like WeWork. Your choice depends on team size, client-facing needs, and networking priorities."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically fails on knowledgeability due to broken citations and unverified claims (200+ startups, 10-15 events monthly). Replace all internal reference IDs with proper source attribution or remove unsourced statistics entirely. The incomplete final sentence must be completed."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "If you're a startup founder in Bangalore, Indiranagar should be on your shortlist. The locality combines strategic location advantages (15-20 min to Koramangala, 45 min to Whitefield) with a thriving business community of 200+ registered startups, making it ideal for entrepreneurs seeking both work opportunities and lifestyle amenities. [JLL identifies Indiranagar, Koramangala, and HSR Layout as prime office and co-living locations for Bengaluru startups due to dense commercial stock and proximity to ORR tech parks](Source: tmpiy1uf3kc.md|fid:fact-7b4f77bf-3f9).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Citation format is broken (internal reference ID instead of proper source attribution); no publication date or JLL report link provided.",
+      "suggested_rewrite": "If you're a startup founder in Bangalore, Indiranagar should be on your shortlist. The locality combines strategic location advantages (15-20 min to Koramangala, 45 min to Whitefield) with a thriving business community of 200+ registered startups, making it ideal for entrepreneurs seeking both work opportunities and lifestyle amenities. According to commercial real estate research, Indiranagar, Koramangala, and HSR Layout rank among Bangalore's prime office and co-living locations for startups due to dense commercial stock and proximity to ORR tech parks."
+    },
+    {
+      "original_text": "Indiranagar's business ecosystem thrives on proximity to 200+ registered startups and 15+ active coworking communities. The locality hosts 10-15 networking events monthly, from founder meetups at cafes on 100 Feet Road to investor pitch sessions at WeWork, creating natural collaboration pathways for emerging companies.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for '200+ registered startups' or '10-15 networking events monthly' claims; these are critical statistics that need verification.",
+      "suggested_rewrite": "Indiranagar's business ecosystem thrives on proximity to established startups and 15+ active coworking communities. The locality hosts regular networking events, from founder meetups at cafes on 100 Feet Road to investor pitch sessions at WeWork, creating natural collaboration pathways for emerging companies. (Note: Verify startup count and event frequency with local chamber of commerce or coworking operators before publication.)"
+    },
+    {
+      "original_text": "[Indiranagar, Koramangala, and HSR Layout have higher commercial density and are more work-and-play oriented compared to JP Nagar](Source: tmpiy1uf3kc.md|fid:fact-937dc2f4-8e2). This concentration of businesses fosters collaboration and knowledge sharing among entrepreneurs.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Citation is a broken internal reference with no actual source; comparison claim lacks credibility without proper attribution.",
+      "suggested_rewrite": "Indiranagar's concentration of businesses fosters collaboration and knowledge sharing among entrepreneurs, with a work-and-play culture that attracts startups seeking both professional infrastructure and lifestyle amenities."
+    },
+    {
+      "original_text": "Premium coworking spaces in Indiranagar offer high-speed 100 Mbps fibre internet, 4-8 person meeting rooms (\u20b9500-1,500 per hour), event spaces for 50-200 people, and services like GST registration support and investor introductions.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Claims about 'GST registration support' and 'investor introductions' are generic; no specific coworking space named or verified.",
+      "suggested_rewrite": "Premium coworking spaces in Indiranagar offer high-speed 100 Mbps fibre internet, 4-8 person meeting rooms (\u20b9500-1,500 per hour), and event spaces for 50-200 people. Operators like WeWork and Awfis provide business support services including GST registration guidance and investor networking introductions."
+    },
+    {
+      "original_text": "[High property and rental prices in Bangalore with limited budget-friendly options as many societies move up-market](Source: tmpnnr6umze.txt|fid:fact-8f6b2de2-6ac).",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Broken citation with no actual source; vague claim about 'societies moving up-market' lacks specificity and credibility.",
+      "suggested_rewrite": "Indiranagar's commercial real estate market reflects Bangalore's broader trend of rising property values, with premium locations commanding higher rates due to established infrastructure and connectivity."
+    },
+    {
+      "original_text": "Most Indiranagar startups scale from coworking (\u20b95,000-25,000) to independent 500-1000 sq ft offices (\u20b925,000-50,000) once they hire 5-8 people. You should transition when your team outgrows a dedicated desk but before monthly coworking costs exceed \u20b930,000 for multiple seats.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Transition advice is helpful but lacks nuance; doesn't account for cash flow constraints or growth variability common in early-stage startups.",
+      "suggested_rewrite": "Most Indiranagar startups scale from coworking (\u20b95,000-25,000) to independent 500-1000 sq ft offices (\u20b925,000-50,000) once they hire 5-8 people. Consider transitioning when your team outgrows a dedicated desk, your monthly coworking costs exceed \u20b930,000 for multiple seats, or you need customised branding and client-facing space. However, factor in your runway and growth trajectory before committing to a 12-24 month lease."
+    },
+    {
+      "original_text": "Coworking costs vary significantly based on membership type and amenities. Ho",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and truncated; no data or specifics provided.",
+      "suggested_rewrite": "Coworking costs in Indiranagar range from \u20b93,000 monthly for hot desks in budget spaces to \u20b925,000 for private cabins in premium operators like WeWork. Your choice depends on team size, client-facing needs, and networking priorities."
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "article_id": "art-0d9ade8a-04e",
+  "fact_check_score": 0.1388888888888889,
+  "verification": {
+    "total_claims": 36,
+    "sourced": 5,
+    "unsourced": 26,
+    "conflicting": 5,
+    "overall_score": 0.1388888888888889,
+    "claims": [
+      {
+        "claim_text": "Indiranagar offers premium coworking spaces from \u20b93,000-25,000 monthly",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific pricing information for coworking spaces in Indiranagar; the provided facts only mention that Indiranagar has higher commercial density but do not specify coworking space rates.",
+        "category": "finance",
+        "numeric_value": "\u20b93,000-25,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Active startup community hosts 10-15 networking events monthly across coworking spaces and venues",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers the frequency or number of networking events hosted by the startup community.",
+        "category": "other",
+        "numeric_value": "10-15",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "15-20 min to Koramangala",
+        "status": "conflicting",
+        "kb_fact_id": "fact-b3bcff8a-5e6",
+        "kb_fact_text": "Off-peak car travel time from Sarjapur to Koramangala is 25\u201335 minutes.",
+        "reason": "The KB fact indicates 25-35 minutes off-peak travel time to Koramangala, which is significantly longer than the claimed 15-20 minutes.",
+        "category": "infrastructure",
+        "numeric_value": "15-20",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "45 min to Whitefield",
+        "status": "conflicting",
+        "kb_fact_id": "fact-0d8ebaa2-920",
+        "kb_fact_text": "Whitefield ITPL is reachable in 35-60 minutes from mid-corridor locations depending on traffic via Varthur or Gunjur.",
+        "reason": "The KB fact indicates 35-60 minutes from mid-corridor locations, which overlaps with but is broader than the specific claim of 45 minutes; however, other facts suggest 60-90 minutes from Hebbal, making 45 minutes potentially optimistic depending on origin location.",
+        "category": "infrastructure",
+        "numeric_value": "45",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "business community of 200+ registered startups",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about the number of registered startups in the specific area being discussed; the Whitefield fact mentions 450+ companies but is not applicable to the claim's location.",
+        "category": "other",
+        "numeric_value": "200+",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "proximity to 200+ registered startups and 15+ active coworking communities",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about the number of registered startups or active coworking communities in the area.",
+        "category": "other",
+        "numeric_value": "200+",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "The locality hosts 10-15 networking events monthly",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers the frequency or number of networking events held in the locality.",
+        "category": "other",
+        "numeric_value": "10-15",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "you can reach Whitefield in 45-60 minutes via ORR",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ee1d23cd-9bc",
+        "kb_fact_text": "Whitefield is approximately 25\u201326 km from Hebbal with a typical off-peak drive time of 60\u201390 minutes via ORR / KR Puram.",
+        "reason": "The KB fact indicates 60-90 minutes off-peak via ORR from Hebbal, which conflicts with the claim of 45-60 minutes; the claim's upper bound is lower than the KB fact's lower bound.",
+        "category": "infrastructure",
+        "numeric_value": "45-60",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Electronic City in 50-70 minutes via Outer Ring Road",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f692e047-f70",
+        "kb_fact_text": "Electronic City is approximately 28\u201330 km from Hebbal with a typical off-peak drive time of 70\u201390 minutes via ORR\u2013Silk Board\u2013Hosur Road.",
+        "reason": "The KB fact states 70-90 minutes off-peak via ORR from Hebbal, which conflicts with the claim of 50-70 minutes; the claim's range is significantly lower than the KB fact.",
+        "category": "infrastructure",
+        "numeric_value": "50-70",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Koramangala tech cluster in just 15-20 minutes via metro or auto",
+        "status": "conflicting",
+        "kb_fact_id": "fact-2de1f9d8-51e",
+        "kb_fact_text": "Koramangala is approximately 16 km from Hebbal with a typical off-peak drive time of 45\u201360 minutes via ORR/Hosur Road.",
+        "reason": "The KB fact indicates 45-60 minutes off-peak by car from Hebbal, which significantly conflicts with the claim of 15-20 minutes via metro or auto.",
+        "category": "infrastructure",
+        "numeric_value": "15-20",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Indiranagar is 12-14 km from Hebbal",
+        "status": "sourced",
+        "kb_fact_id": "fact-73c5b666-5f1",
+        "kb_fact_text": "Indiranagar is approximately 12\u201314 km from Hebbal with a typical off-peak drive time of 35\u201345 minutes via ORR (Nagawara) or Ballari Road\u2013Ulsoor corridor.",
+        "reason": "The KB fact directly confirms the distance claim of 12-14 km from Hebbal to Indiranagar.",
+        "category": "infrastructure",
+        "numeric_value": "12-14",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "typical off-peak drive times of 35-45 minutes via ORR (Nagawara) or Ballari Road-Ulsoor corridor",
+        "status": "sourced",
+        "kb_fact_id": "fact-73c5b666-5f1",
+        "kb_fact_text": "Indiranagar is approximately 12\u201314 km from Hebbal with a typical off-peak drive time of 35\u201345 minutes via ORR (Nagawara) or Ballari Road\u2013Ulsoor corridor.",
+        "reason": "The KB fact directly matches the specific off-peak drive time range and route corridors stated in the claim.",
+        "category": "infrastructure",
+        "numeric_value": "35-45",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "high-speed 100 Mbps fibre internet",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies a particular speed of 100 Mbps; facts only mention that high-speed fibre broadband plans are marketed but do not confirm this specific speed.",
+        "category": "infrastructure",
+        "numeric_value": "100",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "4-8 person meeting rooms (\u20b9500-1,500 per hour)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about meeting room pricing or capacity; all provided facts relate to residential and office space pricing, not co-working or meeting room facilities.",
+        "category": "finance",
+        "numeric_value": "\u20b9500-1,500",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "event spaces for 50-200 people",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts mention clubhouses and in-house facilities in residential complexes, none specify event space capacity or availability for 50-200 person gatherings.",
+        "category": "infrastructure",
+        "numeric_value": "50-200",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "monthly memberships ranging from \u20b915,000-25,000 for private cabins",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about private cabin membership pricing; all facts relate to residential rentals or office space per sq ft, not membership models.",
+        "category": "finance",
+        "numeric_value": "\u20b915,000-25,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Hot desk memberships start from \u20b93,000-6,000 monthly",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts contain information about hot desk membership pricing; facts cover residential rentals and plot prices only.",
+        "category": "finance",
+        "numeric_value": "\u20b93,000-6,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "dedicated desks range from \u20b98,000-12,000",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide pricing for dedicated desk memberships; facts relate to residential rentals, office space per sq ft, and property prices.",
+        "category": "finance",
+        "numeric_value": "\u20b98,000-12,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Budget-friendly rentals in interior localities like Halasahalli, Sheganayakanahalli, and Madhuranagar cost \u20b92,000-4,000 monthly for hot desks",
+        "status": "unsourced",
+        "kb_fact_id": "fact-c95d57ce-fb2",
+        "kb_fact_text": "Budget-friendly rentals can be found in interior villages such as Halasahalli, Sheganayakanahalli and Madhuranagar.",
+        "reason": "KB fact confirms budget-friendly rentals exist in these localities but provides no specific pricing for hot desks or any membership type.",
+        "category": "finance",
+        "numeric_value": "\u20b92,000-4,000",
+        "location": "Halasahalli, Sheganayakanahalli, Madhuranagar"
+      },
+      {
+        "claim_text": "You'll save 30-40% on workspace costs",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide comparative cost savings percentages or baseline workspace costs needed to verify a 30-40% savings claim.",
+        "category": "finance",
+        "numeric_value": "30-40%",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "expect 20-25 minute auto rides to 100 Feet Road",
+        "status": "sourced",
+        "kb_fact_id": "fact-c60e7c5b-522",
+        "kb_fact_text": "Traffic congestion causes travel times of 20-30 minutes to cover 1-2 km on main roads during peak hours.",
+        "reason": "The KB fact supports 20-25 minutes as a reasonable travel time range on main roads, falling within the stated 20-30 minute range for short distances.",
+        "category": "infrastructure",
+        "numeric_value": "20-25",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "WeWork on 100 Feet Road (\u20b918,000-25,000 for private cabins, 24/7 access)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about WeWork pricing, private cabin rates, or coworking space pricing on 100 Feet Road.",
+        "category": "finance",
+        "numeric_value": "\u20b918,000-25,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Awfis near CMH Road (\u20b912,000-18,000 for dedicated desks)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about Awfis pricing, dedicated desk rates, or coworking space pricing near CMH Road.",
+        "category": "finance",
+        "numeric_value": "\u20b912,000-18,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Workshaala (\u20b95,000-8,000 hot desks)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about Workshaala pricing or hot desk rates.",
+        "category": "finance",
+        "numeric_value": "\u20b95,000-8,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "CoWrks (\u20b96,000-10,000)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about CoWrks pricing or coworking space rates.",
+        "category": "finance",
+        "numeric_value": "\u20b96,000-10,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Indiranagar commercial office spaces typically rent between \u20b935-60 per sq ft monthly",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides rental pricing for Indiranagar commercial office spaces in the \u20b935-60 per sq ft monthly range.",
+        "category": "finance",
+        "numeric_value": "\u20b935-60",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "translating to \u20b925,000-50,000 for 700-1000 sq ft units",
+        "status": "sourced",
+        "kb_fact_id": "fact-9a49ed9d-87d",
+        "kb_fact_text": "2 BHK semi-furnished units of 1,000\u20131,200 sq ft in mainstream gated communities typically rent for \u20b930,000\u201338,000 per month.",
+        "reason": "The KB fact supports rental pricing in this range for units of similar size (1,000\u20131,200 sq ft at \u20b930,000\u201338,000), which is consistent with the claim's \u20b925,000-50,000 range for 700-1000 sq ft units.",
+        "category": "finance",
+        "numeric_value": "\u20b925,000-50,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Premium locations on 100 Feet Road command \u20b950-70 per sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifically addresses pricing for 100 Feet Road or provides evidence for \u20b950-70 per sq ft pricing in that location.",
+        "category": "finance",
+        "numeric_value": "\u20b950-70",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Most Indiranagar startups scale from coworking (\u20b95,000-25,000) to independent 500-1000 sq ft offices (\u20b925,000-50,000) once they hire 5-8 people",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts identify Indiranagar as a prime startup location, no fact provides evidence about coworking pricing ranges, scaling patterns, or the hiring threshold for office transitions.",
+        "category": "finance",
+        "numeric_value": "\u20b95,000-25,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "You should transition when your team outgrows a dedicated desk but before monthly coworking costs exceed \u20b930,000 for multiple seats",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses coworking cost thresholds, transition timing, or guidance on when to move from coworking to independent offices.",
+        "category": "finance",
+        "numeric_value": "\u20b930,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Hot desks start at \u20b93,000-6,000 monthly",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about hot desk pricing or coworking space rental rates.",
+        "category": "finance",
+        "numeric_value": "\u20b93,000-6,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "dedicated desks range from \u20b98,000-12,000",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about dedicated desk pricing in coworking spaces.",
+        "category": "finance",
+        "numeric_value": "\u20b98,000-12,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "private cabins cost \u20b915,000-25,000",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about private cabin pricing in coworking spaces.",
+        "category": "finance",
+        "numeric_value": "\u20b915,000-25,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Day passes are available at \u20b9500-1,000 across most premium coworking spaces",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about day pass pricing for coworking spaces.",
+        "category": "finance",
+        "numeric_value": "\u20b9500-1,000",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "meeting rooms rent for \u20b9500-1,500 per hour",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about meeting room hourly rental rates.",
+        "category": "finance",
+        "numeric_value": "\u20b9500-1,500",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "JP Nagar 4th, 6th Phases and neighbouring BTM/Koramangala have an abundance of caf\u00e9s, casual dining and pubs within 10, 15 minutes of residential areas",
+        "status": "sourced",
+        "kb_fact_id": "fact-0e4f6a49-e93",
+        "kb_fact_text": "JP Nagar 4th\u20136th Phases and neighbouring BTM/Koramangala have an abundance of caf\u00e9s, casual dining and pubs within 10\u201315 minutes of residential areas.",
+        "reason": "The KB fact directly matches the claim with consistent phrasing and timeframe (10-15 minutes).",
+        "category": "lifestyle",
+        "numeric_value": "10, 15",
+        "location": "JP Nagar, BTM, Koramangala"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

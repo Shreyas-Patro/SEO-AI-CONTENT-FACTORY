@@ -1,0 +1,70 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_layer1 args=('prun-25a1374f-7ba',)
+
+============================================================
+[Pipeline prun-25a1374f-7ba] Layer 1 (LangGraph)
+============================================================
+
+────────────────────────────────────────────────────────────
+[Trend Scout v2] Analyzing: gift deed
+────────────────────────────────────────────────────────────
+  [1/6] Classifying topic...
+    Type: property_document
+    Categories: ['property_document']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Generated 15 unique queries across 5 groups
+  [3/6] Fetching Google Trends...
+    Trends: no timeline data returned
+    Trends unavailable: no_data
+  [4/6] Running 15 SERP searches...
+    [1/15] (core) gift deed Bangalore
+    [2/15] (core) what is gift deed
+    SerpAPI error for 'what is gift deed': HTTPSConnectionPool(host='serpapi.com', port=443): Max retries exceeded with url: /search?engine=google&q=what+is+gift+deed&location=Bangalore%2C+Karnataka%2C+India&gl=in&hl=en&num=10&api_key=56f251adfd5bcf30bf2d7828adadbb0e5f9771c3008bbf1ea9611f8ea1ef885f%5C&output=json&source=python (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000023C62DA4C90>, 'Connection to serpapi.com timed out. (connect timeout=60000)'))
+    [3/15] (core) gift deed meaning
+    [4/15] (core) gift deed Karnataka
+    [5/15] (how_to) how to apply for gift deed Bangalore
+    [6/15] (how_to) how to get gift deed online
+    [7/15] (how_to) gift deed documents required
+    [8/15] (how_to) gift deed process step by step
+    [9/15] (official_portals) gift deed kaveri online
+    [10/15] (official_portals) gift deed bhoomi portal
+    [11/15] (official_portals) gift deed BBMP
+    [12/15] (fees_timeline) gift deed fees charges
+    [13/15] (fees_timeline) gift deed stamp duty
+    [14/15] (fees_timeline) how long does gift deed take
+    [15/15] (risks_faqs) gift deed problems issues
+    Total PAA questions: 0
+    Total related searches: 0
+    Enriching trend data with SERP proxy signals...
+  [5/6] Fetching autocomplete (5 calls)...
+    Autocomplete error for 'gift deed Bangalore': HTTPSConnectionPool(host='serpapi.com', port=443): Max retries exceeded with url: /search?engine=google_autocomplete&q=gift+deed+Bangalore&gl=in&api_key=56f251adfd5bcf30bf2d7828adadbb0e5f9771c3008bbf1ea9611f8ea1ef885f%5C&output=json&source=python (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000023C62DB8590>, 'Connection to serpapi.com timed out. (connect timeout=60000)'))
+    Found 0 autocomplete suggestions
+  [6/6] Running LLM analysis...
+
+  ──────────────────────────────────────────────────
+  ✅ Trend Scout v2 complete
+     Topic type: property_document
+     PAA questions: 0
+     Related searches: 0
+     Autocomplete: 0
+     High AEO opportunities: 15
+     Competitor coverage: {}
+     SERP calls used: 15/15
+     Cost: $0.0117
+  ──────────────────────────────────────────────────
+  ✓ Node done: trend_scout
+
+┌─ [competitor_spy] starting (run=prun-25a1374f-7ba)
+[competitor_spy] Analyzing: gift deed
+  Built 10 probe queries
+  [1/10] gift deed Bangalore
+  [2/10] gift deed reviews
+  [3/10] gift deed guide
+  [4/10] gift deed 2026
+  [5/10] best gift deed
+  [6/10] how to gift deed Bangalore
+  [7/10] gift deed process step by step
+  [8/10] gift deed documents required
+    SERP error: HTTPSConnectionPool(host='serpapi.com', port=443): Max retries exceeded with url: /search?q=gift+deed+documents+required&api_key=56f251adfd5bcf30bf2d7828adadbb0e5f9771c3008bbf1ea9611f8ea1ef885f%5C&engine=google&num=10&gl=in&hl=en&location=Bangalore%2C+Karnataka%2C+India&output=json&source=python (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000023C62DFF8D0>, 'Connection to serpapi.com timed out. (connect timeout=60000)'))
+  [9/10] gift deed fees charges
+  [10/10] gift deed online apply

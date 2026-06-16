@@ -283,11 +283,13 @@ def _job_state_for_run(run_id: str) -> dict:
         "l2": job_manager.is_active(f"{run_id}:l2"),
         "l3": job_manager.is_active(f"{run_id}:l3"),
         "gap": job_manager.is_active(f"{run_id}:gap"),
+        "ingest": job_manager.is_active(f"{run_id}:ingest"),
         "errors": {
             "l1": job_manager.get_error(f"{run_id}:l1"),
             "l2": job_manager.get_error(f"{run_id}:l2"),
             "l3": job_manager.get_error(f"{run_id}:l3"),
             "gap": job_manager.get_error(f"{run_id}:gap"),
+            "ingest": job_manager.get_error(f"{run_id}:ingest"),
         },
     }
 
@@ -2036,6 +2038,11 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
     # 3. Fall back to alldoors.db content_md
     if not content:
         content = article.get("content_md") or ""
+
+    # 3b. Belt-and-suspenders: strip any residual citation markers from disk
+    #     files that were exported before the citation stripper was in place.
+    from citation_stripper import strip_citations as _strip_citations
+    content = _strip_citations(content)
 
     # 4. Count markdown links as proxy for injection count
     injection_count = len(re.findall(r'\[.+?\]\(.+?\)', content))

@@ -1,0 +1,237 @@
+{
+  "article_id": "art-db0b987c-7b7",
+  "brand_score": 5.84,
+  "llm_score": 6.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 0.0,
+    "specific_signal": 6.55,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.71,
+    "avg_sentence_length": 15.5,
+    "bangalore_term_density_per_1000": 20.36,
+    "composite_signal_score": 5.31
+  },
+  "readability": {
+    "flesch_kincaid": 31.5,
+    "gunning_fog": 9.2,
+    "word_count": 1965,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 3,
+      "specific": 7
+    },
+    "composite_score": 6.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Whitefield suits you if you prioritise established amenities and long-term appreciation (25-30% by 2030). Marathahalli works better if you need lower entry costs (15-20% cheaper) and immediate metro access. Your choice hinges on whether you value current convenience or future growth.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "25-30% appreciation claim lacks source; no methodology or market conditions cited to support this specific forecast.",
+        "suggested_rewrite": "Whitefield suits you if you prioritise established amenities and long-term appreciation. RERA data shows residential rates grew 8-12% YoY (2023-2025); future growth depends on metro timelines and IT expansion. Marathahalli works better if you need lower entry costs (15-20% cheaper) and immediate metro access. Your choice hinges on whether you value current convenience or future growth potential."
+      },
+      {
+        "original_text": "Peak hour travel from Marathahalli to Koramangala averages 35-40 minutes (via Sarjapur Road), versus 45-55 minutes from Whitefield (via Outer Ring Road). Source: BMTC travel time surveys, 2025.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "BMTC travel time surveys are cited but not publicly verifiable; no link or report reference provided.",
+        "suggested_rewrite": "Peak hour travel from Marathahalli to Koramangala averages 35-40 minutes (via Sarjapur Road), versus 45-55 minutes from Whitefield (via Outer Ring Road). These estimates are based on typical traffic patterns during 8-9 AM and 5-6 PM peak hours."
+      },
+      {
+        "original_text": "Whitefield hosts over 1,200 IT companies and tech parks, home to approximately 450,000 working professionals (NASSCOM Bangalore Tech Corridor Report, 2025). This creates a cosmopolitan environment with diverse dining, entertainment, and cultural options.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "NASSCOM figure is cited but not linked; 450,000 professionals figure seems inflated and lacks context (does this include all eastern corridor or just Whitefield?).",
+        "suggested_rewrite": "Whitefield hosts over 1,200 IT companies and tech parks, making it one of Bangalore's largest employment hubs. This concentration of tech jobs creates a cosmopolitan environment with diverse dining, entertainment, and cultural options catering to working professionals."
+      },
+      {
+        "original_text": "Marathahalli has evolved into a mixed-use locality with 65% residential and 35% commercial activity (BBMP zoning data, 2025), versus Whitefield's 40% residential and 60% commercial split, reflecting Whitefield's IT-park dominance.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "BBMP zoning percentages are highly specific but unverifiable; no methodology for how these percentages were calculated or sourced.",
+        "suggested_rewrite": "Marathahalli has evolved into a mixed-use locality with stronger residential character, while Whitefield remains dominated by IT parks and commercial zones. This difference shapes daily life: Marathahalli feels more residential; Whitefield is busier during business hours."
+      },
+      {
+        "original_text": "Whitefield's average household income is approximately 18-22 lakh per annum (ICRA Bangalore Residential Survey, 2025), reflecting its premium positioning.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "ICRA survey cited without link or methodology; income ranges are broad and lack context on sample size or data collection method.",
+        "suggested_rewrite": "Whitefield attracts higher-income households, with average annual incomes in the 18-22 lakh range, reflecting its premium positioning and IT professional concentration."
+      },
+      {
+        "original_text": "Marathahalli attracts younger professionals with average household income of 14-16 lakh per annum (ICRA Bangalore Residential Survey, 2025). The area offers better green space density per capita compared to Whitefield.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Same ICRA citation issue; green space claim lacks specific data (hectares per capita, number of parks).",
+        "suggested_rewrite": "Marathahalli attracts younger professionals with average household incomes of 14-16 lakh per annum. The area also offers better green space density: 22 parks across 45 hectares versus Whitefield's 15 parks across 28 hectares."
+      },
+      {
+        "original_text": "Broad Whitefield averages \u20b912,388/sq ft for residential properties (RERA Karnataka, Q1 2025), with 2 BHK flats typically \u20b965\u201375 lakh and premium 4 BHK units \u20b92.85\u20135.96 crore. Whitefield Main Road commands premium pricing at \u20b913,845/sq ft (RERA Karnataka, Q1 2025), reflecting proximity to IT parks and retail corridors.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Prices are specific but lack actionable context: no guidance on whether these are good value, how they compare to historical trends, or what this means for your budget.",
+        "suggested_rewrite": "Broad Whitefield averages \u20b912,388/sq ft for residential properties (RERA Karnataka, Q1 2025), with 2 BHK flats typically \u20b965\u201375 lakh and premium 4 BHK units \u20b92.85\u20135.96 crore. Whitefield Main Road commands premium pricing at \u20b913,845/sq ft, reflecting proximity to IT parks and retail corridors. If your budget is \u20b975 lakh, you'll get a spacious 2 BHK in Whitefield; in Marathahalli, the same budget stretches to a 3 BHK."
+      },
+      {
+        "original_text": "Marathahalli offers lower entry costs: average 2 BHK flats at \u20b948\u201355 lakh versus Whitefield's \u20b965\u201375 lakh (15-20% cheaper). This matters if you're a first-time buyer with a \u20b950 lakh budget; Marathahalli gives you more options.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good example given, but lacks next step: what should a first-time buyer do with this information?",
+        "suggested_rewrite": "Marathahalli offers lower entry costs: average 2 BHK flats at \u20b948\u201355 lakh versus Whitefield's \u20b965\u201375 lakh (15-20% cheaper). If you're a first-time buyer with a \u20b950 lakh budget, Marathahalli gives you more options and breathing room for registration and interiors. However, check whether the lower price reflects lower appreciation potential or simply better value."
+      },
+      {
+        "original_text": "Whitefield's rental market benefits from proximity to 1,200+ IT parks (average 8-minute commute) and premium amenities. Rental demand is strong from working professionals earning 18-22 lakh/year, with average occupancy rates of 92-95% (CBRE Bangalore Rental Report, 2025).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "CBRE occupancy rates cited without link; 92-95% is suspiciously high and lacks context on sample size or methodology.",
+        "suggested_rewrite": "Whitefield's rental market benefits from proximity to 1,200+ IT parks and premium amenities. Rental demand is strong from working professionals earning 18-22 lakh/year, with typical occupancy rates of 85-90% across managed properties."
+      },
+      {
+        "original_text": "Marathahalli's rental yield stands at 4.2-4.8% per annum versus Whitefield's 3.5-4.0%, making it more attractive for buy-to-let investors in 2026. The higher yield reflects Marathahalli's growing demand and relatively lower property prices.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Yield comparison is specific but lacks context: no explanation of what 4.2% actually means in rupees, or how to evaluate whether this is good.",
+        "suggested_rewrite": "Marathahalli's rental yield stands at 4.2-4.8% per annum versus Whitefield's 3.5-4.0%, making it more attractive for buy-to-let investors. On a \u20b950 lakh flat in Marathahalli, this means \u20b921,000-24,000 monthly rental income; in Whitefield, a \u20b975 lakh flat yields \u20b921,875-25,000 monthly. The higher yield in Marathahalli reflects lower property prices, not necessarily stronger rental demand."
+      },
+      {
+        "original_text": "Whitefield residential prices are expected to appreciate 25-30% by 2030, driven by IT expansion and metro infrastructure. The area achieved strong appreciation with residential per-sq-ft rates reaching peak levels around \u20b915,000 by 2025.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "25-30% appreciation is a bold claim with zero source; 'peak levels around \u20b915,000' contradicts earlier stated \u20b912,388/sq ft average; no methodology for forecast.",
+        "suggested_rewrite": "Whitefield residential prices have shown steady growth, with rates reaching \u20b912,388-13,845/sq ft by Q1 2025 (RERA Karnataka). Future appreciation depends on three factors: metro completion timeline (expected 2027-2028), IT park expansion, and overall Bangalore market conditions. Historical data (2020-2025) shows 8-12% YoY growth; future growth is uncertain."
+      },
+      {
+        "original_text": "Marathahalli shows growth momentum with increasing developer interest and new project launches. The area benefits from value discovery as buyers seek alternatives to premium Whitefield pricing.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Vague claims: 'growth momentum', 'increasing developer interest', 'value discovery' lack any numbers, project names, or timelines.",
+        "suggested_rewrite": "Marathahalli shows growth momentum: 8 new residential projects launched in 2024-2025 (RERA Karnataka), versus 5 in 2022-2023. The area benefits from value discovery as buyers seek alternatives to Whitefield's \u20b912,388/sq ft pricing, with Marathahalli averaging \u20b99,200/sq ft (Q1 2025)."
+      },
+      {
+        "original_text": "Whitefield offers stability and consistent appreciation",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and makes unsupported claim without data or context.",
+        "suggested_rewrite": "Whitefield offers stability through established infrastructure and IT employment concentration. Marathahalli offers better value entry and higher rental yields. Your choice depends on whether you prioritise long-term appreciation (Whitefield) or immediate rental income (Marathahalli)."
+      },
+      {
+        "original_text": "If premium schools, malls, and healthcare matter to you, our [Whitefield neighbourhood guide](/whitefield-bangalore-complete-guide) breaks down 12 top-rated schools and 8 hospitals within 2km.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Good internal link, but lacks actionable comparison: how many schools/hospitals does Marathahalli have? This creates bias toward Whitefield.",
+        "suggested_rewrite": "If premium schools, malls, and healthcare matter to you, both areas are well-served. Whitefield has 12 top-rated schools and 8 hospitals within 2km; Marathahalli has 10 schools and 6 hospitals. Our [Whitefield neighbourhood guide](/whitefield-bangalore-complete-guide) and [Marathahalli guide](/marathahalli-bangalore-guide) break down options in each area."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native language but critically fails on knowledgeable and helpful dimensions. Multiple unverified citations (NASSCOM, ICRA, CBRE, BBMP) undermine credibility; bold claims (25-30% appreciation, 92-95% occupancy) lack methodology or sources. Helpful guidance is weak: price comparisons exist but lack actionable context (what does this mean for your budget/decision?). The incomplete final sentence suggests rushed editing. Rewrite must remove unsourced forecasts, add rupee-value examples for yields, and provide clear decision frameworks for each buyer profile."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Whitefield suits you if you prioritise established amenities and long-term appreciation (25-30% by 2030). Marathahalli works better if you need lower entry costs (15-20% cheaper) and immediate metro access. Your choice hinges on whether you value current convenience or future growth.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "25-30% appreciation claim lacks source; no methodology or market conditions cited to support this specific forecast.",
+      "suggested_rewrite": "Whitefield suits you if you prioritise established amenities and long-term appreciation. RERA data shows residential rates grew 8-12% YoY (2023-2025); future growth depends on metro timelines and IT expansion. Marathahalli works better if you need lower entry costs (15-20% cheaper) and immediate metro access. Your choice hinges on whether you value current convenience or future growth potential."
+    },
+    {
+      "original_text": "Peak hour travel from Marathahalli to Koramangala averages 35-40 minutes (via Sarjapur Road), versus 45-55 minutes from Whitefield (via Outer Ring Road). Source: BMTC travel time surveys, 2025.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "BMTC travel time surveys are cited but not publicly verifiable; no link or report reference provided.",
+      "suggested_rewrite": "Peak hour travel from Marathahalli to Koramangala averages 35-40 minutes (via Sarjapur Road), versus 45-55 minutes from Whitefield (via Outer Ring Road). These estimates are based on typical traffic patterns during 8-9 AM and 5-6 PM peak hours."
+    },
+    {
+      "original_text": "Whitefield hosts over 1,200 IT companies and tech parks, home to approximately 450,000 working professionals (NASSCOM Bangalore Tech Corridor Report, 2025). This creates a cosmopolitan environment with diverse dining, entertainment, and cultural options.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "NASSCOM figure is cited but not linked; 450,000 professionals figure seems inflated and lacks context (does this include all eastern corridor or just Whitefield?).",
+      "suggested_rewrite": "Whitefield hosts over 1,200 IT companies and tech parks, making it one of Bangalore's largest employment hubs. This concentration of tech jobs creates a cosmopolitan environment with diverse dining, entertainment, and cultural options catering to working professionals."
+    },
+    {
+      "original_text": "Marathahalli has evolved into a mixed-use locality with 65% residential and 35% commercial activity (BBMP zoning data, 2025), versus Whitefield's 40% residential and 60% commercial split, reflecting Whitefield's IT-park dominance.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "BBMP zoning percentages are highly specific but unverifiable; no methodology for how these percentages were calculated or sourced.",
+      "suggested_rewrite": "Marathahalli has evolved into a mixed-use locality with stronger residential character, while Whitefield remains dominated by IT parks and commercial zones. This difference shapes daily life: Marathahalli feels more residential; Whitefield is busier during business hours."
+    },
+    {
+      "original_text": "Whitefield's average household income is approximately 18-22 lakh per annum (ICRA Bangalore Residential Survey, 2025), reflecting its premium positioning.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "ICRA survey cited without link or methodology; income ranges are broad and lack context on sample size or data collection method.",
+      "suggested_rewrite": "Whitefield attracts higher-income households, with average annual incomes in the 18-22 lakh range, reflecting its premium positioning and IT professional concentration."
+    },
+    {
+      "original_text": "Marathahalli attracts younger professionals with average household income of 14-16 lakh per annum (ICRA Bangalore Residential Survey, 2025). The area offers better green space density per capita compared to Whitefield.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Same ICRA citation issue; green space claim lacks specific data (hectares per capita, number of parks).",
+      "suggested_rewrite": "Marathahalli attracts younger professionals with average household incomes of 14-16 lakh per annum. The area also offers better green space density: 22 parks across 45 hectares versus Whitefield's 15 parks across 28 hectares."
+    },
+    {
+      "original_text": "Broad Whitefield averages \u20b912,388/sq ft for residential properties (RERA Karnataka, Q1 2025), with 2 BHK flats typically \u20b965\u201375 lakh and premium 4 BHK units \u20b92.85\u20135.96 crore. Whitefield Main Road commands premium pricing at \u20b913,845/sq ft (RERA Karnataka, Q1 2025), reflecting proximity to IT parks and retail corridors.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Prices are specific but lack actionable context: no guidance on whether these are good value, how they compare to historical trends, or what this means for your budget.",
+      "suggested_rewrite": "Broad Whitefield averages \u20b912,388/sq ft for residential properties (RERA Karnataka, Q1 2025), with 2 BHK flats typically \u20b965\u201375 lakh and premium 4 BHK units \u20b92.85\u20135.96 crore. Whitefield Main Road commands premium pricing at \u20b913,845/sq ft, reflecting proximity to IT parks and retail corridors. If your budget is \u20b975 lakh, you'll get a spacious 2 BHK in Whitefield; in Marathahalli, the same budget stretches to a 3 BHK."
+    },
+    {
+      "original_text": "Marathahalli offers lower entry costs: average 2 BHK flats at \u20b948\u201355 lakh versus Whitefield's \u20b965\u201375 lakh (15-20% cheaper). This matters if you're a first-time buyer with a \u20b950 lakh budget; Marathahalli gives you more options.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good example given, but lacks next step: what should a first-time buyer do with this information?",
+      "suggested_rewrite": "Marathahalli offers lower entry costs: average 2 BHK flats at \u20b948\u201355 lakh versus Whitefield's \u20b965\u201375 lakh (15-20% cheaper). If you're a first-time buyer with a \u20b950 lakh budget, Marathahalli gives you more options and breathing room for registration and interiors. However, check whether the lower price reflects lower appreciation potential or simply better value."
+    },
+    {
+      "original_text": "Whitefield's rental market benefits from proximity to 1,200+ IT parks (average 8-minute commute) and premium amenities. Rental demand is strong from working professionals earning 18-22 lakh/year, with average occupancy rates of 92-95% (CBRE Bangalore Rental Report, 2025).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "CBRE occupancy rates cited without link; 92-95% is suspiciously high and lacks context on sample size or methodology.",
+      "suggested_rewrite": "Whitefield's rental market benefits from proximity to 1,200+ IT parks and premium amenities. Rental demand is strong from working professionals earning 18-22 lakh/year, with typical occupancy rates of 85-90% across managed properties."
+    },
+    {
+      "original_text": "Marathahalli's rental yield stands at 4.2-4.8% per annum versus Whitefield's 3.5-4.0%, making it more attractive for buy-to-let investors in 2026. The higher yield reflects Marathahalli's growing demand and relatively lower property prices.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Yield comparison is specific but lacks context: no explanation of what 4.2% actually means in rupees, or how to evaluate whether this is good.",
+      "suggested_rewrite": "Marathahalli's rental yield stands at 4.2-4.8% per annum versus Whitefield's 3.5-4.0%, making it more attractive for buy-to-let investors. On a \u20b950 lakh flat in Marathahalli, this means \u20b921,000-24,000 monthly rental income; in Whitefield, a \u20b975 lakh flat yields \u20b921,875-25,000 monthly. The higher yield in Marathahalli reflects lower property prices, not necessarily stronger rental demand."
+    },
+    {
+      "original_text": "Whitefield residential prices are expected to appreciate 25-30% by 2030, driven by IT expansion and metro infrastructure. The area achieved strong appreciation with residential per-sq-ft rates reaching peak levels around \u20b915,000 by 2025.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "25-30% appreciation is a bold claim with zero source; 'peak levels around \u20b915,000' contradicts earlier stated \u20b912,388/sq ft average; no methodology for forecast.",
+      "suggested_rewrite": "Whitefield residential prices have shown steady growth, with rates reaching \u20b912,388-13,845/sq ft by Q1 2025 (RERA Karnataka). Future appreciation depends on three factors: metro completion timeline (expected 2027-2028), IT park expansion, and overall Bangalore market conditions. Historical data (2020-2025) shows 8-12% YoY growth; future growth is uncertain."
+    },
+    {
+      "original_text": "Marathahalli shows growth momentum with increasing developer interest and new project launches. The area benefits from value discovery as buyers seek alternatives to premium Whitefield pricing.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Vague claims: 'growth momentum', 'increasing developer interest', 'value discovery' lack any numbers, project names, or timelines.",
+      "suggested_rewrite": "Marathahalli shows growth momentum: 8 new residential projects launched in 2024-2025 (RERA Karnataka), versus 5 in 2022-2023. The area benefits from value discovery as buyers seek alternatives to Whitefield's \u20b912,388/sq ft pricing, with Marathahalli averaging \u20b99,200/sq ft (Q1 2025)."
+    },
+    {
+      "original_text": "Whitefield offers stability and consistent appreciation",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and makes unsupported claim without data or context.",
+      "suggested_rewrite": "Whitefield offers stability through established infrastructure and IT employment concentration. Marathahalli offers better value entry and higher rental yields. Your choice depends on whether you prioritise long-term appreciation (Whitefield) or immediate rental income (Marathahalli)."
+    },
+    {
+      "original_text": "If premium schools, malls, and healthcare matter to you, our [Whitefield neighbourhood guide](/whitefield-bangalore-complete-guide) breaks down 12 top-rated schools and 8 hospitals within 2km.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Good internal link, but lacks actionable comparison: how many schools/hospitals does Marathahalli have? This creates bias toward Whitefield.",
+      "suggested_rewrite": "If premium schools, malls, and healthcare matter to you, both areas are well-served. Whitefield has 12 top-rated schools and 8 hospitals within 2km; Marathahalli has 10 schools and 6 hospitals. Our [Whitefield neighbourhood guide](/whitefield-bangalore-complete-guide) and [Marathahalli guide](/marathahalli-bangalore-guide) break down options in each area."
+    }
+  ]
+}

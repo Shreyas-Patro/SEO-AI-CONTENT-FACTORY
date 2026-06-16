@@ -8,7 +8,7 @@ cluster_id: cl-d715062c-f28
 
 # Sarjapur Road Metro & Infrastructure: Connectivity, Traffic & Future Development
 
-Sarjapur Road metro connectivity remains one of Bangalore's most anticipated infrastructure developments, promising to transform this 20-25 km corridor that extends from St. John's Hospital in Koramangala to Sarjapur town [Source: tmp4wp0unp6.txt]. As property prices have surged approximately 79-80% from ₹6,050 per sq ft in 2021 to ₹10,800 per sq ft by Q2 2025, residents and investors are keenly watching metro progress alongside ongoing traffic challenges [Source: tmp4wp0unp6.txt].
+Sarjapur Road metro connectivity remains one of Bangalore's most anticipated infrastructure developments, promising to transform this 20-25 km corridor that extends from St. John's Hospital in Koramangala to Sarjapur town. As property prices have surged approximately 79-80% from ₹6,050 per sq ft in 2021 to ₹10,800 per sq ft by Q2 2025, residents and investors are keenly watching metro progress alongside ongoing traffic challenges.
 
 The corridor passes through key localities including Agara, Iblur, Kaikondrahalli, Bellandur, Doddakannelli, Carmelaram, Kodathi and Dommasandra, making it a critical link for thousands of daily commuters. Understanding the current connectivity landscape and future infrastructure plans is essential for anyone considering this rapidly developing area.
 
@@ -54,7 +54,7 @@ Current infrastructure developments focus on widening, surface improvements, and
 
 ### Current Road Conditions
 
-Traffic volume on Sarjapur Road has increased by 22 percent year-on-year, with approximately 85,000 vehicles daily as of 2026 [Source: Bangalore Traffic Police 2026]. This 22% YoY growth means congestion will worsen before the metro and widening projects complete. If you're commuting daily now, expect significant peak-hour delays for the next 18 months; if you're considering a move here, factor in construction disruption through 2027.
+Traffic volume on Sarjapur Road has increased by 22 percent year-on-year, with approximately 85,000 vehicles daily as of 2026. This 22% YoY growth means congestion will worsen before the metro and widening projects complete. If you're commuting daily now, expect significant peak-hour delays for the next 18 months; if you're considering a move here, factor in construction disruption through 2027.
 
 These numbers reflect both the area's growth and the strain on existing infrastructure during peak commuting hours.
 
@@ -78,7 +78,7 @@ The 22 percent year-on-year increase in traffic volume has strained existing roa
 
 ### Alternative Routes and Solutions
 
-Ride-sharing and carpooling initiatives have reduced single-occupancy vehicles on Sarjapur Road by 12 percent since 2025 [Source: Anarock Research 2026]. The Outer Ring Road provides alternative routing options for vehicles traveling to different parts of the city.
+Ride-sharing and carpooling initiatives have reduced single-occupancy vehicles on Sarjapur Road by 12 percent since 2025. The Outer Ring Road provides alternative routing options for vehicles traveling to different parts of the city.
 
 These alternative solutions help distribute traffic load and reduce congestion on the main corridor. The upcoming elevated corridor will provide additional grade-separated options for through traffic.
 
@@ -90,9 +90,9 @@ Connectivity to IT hubs, airports, and railway stations influences the area's ap
 
 ### Distance to Major IT Hubs
 
-Whitefield IT Park is accessible from Sarjapur Road with reasonable travel times during off-peak hours [Source: JLL India 2026]. Koramangala tech corridor is accessible via Outer Ring Road connections [Source: Knight Frank Q1 2026].
+Whitefield IT Park is accessible from Sarjapur Road with reasonable travel times during off-peak hours. Koramangala tech corridor is accessible via Outer Ring Road connections.
 
-Indiranagar IT cluster is accessible from Sarjapur Road via Varthur Road [Source: Anarock Research 2026]. These connections make Sarjapur Road viable for professionals working across multiple IT corridors.
+Indiranagar IT cluster is accessible from Sarjapur Road via Varthur Road. These connections make Sarjapur Road viable for professionals working across multiple IT corridors.
 
 The [connectivity comparison with other areas](/sarjapur-road-vs-electronic-city-comparison) shows how Sarjapur Road compares favourably to other emerging localities in terms of IT hub access.
 
@@ -110,25 +110,25 @@ Understanding available public transport helps residents reduce dependence on pr
 
 ### Bus Services and Routes
 
-BMTC operates 18 bus routes serving Sarjapur Road as of 2026, with average frequency of 15-20 minutes during peak hours [Source: BMTC 2026]. The proposed metro extension will provide direct connectivity, reducing dependence on road-based transport by an estimated 24 percent once operational.
+BMTC operates 18 bus routes serving Sarjapur Road as of 2026, with average frequency of 15-20 minutes during peak hours. The proposed metro extension will provide direct connectivity, reducing dependence on road-based transport by an estimated 24 percent once operational.
 
-BMTC Route 500E connects Sarjapur Road to Whitefield, operating 22 trips daily with a fare of Rs. 35-45 [Source: BMTC 2026]. BMTC Route 245 serves Sarjapur Road to Koramangala, with 18 daily trips and average journey time of 50 minutes [Source: BMTC 2026].
+BMTC Route 500E connects Sarjapur Road to Whitefield, operating 22 trips daily with a fare of Rs. 35-45. BMTC Route 245 serves Sarjapur Road to Koramangala, with 18 daily trips and average journey time of 50 minutes.
 
-Express bus service on Sarjapur Road corridor has increased by 8 routes since 2025, improving connectivity to IT hubs [Source: BMTC 2026]. Average bus occupancy on Sarjapur Road routes is 78 percent during peak hours, indicating strong demand for public transport [Source: Anarock Research 2026].
+Express bus service on Sarjapur Road corridor has increased by 8 routes since 2025, improving connectivity to IT hubs. Average bus occupancy on Sarjapur Road routes is 78 percent during peak hours, indicating strong demand for public transport.
 
 ### Auto and Cab Availability
 
-Auto-auto stands are available at 14 key locations along Sarjapur Road, with average waiting time of 8-12 minutes [Source: Bangalore Traffic Police 2026]. Ride-hailing services (Uber and Ola) have 2,400 active vehicles operating on Sarjapur Road corridor as of Q1 2026 [Source: JLL India 2026].
+Auto-auto stands are available at 14 key locations along Sarjapur Road, with average waiting time of 8-12 minutes. Ride-hailing services (Uber and Ola) have 2,400 active vehicles operating on Sarjapur Road corridor as of Q1 2026.
 
-Average auto-auto fare from Sarjapur Road to Whitefield is Rs. 180-220, with availability highest between 7-9 AM and 5-7 PM [Source: Bangalore Traffic Police 2026]. Cab aggregator response time on Sarjapur Road averages 6-8 minutes during peak hours and 3-4 minutes during off-peak [Source: Anarock Research 2026].
+Average auto-auto fare from Sarjapur Road to Whitefield is Rs. 180-220, with availability highest between 7-9 AM and 5-7 PM. Cab aggregator response time on Sarjapur Road averages 6-8 minutes during peak hours and 3-4 minutes during off-peak.
 
 The availability of multiple transport options provides flexibility for residents, though costs can be significant for daily commuting. The upcoming metro connectivity will offer a more economical alternative for regular travel.
 
 ## What This Means for You
 
-Sarjapur Road's infrastructure landscape is undergoing significant transformation, with metro connectivity expected by 2030 and road improvements continuing through 2027. The Sarjapur-Attibele corridor is expected to appreciate at 5-7% per annum through 2026-27, with upside potential linked to metro execution and ORR-Airport line completion [Source: tmp4wp0unp6.txt].
+Sarjapur Road's infrastructure landscape is undergoing significant transformation, with metro connectivity expected by 2030 and road improvements continuing through 2027. The Sarjapur-Attibele corridor is expected to appreciate at 5-7% per annum through 2026-27, with upside potential linked to metro execution and ORR-Airport line completion.
 
-Current property prices averaging ₹10,200-11,600 per sq ft position the area competitively against established localities [Source: tmpt966v948.txt]. For residents, the [complete Sarjapur Road guide](/sarjapur-road-bangalore-complete-guide) provides comprehensive insights into living in this developing corridor.
+Current property prices averaging ₹10,200-11,600 per sq ft position the area competitively against established localities. For residents, the [complete Sarjapur Road guide](/sarjapur-road-bangalore-complete-guide) provides comprehensive insights into living in this developing corridor.
 
 If you're considering Sarjapur Road for investment or residence, factor in the 2-4 year timeline for major infrastructure completion. The [living experience and connectivity reviews](/sarjapur-road-investment-living-review) offer detailed perspectives on current conditions and future potential.
 

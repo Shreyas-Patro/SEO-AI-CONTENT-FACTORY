@@ -14,7 +14,7 @@ To choose between them, ask yourself three questions: (1) Do you prioritise lowe
 
 ## How Do Sarjapur Road and Electronic City Compare?
 
-The fundamental difference between Sarjapur Road and Electronic City lies in their development trajectory and target demographics. Sarjapur Road functions as a 20-25 km corridor extending from St. John's Hospital in Koramangala to Sarjapur town, passing through established localities like Bellandur, Doddakannelli, and Carmelaram [Source: tmp4wp0unp6.txt]. Electronic City, conversely, developed as a planned IT township with concentrated commercial and residential infrastructure.
+The fundamental difference between Sarjapur Road and Electronic City lies in their development trajectory and target demographics. Sarjapur Road functions as a 20-25 km corridor extending from St. John's Hospital in Koramangala to Sarjapur town, passing through established localities like Bellandur, Doddakannelli, and Carmelaram. Electronic City, conversely, developed as a planned IT township with concentrated commercial and residential infrastructure.
 
 Electronic City has established metro connectivity that gives it a significant advantage over Sarjapur Road. For you, this means a 35-45 minute metro commute to Whitefield versus 25-35 minutes by bus from Sarjapur Road. If you work in Electronic City itself, the metro saves you 15-20 minutes daily; if you're in Whitefield, Sarjapur Road is actually faster.
 
@@ -38,7 +38,7 @@ Property pricing represents the most significant differentiator between these tw
 
 ### Property Price Comparison
 
-Sarjapur Road property prices range from ₹10,200-11,600 per sq ft as of late 2025, with premium towers and new launches reaching ₹12,000-14,000 per sq ft [Source: tmpt966v948.txt]. The corridor experienced approximately 79-80% price appreciation from ₹6,050 per sq ft in 2021 to ₹10,800 per sq ft by Q2 2025 [Source: tmpt966v948.txt].
+Sarjapur Road property prices range from ₹10,200-11,600 per sq ft as of late 2025, with premium towers and new launches reaching ₹12,000-14,000 per sq ft. The corridor experienced approximately 79-80% price appreciation from ₹6,050 per sq ft in 2021 to ₹10,800 per sq ft by Q2 2025.
 
 For families, Sarjapur Road offers significantly lower property prices with 2 BHK apartments averaging ₹65-75 lakh compared to Electronic City's premium pricing. This substantial price difference makes Sarjapur Road attractive for first-time homebuyers and investors seeking entry-level opportunities.
 
@@ -48,7 +48,7 @@ Electronic City properties command premium rates reflecting the established conn
 
 For investment purposes, Sarjapur Road showed strong appreciation from Q2 2024 to Q2 2025, with analysts projecting continued growth through 2028 due to infrastructure development. This assumes metro completion by 2027. If metro delays occur, expect appreciation to slow to 8-10% annually. For a ₹75 lakh purchase today, this projects to ₹93-94 lakh by 2028.
 
-Electronic City offers more stable returns with established rental yields, benefiting from higher tenant demand from the IT sector. Sarjapur Road yields vary by micro-location: premium towers near metro stations (Bellandur, Doddakannelli) yield higher returns, while outer areas yield less. If rental income is your priority, Electronic City is safer; if you're betting on capital appreciation, Sarjapur Road's lower yield is acceptable given strong price growth. However, typical gross rental yields on Sarjapur Road are approximately 3.0-4.5%, which is slightly below Bengaluru's city-wide investment-grade average of approximately 6% [Source: tmp4wp0unp6.txt].
+Electronic City offers more stable returns with established rental yields, benefiting from higher tenant demand from the IT sector. Sarjapur Road yields vary by micro-location: premium towers near metro stations (Bellandur, Doddakannelli) yield higher returns, while outer areas yield less. If rental income is your priority, Electronic City is safer; if you're betting on capital appreciation, Sarjapur Road's lower yield is acceptable given strong price growth. However, typical gross rental yields on Sarjapur Road are approximately 3.0-4.5%, which is slightly below Bengaluru's city-wide investment-grade average of approximately 6%.
 
 Ready to decide? If you're buying to live for 5+ years and work in Whitefield, Sarjapur Road's lower prices and shorter commute make it the better choice. If you need immediate metro access and rental income, Electronic City is safer. See our [detailed Sarjapur Road property prices analysis](/sarjapur-road-property-prices-analysis) for specific projects and micro-locations.
 
@@ -66,7 +66,7 @@ Electronic City excels in commercial amenities with major shopping malls includi
 
 Sarjapur Road focuses on family-oriented amenities with operational schools (CBSE and ICSE), multi-specialty hospitals, and golf courses within reasonable distance. The area has educational institutions including international schools, with fees ranging from ₹2.5 lakh to ₹8 lakh per annum. These facilities make it particularly attractive for families with children.
 
-Sarjapur residents benefit from shared access to retail, mall, and F&B ecosystem with HSR, Koramangala, and Bellandur [Source: tmp4wp0unp6.txt], providing diverse entertainment options without the density of Electronic City.
+Sarjapur residents benefit from shared access to retail, mall, and F&B ecosystem with HSR, Koramangala, and Bellandur, providing diverse entertainment options without the density of Electronic City.
 
 ### Social Infrastructure Comparison
 

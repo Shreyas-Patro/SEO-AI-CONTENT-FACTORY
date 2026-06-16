@@ -1,0 +1,848 @@
+[bg] starting orchestrator.run_layer3 args=('prun-c7476adc-155',)
+
+============================================================
+[Pipeline prun-c7476adc-155] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 10 planned/draft articles
+  ✓ Node done: layer3_init
+[lead_writer] article=art-cd6d3af0-faf iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 32
+  Citation stripper: removed 44 markers (2163 clean words vs 2310 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2163 clean words (target: 1500, raw was 2310)
+└─ [lead_writer] complete in 78.38s ($0.0804, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.53 | 28 ok / 20 flagged / 32 unverifiable
+└─ [fact_verifier] complete in 61.11s ($0.0458, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing
+  Readability: 29.4
+  Signals: composite=5.97, em_dashes=0, cites=0
+  Final brand score: 6.35 (signals: 5.97, LLM: 6.6)
+└─ [brand_auditor] complete in 17.81s ($0.0106, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing — 52 fact issues, 13 brand issues
+  Citation stripper: removed 15 markers from rewrite
+  ✅ Rewrite complete — 2126 words
+└─ [rewriter] complete in 52.51s ($0.0701, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.63 | 28 ok / 20 flagged / 31 unverifiable
+└─ [fact_verifier] complete in 70.57s ($0.0456, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing
+  Readability: 29.6
+  Signals: composite=5.93, em_dashes=0, cites=0
+  Final brand score: 6.21 (signals: 5.93, LLM: 6.4)
+└─ [brand_auditor] complete in 20.36s ($0.0127, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Bangalore FAQ: Complete Answers to Common Questions About Living and Investing
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 14.63s ($0.0115, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-3ff0063d-9ba iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 39
+  Citation stripper: removed 36 markers (3249 clean words vs 3365 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 3249 clean words (target: 3000, raw was 3365)
+└─ [lead_writer] complete in 106.79s ($0.0899, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.64 | 34 ok / 34 flagged / 8 unverifiable
+└─ [fact_verifier] complete in 62.77s ($0.0459, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience
+  Readability: 18.2
+  Signals: composite=6.48, em_dashes=0, cites=0
+  Final brand score: 6.79 (signals: 6.48, LLM: 7.0)
+└─ [brand_auditor] complete in 16.78s ($0.0105, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience — 42 fact issues, 10 brand issues
+  Citation stripper: removed 11 markers from rewrite
+  ✅ Rewrite complete — 3338 words
+└─ [rewriter] complete in 94.75s ($0.1017, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.71 | 38 ok / 30 flagged / 16 unverifiable
+└─ [fact_verifier] complete in 63.77s ($0.0456, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience
+  Readability: 31.3
+  Signals: composite=6.53, em_dashes=0, cites=0
+  Final brand score: 6.93 (signals: 6.53, LLM: 7.2)
+└─ [brand_auditor] complete in 22.0s ($0.0138, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Bangalore: Complete Guide to Location, Properties, and Living Experience
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 14.15s ($0.0112, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-8a5385a1-cdc iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Location and Connectivity: Distance, Transport, and Commute Guide
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 39
+  Citation stripper: removed 30 markers (2923 clean words vs 3006 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2923 clean words (target: 2000, raw was 3006)
+└─ [lead_writer] complete in 103.57s ($0.0864, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Location and Connectivity: Distance, Transport, and Commute Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.67 | 39 ok / 25 flagged / 17 unverifiable
+└─ [fact_verifier] complete in 70.09s ($0.0483, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Location and Connectivity: Distance, Transport, and Commute Guide
+  Readability: 29.1
+  Signals: composite=6.83, em_dashes=0, cites=0
+  Final brand score: 6.93 (signals: 6.83, LLM: 7.0)
+└─ [brand_auditor] complete in 24.77s ($0.0158, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Location and Connectivity: Distance, Transport, and Commute Guide — 42 fact issues, 18 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2750 words
+└─ [rewriter] complete in 78.75s ($0.0847, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Location and Connectivity: Distance, Transport, and Commute Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.72 | 47 ok / 20 flagged / 17 unverifiable
+└─ [fact_verifier] complete in 75.15s ($0.0492, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Location and Connectivity: Distance, Transport, and Commute Guide
+  Readability: 29.8
+  Signals: composite=6.47, em_dashes=0, cites=0
+  Final brand score: 6.67 (signals: 6.47, LLM: 6.8)
+└─ [brand_auditor] complete in 27.36s ($0.0170, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Location and Connectivity: Distance, Transport, and Commute Guide
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.18s ($0.0118, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-da43b82d-2f3 iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 42
+  Citation stripper: removed 32 markers (3086 clean words vs 3182 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 3086 clean words (target: 2200, raw was 3182)
+└─ [lead_writer] complete in 113.13s ($0.1001, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.65 | 34 ok / 27 flagged / 17 unverifiable
+└─ [fact_verifier] complete in 69.78s ($0.0489, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis
+  Readability: 29.0
+  Signals: composite=6.8, em_dashes=0, cites=0
+  Final brand score: 7.04 (signals: 6.8, LLM: 7.2)
+└─ [brand_auditor] complete in 25.57s ($0.0151, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis — 44 fact issues, 14 brand issues
+  Citation stripper: removed 10 markers from rewrite
+  ✅ Rewrite complete — 3163 words
+└─ [rewriter] complete in 110.18s ($0.1061, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.64 | 26 ok / 22 flagged / 40 unverifiable
+└─ [fact_verifier] complete in 71.97s ($0.0490, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis
+  Readability: 29.8
+  Signals: composite=5.6, em_dashes=4, cites=0
+  Final brand score: 6.68 (signals: 5.6, LLM: 7.4)
+└─ [brand_auditor] complete in 21.1s ($0.0137, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Property Prices and Investment Guide: Land Rates, Flats, and ROI Analysis
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.85s ($0.0119, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-801b93ee-bd8 iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 33
+  Citation stripper: removed 25 markers (2385 clean words vs 2455 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2385 clean words (target: 1800, raw was 2455)
+└─ [lead_writer] complete in 81.33s ($0.0791, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.54 | 36 ok / 46 flagged / 14 unverifiable
+└─ [fact_verifier] complete in 72.36s ($0.0526, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment
+  Readability: 20.6
+  Signals: composite=6.11, em_dashes=0, cites=0
+  Final brand score: 6.28 (signals: 6.11, LLM: 6.4)
+└─ [brand_auditor] complete in 28.28s ($0.0166, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment — 60 fact issues, 19 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2410 words
+└─ [rewriter] complete in 66.61s ($0.0781, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.73 | 48 ok / 29 flagged / 16 unverifiable
+└─ [fact_verifier] complete in 56.26s ($0.0423, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment
+  Readability: 33.3
+  Signals: composite=5.7, em_dashes=0, cites=0
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Final brand score: 6.0 (signals: 5.7, LLM: 6.2)
+└─ [brand_auditor] complete in 32.33s ($0.0008, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Lifestyle and Amenities: Schools, Hospitals, Restaurants, and Entertainment
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.56s ($0.0115, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-c1a55254-b35 iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Residential Properties: Flats, Villas, and Rental Options Guide
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 39
+  Citation stripper: removed 47 markers (2731 clean words vs 2892 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 2731 clean words (target: 1900, raw was 2892)
+└─ [lead_writer] complete in 107.1s ($0.0974, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Residential Properties: Flats, Villas, and Rental Options Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.56 | 39 ok / 34 flagged / 7 unverifiable
+└─ [fact_verifier] complete in 71.32s ($0.0501, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Residential Properties: Flats, Villas, and Rental Options Guide
+  Readability: 30.9
+  Signals: composite=6.7, em_dashes=0, cites=0
+  Final brand score: 6.76 (signals: 6.7, LLM: 6.8)
+└─ [brand_auditor] complete in 19.44s ($0.0119, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Residential Properties: Flats, Villas, and Rental Options Guide — 41 fact issues, 13 brand issues
+  Citation stripper: removed 11 markers from rewrite
+  ✅ Rewrite complete — 2781 words
+└─ [rewriter] complete in 86.76s ($0.0946, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Residential Properties: Flats, Villas, and Rental Options Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  ✅ Score: 0.67 | 31 ok / 17 flagged / 10 unverifiable
+└─ [fact_verifier] complete in 74.91s ($0.0349, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Residential Properties: Flats, Villas, and Rental Options Guide
+  Readability: 30.7
+  Signals: composite=6.73, em_dashes=0, cites=0
+  Final brand score: 6.89 (signals: 6.73, LLM: 7.0)
+└─ [brand_auditor] complete in 30.84s ($0.0182, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Residential Properties: Flats, Villas, and Rental Options Guide
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 17.4s ($0.0125, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-2181a7d7-0c4 iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Living in Attibele: Resident Reviews, Experiences, and Honest Insights
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 35
+  Citation stripper: removed 33 markers (3118 clean words vs 3278 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 3118 clean words (target: 1700, raw was 3278)
+└─ [lead_writer] complete in 108.05s ($0.0934, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Living in Attibele: Resident Reviews, Experiences, and Honest Insights (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.65 | 38 ok / 30 flagged / 11 unverifiable
+└─ [fact_verifier] complete in 74.38s ($0.0465, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Living in Attibele: Resident Reviews, Experiences, and Honest Insights
+  Readability: 18.6
+  Signals: composite=6.18, em_dashes=0, cites=0
+  API error: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': 'Overloaded'}, 'request_id': 'req_011Cb23J7JDSTxTEQQuwTBEU'}. Retrying in 2s...
+  API error: Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': 'Overloaded'}, 'request_id': 'req_011Cb23K2hvCHLDFc5KV4oUD'}. Retrying in 4s...
+  Final brand score: 6.55 (signals: 6.18, LLM: 6.8)
+└─ [brand_auditor] complete in 58.62s ($0.0151, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Living in Attibele: Resident Reviews, Experiences, and Honest Insights — 41 fact issues, 16 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 3215 words
+└─ [rewriter] complete in 87.35s ($0.0949, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Living in Attibele: Resident Reviews, Experiences, and Honest Insights (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.67 | 47 ok / 29 flagged / 19 unverifiable
+└─ [fact_verifier] complete in 79.67s ($0.0523, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Living in Attibele: Resident Reviews, Experiences, and Honest Insights
+  Readability: 20.6
+  Signals: composite=6.25, em_dashes=0, cites=0
+  Final brand score: 6.7 (signals: 6.25, LLM: 7.0)
+└─ [brand_auditor] complete in 21.3s ($0.0128, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Living in Attibele: Resident Reviews, Experiences, and Honest Insights
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.29s ($0.0111, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-a437bcfa-cf6 iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 41
+  Citation stripper: removed 13 markers (1665 clean words vs 1691 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1665 clean words (target: 1200, raw was 1691)
+└─ [lead_writer] complete in 48.83s ($0.0480, 0 SERP, 1 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.59 | 35 ok / 25 flagged / 5 unverifiable
+└─ [fact_verifier] complete in 54.44s ($0.0382, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects
+  Readability: 19.2
+  Signals: composite=6.48, em_dashes=0, cites=0
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Final brand score: 6.55 (signals: 6.48, LLM: 6.6)
+└─ [brand_auditor] complete in 19.98s ($0.0009, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects — 30 fact issues, 1 brand issues
+  Citation stripper: removed 8 markers from rewrite
+  ✅ Rewrite complete — 1759 words
+└─ [rewriter] complete in 37.53s ($0.0486, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.77 | 50 ok / 3 flagged / 26 unverifiable
+└─ [fact_verifier] complete in 52.27s ($0.0409, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects
+  Readability: 17.5
+  Signals: composite=4.83, em_dashes=0, cites=0
+  Final brand score: 4.93 (signals: 4.83, LLM: 5.0)
+└─ [brand_auditor] complete in 24.44s ($0.0141, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Infrastructure Development: Roads, Metro Plans, and Future Growth Projects
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 14.26s ($0.0106, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-47bddff6-387 iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 26
+  Citation stripper: removed 25 markers (1972 clean words vs 2140 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1972 clean words (target: 1000, raw was 2140)
+└─ [lead_writer] complete in 69.84s ($0.0670, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.45 | 15 ok / 45 flagged / 24 unverifiable
+└─ [fact_verifier] complete in 68.62s ($0.0492, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide
+  Readability: 19.7
+  Signals: composite=6.2, em_dashes=0, cites=0
+  Final brand score: 6.2 (signals: 6.2, LLM: 6.2)
+└─ [brand_auditor] complete in 20.27s ($0.0124, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide — 69 fact issues, 13 brand issues
+  Citation stripper: removed 3 markers from rewrite
+  ✅ Rewrite complete — 1888 words
+└─ [rewriter] complete in 49.93s ($0.0637, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.52 | 24 ok / 31 flagged / 23 unverifiable
+└─ [fact_verifier] complete in 61.94s ($0.0443, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide
+  Readability: 33.7
+  Signals: composite=6.21, em_dashes=0, cites=0
+  Final brand score: 6.08 (signals: 6.21, LLM: 6.0)
+└─ [brand_auditor] complete in 21.05s ($0.0136, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Temples and Religious Places: Jain Temple and Spiritual Attractions Guide
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 15.7s ($0.0120, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+[lead_writer] article=art-112e26c3-4db iter=0
+
+┌─ [lead_writer] starting (run=prun-c7476adc-155)
+[lead_writer] Writing: Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options
+  FAQs to embed: 6
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  KB facts retrieved: 37
+  Citation stripper: removed 28 markers (1983 clean words vs 2070 raw)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1983 clean words (target: 1300, raw was 2070)
+└─ [lead_writer] complete in 63.87s ($0.0596, 0 SERP, 2 LLM)
+  ✓ Node done: lead_writer
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.58 | 28 ok / 37 flagged / 10 unverifiable
+└─ [fact_verifier] complete in 66.23s ($0.0468, 0 SERP, 4 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options
+  Readability: 28.3
+  Signals: composite=6.07, em_dashes=0, cites=0
+  Final brand score: 6.27 (signals: 6.07, LLM: 6.4)
+└─ [brand_auditor] complete in 29.12s ($0.0166, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [rewriter] starting (run=prun-c7476adc-155)
+[rewriter] Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options — 47 fact issues, 16 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  ✅ Rewrite complete — 2099 words
+└─ [rewriter] complete in 52.01s ($0.0712, 0 SERP, 1 LLM)
+  ✓ Node done: rewriter
+
+┌─ [fact_verifier] starting (run=prun-c7476adc-155)
+[fact_verifier] Checking: Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options (with citations)
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  ✅ Score: 0.53 | 33 ok / 42 flagged / 6 unverifiable
+└─ [fact_verifier] complete in 61.91s ($0.0454, 0 SERP, 3 LLM)
+  ✓ Node done: fact_verifier
+
+┌─ [brand_auditor] starting (run=prun-c7476adc-155)
+[brand_auditor] Auditing: Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options
+  Readability: 29.2
+  Signals: composite=6.28, em_dashes=0, cites=0
+  Final brand score: 6.59 (signals: 6.28, LLM: 6.8)
+└─ [brand_auditor] complete in 23.77s ($0.0163, 0 SERP, 1 LLM)
+  ✓ Node done: brand_auditor
+  ✓ Node done: supervisor
+
+┌─ [meta_tagger] starting (run=prun-c7476adc-155)
+[meta_tagger] Tagging: Attibele Business and Commercial Opportunities: Shops, Offices, and Investment Options
+  ✅ Meta tagged
+└─ [meta_tagger] complete in 14.82s ($0.0115, 0 SERP, 1 LLM)
+  ✓ Node done: meta_tagger
+  ✓ Node done: advance_queue
+
+============================================================
+[Pipeline prun-c7476adc-155] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 10 articles to data\published_articles\cl-141684b7-ad9
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 10 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 17 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=10 changed=0 unchanged=0 matches=17 anchors_passed=13
+[post-L3] Cluster cl-141684b7-ad9 ready for interlink review.
+[bg] completed orchestrator.run_layer3

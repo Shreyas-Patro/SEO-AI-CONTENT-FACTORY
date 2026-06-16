@@ -170,8 +170,11 @@ def article_to_link_engine_md(article: dict) -> tuple[str, str]:
     fm_lines.append("---")
     fm_lines.append("")
 
-    # Sanitize the body for the link engine
-    body = _sanitize_for_link_engine(article.get("content_md") or "")
+    # Sanitize the body for the link engine — also strip any residual citations
+    # (content_md should already be clean, but belt-and-suspenders guard here)
+    from citation_stripper import strip_citations
+    raw_body = article.get("content_md") or ""
+    body = _sanitize_for_link_engine(strip_citations(raw_body))
 
     content = "\n".join(fm_lines) + body
     return f"{slug}.md", content

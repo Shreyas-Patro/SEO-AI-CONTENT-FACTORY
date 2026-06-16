@@ -1,0 +1,100 @@
+[bg] starting orchestrator.run_layer1 args=('prun-9de02c55-575',)
+
+============================================================
+[Pipeline prun-9de02c55-575] Layer 1 (LangGraph)
+============================================================
+
+────────────────────────────────────────────────────────────
+[Trend Scout v2] Analyzing: sg palaya
+────────────────────────────────────────────────────────────
+  [1/6] Classifying topic...
+    Type: market
+    Categories: ['market']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Generated 10 unique queries across 3 groups
+  [3/6] Fetching Google Trends...
+    Trends: no timeline data returned
+    Trends unavailable: no_data
+  [4/6] Running 10 SERP searches...
+    [1/10] (core) sg palaya Bangalore
+    [2/10] (core) Bangalore real estate sg palaya
+    [3/10] (core) Bangalore property sg palaya
+    [4/10] (data) Bangalore property price index
+    [5/10] (data) Bangalore real estate report
+    [6/10] (data) Bangalore housing supply demand
+    [7/10] (trends) Bangalore property prices 2026
+    [8/10] (trends) Bangalore real estate forecast
+    [9/10] (trends) Bangalore housing market trend
+    [10/10] (trends) should I buy property in Bangalore now
+    Total PAA questions: 14
+    Total related searches: 32
+    Enriching trend data with SERP proxy signals...
+  [5/6] Fetching autocomplete (5 calls)...
+    Found 0 autocomplete suggestions
+  [6/6] Running LLM analysis...
+
+  ──────────────────────────────────────────────────
+  ✅ Trend Scout v2 complete
+     Topic type: market
+     PAA questions: 14
+     Related searches: 32
+     Autocomplete: 0
+     High AEO opportunities: 9
+     Competitor coverage: {"magicbricks.com": 1, "nobroker.in": 2, "99acres.com": 3, "housing.com": 1}
+     SERP calls used: 10/15
+     Cost: $0.0176
+  ──────────────────────────────────────────────────
+  ✓ Node done: trend_scout
+
+┌─ [competitor_spy] starting (run=prun-9de02c55-575)
+[competitor_spy] Analyzing: sg palaya
+  Built 13 probe queries
+  [1/13] sg palaya Bangalore
+  [2/13] sg palaya reviews
+  [3/13] sg palaya guide
+  [4/13] sg palaya 2026
+  [5/13] best sg palaya
+  [6/13] how to sg palaya Bangalore
+  [7/13] sg palaya process step by step
+  [8/13] sg palaya documents required
+  [9/13] sg palaya fees charges
+  [10/13] sg palaya online apply
+  [11/13] Is Bangalore real estate prices falling?
+  [12/13] Will real estate prices fall in Bangalore in 2026?
+  [13/13] What is the cost of a 30 * 40 site in Bangalore?
+  Running LLM intelligence synthesis...
+  'sg palaya': magicbricks=0, nobroker=0, housing=0, 99acres=0, commonfloor=0 | 13 uncovered | 0 URLs found | ~0 est. impressions/mo
+└─ [competitor_spy] complete in 41.53s ($0.0288, 13 SERP, 1 LLM)
+  ✓ Node done: competitor_spy
+
+┌─ [keyword_mapper] starting (run=prun-9de02c55-575)
+[keyword_mapper] Mapping keywords for: sg palaya
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 14 PAA, 25 related, 0 autocomplete, 13 uncovered
+  Calling LLM (prompt: 10180 chars)
+  LLM: $0.0074 (3216→1209 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 8 keyword groups
+  ✅ 8 clean keyword groups produced
+└─ [keyword_mapper] complete in 9.68s ($0.0074, 0 SERP, 1 LLM)
+  ✓ Node done: keyword_mapper
+[bg] completed orchestrator.run_layer1
+Process SpawnProcess-3:1:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

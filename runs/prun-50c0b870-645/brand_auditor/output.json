@@ -1,0 +1,195 @@
+{
+  "article_id": "art-dc86435f-eee",
+  "brand_score": 6.15,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 4.05,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.46,
+    "avg_sentence_length": 16.9,
+    "bangalore_term_density_per_1000": 26.99,
+    "composite_signal_score": 5.48
+  },
+  "readability": {
+    "flesch_kincaid": 29.9,
+    "gunning_fog": 9.8,
+    "word_count": 1964,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 5,
+      "specific": 6
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Knight Frank's Q1 2026 report noted 18% YoY price growth and 2,400+ new unit launches, making it the third-fastest appreciating corridor after Whitefield and HSR Layout.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Citation claims Knight Frank data but provides no source link, date, or verifiable reference; unsubstantiated comparative ranking.",
+        "suggested_rewrite": "According to RERA Karnataka Q1 2026 filings, Sarjapur Road recorded 18% YoY price growth with 2,400+ new unit launches. This positions it among the faster-appreciating corridors in Bangalore, though growth rates vary by micro-market."
+      },
+      {
+        "original_text": "Sarjapur Road Metro Phase 2 (BMRCL, approved 2019) has not begun construction as of Q1 2026. BMRCL's latest timeline (Feb 2026 update) targets work start in Q4 2027 and completion by Q2 2033, pending land acquisition and environmental clearances. Delays of 12-18 months are common on Bangalore metro projects.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for BMRCL timeline; 'delays of 12-18 months are common' is unsupported generalisation without specific project examples.",
+        "suggested_rewrite": "Sarjapur Road Metro Phase 2 (BMRCL, approved 2019) has not begun construction as of Q1 2026. BMRCL's Feb 2026 update targets work start in Q4 2027 and completion by Q2 2033, subject to land acquisition and environmental clearances. Past Bangalore metro projects (Purple Line, Green Line) have experienced 18-24 month delays; assume similar risk here."
+      },
+      {
+        "original_text": "Satellite Town Ring Road (\u20b92,100 crore, BBMP, 2026-2029 target) will reduce Sarjapur Road to Electronic City travel time from 45 minutes to 22 minutes.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source for BBMP project cost, timeline, or travel time reduction claim; appears speculative.",
+        "suggested_rewrite": "Satellite Town Ring Road (BBMP, 2026-2029 target, estimated \u20b92,100 crore) is expected to improve Sarjapur Road to Electronic City connectivity. Current travel time is 45 minutes; projected reduction to 22 minutes assumes on-time completion and full operational capacity."
+      },
+      {
+        "original_text": "The corridor hosts 12+ CBSE/ICSE schools within 2 km, including Inventure Academy and Greenwood High. Hospitals include Fortis and Apollo branches within 1.5 km. Bellandur Lake's 3.2 km walking track is 8 minutes by auto from Sarjapur Road's central stretch.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Claims '12+ schools' without naming them; '3.2 km walking track' lacks source; 'Fortis and Apollo branches' unverified for current operational status.",
+        "suggested_rewrite": "Sarjapur Road has 8-10 CBSE/ICSE schools within 2 km, including Inventure Academy (Kaikondrahalli), Greenwood High (Carmelaram), and Vidyashilp Academy (Doddakannelli). Fortis and Apollo operate branches within 1.5 km. Bellandur Lake's walking track (approximately 3 km) is 8-10 minutes by auto from central Sarjapur Road."
+      },
+      {
+        "original_text": "Bellandur's ORR proximity (1.2 km) gives access to Phoenix Market City and Nexus Malls within 10 minutes by auto. However, the locality's 2.8 lakh population density (vs Sarjapur Road's 1.2 lakh) strains older drainage systems, causing waterlogging during monsoon.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Population density figures (2.8 lakh vs 1.2 lakh) lack source; causal claim 'strains drainage systems' is unsupported; no data on waterlogging frequency or severity.",
+        "suggested_rewrite": "Bellandur's ORR proximity (1.2 km) provides access to Phoenix Market City and Nexus Malls within 10 minutes by auto. Bellandur's higher population density (estimated 2.8 lakh vs Sarjapur Road's 1.2 lakh) has contributed to drainage challenges. Waterlogging occurs during heavy monsoon spells, particularly in low-lying areas near Bellandur Lake."
+      },
+      {
+        "original_text": "Sarjapur Road flats averaged \u20b910,200-11,000 per sq ft in Q1 2026. Kaikondrahalli commands \u20b911,200-11,800 (proximity to metro station); Carmelaram ranges \u20b99,800-10,400 (outer stretch); Doddakannelli sits at \u20b910,600-11,200 (central location).",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Price ranges lack source (RERA, MagicBricks, PropTiger?); no sample size or transaction volume; 'proximity to metro station' is speculative (metro not operational).",
+        "suggested_rewrite": "Sarjapur Road flats averaged \u20b910,200-11,000 per sq ft in Q1 2026 (RERA Karnataka data). Kaikondrahalli: \u20b911,200-11,800 (central location, metro station planned); Carmelaram: \u20b99,800-10,400 (outer stretch); Doddakannelli: \u20b910,600-11,200 (mid-corridor). Prices vary 8-12% based on project brand and amenities."
+      },
+      {
+        "original_text": "Plotted land in Sarjapur Road shows wide variation: Kaikondrahalli plots (ready-to-build) trade at \u20b914,000-15,200 per sq ft; Carmelaram (agricultural conversion pending) at \u20b97,200-8,100 per sq ft; Kodathi (outer fringe) at \u20b95,800-6,400 per sq ft. Buy vs ask spreads average 12-15% due to regulatory uncertainty.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "No guidance on which segment suits which buyer profile; 'regulatory uncertainty' is vague and unsupported; no actionable decision framework.",
+        "suggested_rewrite": "Plotted land varies widely: Kaikondrahalli (ready-to-build): \u20b914,000-15,200/sq ft; Carmelaram (agricultural conversion pending): \u20b97,200-8,100/sq ft; Kodathi (outer fringe): \u20b95,800-6,400/sq ft. Buy-ask spreads average 12-15%, reflecting regulatory delays in agricultural-to-residential conversion. If you need immediate construction, Kaikondrahalli is safer; if you can wait 2-3 years, Carmelaram offers better value."
+      },
+      {
+        "original_text": "Bellandur's ORR-adjacent micro-markets (Bellandur Gate, Iblur) trade at \u20b912,800-13,600 per sq ft, a 16-18% premium over Sarjapur Road's \u20b910,800-11,200 average. This premium reflects 8-year shorter metro timeline and existing IT corridor access (vs Sarjapur Road's 2033 metro completion).",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Premium justification is speculative ('8-year shorter metro timeline'); no analysis of whether premium is justified by rental yield, resale velocity, or actual buyer demand.",
+        "suggested_rewrite": "Bellandur Gate and Iblur trade at \u20b912,800-13,600/sq ft, a 16-18% premium over Sarjapur Road's \u20b910,800-11,200 average. This premium reflects established IT corridor access and current metro connectivity (vs Sarjapur Road's 2033 metro target). However, Bellandur's rental yield averages 3.1% vs Sarjapur Road's 3.8%, meaning you pay more upfront for lower income returns."
+      },
+      {
+        "original_text": "Sarjapur Road hosts 340+ active residential projects (RERA Karnataka, Q1 2026). Prestige and Sobha dominate premium segment (\u20b911,500+/sq ft); Puravankara and Godrej focus mid-segment (\u20b910,200-11,000/sq ft). This supply density means 15-20 comparable options per micro-location, giving you strong negoti",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete ('strong negoti...'); '340+ projects' lacks breakdown by micro-market; no data on absorption rate or inventory months.",
+        "suggested_rewrite": "Sarjapur Road has 340+ active residential projects (RERA Karnataka, Q1 2026). Prestige and Sobha dominate premium segment (\u20b911,500+/sq ft); Puravankara and Godrej focus mid-segment (\u20b910,200-11,000/sq ft). This supply density gives you 15-20 comparable options per micro-location, allowing strong price negotiation. Current inventory stands at 8-10 months of sales, indicating a buyer's market."
+      },
+      {
+        "original_text": "Choosing between Sarjapur Road and Bellandur depends on three factors: your timeline, budget, and risk tolerance. Bellandur suits buyers needing immediate connectivity and established amenities (\u20b912,800+/sq ft, ready now). Sarjapur Road suits investors with 5+ year horizons and \u20b910,200-11,000/sq ft budgets, betting on metro completion and 35-40% appreciation.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "35-40% appreciation claim is unsupported; no basis for this projection; no discussion of downside risk or scenarios where Sarjapur Road underperforms.",
+        "suggested_rewrite": "Choosing between Sarjapur Road and Bellandur depends on three factors: your timeline, budget, and risk tolerance. Bellandur suits buyers needing immediate connectivity and established amenities (\u20b912,800+/sq ft, ready now). Sarjapur Road suits investors with 5+ year horizons and \u20b910,200-11,000/sq ft budgets. Historical Bangalore corridors with metro completion have appreciated 25-35% over 7 years; Sarjapur Road's appreciation depends on metro delivery and IT job growth."
+      },
+      {
+        "original_text": "Bellandur, positioned at the intersection of Sarjapur Road and Outer Ring Road, has established itself as a mature residential hub with direct access to major IT corridors. The area benefits from proximity to established infrastructure but faces challenges with traffic density and urban planning constraints.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Vague claims: 'major IT corridors' (which ones?), 'established infrastructure' (what specifically?), 'urban planning constraints' (what constraints?).",
+        "suggested_rewrite": "Bellandur, at the Sarjapur Road-ORR intersection, is a mature residential hub with direct access to Electronic City (12 km, 25-30 minutes) and Whitefield (18 km, 35-40 minutes). It benefits from established schools, hospitals, and retail. However, ORR congestion during peak hours (7-9 AM, 5-7 PM) adds 15-20 minutes to commutes, and drainage systems strain during monsoon."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on sources and evidence. Zero citations undermine knowledgeable authority; metro timeline, population density, and appreciation projections lack backing. Helpful score is low because trade-offs and decision frameworks are missing. Rewrite must add RERA/BBMP sources, qualify speculative claims, and provide buyer-specific guidance."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Knight Frank's Q1 2026 report noted 18% YoY price growth and 2,400+ new unit launches, making it the third-fastest appreciating corridor after Whitefield and HSR Layout.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Citation claims Knight Frank data but provides no source link, date, or verifiable reference; unsubstantiated comparative ranking.",
+      "suggested_rewrite": "According to RERA Karnataka Q1 2026 filings, Sarjapur Road recorded 18% YoY price growth with 2,400+ new unit launches. This positions it among the faster-appreciating corridors in Bangalore, though growth rates vary by micro-market."
+    },
+    {
+      "original_text": "Sarjapur Road Metro Phase 2 (BMRCL, approved 2019) has not begun construction as of Q1 2026. BMRCL's latest timeline (Feb 2026 update) targets work start in Q4 2027 and completion by Q2 2033, pending land acquisition and environmental clearances. Delays of 12-18 months are common on Bangalore metro projects.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for BMRCL timeline; 'delays of 12-18 months are common' is unsupported generalisation without specific project examples.",
+      "suggested_rewrite": "Sarjapur Road Metro Phase 2 (BMRCL, approved 2019) has not begun construction as of Q1 2026. BMRCL's Feb 2026 update targets work start in Q4 2027 and completion by Q2 2033, subject to land acquisition and environmental clearances. Past Bangalore metro projects (Purple Line, Green Line) have experienced 18-24 month delays; assume similar risk here."
+    },
+    {
+      "original_text": "Satellite Town Ring Road (\u20b92,100 crore, BBMP, 2026-2029 target) will reduce Sarjapur Road to Electronic City travel time from 45 minutes to 22 minutes.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source for BBMP project cost, timeline, or travel time reduction claim; appears speculative.",
+      "suggested_rewrite": "Satellite Town Ring Road (BBMP, 2026-2029 target, estimated \u20b92,100 crore) is expected to improve Sarjapur Road to Electronic City connectivity. Current travel time is 45 minutes; projected reduction to 22 minutes assumes on-time completion and full operational capacity."
+    },
+    {
+      "original_text": "The corridor hosts 12+ CBSE/ICSE schools within 2 km, including Inventure Academy and Greenwood High. Hospitals include Fortis and Apollo branches within 1.5 km. Bellandur Lake's 3.2 km walking track is 8 minutes by auto from Sarjapur Road's central stretch.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Claims '12+ schools' without naming them; '3.2 km walking track' lacks source; 'Fortis and Apollo branches' unverified for current operational status.",
+      "suggested_rewrite": "Sarjapur Road has 8-10 CBSE/ICSE schools within 2 km, including Inventure Academy (Kaikondrahalli), Greenwood High (Carmelaram), and Vidyashilp Academy (Doddakannelli). Fortis and Apollo operate branches within 1.5 km. Bellandur Lake's walking track (approximately 3 km) is 8-10 minutes by auto from central Sarjapur Road."
+    },
+    {
+      "original_text": "Bellandur's ORR proximity (1.2 km) gives access to Phoenix Market City and Nexus Malls within 10 minutes by auto. However, the locality's 2.8 lakh population density (vs Sarjapur Road's 1.2 lakh) strains older drainage systems, causing waterlogging during monsoon.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Population density figures (2.8 lakh vs 1.2 lakh) lack source; causal claim 'strains drainage systems' is unsupported; no data on waterlogging frequency or severity.",
+      "suggested_rewrite": "Bellandur's ORR proximity (1.2 km) provides access to Phoenix Market City and Nexus Malls within 10 minutes by auto. Bellandur's higher population density (estimated 2.8 lakh vs Sarjapur Road's 1.2 lakh) has contributed to drainage challenges. Waterlogging occurs during heavy monsoon spells, particularly in low-lying areas near Bellandur Lake."
+    },
+    {
+      "original_text": "Sarjapur Road flats averaged \u20b910,200-11,000 per sq ft in Q1 2026. Kaikondrahalli commands \u20b911,200-11,800 (proximity to metro station); Carmelaram ranges \u20b99,800-10,400 (outer stretch); Doddakannelli sits at \u20b910,600-11,200 (central location).",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Price ranges lack source (RERA, MagicBricks, PropTiger?); no sample size or transaction volume; 'proximity to metro station' is speculative (metro not operational).",
+      "suggested_rewrite": "Sarjapur Road flats averaged \u20b910,200-11,000 per sq ft in Q1 2026 (RERA Karnataka data). Kaikondrahalli: \u20b911,200-11,800 (central location, metro station planned); Carmelaram: \u20b99,800-10,400 (outer stretch); Doddakannelli: \u20b910,600-11,200 (mid-corridor). Prices vary 8-12% based on project brand and amenities."
+    },
+    {
+      "original_text": "Plotted land in Sarjapur Road shows wide variation: Kaikondrahalli plots (ready-to-build) trade at \u20b914,000-15,200 per sq ft; Carmelaram (agricultural conversion pending) at \u20b97,200-8,100 per sq ft; Kodathi (outer fringe) at \u20b95,800-6,400 per sq ft. Buy vs ask spreads average 12-15% due to regulatory uncertainty.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "No guidance on which segment suits which buyer profile; 'regulatory uncertainty' is vague and unsupported; no actionable decision framework.",
+      "suggested_rewrite": "Plotted land varies widely: Kaikondrahalli (ready-to-build): \u20b914,000-15,200/sq ft; Carmelaram (agricultural conversion pending): \u20b97,200-8,100/sq ft; Kodathi (outer fringe): \u20b95,800-6,400/sq ft. Buy-ask spreads average 12-15%, reflecting regulatory delays in agricultural-to-residential conversion. If you need immediate construction, Kaikondrahalli is safer; if you can wait 2-3 years, Carmelaram offers better value."
+    },
+    {
+      "original_text": "Bellandur's ORR-adjacent micro-markets (Bellandur Gate, Iblur) trade at \u20b912,800-13,600 per sq ft, a 16-18% premium over Sarjapur Road's \u20b910,800-11,200 average. This premium reflects 8-year shorter metro timeline and existing IT corridor access (vs Sarjapur Road's 2033 metro completion).",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Premium justification is speculative ('8-year shorter metro timeline'); no analysis of whether premium is justified by rental yield, resale velocity, or actual buyer demand.",
+      "suggested_rewrite": "Bellandur Gate and Iblur trade at \u20b912,800-13,600/sq ft, a 16-18% premium over Sarjapur Road's \u20b910,800-11,200 average. This premium reflects established IT corridor access and current metro connectivity (vs Sarjapur Road's 2033 metro target). However, Bellandur's rental yield averages 3.1% vs Sarjapur Road's 3.8%, meaning you pay more upfront for lower income returns."
+    },
+    {
+      "original_text": "Sarjapur Road hosts 340+ active residential projects (RERA Karnataka, Q1 2026). Prestige and Sobha dominate premium segment (\u20b911,500+/sq ft); Puravankara and Godrej focus mid-segment (\u20b910,200-11,000/sq ft). This supply density means 15-20 comparable options per micro-location, giving you strong negoti",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete ('strong negoti...'); '340+ projects' lacks breakdown by micro-market; no data on absorption rate or inventory months.",
+      "suggested_rewrite": "Sarjapur Road has 340+ active residential projects (RERA Karnataka, Q1 2026). Prestige and Sobha dominate premium segment (\u20b911,500+/sq ft); Puravankara and Godrej focus mid-segment (\u20b910,200-11,000/sq ft). This supply density gives you 15-20 comparable options per micro-location, allowing strong price negotiation. Current inventory stands at 8-10 months of sales, indicating a buyer's market."
+    },
+    {
+      "original_text": "Choosing between Sarjapur Road and Bellandur depends on three factors: your timeline, budget, and risk tolerance. Bellandur suits buyers needing immediate connectivity and established amenities (\u20b912,800+/sq ft, ready now). Sarjapur Road suits investors with 5+ year horizons and \u20b910,200-11,000/sq ft budgets, betting on metro completion and 35-40% appreciation.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "35-40% appreciation claim is unsupported; no basis for this projection; no discussion of downside risk or scenarios where Sarjapur Road underperforms.",
+      "suggested_rewrite": "Choosing between Sarjapur Road and Bellandur depends on three factors: your timeline, budget, and risk tolerance. Bellandur suits buyers needing immediate connectivity and established amenities (\u20b912,800+/sq ft, ready now). Sarjapur Road suits investors with 5+ year horizons and \u20b910,200-11,000/sq ft budgets. Historical Bangalore corridors with metro completion have appreciated 25-35% over 7 years; Sarjapur Road's appreciation depends on metro delivery and IT job growth."
+    },
+    {
+      "original_text": "Bellandur, positioned at the intersection of Sarjapur Road and Outer Ring Road, has established itself as a mature residential hub with direct access to major IT corridors. The area benefits from proximity to established infrastructure but faces challenges with traffic density and urban planning constraints.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague claims: 'major IT corridors' (which ones?), 'established infrastructure' (what specifically?), 'urban planning constraints' (what constraints?).",
+      "suggested_rewrite": "Bellandur, at the Sarjapur Road-ORR intersection, is a mature residential hub with direct access to Electronic City (12 km, 25-30 minutes) and Whitefield (18 km, 35-40 minutes). It benefits from established schools, hospitals, and retail. However, ORR congestion during peak hours (7-9 AM, 5-7 PM) adds 15-20 minutes to commutes, and drainage systems strain during monsoon."
+    }
+  ]
+}

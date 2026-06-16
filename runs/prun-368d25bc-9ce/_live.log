@@ -1,0 +1,81 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_layer1 args=('prun-368d25bc-9ce',)
+
+============================================================
+[Pipeline prun-368d25bc-9ce] Layer 1 (LangGraph)
+============================================================
+
+────────────────────────────────────────────────────────────
+[Trend Scout v2] Analyzing: kanakpura 
+────────────────────────────────────────────────────────────
+  [1/6] Classifying topic...
+    Type: market
+    Categories: ['market']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Generated 10 unique queries across 3 groups
+  [3/6] Fetching Google Trends...
+    Direction: rising_fast
+    Rising queries: 0
+  [4/6] Running 10 SERP searches...
+    [1/10] (core) kanakpura  Bangalore
+    [2/10] (core) Bangalore real estate kanakpura 
+    [3/10] (core) Bangalore property kanakpura 
+    [4/10] (data) Bangalore property price index
+    [5/10] (data) Bangalore real estate report
+    [6/10] (data) Bangalore housing supply demand
+    [7/10] (trends) Bangalore property prices 2026
+    [8/10] (trends) Bangalore real estate forecast
+    [9/10] (trends) Bangalore housing market trend
+    [10/10] (trends) should I buy property in Bangalore now
+    Total PAA questions: 18
+    Total related searches: 51
+  [5/6] Fetching autocomplete (5 calls)...
+    Found 54 autocomplete suggestions
+  [6/6] Running LLM analysis...
+
+  ──────────────────────────────────────────────────
+  ✅ Trend Scout v2 complete
+     Topic type: market
+     PAA questions: 18
+     Related searches: 51
+     Autocomplete: 54
+     High AEO opportunities: 7
+     Competitor coverage: {"magicbricks.com": 4, "housing.com": 3, "nobroker.in": 4, "99acres.com": 5}
+     SERP calls used: 10/15
+     Cost: $0.0181
+  ──────────────────────────────────────────────────
+  ✓ Node done: trend_scout
+
+┌─ [competitor_spy] starting (run=prun-368d25bc-9ce)
+[competitor_spy] Analyzing: kanakpura 
+  Built 13 probe queries
+  [1/13] kanakpura  Bangalore
+  [2/13] kanakpura  reviews
+  [3/13] kanakpura  guide
+  [4/13] kanakpura  2026
+  [5/13] best kanakpura 
+  [6/13] how to kanakpura  Bangalore
+  [7/13] kanakpura  process step by step
+  [8/13] kanakpura  documents required
+  [9/13] kanakpura  fees charges
+  [10/13] kanakpura  online apply
+  [11/13] Why is Kanakapura famous?
+  [12/13] Is Kanakapura near to Bangalore?
+  [13/13] Which city is closest to Kanakapura?
+  Running LLM intelligence synthesis...
+  'kanakpura ': magicbricks=3, nobroker=0, housing=0, 99acres=1, commonfloor=0 | 10 uncovered | 3 URLs found | ~770 est. impressions/mo
+└─ [competitor_spy] complete in 164.26s ($0.0284, 13 SERP, 1 LLM)
+  ✓ Node done: competitor_spy
+
+┌─ [keyword_mapper] starting (run=prun-368d25bc-9ce)
+[keyword_mapper] Mapping keywords for: kanakpura 
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 18 PAA, 25 related, 20 autocomplete, 10 uncovered
+  Calling LLM (prompt: 11188 chars)
+  LLM: $0.0084 (3730→1346 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 8 keyword groups
+  ✅ 8 clean keyword groups produced
+└─ [keyword_mapper] complete in 9.69s ($0.0084, 0 SERP, 1 LLM)
+  ✓ Node done: keyword_mapper
+[bg] completed orchestrator.run_layer1

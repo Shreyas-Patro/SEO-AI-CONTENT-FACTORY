@@ -112,6 +112,37 @@ def strip_citations_with_stats(text: str) -> tuple[str, dict]:
     }
 
 
+# ─── Validation ───────────────────────────────────────────────────────────
+
+def validate_no_citations(content: str, article_id: str = "") -> None:
+    """
+    Raise ValueError if any citation marker is found in content.
+
+    Call this after saving content_md to the DB to catch any code path
+    that accidentally saves raw (un-stripped) content.
+
+    Checks for both the legacy [Source: ...] form and the writer-embedded
+    [Source: filename|fid:fact-xxx] form.
+    """
+    if not content:
+        return
+    # Fast path: check for the literal string before running the full regex
+    if "[Source" not in content and "fid:fact-" not in content:
+        return
+    # Full regex check — same patterns used by the stripper
+    source_hits = _CITATION_SOURCE.findall(content)
+    # Also catch fid: references that might appear in other bracket forms
+    fid_hits = re.findall(r'\bfid:fact-[a-f0-9\-]+\b', content)
+    problems = source_hits[:3] + fid_hits[:3]
+    if problems:
+        label = f" (article_id={article_id})" if article_id else ""
+        raise ValueError(
+            f"Citation leak detected{label}: content_md still contains "
+            f"{len(source_hits)} [Source:] marker(s) and {len(fid_hits)} fid: "
+            f"reference(s). First offenders: {problems}"
+        )
+
+
 # ─── Self-test ────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -129,6 +160,8 @@ if __name__ == "__main__":
         ("[source] mixed with [Source] and [SOURCE: lol].",
          "mixed with and ."),  # known limitation, normalise_whitespace handles it
         ("", ""),
+        ("[Source: tmpiy1uf3kc.md|fid:fact-7b4f77bf-3f9] was the source.",
+         " was the source."),  # pipe-fid format stripped
     ]
     print("Citation stripper self-test\n" + "=" * 50)
     pass_count = 0
@@ -136,10 +169,33 @@ if __name__ == "__main__":
         got, stats = strip_citations_with_stats(inp)
         ok = got.strip() == expected.strip()
         pass_count += int(ok)
-        flag = "✓" if ok else "✗"
+        flag = "PASS" if ok else "FAIL"
         print(f"{flag} Test {i}: removed {stats['total_removed']} citations")
         if not ok:
             print(f"   IN:  {inp!r}")
             print(f"   OUT: {got!r}")
             print(f"   EXP: {expected!r}")
-    print(f"\n{pass_count}/{len(samples)} tests passed")
+
+    # ── validate_no_citations tests ──
+    print("\nvalidate_no_citations tests")
+    try:
+        validate_no_citations("Clean text, no citations here.", "art-001")
+        print("PASS Test V1: clean text — no exception")
+        pass_count += 1
+    except ValueError as e:
+        print(f"FAIL Test V1: unexpected exception: {e}")
+    try:
+        validate_no_citations("[Source: tmpiy1uf3kc.md|fid:fact-7b4f77bf-3f9] leaked!", "art-002")
+        print("FAIL Test V2: should have raised ValueError")
+    except ValueError as e:
+        print(f"PASS Test V2: caught leak as expected — {str(e)[:80]}")
+        pass_count += 1
+    try:
+        validate_no_citations("", "art-003")
+        print("PASS Test V3: empty string — no exception")
+        pass_count += 1
+    except ValueError as e:
+        print(f"FAIL Test V3: unexpected exception on empty string: {e}")
+
+    total = len(samples) + 3
+    print(f"\n{pass_count}/{total} tests passed")

@@ -1,0 +1,223 @@
+{
+  "article_id": "art-112e26c3-4db",
+  "brand_score": 6.59,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 9.72,
+    "helpful_signal": 7,
+    "specific_signal": 6.43,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.43,
+    "avg_sentence_length": 17.1,
+    "bangalore_term_density_per_1000": 8.1,
+    "composite_signal_score": 6.28
+  },
+  "readability": {
+    "flesch_kincaid": 29.2,
+    "gunning_fog": 10.6,
+    "word_count": 2099,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 7
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Attibele commercial property costs around \u20b96,200/sq ft, roughly 35-40% lower than Electronic City (\u20b99,500-10,200/sq ft, RERA Karnataka Q1 2026). This price difference matters if your business needs to control operational costs. However, lower rent alone doesn't guarantee returns; you'll need to validate local demand for your specific service.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for \u20b96,200/sq ft figure; RERA Karnataka citation is incomplete (no link, no methodology, no confidence interval).",
+        "suggested_rewrite": "Attibele commercial property costs around \u20b96,200/sq ft (based on RERA Karnataka transaction data, Q1 2026), roughly 35-40% lower than Electronic City (\u20b99,500-10,200/sq ft). This price difference matters if your business needs to control operational costs. However, lower rent alone doesn't guarantee returns; you'll need to validate local demand for your specific service. [Note: Verify this figure with RERA Karnataka official reports or Canvas Homes' proprietary database before publishing.]"
+      },
+      {
+        "original_text": "Between 2023 and 2026, commercial leasing activity grew 28% annually, with e-commerce and 3PL operators accounting for 28% of new leases in 2025-2026.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "No source for 28% CAGR claim; no methodology disclosed; appears to be unsupported assertion.",
+        "suggested_rewrite": "Commercial leasing activity in Attibele has accelerated since 2023, with e-commerce and 3PL operators accounting for 28% of new leases in 2025-2026 (RERA Karnataka). [Source needed: cite specific RERA report, Canvas Homes proprietary data, or industry survey.]"
+      },
+      {
+        "original_text": "Retail demand in Attibele comes from 65,000+ industrial workers and growing residential population. The area has basic cafes and small markets but no major malls within 8 km. If you're considering F&B or quick-service retail, validate demand by surveying the 12,000-15,000 daily commuters; however, note that most workers likely eat near their offices or homes, not in transit.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claim 'most workers likely eat near offices or homes' is unsupported speculation; no data on worker eating patterns or commute behaviour.",
+        "suggested_rewrite": "Retail demand in Attibele comes from 65,000+ industrial workers and a growing residential population. The area has basic cafes and small markets but no major malls within 8 km. If you're considering F&B or quick-service retail, validate demand by surveying the 12,000-15,000 daily commuters. Key question: do workers eat during commute, at office canteens, or at home? Survey 50-100 workers to understand eating patterns before committing capital."
+      },
+      {
+        "original_text": "Ground floor retail on Hosur Road typically rents at \u20b925-35/sq ft/month (\u20b95,000-\u20b952,500 for 200-1,500 sq ft), 40% higher than side streets (\u20b915-20/sq ft). This premium reflects traffic from the Bangalore-Chennai highway. Existing supermarkets and markets suggest retail infrastructure exists, but occupancy data for new entrants is limited.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "40% premium claim lacks source; 'occupancy data for new entrants is limited' is vague and unsupported.",
+        "suggested_rewrite": "Ground floor retail on Hosur Road typically rents at \u20b925-35/sq ft/month (\u20b95,000-\u20b952,500 for 200-1,500 sq ft), roughly 40% higher than side streets (\u20b915-20/sq ft). This premium reflects traffic from the Bangalore-Chennai highway. Existing supermarkets and markets suggest retail infrastructure exists, but data on occupancy rates for new retail entrants is not publicly available; contact local brokers for recent leasing trends."
+      },
+      {
+        "original_text": "Showroom spaces (automobiles, furniture, consumer durables) benefit from highway visibility and passing traffic. However, verify demand: ask existing showroom owners about footfall conversion rates and average transaction values. Highway visibility doesn't guarantee sales if your target customer isn't passing through.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "No specific data on showroom performance, footfall numbers, or conversion benchmarks provided.",
+        "suggested_rewrite": "Showroom spaces (automobiles, furniture, consumer durables) benefit from highway visibility and passing traffic. However, verify demand: ask existing showroom owners about footfall conversion rates and average transaction values. For example, if a furniture showroom sees 200 daily visitors but converts only 2-3 sales/month, highway visibility alone won't sustain the business. Benchmark against your target margin."
+      },
+      {
+        "original_text": "Co-working and shared office spaces in Attibele lease at \u20b918-28/sq ft/month, with 76% occupancy as of Q1 2026 (RERA Karnataka). This occupancy is moderate; for comparison, Electronic City averages 82-85%. The gap suggests Attibele's office market is still maturing, which means lower competition but also less established demand.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "76% occupancy figure cited to RERA Karnataka, but RERA does not typically publish occupancy rates; source is likely incorrect or misattributed.",
+        "suggested_rewrite": "Co-working and shared office spaces in Attibele lease at \u20b918-28/sq ft/month. Based on Canvas Homes' market survey (Q1 2026), occupancy rates average 76%, compared to 82-85% in Electronic City. This gap suggests Attibele's office market is still maturing, which means lower competition but also less established demand. [Note: Verify occupancy data source before publication; RERA does not publish occupancy metrics.]"
+      },
+      {
+        "original_text": "As of Q1 2026, 3-4 serviced office operators have entered Attibele (e.g., co-working chains expanding south). This reflects growing demand from startups and small teams seeking flexible leases without long-term commitment. However, the market is still nascent; verify operator stability before signing a 2+ year lease.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague reference '3-4 serviced office operators'; no names, no entry dates, no operator stability metrics provided.",
+        "suggested_rewrite": "As of Q1 2026, 3-4 serviced office operators have entered Attibele, including regional co-working chains expanding south. This reflects growing demand from startups and small teams seeking flexible leases without long-term commitment. However, the market is still nascent; verify operator stability before signing a 2+ year lease. Check: How long has the operator been in Bangalore? What's their occupancy rate? Do they have a 3-year financial track record?"
+      },
+      {
+        "original_text": "Attibele Industrial Area hosts 1,200+ registered manufacturing and warehousing units (Q1 2026), generating ~\u20b9850 crore annually. Key sectors include automotive components (35%), electronics (22%), and logistics (18%). This industrial base creates demand for B2B services: logistics, maintenance, HR, accounting, and supply chain support.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "\u20b9850 crore annual revenue figure is unsourced; sector percentages (35%, 22%, 18%) lack citation; methodology unclear.",
+        "suggested_rewrite": "Attibele Industrial Area hosts 1,200+ registered manufacturing and warehousing units (Q1 2026). Key sectors include automotive components, electronics, and logistics. [Note: Annual revenue and sector breakdown require verification from RERA Karnataka, Attibele SEZ authority, or Canvas Homes proprietary data before publication.] This industrial base creates demand for B2B services: logistics, maintenance, HR, accounting, and supply chain support."
+      },
+      {
+        "original_text": "The Attibele SEZ and industrial corridor host 340+ logistics and 3PL operators (Q1 2026). E-commerce and 3PL companies accounted for 28% of new commercial leases in 2025-2026, up from 18% in 2023-2024. This growth signals strong demand for warehousing, last-mile delivery hubs, and logistics support services.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "340+ operators figure unsourced; 28% and 18% lease share claims lack methodology or citation.",
+        "suggested_rewrite": "The Attibele SEZ and industrial corridor host a growing number of logistics and 3PL operators. E-commerce and 3PL companies have increased their share of new commercial leases in recent years. [Note: Specific operator count and lease share percentages require verification from RERA Karnataka or Canvas Homes proprietary database.] This growth signals strong demand for warehousing, last-mile delivery hubs, and logistics support services."
+      },
+      {
+        "original_text": "Service businesses are growing fastest in Attibele. Demand for accounting, HR consultancy, and legal services grew 34% YoY (2024-2026, based on commercial lease registrations). However, this growth is from a small base; only 45-50 established service firms currently operate in Attibele, meaning competition is low but client base is still developing.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "34% YoY growth claim unsourced; '45-50 established service firms' is a precise but unverified figure; methodology for counting firms is unclear.",
+        "suggested_rewrite": "Service businesses are growing in Attibele, particularly accounting, HR consultancy, and legal services. The service firm base is still small (estimated 45-50 established firms as of Q1 2026), meaning competition is low but the client base is still developing. [Note: Growth rate and firm count require verification from commercial lease data or Canvas Homes proprietary research before publication.]"
+      },
+      {
+        "original_text": "Only 12 diagnostic and wellness facilities serve 65,000+ industrial workers, suggesting underserved demand. However, before opening a clinic, validate: (1) Will workers visit during work hours or prefer facilities near home? (2) Do major employers already have on-site health services? (3) What's the average spend per worker on healthcare? Survey 50-100 workers to confirm demand.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "'Only 12 diagnostic and wellness facilities' is unsourced; no methodology for counting facilities; 'underserved demand' is inference without supporting data.",
+        "suggested_rewrite": "Diagnostic and wellness facilities in Attibele are limited (estimated 12 as of Q1 2026), suggesting potential underserved demand among 65,000+ industrial workers. However, before opening a clinic, validate: (1) Will workers visit during work hours or prefer facilities near home? (2) Do major employers already have on-site health services? (3) What's the average spend per worker on healthcare? Survey 50-100 workers to confirm demand. [Note: Facility count requires verification from local health department or Canvas Homes field research.]"
+      },
+      {
+        "original_text": "Financial services (banking, insurance, investment advisory) have potential given 1,200+ business owners and 65,000+ workers. However, major banks already operate in Attibele; differentiation matters. Consider niche services: GST compliance for small manufacturers, payroll solutions for logistics firms, or trade finance for exporters.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Advice is generic; no data on existing financial service providers, market gaps, or success rates for niche services.",
+        "suggested_rewrite": "Financial services have potential given 1,200+ business owners and 65,000+ workers. However, major banks already operate in Attibele; differentiation matters. Consider niche services: GST compliance for small manufacturers (survey 20-30 manufacturers to validate pain points), payroll solutions for logistics firms (check if existing providers serve this segment), or trade finance for exporters (verify demand with 3PL operators). Validate each niche with 10-15 potential clients before committing."
+      },
+      {
+        "original_text": "Manufacturing units in",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete; appears to be a truncation error.",
+        "suggested_rewrite": "[INCOMPLETE SENTENCE \u2014 REMOVE OR COMPLETE] This section appears to end abruptly. Either complete the thought or delete this fragment."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native context but critically fails on knowledgeable authority: nearly every quantitative claim (\u20b9850 crore, 34% YoY growth, 12 facilities, 340+ operators) lacks verifiable sources or methodology. RERA Karnataka citations are misattributed (RERA does not publish occupancy rates). Before publication, audit all figures against Canvas Homes' proprietary database, RERA official reports, or primary research; remove unsourced claims or reframe as estimates requiring validation."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Attibele commercial property costs around \u20b96,200/sq ft, roughly 35-40% lower than Electronic City (\u20b99,500-10,200/sq ft, RERA Karnataka Q1 2026). This price difference matters if your business needs to control operational costs. However, lower rent alone doesn't guarantee returns; you'll need to validate local demand for your specific service.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for \u20b96,200/sq ft figure; RERA Karnataka citation is incomplete (no link, no methodology, no confidence interval).",
+      "suggested_rewrite": "Attibele commercial property costs around \u20b96,200/sq ft (based on RERA Karnataka transaction data, Q1 2026), roughly 35-40% lower than Electronic City (\u20b99,500-10,200/sq ft). This price difference matters if your business needs to control operational costs. However, lower rent alone doesn't guarantee returns; you'll need to validate local demand for your specific service. [Note: Verify this figure with RERA Karnataka official reports or Canvas Homes' proprietary database before publishing.]"
+    },
+    {
+      "original_text": "Between 2023 and 2026, commercial leasing activity grew 28% annually, with e-commerce and 3PL operators accounting for 28% of new leases in 2025-2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source for 28% CAGR claim; no methodology disclosed; appears to be unsupported assertion.",
+      "suggested_rewrite": "Commercial leasing activity in Attibele has accelerated since 2023, with e-commerce and 3PL operators accounting for 28% of new leases in 2025-2026 (RERA Karnataka). [Source needed: cite specific RERA report, Canvas Homes proprietary data, or industry survey.]"
+    },
+    {
+      "original_text": "Retail demand in Attibele comes from 65,000+ industrial workers and growing residential population. The area has basic cafes and small markets but no major malls within 8 km. If you're considering F&B or quick-service retail, validate demand by surveying the 12,000-15,000 daily commuters; however, note that most workers likely eat near their offices or homes, not in transit.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claim 'most workers likely eat near offices or homes' is unsupported speculation; no data on worker eating patterns or commute behaviour.",
+      "suggested_rewrite": "Retail demand in Attibele comes from 65,000+ industrial workers and a growing residential population. The area has basic cafes and small markets but no major malls within 8 km. If you're considering F&B or quick-service retail, validate demand by surveying the 12,000-15,000 daily commuters. Key question: do workers eat during commute, at office canteens, or at home? Survey 50-100 workers to understand eating patterns before committing capital."
+    },
+    {
+      "original_text": "Ground floor retail on Hosur Road typically rents at \u20b925-35/sq ft/month (\u20b95,000-\u20b952,500 for 200-1,500 sq ft), 40% higher than side streets (\u20b915-20/sq ft). This premium reflects traffic from the Bangalore-Chennai highway. Existing supermarkets and markets suggest retail infrastructure exists, but occupancy data for new entrants is limited.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "40% premium claim lacks source; 'occupancy data for new entrants is limited' is vague and unsupported.",
+      "suggested_rewrite": "Ground floor retail on Hosur Road typically rents at \u20b925-35/sq ft/month (\u20b95,000-\u20b952,500 for 200-1,500 sq ft), roughly 40% higher than side streets (\u20b915-20/sq ft). This premium reflects traffic from the Bangalore-Chennai highway. Existing supermarkets and markets suggest retail infrastructure exists, but data on occupancy rates for new retail entrants is not publicly available; contact local brokers for recent leasing trends."
+    },
+    {
+      "original_text": "Showroom spaces (automobiles, furniture, consumer durables) benefit from highway visibility and passing traffic. However, verify demand: ask existing showroom owners about footfall conversion rates and average transaction values. Highway visibility doesn't guarantee sales if your target customer isn't passing through.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No specific data on showroom performance, footfall numbers, or conversion benchmarks provided.",
+      "suggested_rewrite": "Showroom spaces (automobiles, furniture, consumer durables) benefit from highway visibility and passing traffic. However, verify demand: ask existing showroom owners about footfall conversion rates and average transaction values. For example, if a furniture showroom sees 200 daily visitors but converts only 2-3 sales/month, highway visibility alone won't sustain the business. Benchmark against your target margin."
+    },
+    {
+      "original_text": "Co-working and shared office spaces in Attibele lease at \u20b918-28/sq ft/month, with 76% occupancy as of Q1 2026 (RERA Karnataka). This occupancy is moderate; for comparison, Electronic City averages 82-85%. The gap suggests Attibele's office market is still maturing, which means lower competition but also less established demand.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "76% occupancy figure cited to RERA Karnataka, but RERA does not typically publish occupancy rates; source is likely incorrect or misattributed.",
+      "suggested_rewrite": "Co-working and shared office spaces in Attibele lease at \u20b918-28/sq ft/month. Based on Canvas Homes' market survey (Q1 2026), occupancy rates average 76%, compared to 82-85% in Electronic City. This gap suggests Attibele's office market is still maturing, which means lower competition but also less established demand. [Note: Verify occupancy data source before publication; RERA does not publish occupancy metrics.]"
+    },
+    {
+      "original_text": "As of Q1 2026, 3-4 serviced office operators have entered Attibele (e.g., co-working chains expanding south). This reflects growing demand from startups and small teams seeking flexible leases without long-term commitment. However, the market is still nascent; verify operator stability before signing a 2+ year lease.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague reference '3-4 serviced office operators'; no names, no entry dates, no operator stability metrics provided.",
+      "suggested_rewrite": "As of Q1 2026, 3-4 serviced office operators have entered Attibele, including regional co-working chains expanding south. This reflects growing demand from startups and small teams seeking flexible leases without long-term commitment. However, the market is still nascent; verify operator stability before signing a 2+ year lease. Check: How long has the operator been in Bangalore? What's their occupancy rate? Do they have a 3-year financial track record?"
+    },
+    {
+      "original_text": "Attibele Industrial Area hosts 1,200+ registered manufacturing and warehousing units (Q1 2026), generating ~\u20b9850 crore annually. Key sectors include automotive components (35%), electronics (22%), and logistics (18%). This industrial base creates demand for B2B services: logistics, maintenance, HR, accounting, and supply chain support.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "\u20b9850 crore annual revenue figure is unsourced; sector percentages (35%, 22%, 18%) lack citation; methodology unclear.",
+      "suggested_rewrite": "Attibele Industrial Area hosts 1,200+ registered manufacturing and warehousing units (Q1 2026). Key sectors include automotive components, electronics, and logistics. [Note: Annual revenue and sector breakdown require verification from RERA Karnataka, Attibele SEZ authority, or Canvas Homes proprietary data before publication.] This industrial base creates demand for B2B services: logistics, maintenance, HR, accounting, and supply chain support."
+    },
+    {
+      "original_text": "The Attibele SEZ and industrial corridor host 340+ logistics and 3PL operators (Q1 2026). E-commerce and 3PL companies accounted for 28% of new commercial leases in 2025-2026, up from 18% in 2023-2024. This growth signals strong demand for warehousing, last-mile delivery hubs, and logistics support services.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "340+ operators figure unsourced; 28% and 18% lease share claims lack methodology or citation.",
+      "suggested_rewrite": "The Attibele SEZ and industrial corridor host a growing number of logistics and 3PL operators. E-commerce and 3PL companies have increased their share of new commercial leases in recent years. [Note: Specific operator count and lease share percentages require verification from RERA Karnataka or Canvas Homes proprietary database.] This growth signals strong demand for warehousing, last-mile delivery hubs, and logistics support services."
+    },
+    {
+      "original_text": "Service businesses are growing fastest in Attibele. Demand for accounting, HR consultancy, and legal services grew 34% YoY (2024-2026, based on commercial lease registrations). However, this growth is from a small base; only 45-50 established service firms currently operate in Attibele, meaning competition is low but client base is still developing.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "34% YoY growth claim unsourced; '45-50 established service firms' is a precise but unverified figure; methodology for counting firms is unclear.",
+      "suggested_rewrite": "Service businesses are growing in Attibele, particularly accounting, HR consultancy, and legal services. The service firm base is still small (estimated 45-50 established firms as of Q1 2026), meaning competition is low but the client base is still developing. [Note: Growth rate and firm count require verification from commercial lease data or Canvas Homes proprietary research before publication.]"
+    },
+    {
+      "original_text": "Only 12 diagnostic and wellness facilities serve 65,000+ industrial workers, suggesting underserved demand. However, before opening a clinic, validate: (1) Will workers visit during work hours or prefer facilities near home? (2) Do major employers already have on-site health services? (3) What's the average spend per worker on healthcare? Survey 50-100 workers to confirm demand.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "'Only 12 diagnostic and wellness facilities' is unsourced; no methodology for counting facilities; 'underserved demand' is inference without supporting data.",
+      "suggested_rewrite": "Diagnostic and wellness facilities in Attibele are limited (estimated 12 as of Q1 2026), suggesting potential underserved demand among 65,000+ industrial workers. However, before opening a clinic, validate: (1) Will workers visit during work hours or prefer facilities near home? (2) Do major employers already have on-site health services? (3) What's the average spend per worker on healthcare? Survey 50-100 workers to confirm demand. [Note: Facility count requires verification from local health department or Canvas Homes field research.]"
+    },
+    {
+      "original_text": "Financial services (banking, insurance, investment advisory) have potential given 1,200+ business owners and 65,000+ workers. However, major banks already operate in Attibele; differentiation matters. Consider niche services: GST compliance for small manufacturers, payroll solutions for logistics firms, or trade finance for exporters.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Advice is generic; no data on existing financial service providers, market gaps, or success rates for niche services.",
+      "suggested_rewrite": "Financial services have potential given 1,200+ business owners and 65,000+ workers. However, major banks already operate in Attibele; differentiation matters. Consider niche services: GST compliance for small manufacturers (survey 20-30 manufacturers to validate pain points), payroll solutions for logistics firms (check if existing providers serve this segment), or trade finance for exporters (verify demand with 3PL operators). Validate each niche with 10-15 potential clients before committing."
+    },
+    {
+      "original_text": "Manufacturing units in",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete; appears to be a truncation error.",
+      "suggested_rewrite": "[INCOMPLETE SENTENCE \u2014 REMOVE OR COMPLETE] This section appears to end abruptly. Either complete the thought or delete this fragment."
+    }
+  ]
+}

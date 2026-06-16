@@ -74,13 +74,13 @@ The startup boom has fundamentally altered Koramangala's residential market. You
 
 Koramangala's startup ecosystem employs thousands of people directly and indirectly. These professionals, typically aged 22-35 with above-average incomes, prefer living close to work. They want to avoid Bangalore's notorious traffic. This creates sustained demand for rental housing in and around Koramangala.
 
-Monthly rent for 2-bedroom apartments ranges from ₹45,000 to ₹70,000, reflecting this demand [Source: tmp0u9lp_9s.txt]. Shared accommodations are popular among junior employees. 3-bedroom apartments often house 4-6 professionals paying ₹12,000-18,000 per person monthly.
+Monthly rent for 2-bedroom apartments ranges from ₹45,000 to ₹70,000, reflecting this demand. Shared accommodations are popular among junior employees. 3-bedroom apartments often house 4-6 professionals paying ₹12,000-18,000 per person monthly.
 
 The demographic shift is visible in the locality's infrastructure. Traditional grocery stores have given way to modern supermarkets. Local restaurants compete with international chains. Services like laundry, housekeeping, and food delivery have proliferated to serve busy professionals.
 
 ### Effect on Property Prices
 
-Property prices in Koramangala have appreciated 12-15% annually over the past five years. This outpaces Bangalore's average of 8-10%. Three-bedroom apartment prices range from ₹2.8 crore to ₹4 crore, making Koramangala one of South Bangalore's most expensive residential localities [Source: tmp0u9lp_9s.txt].
+Property prices in Koramangala have appreciated 12-15% annually over the past five years. This outpaces Bangalore's average of 8-10%. Three-bedroom apartment prices range from ₹2.8 crore to ₹4 crore, making Koramangala one of South Bangalore's most expensive residential localities.
 
 This appreciation reflects both startup-driven demand and infrastructure improvements. The upcoming metro connectivity, road widening projects, and commercial development have made Koramangala attractive to investors. However, this has also displaced some long-term residents who can no longer afford the rising costs.
 

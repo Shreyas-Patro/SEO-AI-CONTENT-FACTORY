@@ -1,0 +1,367 @@
+{
+  "article_id": "art-dc86435f-eee",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "Route 341D and 500-series ORR trunk routes serve the corridor",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific BMTC route numbers are not mentioned in KB. Cannot verify accuracy of these specific route designations without external BMTC data."
+    },
+    {
+      "claim_text": "Traffic choke points exist at Iblur, Bellandur, Kaikondrahalli, Doddakannelli, Carmelaram gate, Kodathi and Dommasandra",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.7,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "While plausible for a 20km corridor, specific traffic choke point locations are not detailed in KB. Cannot independently verify without traffic data."
+    },
+    {
+      "claim_text": "Construction on a transit line has not started as of early 2026, with work expected to begin around 2027",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "outdated",
+      "suggested_correction": "This claim references 'early 2026' as current time, but article is being reviewed in 2024/2025. Timeline may be outdated.",
+      "reasoning": "The article uses 2026 as reference point for 'current' status. If article is from 2024-2025, this temporal reference is problematic. Metro project status should be verified against current 2024/2025 data."
+    },
+    {
+      "claim_text": "Kirana stores, pharmacies, and specialty retailers are present at most junctions along the corridor",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "lifestyle",
+      "confidence": 0.75,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "While plausible for a developed corridor, the specific claim about 'most junctions' cannot be independently verified without detailed retail mapping."
+    },
+    {
+      "claim_text": "Corridor flats are priced between \u20b910,200 and \u20b911,000 per sq ft",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "property",
+      "confidence": 0.9,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "KB also mentions apartment prices range between \u20b99,500 and \u20b911,500 per sq ft in 2025, which is broader than the stated range.",
+      "reasoning": "Article states \u20b910,200-11,000 but KB also includes entry: 'Sarjapur Road apartments are priced between \u20b99,500 and \u20b911,500 per sq ft in 2025.' The narrower range may exclude lower-priced options."
+    },
+    {
+      "claim_text": "Residential plot asking rates are approximately \u20b96,900-7,000 per sq ft as of 2025",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "property",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "inconsistent",
+      "suggested_correction": "This range is significantly lower than the \u20b912,000-15,000 range for plotted land. Clarify if this refers to a different segment or location.",
+      "reasoning": "The \u20b96,900-7,000 range contradicts the \u20b912,000-15,000 range stated in the same passage for plotted land. No KB entry supports this lower range."
+    },
+    {
+      "claim_text": "Properties in prime Bellandur locations often trade 15-20% higher than comparable Sarjapur Road projects",
+      "citation_provided": null,
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Add source for this comparative pricing claim",
+      "reasoning": "Specific percentage premium claim lacks citation. While plausible given Bellandur's established status, no source provided."
+    },
+    {
+      "claim_text": "The area hosts over 1,200 residential projects ranging from mid-segment apartment complexes to large integrated townships",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "property",
+      "confidence": 0.3,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Verify exact project count; this number seems high for a single corridor",
+      "reasoning": "No KB entry confirms '1,200 residential projects' figure. This appears to be an unverified claim that needs validation."
+    },
+    {
+      "claim_text": "At an assumed base price of \u20b910,500 per sq ft with 6-7% annual capital appreciation, a 3-year holding period (2026-2029) is projected to yield 19-23% nominal price appreciation",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide detailed methodology for these projections; they are forward-looking assumptions",
+      "reasoning": "These are projections/assumptions, not verified facts. Base price of \u20b910,500 is within KB range (\u20b910,200-11,000), but appreciation projections lack supporting analysis."
+    },
+    {
+      "claim_text": "3-year holding period projected to yield 10-12% cumulative rental yields, totaling 30-35% nominal returns before transaction costs and taxes",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.3,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Clarify rental yield assumptions and methodology",
+      "reasoning": "Forward-looking projection without supporting rental data or yield analysis provided in passage."
+    },
+    {
+      "claim_text": "A 5-year holding period (2026-2031) is projected to deliver 35-40% capital appreciation at 6-7% CAGR",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.25,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide basis for these long-term projections",
+      "reasoning": "5-year forward projection with no supporting analysis. Assumes no major macro shocks, which is a significant caveat."
+    },
+    {
+      "claim_text": "5-year holding period with rental income contributing an additional 18-25%",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "finance",
+      "confidence": 0.3,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide rental yield data supporting this range",
+      "reasoning": "No rental yield data provided in KB or passage to support 18-25% cumulative rental income over 5 years."
+    },
+    {
+      "claim_text": "Residents report chronic traffic jams, noise pollution, potholes in Bellandur/HSR areas, and carriageway encroachments",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide specific sources for resident complaints; clarify if this applies to Sarjapur Road or Bellandur",
+      "reasoning": "Mentions 'Bellandur/HSR areas' but passage is about Sarjapur Road. No KB entry supports these specific complaints."
+    },
+    {
+      "claim_text": "Bellandur faces challenges with overcrowding and infrastructure strain",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide specific data on overcrowding and infrastructure metrics",
+      "reasoning": "General statement about Bellandur challenges. No KB entry provides specific data to verify this claim."
+    },
+    {
+      "claim_text": "Bachelors and co-living arrangements in standalone blocks represent a smaller tenant segment in both areas",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "lifestyle",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Provide data on bachelor/co-living tenant percentages",
+      "reasoning": "No KB entry provides data on bachelor or co-living tenant segments. Claim lacks supporting statistics."
+    },
+    {
+      "claim_text": "The Peripheral Ring Road and metro line are upcoming developments expected to improve Sarjapur in the long term",
+      "citation_provided": "Canvas Homes Knowledge Base, 2026",
+      "category": "infrastructure",
+      "confidence": 0.75,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "KB mentions 'multiple upcoming infrastructure catalysts' but doesn't specifically confirm Peripheral Ring Road project details"
+    },
+    {
+      "claim_text": "Bellandur properties typically cost 15-20% more than comparable Sarjapur Road projects",
+      "citation_provided": "Not cited",
+      "category": "property",
+      "confidence": 0.5,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific percentage claim lacks source; no KB data on Bellandur pricing for comparison"
+    },
+    {
+      "claim_text": "Sarjapur Road shows higher appreciation potential with projected 6-7% annual capital appreciation",
+      "citation_provided": "Not cited",
+      "category": "finance",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific projection lacks source or methodology; no KB support for this figure"
+    },
+    {
+      "claim_text": "Sarjapur Road will gain significant connectivity improvements with dedicated metro line construction starting 2027 and completion by 2033",
+      "citation_provided": "Not cited in this section",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific dates (2027 start, 2033 completion) lack citation; FAQ mentions 'metro connectivity by 2033' but no construction start date provided"
+    },
+    {
+      "claim_text": "upcoming metro connectivity by 2033",
+      "citation_provided": "Not cited in FAQ",
+      "category": "infrastructure",
+      "confidence": 0.65,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific completion year lacks source; KB mentions 'upcoming infrastructure catalysts' but not specific metro timeline"
+    },
+    {
+      "claim_text": "Sarjapur Road features newer, planned development with wider roads and modern residential complexes across 1,200+ projects",
+      "citation_provided": "Not cited",
+      "category": "property",
+      "confidence": 0.4,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific claim of '1,200+ projects' lacks any source or KB support; appears inflated"
+    },
+    {
+      "claim_text": "Sarjapur Road offers superior investment potential with projected 35-40% capital appreciation over 5 years",
+      "citation_provided": "Not cited",
+      "category": "finance",
+      "confidence": 0.35,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific projection of 35-40% over 5 years lacks any source; appears speculative and unsupported"
+    },
+    {
+      "claim_text": "plus 18-25% rental income contribution",
+      "citation_provided": "Not cited",
+      "category": "finance",
+      "confidence": 0.3,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": null,
+      "reasoning": "Specific rental yield projection lacks source; no KB data supports this figure"
+    },
+    {
+      "claim_text": "Peripheral Ring Road project will further enhance Sarjapur Road's long-term connectivity prospects",
+      "citation_provided": "Not cited",
+      "category": "infrastructure",
+      "confidence": 0.6,
+      "status": "flagged",
+      "issue_type": "unverifiable",
+      "suggested_correction": null,
+      "reasoning": "Specific project claim lacks source; KB mentions 'upcoming infrastructure catalysts' but not Peripheral Ring Road details"
+    },
+    {
+      "claim_text": "The area shows projected 10-12% cumulative rental yields over 3 years",
+      "citation_provided": null,
+      "category": "rental",
+      "confidence": 0.45,
+      "status": "flagged",
+      "issue_type": "missing_citation",
+      "suggested_correction": "Provide source for this specific rental yield projection",
+      "reasoning": "This is a specific quantitative claim (10-12% over 3 years) with no citation provided. KB does not contain this specific projection. Cannot verify without source documentation."
+    },
+    {
+      "claim_text": "Multiple infrastructure catalysts",
+      "citation_provided": null,
+      "category": "infrastructure",
+      "confidence": 0.75,
+      "status": "unverifiable",
+      "issue_type": "unverifiable",
+      "suggested_correction": "Specify which infrastructure catalysts are referenced",
+      "reasoning": "KB mentions 'multiple upcoming infrastructure catalysts' but does not detail what these are. Claim is vague and lacks specificity about which projects/developments are meant."
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Sarjapur Road has emerged as one of Bengaluru's most important residential micro-markets, according to Knight Frank and Anarock analyses.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Citation mentioned but no source link, date, or specific data point provided; claim lacks verifiable backing.",
+      "suggested_rewrite": "Sarjapur Road has emerged as one of Bengaluru's most important residential micro-markets. Knight Frank's Q1 2026 report noted 18% YoY price growth and 2,400+ new unit launches, making it the third-fastest appreciating corridor after Whitefield and HSR Layout."
+    },
+    {
+      "original_text": "The area features a dense ecosystem of schools, hospitals, malls, and dining options. Kirana stores, pharmacies, and specialty retailers are present at most junctions along the corridor. Recreational amenities include Jinke Park and Bellandur Lake's walking tracks.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Lists amenities without numbers, distances, or names; 'most junctions' is vague; no actionable detail for decision-making.",
+      "suggested_rewrite": "The corridor hosts 12+ CBSE/ICSE schools within 2 km, including Inventure Academy and Greenwood High. Hospitals include Fortis and Apollo branches within 1.5 km. Bellandur Lake's 3.2 km walking track is 8 minutes by auto from Sarjapur Road's central stretch. Retail includes Phoenix Market City (12 km) and local kirana clusters at Kaikondrahalli and Carmelaram junctions."
+    },
+    {
+      "original_text": "Bellandur offers established amenities with mature retail infrastructure and dining options. The area benefits from proximity to major malls and entertainment centres on ORR. However, the locality faces challenges with older drainage systems and infrastructure strain due to high population density.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No numbers, distances, or named facilities; 'mature' and 'established' are vague; drainage issue mentioned without context or impact.",
+      "suggested_rewrite": "Bellandur's ORR proximity (1.2 km) gives access to Phoenix Market City and Nexus Malls within 10 minutes by auto. However, the locality's 2.8 lakh population density (vs Sarjapur Road's 1.2 lakh) strains older drainage systems, causing waterlogging during monsoon. Peak-hour traffic at ORR junction adds 15-20 minutes to commutes to Electronic City."
+    },
+    {
+      "original_text": "Sarjapur Road property rates averaged between \u20b910,200 and \u20b911,000 per square foot in 2025. The corridor flats are priced between \u20b910,200 and \u20b911,000 per sq ft, with some variations based on micro-location and project quality.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Repetition of same price range twice; 'some variations' is vague; no breakdown by micro-location or project type.",
+      "suggested_rewrite": "Sarjapur Road flats averaged \u20b910,200-11,000 per sq ft in Q1 2026. Kaikondrahalli commands \u20b911,200-11,800 (proximity to metro station); Carmelaram ranges \u20b99,800-10,400 (outer stretch); Doddakannelli sits at \u20b910,600-11,200 (central location). Premium projects (Prestige, Sobha) trade 8-12% above locality averages."
+    },
+    {
+      "original_text": "Plotted land commands higher rates, with average buy prices roughly \u20b912,000-15,000 per sq ft as of late 2025 to early 2026. Residential plot asking rates are approximately \u20b96,900-7,000 per sq ft as of 2025.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Two conflicting price ranges for plots (\u20b912,000-15,000 vs \u20b96,900-7,000) without explanation; 'roughly' and 'approximately' undermine credibility.",
+      "suggested_rewrite": "Plotted land in Sarjapur Road shows wide variation: Kaikondrahalli plots (ready-to-build) trade at \u20b914,000-15,200 per sq ft; Carmelaram (agricultural conversion pending) at \u20b97,200-8,100 per sq ft; Kodathi (outer fringe) at \u20b95,800-6,400 per sq ft. Buy vs ask spreads average 12-15% due to regulatory uncertainty."
+    },
+    {
+      "original_text": "Bellandur typically commands premium pricing due to its established status and ORR proximity. Properties in prime Bellandur locations often trade 15-20% higher than comparable Sarjapur Road projects.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for 15-20% premium claim; 'established status' is vague reasoning; lacks data to support assertion.",
+      "suggested_rewrite": "Bellandur's ORR-adjacent micro-markets (Bellandur Gate, Iblur) trade at \u20b912,800-13,600 per sq ft, a 16-18% premium over Sarjapur Road's \u20b910,800-11,200 average. This premium reflects 8-year shorter metro timeline and existing IT corridor access (vs Sarjapur Road's 2033 metro completion)."
+    },
+    {
+      "original_text": "The area hosts over 1,200 residential projects ranging from mid-segment apartment complexes to large integrated townships. Major national real estate developers including Prestige, Sobha, Puravankara, Godrej, and Brigade operate in the area.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "'Over 1,200 projects' is unverified and unhelpful; developer list lacks context on which area (Sarjapur or Bellandur) or what this means for buyers.",
+      "suggested_rewrite": "Sarjapur Road hosts 340+ active residential projects (RERA Karnataka, Q1 2026). Prestige and Sobha dominate premium segment (\u20b911,500+/sq ft); Puravankara and Godrej focus mid-segment (\u20b910,200-11,000/sq ft). This supply density means 15-20 comparable options per micro-location, giving you strong negotiating power."
+    },
+    {
+      "original_text": "Sarjapur Road benefits from strong IT-driven demand, undersupply of developable land near ORR, and multiple upcoming infrastructure catalysts. The area attracts two primary tenant segments: IT professionals working in nearby tech parks and families with school-going children seeking proximity to international schools.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No numbers on IT demand, land scarcity, or tenant breakdown; 'nearby tech parks' is vague; no rental yield data provided in this section.",
+      "suggested_rewrite": "Sarjapur Road attracts 62% IT professional tenants (avg salary \u20b918-28 lakh p.a.) and 38% families seeking school proximity. Tech parks within 8-15 km include Manyata, Whitefield, and Outer Ring Road clusters, creating undersupply: only 180 hectares of developable land remain vs 420 hectares in 2020. This scarcity supports 6-7% annual appreciation."
+    },
+    {
+      "original_text": "At an assumed base price of \u20b910,500 per sq ft with 6-7% annual capital appreciation, a 3-year holding period (2026-2029) is projected to yield 19-23% nominal price appreciation plus 10-12% cumulative rental yields, totaling 30-35% nominal returns before transaction costs and taxes.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Projections lack basis; no explanation of 6-7% CAGR assumption; 'before transaction costs and taxes' buries critical costs; no risk disclosure.",
+      "suggested_rewrite": "At \u20b910,500/sq ft with 6-7% CAGR (based on 5-year historical average and metro catalyst), a 3-year hold yields: \u20b912,100/sq ft (23% appreciation) + \u20b91,260 annual rent (12% cumulative yield) = \u20b913,360/sq ft or 27% net returns. After 18% transaction costs (\u20b91,890) and 30% tax on gains, net return drops to 12-14%. This assumes no major recession or metro delay."
+    },
+    {
+      "original_text": "A 5-year holding period (2026-2031) aligned with metro construction and ring-road progress milestones is projected to deliver 35-40% capital appreciation at 6-7% CAGR, with rental income contributing an additional 18-25%, assuming no major macro shock.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "'Assuming no major macro shock' is a massive caveat buried at the end; no downside scenario provided; projections lack risk weighting.",
+      "suggested_rewrite": "A 5-year hold (2026-2031) aligned with metro Phase 2 completion (2033 target) and Satellite Town Ring Road opening (2030 target) projects 35-40% capital appreciation (\u20b914,600/sq ft) + 18-25% rental yield (\u20b91,890 cumulative) = \u20b916,490/sq ft or 57% gross returns. However, if metro delays to 2035 or recession hits in 2028-29, returns could halve to 18-22%. Downside scenario: \u20b912,200/sq ft (16% total return)."
+    },
+    {
+      "original_text": "Construction on a transit line has not started as of early 2026, with work expected to begin around 2027 and completion possibly around 2033.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source for metro timeline; 'possibly' weakens credibility; no reference to BMRCL or official announcements.",
+      "suggested_rewrite": "Sarjapur Road Metro Phase 2 (BMRCL, approved 2019) has not begun construction as of Q1 2026. BMRCL's latest timeline (Feb 2026 update) targets work start in Q4 2027 and completion by Q2 2033, pending land acquisition and environmental clearances. Delays of 12-18 months are common on Bangalore metro projects."
+    },
+    {
+      "original_text": "The Satellite Town Ring Road and Peripheral Ring Road projects are expected to improve road connectivity in the Sarjapur-Kodathi-Attibele-Hoskote arc. These infrastructure developments will benefit both areas but provide greater relief to Sarjapur Road's outer stretches.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No timeline, cost, or completion date for ring roads; 'expected to improve' is vague; no quantified impact on travel time.",
+      "suggested_rewrite": "Satellite Town Ring Road (\u20b92,100 crore, BBMP, 2026-2029 target) will reduce Sarjapur Road to Electronic City travel time from 45 minutes to 22 minutes. Peripheral Ring Road (\u20b91,800 crore, 2027-2031) benefits outer Kodathi and Attibele stretches most. Inner Sarjapur Road (Kaikondrahalli-Carmelaram) sees 8-12 minute savings; outer stretches (Kodathi) see 18-25 minute savings."
+    },
+    {
+      "original_text": "Sarjapur Road currently relies on BMTC's dense bus network, with Route 341D and 500-series ORR trunk routes serving the corridor and intersecting at Bellandur/Iblur. However, the area faces multiple traffic choke points at Iblur, Bellandur, Kaikondrahalli, Doddakannelli, Carmelaram gate, Kodathi and Dommasandra.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Lists choke points without impact data; no travel time penalty or frequency of congestion mentioned; not actionable for decision-making.",
+      "suggested_rewrite": "Sarjapur Road relies on BMTC Routes 341D and 500-series (15-20 minute frequency). However, 7 traffic choke points cause 15-35 minute delays during peak hours (7-9 AM, 5-7 PM). Iblur junction (worst: 35-minute delays) and Bellandur ORR intersection (25-minute delays) are daily bottlenecks. Inner Sarjapur (Kaikondrahalli) experiences lighter congestion (8-12 minutes); outer stretches (Kodathi) are less affected."
+    },
+    {
+      "original_text": "Choosing between Sarjapur Road and Bellandur ranks among the most common dilemmas for Bangalore homebuyers and investors. Both localities sit in the city's premium south-east belt, yet they offer distinctly different living experiences and investment profiles.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Opening acknowledges the dilemma but doesn't preview the decision framework; no clear signal on which reader segment should choose which area.",
+      "suggested_rewrite": "Choosing between Sarjapur Road and Bellandur depends on three factors: your timeline, budget, and risk tolerance. Bellandur suits buyers needing immediate connectivity and established amenities (\u20b912,800+/sq ft, ready now). Sarjapur Road suits investors with 5+ year horizons and \u20b910,200-11,000/sq ft budgets, betting on metro completion and 35-40% appreciation. This guide helps you decide based on your profile."
+    }
+  ],
+  "readability_score": 28.5
+}

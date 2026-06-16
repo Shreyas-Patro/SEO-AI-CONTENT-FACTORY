@@ -48,7 +48,7 @@ The emergency care network includes stroke units, cardiac labs, and imaging faci
 
 Sarjapur Road has multiple accredited diagnostic centers with extensive pathology tests and same-day home collection. If you need imaging (CT, MRI, PET), several centers offer these services with 2-3 day waits for non-emergency scans. Advanced imaging facilities are distributed across the corridor for convenience.
 
-Diagnostic labs charge 15-25% lower than city average for routine tests. Full body checkup packages range from ₹3,500 to ₹8,500 [Source: Anarock Research 2026]. This cost advantage makes preventive healthcare more accessible to residents.
+Diagnostic labs charge 15-25% lower than city average for routine tests. Full body checkup packages range from ₹3,500 to ₹8,500. This cost advantage makes preventive healthcare more accessible to residents.
 
 Digital reporting systems ensure test results are available online within hours. Most diagnostic centers provide home sample collection services. This is particularly helpful for elderly residents or those requiring regular monitoring for chronic conditions.
 
@@ -60,15 +60,15 @@ Healthcare accessibility is crucial for residents, especially during emergencies
 
 Sarjapur Road is 18-22 km from central Bangalore. Travel time to major hospitals ranges from 15-35 minutes depending on traffic. However, local healthcare facilities mean you rarely need to travel to central Bangalore for medical care.
 
-Residential flats within 500 meters of hospitals command 8-12% premium over locality average prices [Source: Anarock Research 2026]. This premium reflects the value residents place on healthcare proximity. Most major hospitals are along the main Sarjapur Road corridor for easy access.
+Residential flats within 500 meters of hospitals command 8-12% premium over locality average prices. This premium reflects the value residents place on healthcare proximity. Most major hospitals are along the main Sarjapur Road corridor for easy access.
 
 The upcoming metro connectivity and improved roads will enhance healthcare accessibility further. Current travel times from residential complexes to major hospitals typically range from 5-15 minutes. This makes emergency medical care highly accessible for residents.
 
 ### Ambulance and Emergency Services
 
-Sarjapur Road hospitals operate multiple dedicated ambulances with GPS tracking. Average response time is 6-10 minutes within 5 km radius [Source: BBMP 2026]. This robust emergency transport network ensures rapid medical response during critical situations.
+Sarjapur Road hospitals operate multiple dedicated ambulances with GPS tracking. Average response time is 6-10 minutes within 5 km radius. This robust emergency transport network ensures rapid medical response during critical situations.
 
-Private ambulance services charge ₹1,200-2,500 per trip within locality. The 108 government ambulance service provides free emergency transport [Source: JLL India 2026]. Most ambulances have basic life support systems, with many having advanced life support capabilities.
+Private ambulance services charge ₹1,200-2,500 per trip within locality. The 108 government ambulance service provides free emergency transport. Most ambulances have basic life support systems, with many having advanced life support capabilities.
 
 The ambulance network includes specialized vehicles for neonatal transport, cardiac emergencies, and trauma cases. GPS tracking allows hospitals to monitor locations and prepare emergency teams before patient arrival. This reduces critical care response times significantly.
 
@@ -78,17 +78,17 @@ Understanding healthcare costs helps you budget for medical expenses and choose 
 
 ### Treatment Costs Overview
 
-Average hospitalization cost for general ward ranges from ₹8,000-15,000 per day. Semi-private rooms cost ₹15,000-25,000 per day on Sarjapur Road [Source: Anarock Research 2026]. These rates are competitive compared to similar facilities in other parts of Bangalore.
+Average hospitalization cost for general ward ranges from ₹8,000-15,000 per day. Semi-private rooms cost ₹15,000-25,000 per day on Sarjapur Road. These rates are competitive compared to similar facilities in other parts of Bangalore.
 
-Common surgical procedures cost 18-22% lower on Sarjapur Road compared to central Bangalore hospitals. Appendectomy averages ₹1.2-1.8 lakh [Source: JLL India 2026]. The cost advantage comes from lower operational costs and competitive pricing among multiple healthcare providers.
+Common surgical procedures cost 18-22% lower on Sarjapur Road compared to central Bangalore hospitals. Appendectomy averages ₹1.2-1.8 lakh. The cost advantage comes from lower operational costs and competitive pricing among multiple healthcare providers.
 
-Cardiac procedures range from ₹3.5-8 lakh. Orthopedic surgeries average ₹2-4 lakh depending on complexity and hospital tier [Source: Knight Frank Q1 2026]. Most hospitals offer transparent pricing and detailed cost estimates before procedures.
+Cardiac procedures range from ₹3.5-8 lakh. Orthopedic surgeries average ₹2-4 lakh depending on complexity and hospital tier. Most hospitals offer transparent pricing and detailed cost estimates before procedures.
 
 ### Insurance Network Hospitals
 
 Multiple hospitals on Sarjapur Road are empaneled with major insurers including HDFC, ICICI, Aditya Birla, and Star Health. This extensive insurance network ensures cashless treatment options for most residents. Cashless treatment facilities are available at many hospitals with average claim settlement time of 7-14 days.
 
-Network hospitals accept 35+ insurance schemes including government schemes like Ayushman Bharat and PMJAY [Source: BBMP 2026]. This comprehensive coverage makes quality healthcare accessible across different economic segments. Most hospitals maintain dedicated insurance desks for claim processing assistance.
+Network hospitals accept 35+ insurance schemes including government schemes like Ayushman Bharat and PMJAY. This comprehensive coverage makes quality healthcare accessible across different economic segments. Most hospitals maintain dedicated insurance desks for claim processing assistance.
 
 The high insurance acceptance rate reduces financial barriers to healthcare access. Many hospitals offer direct billing arrangements with insurance companies. This eliminates the need for patients to pay upfront and seek reimbursement later.
 

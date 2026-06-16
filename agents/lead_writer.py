@@ -289,6 +289,13 @@ Write the complete article now."""
             current_stage="lead_writer",
         )
 
+        # ── Validate no citations leaked into the clean version ──
+        from citation_stripper import validate_no_citations
+        try:
+            validate_no_citations(content_clean, article_id)
+        except ValueError as e:
+            print(f"  [lead_writer] WARNING: {e}")
+
         # Track which KB facts were used in this article
         try:
             if kb_facts:
