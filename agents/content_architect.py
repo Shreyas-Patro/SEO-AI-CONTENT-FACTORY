@@ -219,9 +219,9 @@ class ContentArchitectAgent(AgentBase):
         expected_articles = max(len(kw_groups), 8)
 
         _wc_table = {
-            "high":   {"hub": "3500-4200", "spoke": "2200-2800", "sub_spoke": "1500-1800", "faq": "2500-3000"},
-            "medium": {"hub": "2800-3500", "spoke": "1700-2200", "sub_spoke": "1200-1500", "faq": "2000-2500"},
-            "low":    {"hub": "2000-2800", "spoke": "1500-1800", "sub_spoke": "1000-1200", "faq": "1500-2000"},
+            "high":   {"hub": "2000-2500", "spoke": "1500-2000", "sub_spoke": "1000-1500", "faq": "1500-2000"},
+            "medium": {"hub": "1800-2200", "spoke": "1200-1800", "sub_spoke": "800-1200",  "faq": "1200-1800"},
+            "low":    {"hub": "1500-2000", "spoke": "1000-1500", "sub_spoke": "700-1000",  "faq": "1000-1500"},
         }
 
         # Build competition-aware word count guidance from keyword groups

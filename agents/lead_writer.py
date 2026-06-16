@@ -197,6 +197,7 @@ class LeadWriterAgent(AgentBase):
         )
 
         seo_block = self._build_seo_block(seo_brief)
+        kw_freq_block = self._build_keyword_frequency_block(keywords, seo_brief, word_target)
 
         # same threshold as _build_seo_block
         aeo_rule = (
@@ -227,6 +228,8 @@ OUTLINE:
 {serp_context}
 
 {seo_block}
+
+{kw_freq_block}
 
 {link_context}
 {faq_block}
@@ -428,6 +431,53 @@ Write the complete article now."""
             lines.append("  Each answer must be ≤50 words and answer the question directly in sentence 1.")
             lines.append("- Direct answers beat context. Write each answer as if Google will clip just")
             lines.append("  that paragraph for an AI Overview snippet.")
+
+        return "\n".join(lines)
+
+    def _build_keyword_frequency_block(self, target_keywords: dict, seo_brief: dict, word_target: int) -> str:
+        """
+        Emit a keyword usage directive based on search volume.
+        Tells the writer exactly how many times to use each keyword.
+        """
+        if not target_keywords or not isinstance(target_keywords, dict):
+            return ""
+
+        vol = int(seo_brief.get("est_monthly_searches", 0) if seo_brief else 0)
+
+        # Primary keyword frequency: density scales with volume
+        if vol > 10000:
+            base_per_1000 = 3.0
+        elif vol > 2000:
+            base_per_1000 = 2.5
+        elif vol > 500:
+            base_per_1000 = 2.0
+        else:
+            base_per_1000 = 1.5
+
+        primary_freq = max(3, min(15, round(base_per_1000 * word_target / 1000)))
+        secondary_freq = max(2, primary_freq // 2)
+        lsi_freq = max(1, primary_freq // 4)
+
+        primary_kw = target_keywords.get("primary", "")
+        secondary_kws = target_keywords.get("secondary", []) or []
+        lsi_kws = target_keywords.get("lsi", target_keywords.get("supporting", [])) or []
+
+        if not primary_kw:
+            return ""
+
+        vol_str = f"{vol:,}/mo" if vol else "unknown volume"
+        lines = [f"KEYWORD USAGE TARGETS ({vol_str} — {word_target} word article):"]
+        lines.append(f'- Primary "{primary_kw}": use exactly {primary_freq} times')
+        lines.append("  Place in: H1, first paragraph, 2-3 H2 headings, conclusion.")
+        if secondary_kws:
+            lines.append(f"- Secondary keywords: use each {secondary_freq} times")
+            for kw in secondary_kws[:5]:
+                lines.append(f'    "{kw}"')
+        if lsi_kws:
+            lines.append(f"- LSI/supporting keywords: use each {lsi_freq}-{lsi_freq + 1} times (natural placement only)")
+            for kw in lsi_kws[:5]:
+                lines.append(f'    "{kw}"')
+        lines.append("Do NOT stuff keywords — every use must read naturally in context.")
 
         return "\n".join(lines)
 
