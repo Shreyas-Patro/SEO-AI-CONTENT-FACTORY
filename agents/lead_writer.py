@@ -41,6 +41,7 @@ def _mark_facts_used_in_article(fact_ids: list, article_id: str) -> None:
 # for outline sections with no KB coverage. Default: False.
 # When False, sections with no KB facts get a "limited data" note instead.
 GAP_FILL_ENABLED = False
+AEO_SCORE_THRESHOLD = 70
 
 
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for AllDoors (Bangalore real estate).
@@ -154,6 +155,10 @@ class LeadWriterAgent(AgentBase):
         faqs = self._pull_faqs(state, article_id, article)
         print(f"  FAQs to embed: {len(faqs)}")
 
+        aeo_score = int(seo_brief.get("aeo_opportunity_score", 0) if seo_brief else 0)
+        if aeo_score >= AEO_SCORE_THRESHOLD and len(faqs) < 10:
+            print(f"  AEO article (score {aeo_score}) has only {len(faqs)} FAQs — writer will be instructed to generate ≥10")
+
         # ── Pull KB facts ──
         kb_facts = self._pull_kb_facts(article, primary_kw, topic, outline, state)
         print(f"  KB facts retrieved: {len(kb_facts)}")
@@ -192,6 +197,16 @@ class LeadWriterAgent(AgentBase):
         )
 
         seo_block = self._build_seo_block(seo_brief)
+
+        # same threshold as _build_seo_block
+        aeo_rule = (
+            f"11. AEO (score {aeo_score}/100 — HIGH): ANSWER-FIRST opening (≤50 words answering the title question). "
+            f"'## Key Takeaways' block after intro (4-6 bullets, each ≤20 words). "
+            f"All H2s as questions. ≥10 FAQs with ≤50-word direct answers. "
+            f"Google AI Overview clips the most direct paragraph — make every answer clip-worthy."
+            if aeo_score >= AEO_SCORE_THRESHOLD
+            else "11. AEO-friendly: include question H2s, answer the title question in the opening paragraph."
+        )
 
         prompt = f"""Write a complete article for {getattr(self, 'company_name', 'AllDoors')} in British Indian English.
 
@@ -234,7 +249,7 @@ CRITICAL RULES:
     detailed research data is not currently available for this topic in our knowledge base.
     Do NOT draw on training knowledge. Do NOT estimate, approximate, or invent any
     numbers or percentages. Simply note the data gap and move to the next section.
-11. AEO-friendly: include question H2s like "## What is the average rent in {topic}?".
+{aeo_rule}
 
 Write the complete article now."""
 
@@ -398,6 +413,21 @@ Write the complete article now."""
             if their_snippet:
                 lines.append(f"  Their current snippet: \"{their_snippet}\"")
                 lines.append("  Write a materially better, more complete answer.")
+
+        # AEO directives — injected when score >= AEO_SCORE_THRESHOLD
+        aeo = int(seo_brief.get("aeo_opportunity_score", 0))
+        if aeo >= AEO_SCORE_THRESHOLD:
+            lines.append(f"\nAEO STRUCTURE REQUIRED (score {aeo}/100 — Google AI Overview target):")
+            lines.append("- ANSWER-FIRST OPENING: The first paragraph (≤50 words) must directly answer")
+            lines.append("  the primary question implied by the article title. No preamble.")
+            lines.append("- KEY TAKEAWAYS BLOCK: Add a '## Key Takeaways' section immediately after")
+            lines.append("  the intro. 4-6 bullet points, each ≤20 words, each a complete standalone fact.")
+            lines.append("- QUESTION-FORMAT H2s: Every H2 heading must be phrased as a question")
+            lines.append("  (e.g. '## What is the average rent in Whitefield?').")
+            lines.append("- FAQ SECTION: At least 10 FAQ pairs under '## Frequently Asked Questions'.")
+            lines.append("  Each answer must be ≤50 words and answer the question directly in sentence 1.")
+            lines.append("- Direct answers beat context. Write each answer as if Google will clip just")
+            lines.append("  that paragraph for an AI Overview snippet.")
 
         return "\n".join(lines)
 
