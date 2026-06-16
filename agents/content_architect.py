@@ -19,7 +19,7 @@ def _slugify(text):
 
 class ContentArchitectAgent(AgentBase):
     NAME = "content_architect"
-    READS_STATE = [StateKeys.KEYWORD_MAP]
+    READS_STATE = [StateKeys.KEYWORD_MAP, StateKeys.INTELLIGENCE_BRIEF]
     WRITES_STATE = [StateKeys.CLUSTER_PLAN]
     OUTPUT_REQUIRED = ["cluster_id", "cluster_plan", "articles_created"]
     OUTPUT_NON_EMPTY = ["cluster_plan"]
@@ -88,6 +88,49 @@ class ContentArchitectAgent(AgentBase):
             {"group_name": f"{topic} FAQ", "primary_keyword": f"{topic} FAQ", "priority": "low"},
         ]
 
+    def _build_intelligence_summary(self, intel_brief: dict) -> str:
+        """Build an SEO intelligence summary block for the Content Architect prompt."""
+        signals = intel_brief.get("content_brief_signals", [])
+        if not signals:
+            return ""
+
+        sorted_signals = sorted(signals, key=lambda s: s.get("priority", 0), reverse=True)
+
+        lines = ["\nSEO INTELLIGENCE (use to prioritise and size articles):"]
+        for sig in sorted_signals[:10]:
+            kw = sig.get("primary_keyword", "").replace("\n", " ").replace("\r", "")
+            priority = sig.get("priority", 0)
+            vol = sig.get("est_monthly_searches", 0)
+            has_vacuum = sig.get("has_schema_vacuum", False)
+            aeo = sig.get("aeo_opportunity_score", 0)
+            comp = sig.get("competitor_to_beat", {}) or {}
+            competition_level = sig.get("competition", "medium")
+
+            comp_str = f"{comp.get('domain', '')} pos {comp.get('position', '?')}" if comp.get("domain") else "UNCOVERED"
+            vol_str = f"{vol:,}/mo" if vol else "unknown"
+
+            flags = []
+            if not comp.get("domain"):
+                flags.append("UNCOVERED QUERY — zero major competitor, write FIRST")
+            if has_vacuum:
+                flags.append("SCHEMA VACUUM — free rich result with correct markup")
+            if aeo >= 80:
+                flags.append(f"AEO {aeo} — AI overview target, needs answer-first H2s + ≥10 FAQs")
+
+            line = f'- "{kw}" | vol: {vol_str} | competition: {competition_level} | priority: {priority} | competitor: {comp_str}'
+            lines.append(line)
+            if flags:
+                lines.append(f"  ⚡ {' | '.join(flags)}")
+
+        lines.append("\nORDERING RULE: Output articles sorted by SEO priority:")
+        lines.append("  1. UNCOVERED queries first (no competition = easiest page-1 ranking)")
+        lines.append("  2. SCHEMA VACUUM articles next (free rich result if schema is correct)")
+        lines.append("  3. High AEO score (≥80) articles next")
+        lines.append("  4. Remaining by keyword volume descending")
+        lines.append("The first article in your JSON array should be the highest SEO priority.")
+
+        return "\n".join(lines)
+
     def _execute(self, state: PipelineState, agent_input: dict) -> dict:
         topic = agent_input.get("topic") or state.topic or ""
 
@@ -135,6 +178,9 @@ class ContentArchitectAgent(AgentBase):
 
             kw_map = {**kw_map, "keyword_groups": kw_groups}
 
+        intel_brief = state.get(StateKeys.INTELLIGENCE_BRIEF, {}) or {}
+        intel_summary = self._build_intelligence_summary(intel_brief)
+
         self._expected_min_articles = max(int(len(kw_groups) * 0.6), 5)
 
         print(f"\n[{self.NAME}] Designing cluster for: {topic}")
@@ -172,10 +218,28 @@ class ContentArchitectAgent(AgentBase):
 
         expected_articles = max(len(kw_groups), 8)
 
+        _wc_table = {
+            "high":   {"hub": "3500-4200", "spoke": "2200-2800", "sub_spoke": "1500-1800", "faq": "2500-3000"},
+            "medium": {"hub": "2800-3500", "spoke": "1700-2200", "sub_spoke": "1200-1500", "faq": "2000-2500"},
+            "low":    {"hub": "2000-2800", "spoke": "1500-1800", "sub_spoke": "1000-1200", "faq": "1500-2000"},
+        }
+
+        # Build competition-aware word count guidance from keyword groups
+        competition_counts = {}
+        for g in kw_groups:
+            comp = g.get("competition", "medium")
+            competition_counts[comp] = competition_counts.get(comp, 0) + 1
+        dominant_competition = max(competition_counts, key=competition_counts.get, default="medium")
+        if dominant_competition not in _wc_table:
+            dominant_competition = "medium"
+
+        word_count_guidance = _wc_table[dominant_competition]
+
         prompt = f"""Design a content cluster for "{topic}" in Bangalore.
 
 KEYWORD STRATEGY ({len(kw_groups)} keyword groups):
 {json.dumps(kw_map, indent=2, default=str)[:8000]}
+{intel_summary[:3000]}
 
 RELEVANT FACTS:
 {json.dumps(relevant_facts, indent=2)[:1500]}
@@ -186,6 +250,10 @@ EXISTING ARTICLES (avoid duplication):
 REQUIREMENTS:
 - At least {expected_articles} articles total.
 - 1-2 hub articles, 4-8 spoke articles, 2-4 sub-spoke articles, 1 FAQ article.
+- WORD COUNT TARGETS (competition level: {dominant_competition}):
+  hub: {word_count_guidance["hub"]} words | spoke: {word_count_guidance["spoke"]} words |
+  sub_spoke: {word_count_guidance["sub_spoke"]} words | faq: {word_count_guidance["faq"]} words
+  UNCOVERED QUERY articles: add 20% to the target (easier to rank = worth more depth)
 - Every article needs: title, slug, type (hub|spoke|sub_spoke|faq), target_keywords,
   word_count_target, outline (H2/H3 list), internal_links, faq_count, notes.
 - "total_articles" MUST equal the actual count of articles array items.

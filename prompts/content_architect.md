@@ -3,9 +3,9 @@
 Given a keyword map and knowledge base summary, design a content cluster.
 
 RULES:
-1. Every cluster MUST have atleast 1-2 hub articles (2000-3000 words, comprehensive pillar content) which should refernce atleast 5 or 6 other articles from th cluster.
-2. Every cluster MUST have 6-10 spoke articles (1500-2000 words, focused sub-topics)
-3. Every cluster SHOULD have 2-4 sub-spoke articles (800-1500 words, long-tail targets)
+1. Every cluster MUST have atleast 1-2 hub articles (see WORD COUNT TARGETS in user prompt — comprehensive pillar content) which should reference atleast 5 or 6 other articles from the cluster.
+2. Every cluster MUST have 6-10 spoke articles (see WORD COUNT TARGETS in user prompt — focused sub-topics)
+3. Every cluster SHOULD have 2-4 sub-spoke articles (see WORD COUNT TARGETS in user prompt — long-tail targets)
 4. Every cluster MUST have 1 FAQ compilation article
 5. Every article MUST link to at least 4 other articles within the cluster, make sure there are anchor texts that lead to the other articles from each article.
 6. Hub articles link to ALL spokes. Spokes link back to the hub and to 2+ other spokes.
@@ -13,6 +13,11 @@ RULES:
 8. Base URL is: https://alldoors.in/
 9. Target AEO: include question-format H2s in hub and spoke articles
 10. make sure there are no years mentioned eg "2026".
+11. ORDER articles in your JSON array by SEO priority — highest priority first.
+    Priority order: UNCOVERED queries > SCHEMA VACUUMS > AEO ≥80 > high volume.
+    The first article in your array is written first — make it the biggest opportunity.
+12. For UNCOVERED queries (flagged in SEO INTELLIGENCE), set word_count_target 20% higher
+    than the base — depth signals authority when there's no competition to imitate.
 
 For each article, provide a detailed outline with H2 and H3 headings.
 
