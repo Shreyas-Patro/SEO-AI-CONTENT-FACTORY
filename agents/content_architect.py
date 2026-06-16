@@ -88,6 +88,28 @@ class ContentArchitectAgent(AgentBase):
             {"group_name": f"{topic} FAQ", "primary_keyword": f"{topic} FAQ", "priority": "low"},
         ]
 
+    _TIMELY_WORDS = frozenset([
+        "news", "update", "latest", "upcoming", "2026", "new", "launch",
+        "announced", "stopped", "closed", "banned", "changed", "revised",
+    ])
+
+    def _build_rising_queries_block(self, rising_queries: list) -> str:
+        if not rising_queries:
+            return ""
+        timely = [q for q in rising_queries if any(w in q.lower() for w in self._TIMELY_WORDS)]
+        evergreen = [q for q in rising_queries if q not in timely]
+        lines = ["\nRISING QUERIES (trending now — act fast for traffic):"]
+        if timely:
+            lines.append("\nTIMELY SPOKE ARTICLES (time-sensitive — write these first):")
+            for q in timely[:5]:
+                lines.append(f'  - "{q}" → dedicated article, publish ASAP')
+        if evergreen:
+            lines.append("\nEVERGREEN SECTION INSERTS (add as H2 sections in matching spoke):")
+            for q in evergreen[:8]:
+                lines.append(f'  - "{q}" → insert as H2 section in most relevant spoke article')
+        lines.append("\nRULE: Timely spoke articles go FIRST in articles array. Set notes='TIMELY — publish first'.")
+        return "\n".join(lines)
+
     def _build_intelligence_summary(self, intel_brief: dict) -> str:
         """Build an SEO intelligence summary block for the Content Architect prompt."""
         signals = intel_brief.get("content_brief_signals", [])
@@ -180,6 +202,17 @@ class ContentArchitectAgent(AgentBase):
 
         intel_brief = state.get(StateKeys.INTELLIGENCE_BRIEF, {}) or {}
         intel_summary = self._build_intelligence_summary(intel_brief)
+
+        # Rising queries from trend data
+        trend_state = state.get(StateKeys.TREND_DATA, {}) or {}
+        raw_trends = (trend_state.get("raw_data", {}) or {}).get("trends", {}) or {}
+        rising_queries = raw_trends.get("rising_queries", []) or []
+        if not rising_queries:
+            serp_insights = (trend_state.get("raw_data", {}) or {}).get("serp_based_insights", {}) or {}
+            rising_queries = serp_insights.get("assumed_rising_queries", []) or []
+        rising_block = self._build_rising_queries_block(rising_queries)
+        if rising_queries:
+            print(f"  {len(rising_queries)} rising queries found ({len([q for q in rising_queries if any(w in q.lower() for w in self._TIMELY_WORDS)])} timely)")
 
         # Enrich keyword groups with real volumes from intelligence brief signals
         if intel_brief:
@@ -277,6 +310,7 @@ class ContentArchitectAgent(AgentBase):
 KEYWORD STRATEGY ({len(kw_groups)} keyword groups):
 {json.dumps(kw_map, indent=2, default=str)[:8000]}
 {intel_summary[:3000]}
+{rising_block[:1500]}
 
 RELEVANT FACTS:
 {json.dumps(relevant_facts, indent=2)[:1500]}

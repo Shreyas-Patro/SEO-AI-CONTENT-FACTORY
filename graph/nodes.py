@@ -294,7 +294,7 @@ def node_rewriter(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 
     fact_issues = [
         c for c in fact_output.get("verification", {}).get("claims", [])
-        if c.get("status") in ("flagged", "unverifiable")
+        if c.get("status") in ("unsourced", "conflicting")
     ]
     brand_issues = brand_output.get("flagged_passages", []) or []
     readability = brand_output.get("readability", {}).get("flesch_kincaid", 60)
