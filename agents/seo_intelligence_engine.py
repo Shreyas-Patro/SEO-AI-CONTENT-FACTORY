@@ -31,6 +31,7 @@ Keyword Planner credentials (all optional — falls back to proxy if absent):
 """
 
 import os
+import re
 from collections import defaultdict
 
 from agents.base import AgentBase
@@ -267,6 +268,61 @@ def _call_keyword_planner(keywords: list) -> dict:
         return {}
 
 
+def _get_serpapi_key() -> str:
+    try:
+        from config_loader import cfg
+        return cfg.get("serpapi", {}).get("api_key") or cfg.get("serpapi_key") or ""
+    except Exception:
+        pass
+    return os.environ.get("SERPAPI_KEY") or os.environ.get("SERPAPI_API_KEY") or ""
+
+
+def _get_volumes_via_serpapi(keywords: list, serpapi_key: str) -> dict:
+    """
+    Batch keyword volume lookup via SerpAPI Google Keyword Planner endpoint.
+    Returns {keyword: {avg_monthly_searches, volume_range, competition, source}}.
+    Processes up to 10 keywords per API call.
+    """
+    try:
+        from serpapi import GoogleSearch
+    except ImportError:
+        return {}
+
+    volumes = {}
+    for i in range(0, len(keywords), 10):
+        batch = [kw for kw in keywords[i:i + 10] if kw]
+        if not batch:
+            continue
+        try:
+            params = {
+                "engine": "google_ads",
+                "api_key": serpapi_key,
+                "keywords": ",".join(batch),
+                "location": "India",
+                "gl": "in",
+                "hl": "en",
+            }
+            results = GoogleSearch(params).get_dict()
+            for kw_result in results.get("keywords_results", []):
+                kw = kw_result.get("keyword", "").lower()
+                avg = 0
+                monthly = kw_result.get("monthly_searches")
+                if isinstance(monthly, list) and monthly:
+                    avg = int(sum(m.get("monthly_searches", 0) for m in monthly) / len(monthly))
+                elif isinstance(monthly, (int, float)):
+                    avg = int(monthly)
+                if kw and avg:
+                    volumes[kw] = {
+                        "avg_monthly_searches": avg,
+                        "volume_range": _volume_to_range(avg),
+                        "competition": kw_result.get("competition", "medium"),
+                        "source": "serpapi",
+                    }
+        except Exception as e:
+            print(f"  [seo_intel] SerpAPI volume batch failed: {e}")
+    return volumes
+
+
 # Enhanced proxy: maps keyword_mapper's estimated_volume to a concrete number
 _PROXY_BY_ESTIMATE = {
     "high":   {"avg_monthly_searches": 3000, "volume_range": "1K-10K",  "competition": "high"},
@@ -299,17 +355,26 @@ def _fetch_keyword_volumes(keyword_groups: list, topic: str) -> tuple[dict, str]
         print("  [seo_intel] Keyword volumes: cache hit")
         return cached, "Google Keyword Planner (cached)"
 
+    keywords = [g.get("primary_keyword", "") for g in keyword_groups if g.get("primary_keyword")]
+
     if _kp_configured():
         print("  [seo_intel] Calling Google Keyword Planner...")
-        keywords = [g.get("primary_keyword", "") for g in keyword_groups if g.get("primary_keyword")]
         volumes = _call_keyword_planner(keywords)
         if volumes:
             cache_set(cache_key, volumes, ttl_days=_KP_CACHE_DAYS)
             return volumes, "Google Keyword Planner"
-        print("  [seo_intel] Keyword Planner returned no data — falling back to proxy")
+        print("  [seo_intel] Keyword Planner returned no data — trying SerpAPI")
 
+    serpapi_key = _get_serpapi_key()
+    if serpapi_key:
+        print("  [seo_intel] Fetching volumes via SerpAPI Google Ads...")
+        volumes = _get_volumes_via_serpapi(keywords, serpapi_key)
+        if volumes:
+            cache_set(cache_key, volumes, ttl_days=_KP_CACHE_DAYS)
+            return volumes, "SerpAPI"
+        print("  [seo_intel] SerpAPI returned no volume data — falling back to proxy")
     else:
-        print("  [seo_intel] Keyword Planner not configured — using enhanced proxy volumes")
+        print("  [seo_intel] No SerpAPI key — using enhanced proxy volumes")
 
     return _proxy_volumes(keyword_groups), "enhanced proxy"
 
@@ -568,6 +633,7 @@ class SeoIntelligenceEngine(AgentBase):
                 "recommended_schema":      _infer_schema_type(query),
                 "takeover_strategy":       _takeover_strategy(query, best_score),
                 "est_impressions_at_pos1": best_url.get("estimated_monthly_impressions", 0),
+                "word_count":              best_url.get("word_count", 0),
             })
 
         targets.sort(key=lambda x: x["sniper_score"], reverse=True)
@@ -766,6 +832,7 @@ class SeoIntelligenceEngine(AgentBase):
 
             # Best competitor to beat (highest sniper score in this group)
             competitor_to_beat = None
+            competitor_max_word_count = 0
             if group_snipers:
                 best = max(group_snipers, key=lambda s: s["sniper_score"])
                 competitor_to_beat = {
@@ -776,6 +843,9 @@ class SeoIntelligenceEngine(AgentBase):
                     "their_snippet": best.get("their_snippet_text", "")[:200],
                     "strategy":      best.get("takeover_strategy", ""),
                 }
+                competitor_max_word_count = max(
+                    (s.get("word_count", 0) for s in group_snipers), default=0
+                )
 
             has_vacuum = len(group_vacs) > 0
 
@@ -816,6 +886,9 @@ class SeoIntelligenceEngine(AgentBase):
 
                 # Useful for outline generator to know how much signal we have
                 "serp_signals_matched": len(group_own),
+
+                # Competitor content depth (from fetched pages — 0 if not fetched)
+                "competitor_max_word_count": competitor_max_word_count,
             })
 
         brief_signals.sort(key=lambda x: x["priority"], reverse=True)

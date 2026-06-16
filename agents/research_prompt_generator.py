@@ -71,6 +71,10 @@ The master prompt MUST:
 12. For articles targeting a featured snippet: include a note requesting that Perplexity
     structure its answer in the format specified (paragraph / numbered-steps / bulleted-list /
     comparison-table) so the ingested research can be reproduced in the same format.
+13. For queries marked UNCOVERED QUERY or SCHEMA VACUUM in the HIGHEST PRIORITY RESEARCH TARGETS
+    section: produce research at double the depth of standard sections. These are zero-competition
+    ranking opportunities where comprehensive first-mover content wins — every fact, number,
+    and sub-question must be answered authoritatively.
 
 The output research will populate our knowledge graph and feed our Lead Writer.
 
@@ -260,6 +264,53 @@ def _build_seo_section_for_prompt(article: dict, signal: dict, faqs: list) -> st
     return "\n".join(lines)
 
 
+def _build_priority_research_block(content_brief_signals: list) -> str:
+    """
+    Surfaces uncovered queries (zero competitor) and schema vacuums as highest-priority
+    research targets. Perplexity is told to give these double the research depth.
+    """
+    uncovered = [
+        s for s in content_brief_signals
+        if not (s.get("competitor_to_beat") or {}).get("domain")
+    ]
+    vacuums = [
+        s for s in content_brief_signals
+        if s.get("has_schema_vacuum")
+    ]
+
+    if not uncovered and not vacuums:
+        return ""
+
+    lines = [
+        "\nHIGHEST PRIORITY RESEARCH TARGETS",
+        "(zero or weak competition — first article published wins the SERP position):",
+        "For these queries, produce MORE comprehensive research than any other section.",
+        "There is no strong competitor to benchmark against — depth and accuracy are the moat.\n",
+    ]
+
+    for sig in uncovered[:5]:
+        kw = sig.get("primary_keyword", "")
+        vol = (sig.get("volume") or {}).get("avg_monthly_searches", 0)
+        paa = sig.get("paa_questions_to_answer", [])
+        vol_str = f"~{vol:,}/mo" if vol else "unknown volume"
+        lines.append(f'UNCOVERED QUERY: "{kw}" ({vol_str})')
+        lines.append("  No major competitor ranks for this. First authoritative article = first-page rank.")
+        lines.append("  Cover all angles: history, current data, costs, process, common mistakes.")
+        if paa:
+            lines.append(f"  Must answer: {'; '.join(paa[:4])}")
+        lines.append("")
+
+    for sig in vacuums[:3]:
+        kw = sig.get("primary_keyword", "")
+        schema = sig.get("recommended_schema", "Article")
+        lines.append(f'SCHEMA VACUUM: "{kw}"')
+        lines.append(f"  No competitor uses {schema} structured data for this query.")
+        lines.append("  Research facts in a structured, schema-ready format (Q&A pairs or numbered steps).")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
 # ── Agent ─────────────────────────────────────────────────────────────────────
 
 class ResearchPromptGeneratorAgent(AgentBase):
@@ -334,6 +385,7 @@ class ResearchPromptGeneratorAgent(AgentBase):
             })
 
         # ── Build LLM prompt ────────────────────────────────────────────────
+        priority_block = _build_priority_research_block(content_brief_signals)
         seo_preamble = ""
         if seo_enriched:
             top_signals = sorted(
@@ -361,6 +413,7 @@ required to win featured snippets and AEO positions for these keyword groups.
 CONTENT CLUSTER ({len(articles)} articles, with FAQs and SEO directives embedded):
 {json.dumps(compact_articles, indent=2)[:8000]}
 {seo_preamble}
+{priority_block}
 AUTHORITATIVE SOURCES TO PRIORITISE:
 {json.dumps(AUTHORITATIVE_SOURCES[:30])}
 

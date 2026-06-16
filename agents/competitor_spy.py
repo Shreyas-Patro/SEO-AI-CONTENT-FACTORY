@@ -46,6 +46,56 @@ _VOL_DEFAULT = 500
 
 COMPETITOR_DOMAINS = ["magicbricks.com", "nobroker.in", "housing.com", "99acres.com"]
 
+_CONTENT_FETCH_CACHE_DAYS = 5
+_MAX_CONTENT_FETCHES = 8   # cap total HTTP fetches per run
+
+
+def _fetch_competitor_content(url: str) -> dict:
+    """
+    Fetch a competitor URL and extract word count + structural signals.
+    Uses httpx + regex — no BeautifulSoup dependency.
+    Returns {} on any error so callers can skip silently.
+    """
+    from db.sqlite_ops import cache_get, cache_set
+    import hashlib
+    cache_key = f"content_depth:{hashlib.md5(url.encode()).hexdigest()[:16]}"
+    cached = cache_get(cache_key)
+    if cached:
+        return cached
+
+    try:
+        import httpx
+        headers = {"User-Agent": "Mozilla/5.0 (compatible; research-bot/1.0)"}
+        resp = httpx.get(url, timeout=8, headers=headers, follow_redirects=True)
+        if resp.status_code != 200:
+            return {}
+        html = resp.text
+
+        # Strip script/style blocks
+        html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.DOTALL | re.IGNORECASE)
+        # Strip all tags
+        text = re.sub(r"<[^>]+>", " ", html)
+        # Collapse whitespace
+        text = re.sub(r"\s+", " ", text).strip()
+
+        word_count = len(text.split())
+        h2_count = len(re.findall(r"<h2[^>]*>", resp.text, re.IGNORECASE))
+        has_faq_schema = ('"FAQPage"' in resp.text or '"faqpage"' in resp.text.lower())
+        has_howto_schema = '"HowTo"' in resp.text
+
+        result = {
+            "url": url,
+            "word_count": word_count,
+            "h2_count": h2_count,
+            "has_faq_schema": has_faq_schema,
+            "has_howto_schema": has_howto_schema,
+        }
+        cache_set(cache_key, result, ttl_days=_CONTENT_FETCH_CACHE_DAYS)
+        return result
+    except Exception as e:
+        print(f"  [content_fetch] {url[:60]} — {e}")
+        return {}
+
 
 def _get_serpapi_key():
     try:
@@ -238,6 +288,29 @@ class CompetitorSpyAgent(AgentBase):
             scout_coverage = trend_data.get("competitor_tracker", {}) or {}
             for d in _competitors:
                 domain_hits[d] = scout_coverage.get(d, 0)
+
+        # ── Fetch content depth for top competitor URLs ─────────────────────
+        # Pick top-ranked URL per query (position ≤ 3), up to _MAX_CONTENT_FETCHES total
+        fetched_urls: set = set()
+        if api_key and url_inventory:
+            # Sort by position ascending — fetch best-ranked URLs first
+            ranked = sorted(url_inventory, key=lambda u: u.get("position") or 99)
+            for u in ranked:
+                if len(fetched_urls) >= _MAX_CONTENT_FETCHES:
+                    break
+                if (u.get("position") or 99) > 3:
+                    continue  # only fetch top-3-ranked pages
+                url = u.get("url", "")
+                if not url or url in fetched_urls:
+                    continue
+                fetched_urls.add(url)
+                depth = _fetch_competitor_content(url)
+                if depth:
+                    u["word_count"] = depth.get("word_count", 0)
+                    u["h2_count"] = depth.get("h2_count", 0)
+                    u["has_faq_schema"] = depth.get("has_faq_schema", False)
+            if fetched_urls:
+                print(f"  Content depth: fetched {len(fetched_urls)} competitor pages")
 
         # ── Build domain_stats ───────────────────────────────────────────────
         domain_stats = {}

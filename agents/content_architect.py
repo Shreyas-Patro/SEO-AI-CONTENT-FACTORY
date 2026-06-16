@@ -181,6 +181,24 @@ class ContentArchitectAgent(AgentBase):
         intel_brief = state.get(StateKeys.INTELLIGENCE_BRIEF, {}) or {}
         intel_summary = self._build_intelligence_summary(intel_brief)
 
+        # Enrich keyword groups with real volumes from intelligence brief signals
+        if intel_brief:
+            vol_map = {
+                sig.get("primary_keyword", "").lower(): (sig.get("volume") or {}).get("avg_monthly_searches", 0)
+                for sig in intel_brief.get("content_brief_signals", [])
+                if sig.get("primary_keyword")
+            }
+            enriched = 0
+            for g in kw_groups:
+                pk = g.get("primary_keyword", "").lower()
+                real_vol = vol_map.get(pk, 0)
+                if real_vol:
+                    g["est_monthly_searches"] = real_vol
+                    g["estimated_volume"] = "high" if real_vol >= 10000 else ("medium" if real_vol >= 500 else "low")
+                    enriched += 1
+            if enriched:
+                print(f"  Enriched {enriched} keyword groups with real volume data")
+
         self._expected_min_articles = max(int(len(kw_groups) * 0.6), 5)
 
         print(f"\n[{self.NAME}] Designing cluster for: {topic}")
@@ -234,6 +252,25 @@ class ContentArchitectAgent(AgentBase):
             dominant_competition = "medium"
 
         word_count_guidance = _wc_table[dominant_competition]
+
+        # Competitor depth floor: if a competitor's fetched page exceeds our table target,
+        # beat it by 20% — capped at 2500 per user requirement
+        _MAX_WC = 2500
+        comp_max = max(
+            (sig.get("competitor_max_word_count", 0)
+             for sig in intel_brief.get("content_brief_signals", [])),
+            default=0,
+        )
+        if comp_max > 1000:
+            depth_floor = min(_MAX_WC, int(comp_max * 1.2))
+            # Override hub target if competitor depth exceeds our table guidance
+            hub_upper = int(word_count_guidance["hub"].split("-")[-1])
+            if depth_floor > hub_upper:
+                new_upper = min(_MAX_WC, depth_floor)
+                new_lower = min(new_upper - 200, hub_upper)
+                word_count_guidance = dict(word_count_guidance)
+                word_count_guidance["hub"] = f"{new_lower}-{new_upper}"
+                print(f"  Competitor depth floor: {comp_max}w → hub target raised to {new_lower}-{new_upper}w")
 
         prompt = f"""Design a content cluster for "{topic}" in Bangalore.
 
