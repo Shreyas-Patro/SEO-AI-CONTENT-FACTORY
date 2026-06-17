@@ -9,18 +9,56 @@
       Upload a research document to constrain article writing to its extracted facts.
       Facts from this document will be used exclusively during Layer 3 writing.
     </p>
-    <form method="post" action="/runs/{{ run.id }}/ingest" enctype="multipart/form-data"
+    <form id="rdocIngestForm" enctype="multipart/form-data"
+          data-run-id="{{ run.id }}"
           style="display:flex;flex-direction:column;gap:0.5rem;">
       <input type="file" name="file" accept=".pdf,.docx,.md,.txt" required
              style="font-size:0.85rem;">
       <input type="text" name="source_url" placeholder="Source URL (optional)"
              style="font-size:0.85rem;padding:0.35rem 0.5rem;border:1px solid #d1d5db;border-radius:4px;">
       <div style="display:flex;gap:0.5rem;margin-top:0.25rem;">
-        <button type="submit" class="btn-primary" style="font-size:0.85rem;">
+        <button type="submit" class="btn-primary" style="font-size:0.85rem;" id="rdocIngestBtn">
           Ingest Document
         </button>
       </div>
     </form>
+    <script>
+      (function() {
+        var form = document.getElementById('rdocIngestForm');
+        if (!form) return;
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var runId    = form.dataset.runId;
+          var fileInput = form.querySelector('input[name=file]');
+          var filename  = (fileInput.files[0] || {}).name || '';
+          var btn = document.getElementById('rdocIngestBtn');
+          btn.disabled = true;
+          btn.textContent = 'Uploading…';
+          var fd = new FormData(form);
+          fetch('/runs/' + runId + '/ingest', { method: 'POST', body: fd })
+            .then(function(r) {
+              if (!r.ok) {
+                return r.json().catch(function() { return {}; }).then(function(err) {
+                  alert('Upload failed: ' + (err.detail || r.statusText));
+                  btn.disabled = false;
+                  btn.textContent = 'Ingest Document';
+                });
+              }
+              return r.json().then(function(data) {
+                btn.textContent = 'Ingesting…';
+                window.startIngestionModal(data.job_id, filename, function() {
+                  location.reload();
+                });
+              });
+            })
+            .catch(function(err) {
+              alert('Error: ' + err.message);
+              btn.disabled = false;
+              btn.textContent = 'Ingest Document';
+            });
+        });
+      })();
+    </script>
     <form method="post" action="/runs/{{ run.id }}/skip-doc" style="margin-top:0.5rem;">
       <button type="submit" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:0.8rem;text-decoration:underline;padding:0;">
         Skip &#8594; Use Global KB instead

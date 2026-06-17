@@ -118,5 +118,330 @@
   </script>
 
   {% block scripts_extra %}{% endblock %}
+
+<!-- ── Ingestion Progress Modal ──────────────────────────────────── -->
+<style>
+#ingestModal {
+  display: none; position: fixed; inset: 0; z-index: 9000;
+  background: rgba(0,0,0,0.65);
+  align-items: center; justify-content: center;
+}
+#ingestModal.open { display: flex; }
+.ingest-modal-box {
+  background: #1c1c1c; border: 1px solid #333; border-radius: 10px;
+  width: 340px; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+}
+.ingest-modal-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ingest-modal-icon {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  background: #1e1e35; border: 1px solid #6366f1;
+}
+.ingest-modal-icon.done  { background: #1a3a1a; border-color: #22c55e; }
+.ingest-modal-icon.error { background: #3a1a1a; border-color: #ef4444; }
+.ingest-modal-title { font-size: 0.85rem; font-weight: 600; color: #ddd; }
+.ingest-modal-file  { font-size: 0.65rem; color: #555; margin-top: 2px; }
+.ingest-bar-track {
+  height: 5px; background: #222; border-radius: 3px; margin-bottom: 16px; overflow: hidden;
+}
+.ingest-bar-fill {
+  height: 100%; border-radius: 3px; transition: width 0.4s ease;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+}
+.ingest-bar-fill.done { background: #22c55e; }
+.ingest-steps { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+.ingest-step { display: flex; align-items: flex-start; gap: 8px; }
+.ingest-step-dot {
+  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center; font-size: 0.6rem;
+}
+.ingest-step-dot.pending { background: #161616; border: 1px solid #2a2a2a; color: #333; }
+.ingest-step-dot.active  { background: #1e1e35; border: 1px solid #6366f1; }
+.ingest-step-dot.done    { background: #1a3a1a; color: #4ade80; }
+.ingest-step-name { font-size: 0.73rem; line-height: 1; }
+.ingest-step-name.pending { color: #333; }
+.ingest-step-name.active  { color: #ccc; font-weight: 600; }
+.ingest-step-name.done    { color: #555; }
+.ingest-step-detail { font-size: 0.62rem; color: #4a4a4a; margin-top: 2px; }
+.ingest-step-detail.active { color: #6366f1; }
+.ingest-summary-box {
+  background: #141a14; border: 1px solid #1f3a1f; border-radius: 6px;
+  padding: 10px 12px; margin-bottom: 12px; display: none;
+}
+.ingest-summary-label {
+  font-size: 0.6rem; color: #4a7a4a; text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 8px;
+}
+.ingest-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ingest-stat-val { font-size: 1rem; font-weight: 700; color: #4ade80; line-height: 1; }
+.ingest-stat-val.warn    { color: #fb923c; }
+.ingest-stat-val.neutral { color: #818cf8; }
+.ingest-stat-key { font-size: 0.6rem; color: #4a7a4a; margin-top: 2px; }
+.ingest-flagged-row {
+  background: #1a1400; border: 1px solid #3a2800; border-radius: 4px;
+  padding: 6px 8px; font-size: 0.65rem; color: #f59e0b; margin-bottom: 12px; display: none;
+}
+.ingest-error-box {
+  background: #1a0000; border: 1px solid #4a1a1a; border-radius: 4px;
+  padding: 8px 10px; font-size: 0.7rem; color: #f87171; margin-bottom: 12px; display: none;
+}
+.ingest-actions { display: flex; gap: 8px; }
+.ingest-modal-spinner {
+  width: 10px; height: 10px; border: 1.5px solid #2a2a35;
+  border-top-color: #818cf8; border-radius: 50%;
+  animation: ingest-spin 0.7s linear infinite; display: inline-block;
+}
+@keyframes ingest-spin { to { transform: rotate(360deg); } }
+</style>
+
+<div id="ingestModal" role="dialog" aria-modal="true" aria-label="Ingestion progress">
+  <div class="ingest-modal-box">
+    <div class="ingest-modal-header">
+      <div class="ingest-modal-icon" id="ingestModalIcon">
+        <div class="ingest-modal-spinner" id="ingestModalSpinner"></div>
+        <span id="ingestModalDoneIcon" style="display:none">✅</span>
+        <span id="ingestModalErrIcon"  style="display:none">❌</span>
+      </div>
+      <div>
+        <div class="ingest-modal-title" id="ingestModalTitle">Ingesting document…</div>
+        <div class="ingest-modal-file"  id="ingestModalFilename"></div>
+      </div>
+    </div>
+
+    <div class="ingest-bar-track">
+      <div class="ingest-bar-fill" id="ingestBarFill" style="width:0%"></div>
+    </div>
+
+    <div class="ingest-steps">
+      <div class="ingest-step">
+        <div class="ingest-step-dot pending" id="ingestDot-extract"></div>
+        <div>
+          <div class="ingest-step-name pending" id="ingestName-extract">Extract text</div>
+          <div class="ingest-step-detail" id="ingestDetail-extract"></div>
+        </div>
+      </div>
+      <div class="ingest-step">
+        <div class="ingest-step-dot pending" id="ingestDot-chunk"></div>
+        <div>
+          <div class="ingest-step-name pending" id="ingestName-chunk">Chunk</div>
+          <div class="ingest-step-detail" id="ingestDetail-chunk"></div>
+        </div>
+      </div>
+      <div class="ingest-step">
+        <div class="ingest-step-dot pending" id="ingestDot-fact_extract"></div>
+        <div>
+          <div class="ingest-step-name pending" id="ingestName-fact_extract">Extract facts</div>
+          <div class="ingest-step-detail" id="ingestDetail-fact_extract"></div>
+        </div>
+      </div>
+      <div class="ingest-step">
+        <div class="ingest-step-dot pending" id="ingestDot-plausibility"></div>
+        <div>
+          <div class="ingest-step-name pending" id="ingestName-plausibility">Plausibility check</div>
+          <div class="ingest-step-detail" id="ingestDetail-plausibility"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ingest-summary-box" id="ingestSummaryBox">
+      <div class="ingest-summary-label">Summary</div>
+      <div class="ingest-summary-grid">
+        <div>
+          <div class="ingest-stat-val" id="ingestStatFacts">—</div>
+          <div class="ingest-stat-key">facts extracted</div>
+        </div>
+        <div>
+          <div class="ingest-stat-val neutral" id="ingestStatChunks">—</div>
+          <div class="ingest-stat-key">chunks processed</div>
+        </div>
+        <div>
+          <div class="ingest-stat-val" id="ingestStatFlagged">—</div>
+          <div class="ingest-stat-key">flagged for review</div>
+        </div>
+        <div>
+          <div class="ingest-stat-val neutral" id="ingestStatCost">—</div>
+          <div class="ingest-stat-key">LLM cost</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ingest-flagged-row" id="ingestFlaggedRow">
+      ⚠️ <span id="ingestFlaggedMsg"></span> — check Pending tab
+    </div>
+
+    <div class="ingest-error-box" id="ingestErrorBox"></div>
+
+    <div class="ingest-actions" id="ingestActions" style="display:none">
+      <button class="btn btn-primary" id="ingestActionPrimary">Close</button>
+    </div>
+    <div id="ingestRunningActions">
+      <p style="font-size:0.65rem;color:#444;margin:0">This may take 2–5 minutes…</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STAGES = ['extract', 'chunk', 'fact_extract', 'plausibility'];
+
+  function setDot(stage, state) {
+    var dot  = document.getElementById('ingestDot-'  + stage);
+    var name = document.getElementById('ingestName-' + stage);
+    if (!dot) return;
+    dot.className  = 'ingest-step-dot '  + state;
+    name.className = 'ingest-step-name ' + state;
+    if (state === 'done') {
+      dot.textContent = '✓';
+    } else if (state === 'active') {
+      dot.innerHTML = '<div class="ingest-modal-spinner"></div>';
+    } else {
+      dot.textContent = '';
+    }
+  }
+
+  function setDetail(stage, text, active) {
+    var el = document.getElementById('ingestDetail-' + stage);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'ingest-step-detail' + (active ? ' active' : '');
+  }
+
+  function resetModal() {
+    STAGES.forEach(function(s) { setDot(s, 'pending'); setDetail(s, '', false); });
+    document.getElementById('ingestBarFill').style.width = '0%';
+    document.getElementById('ingestBarFill').classList.remove('done');
+    document.getElementById('ingestModalTitle').textContent = 'Ingesting document…';
+    document.getElementById('ingestModalSpinner').style.display = '';
+    document.getElementById('ingestModalDoneIcon').style.display = 'none';
+    document.getElementById('ingestModalErrIcon').style.display  = 'none';
+    document.getElementById('ingestModalIcon').className = 'ingest-modal-icon';
+    document.getElementById('ingestSummaryBox').style.display  = 'none';
+    document.getElementById('ingestFlaggedRow').style.display  = 'none';
+    document.getElementById('ingestErrorBox').style.display    = 'none';
+    document.getElementById('ingestActions').style.display     = 'none';
+    document.getElementById('ingestRunningActions').style.display = '';
+  }
+
+  function updateRunning(data) {
+    var stage = data.stage || 'extract';
+    var pct   = data.overall_pct || 0;
+    document.getElementById('ingestBarFill').style.width = pct + '%';
+
+    var stageIdx = STAGES.indexOf(stage);
+    STAGES.forEach(function(s, i) {
+      if (i < stageIdx)        setDot(s, 'done');
+      else if (i === stageIdx) setDot(s, 'active');
+      else                     setDot(s, 'pending');
+    });
+
+    if (stage === 'extract') {
+      setDetail('extract', 'Reading file…', true);
+    }
+    if (data.chunks_total > 0) {
+      setDetail('chunk', data.chunks_total + ' chunks', stage !== 'chunk');
+    }
+    if (stage === 'fact_extract' && data.chunks_total > 0) {
+      setDetail('fact_extract',
+        'Chunk ' + data.chunks_done + ' / ' + data.chunks_total +
+        (data.facts_found > 0 ? ' · ' + data.facts_found + ' facts' : ''),
+        true);
+    }
+    if (stage === 'plausibility') {
+      setDetail('plausibility', 'Checking ' + data.facts_found + ' facts…', true);
+    }
+  }
+
+  function showDone(data, onDone) {
+    document.getElementById('ingestBarFill').style.width = '100%';
+    document.getElementById('ingestBarFill').classList.add('done');
+    document.getElementById('ingestModalTitle').textContent = 'Ingestion complete';
+    document.getElementById('ingestModalSpinner').style.display = 'none';
+    document.getElementById('ingestModalDoneIcon').style.display = '';
+    document.getElementById('ingestModalIcon').className = 'ingest-modal-icon done';
+    STAGES.forEach(function(s) { setDot(s, 'done'); });
+
+    document.getElementById('ingestStatFacts').textContent   = data.facts_found || 0;
+    document.getElementById('ingestStatChunks').textContent  = data.chunks_total || 0;
+    var flagged = data.flagged || 0;
+    var flagEl  = document.getElementById('ingestStatFlagged');
+    flagEl.textContent = flagged;
+    flagEl.className   = 'ingest-stat-val' + (flagged > 0 ? ' warn' : '');
+    document.getElementById('ingestStatCost').textContent = '$' + (data.cost_usd || 0).toFixed(4);
+    document.getElementById('ingestSummaryBox').style.display = '';
+
+    if (flagged > 0) {
+      document.getElementById('ingestFlaggedMsg').textContent =
+        flagged + ' fact' + (flagged > 1 ? 's' : '') + ' sent to verification queue';
+      document.getElementById('ingestFlaggedRow').style.display = '';
+    }
+
+    document.getElementById('ingestRunningActions').style.display = 'none';
+    document.getElementById('ingestActions').style.display = '';
+    var btn = document.getElementById('ingestActionPrimary');
+    btn.textContent = 'View results →';
+    btn.onclick = function() {
+      document.getElementById('ingestModal').classList.remove('open');
+      if (onDone) onDone(data.summary);
+    };
+  }
+
+  function showError(msg) {
+    document.getElementById('ingestModalTitle').textContent = 'Ingestion failed';
+    document.getElementById('ingestModalSpinner').style.display = 'none';
+    document.getElementById('ingestModalErrIcon').style.display = '';
+    document.getElementById('ingestModalIcon').className = 'ingest-modal-icon error';
+    var errBox = document.getElementById('ingestErrorBox');
+    errBox.textContent = msg || 'An unexpected error occurred.';
+    errBox.style.display = '';
+    document.getElementById('ingestRunningActions').style.display = 'none';
+    document.getElementById('ingestActions').style.display = '';
+    var btn = document.getElementById('ingestActionPrimary');
+    btn.textContent = 'Close';
+    btn.onclick = function() {
+      document.getElementById('ingestModal').classList.remove('open');
+    };
+  }
+
+  window.startIngestionModal = function(jobId, filename, onDone) {
+    var modal = document.getElementById('ingestModal');
+    resetModal();
+    document.getElementById('ingestModalFilename').textContent = filename || '';
+    modal.classList.add('open');
+
+    var failCount = 0;
+    var iv = setInterval(function() {
+      fetch('/ingestion/status/' + jobId)
+        .then(function(r) {
+          if (r.status === 404) {
+            clearInterval(iv);
+            showError('Session expired — please reload and try again.');
+            return null;
+          }
+          return r.json();
+        })
+        .then(function(data) {
+          if (!data) return;
+          failCount = 0;
+          if (data.status === 'done') {
+            clearInterval(iv);
+            showDone(data, onDone);
+          } else if (data.status === 'error') {
+            clearInterval(iv);
+            showError(data.error);
+          } else {
+            updateRunning(data);
+          }
+        })
+        .catch(function() {
+          failCount++;
+          if (failCount >= 5) {
+            clearInterval(iv);
+            showError('Network error — please reload and try again.');
+          }
+        });
+    }, 2000);
+  };
+})();
+</script>
 </body>
 </html>
