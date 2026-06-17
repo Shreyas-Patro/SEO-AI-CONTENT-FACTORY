@@ -122,16 +122,34 @@
 <!-- ── Ingestion Progress Modal ──────────────────────────────────── -->
 <style>
 #ingestModal {
-  display: none; position: fixed; inset: 0; z-index: 9000;
-  background: rgba(0,0,0,0.65);
-  align-items: center; justify-content: center;
+  display: none; position: fixed; bottom: 1.5rem; right: 1.5rem;
+  z-index: 9000; width: 340px;
 }
-#ingestModal.open { display: flex; }
+#ingestModal.open { display: block; }
 .ingest-modal-box {
   background: #1c1c1c; border: 1px solid #333; border-radius: 10px;
-  width: 340px; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  width: 340px; padding: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.7);
 }
+#ingestModal.minimized .ingest-modal-box {
+  padding: 10px 14px;
+}
+#ingestModal.minimized .ingest-bar-track,
+#ingestModal.minimized .ingest-steps,
+#ingestModal.minimized .ingest-summary-box,
+#ingestModal.minimized .ingest-flagged-row,
+#ingestModal.minimized .ingest-error-box,
+#ingestModal.minimized #ingestRunningActions,
+#ingestModal.minimized #ingestActions {
+  display: none !important;
+}
+#ingestModal.minimized .ingest-modal-header { margin-bottom: 0; }
 .ingest-modal-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ingest-modal-minimize {
+  margin-left: auto; background: none; border: none; color: #666;
+  cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 2px;
+  flex-shrink: 0;
+}
+.ingest-modal-minimize:hover { color: #aaa; }
 .ingest-modal-icon {
   width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
@@ -202,10 +220,15 @@
         <span id="ingestModalDoneIcon" style="display:none">✅</span>
         <span id="ingestModalErrIcon"  style="display:none">❌</span>
       </div>
-      <div>
+      <div style="flex:1;min-width:0;">
         <div class="ingest-modal-title" id="ingestModalTitle">Ingesting document…</div>
         <div class="ingest-modal-file"  id="ingestModalFilename"></div>
       </div>
+      <button class="ingest-modal-minimize" id="ingestMinimizeBtn"
+              title="Minimise — ingestion continues in background"
+              onclick="document.getElementById('ingestModal').classList.toggle('minimized');this.textContent=document.getElementById('ingestModal').classList.contains('minimized')?'□':'−';">
+        −
+      </button>
     </div>
 
     <div class="ingest-bar-track">
@@ -351,7 +374,15 @@
     }
   }
 
+  function _expandModal() {
+    var modal = document.getElementById('ingestModal');
+    modal.classList.remove('minimized');
+    var minBtn = document.getElementById('ingestMinimizeBtn');
+    if (minBtn) minBtn.textContent = '−';
+  }
+
   function showDone(data, onDone) {
+    _expandModal();
     document.getElementById('ingestBarFill').style.width = '100%';
     document.getElementById('ingestBarFill').classList.add('done');
     document.getElementById('ingestModalTitle').textContent = 'Ingestion complete';
@@ -386,6 +417,7 @@
   }
 
   function showError(msg) {
+    _expandModal();
     document.getElementById('ingestModalTitle').textContent = 'Ingestion failed';
     document.getElementById('ingestModalSpinner').style.display = 'none';
     document.getElementById('ingestModalErrIcon').style.display = '';
@@ -405,6 +437,9 @@
   window.startIngestionModal = function(jobId, filename, onDone) {
     var modal = document.getElementById('ingestModal');
     resetModal();
+    modal.classList.remove('minimized');
+    var minBtn = document.getElementById('ingestMinimizeBtn');
+    if (minBtn) minBtn.textContent = '−';
     document.getElementById('ingestModalFilename').textContent = filename || '';
     modal.classList.add('open');
 
