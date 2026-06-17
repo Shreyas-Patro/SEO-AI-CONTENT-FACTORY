@@ -80,7 +80,7 @@ The output research will populate our knowledge graph and feed our Lead Writer.
 
 Return STRICT JSON:
 {{
-  "master_research_prompt": "<2000-4000 word prompt>",
+  "master_research_prompt": "<1200-1800 word prompt>",
   "research_questions": [
     {{"section": "Property Prices", "questions": ["What is the average price per sqft for 2BHK in HSR Layout in Q1 {year}?", "..."]}}
   ],
@@ -326,6 +326,9 @@ class ResearchPromptGeneratorAgent(AgentBase):
         if isinstance(prompt, str):
             if len(prompt) < 800:
                 problems.append(f"master_research_prompt too short ({len(prompt)} chars)")
+            if len(prompt) > 12000:
+                # Truncate rather than hard-fail — Perplexity rejects prompts >~10k chars
+                output["master_research_prompt"] = prompt[:11500] + "\n\n[Research prompt truncated to fit Perplexity's input limit.]"
             if "—" in prompt:
                 problems.append("em-dashes detected in research prompt")
         return problems
@@ -434,7 +437,7 @@ Build the master research prompt as JSON.
                 year=current_year(),
             ),
             model_role="architect",
-            max_tokens=8000,
+            max_tokens=16000,
             cache_namespace=f"{topic}:research_prompt_v7{self._retry_suffix()}",
         )
         self._track_llm(result)

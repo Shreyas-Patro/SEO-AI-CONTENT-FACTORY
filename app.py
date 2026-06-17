@@ -60,6 +60,7 @@ from auth import (
     require_user,
 )
 from db.artifacts import (
+    delete_pipeline_run,
     get_pipeline_run,
     list_artifacts,
     list_pipeline_runs,
@@ -792,6 +793,22 @@ async def create_run(
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
 
 
+@app.post("/runs/{run_id}/pause")
+async def pause_run(run_id: str, user: dict = Depends(require_user)):
+    from orchestrator import _pause_flag
+    flag = _pause_flag(run_id)
+    flag.parent.mkdir(parents=True, exist_ok=True)
+    flag.touch()
+    return JSONResponse({"ok": True, "paused": True})
+
+
+@app.post("/runs/{run_id}/resume")
+async def resume_run(run_id: str, user: dict = Depends(require_user)):
+    from orchestrator import _pause_flag
+    _pause_flag(run_id).unlink(missing_ok=True)
+    return JSONResponse({"ok": True, "paused": False})
+
+
 @app.post("/runs/{run_id}/reset_l3")
 async def reset_l3(run_id: str, user: dict = Depends(require_user)):
     update_pipeline_run(run_id, status="running", current_stage="layer2_done")
@@ -879,6 +896,8 @@ async def header_partial(
                 cluster_size = len(hub) + len(spoke)
         except Exception:
             pass
+    from orchestrator import _pause_flag
+    run_paused = _pause_flag(run_id).exists() if run_id else False
     return templates.TemplateResponse(request, "_header.html", _ctx(user, request=request,
         run=run,
         run_id=run_id,
@@ -886,6 +905,7 @@ async def header_partial(
         ingestion_summary=ingestion_summary,
         gap_analysis_result=gap_analysis_result,
         cluster_size=cluster_size,
+        run_paused=run_paused,
     ))
 
 
@@ -1652,6 +1672,29 @@ async def admin_page(request: Request, user: dict = Depends(require_admin)):
         budget=cfg.get("budget", {}),
         active_page="admin",
     ))
+
+@app.post("/admin/runs/delete")
+async def admin_delete_runs(
+    request: Request,
+    user: dict = Depends(require_admin),
+):
+    form = await request.form()
+    run_ids = form.getlist("run_id")
+    deleted, skipped = 0, 0
+    runs_dir = Path(__file__).parent / "runs"
+    for rid in run_ids:
+        ok = delete_pipeline_run(rid, delete_files=True)
+        if ok:
+            # Also remove the live-log directory under runs/ if it still exists
+            live_dir = runs_dir / rid
+            if live_dir.exists():
+                import shutil
+                shutil.rmtree(live_dir, ignore_errors=True)
+            deleted += 1
+        else:
+            skipped += 1
+    return RedirectResponse(f"/admin?tab=runs&deleted={deleted}&skipped={skipped}", status_code=303)
+
 
 @app.post("/admin/api-keys")
 async def admin_save_api_keys(

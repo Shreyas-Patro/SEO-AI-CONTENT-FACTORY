@@ -67,7 +67,37 @@
       📊 Cluster Report
     </a>
     {% endif %}
+
+    {% set any_running = l1_running or l2_running or l3_running %}
+    {% if any_running or run_paused %}
+      {% if run_paused %}
+        <button onclick="resumeRun('{{ run.id }}')" class="btn-good" id="btn-resume" style="min-width:90px;">
+          ▶ Resume
+        </button>
+      {% else %}
+        <button onclick="pauseRun('{{ run.id }}')" class="btn-warn" id="btn-pause" style="min-width:90px;">
+          ⏸ Pause
+        </button>
+      {% endif %}
+    {% endif %}
   </div>
+
+  <script>
+  function pauseRun(runId) {
+    var btn = document.getElementById('btn-pause');
+    if (btn) { btn.disabled = true; btn.textContent = 'Pausing…'; }
+    fetch('/runs/' + runId + '/pause', {method:'POST'})
+      .then(function() { location.reload(); })
+      .catch(function(e) { alert('Error: ' + e.message); if (btn) { btn.disabled = false; btn.textContent = '⏸ Pause'; } });
+  }
+  function resumeRun(runId) {
+    var btn = document.getElementById('btn-resume');
+    if (btn) { btn.disabled = true; btn.textContent = 'Resuming…'; }
+    fetch('/runs/' + runId + '/resume', {method:'POST'})
+      .then(function() { location.reload(); })
+      .catch(function(e) { alert('Error: ' + e.message); if (btn) { btn.disabled = false; btn.textContent = '▶ Resume'; } });
+  }
+  </script>
 
   {% set errors = (job_state or {}).get('errors', {}) %}
   {% for layer, err in errors.items() %}

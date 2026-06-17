@@ -114,7 +114,7 @@ Return JSON with faqs_by_article containing ALL {len(articles)} article IDs as k
         result = call_llm_json(
             prompt, system=FAQ_SYSTEM.format(company_name=getattr(self, "company_name", "AllDoors")),
             model_role="architect",
-            max_tokens=8000,
+            max_tokens=16000,
             cache_namespace=f"{topic}:faq_v2{self._retry_suffix()}",
         )
         self._track_llm(result)
@@ -153,7 +153,7 @@ Return JSON with faqs_by_article keyed by these exact IDs.
 """
             gap_result = call_llm_json(
                 gap_prompt, system=FAQ_SYSTEM.format(company_name=getattr(self, "company_name", "AllDoors")),
-                model_role="architect", max_tokens=6000,
+                model_role="architect", max_tokens=12000,
                 cache_namespace=f"{topic}:faq_gapfill{self._retry_suffix()}",
             )
             self._track_llm(gap_result)

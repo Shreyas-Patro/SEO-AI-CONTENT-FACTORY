@@ -129,42 +129,63 @@
   <div class="tab-panel" id="tab-runs">
     <div class="card">
       {% if all_runs %}
-        <table class="table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Topic</th>
-              <th>By</th>
-              <th>Status</th>
-              <th>Stage</th>
-              <th class="text-right">Cost</th>
-              <th>Created</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for r in all_runs %}
+        <form method="post" action="/admin/runs/delete" id="runs-delete-form"
+              onsubmit="return confirmDeleteRuns(this)">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+            <button type="button" onclick="toggleAllRuns()" class="btn btn-sm btn-ghost" style="font-size:0.8rem;">
+              Select all
+            </button>
+            <button type="submit" class="btn-bad" id="btn-delete-runs"
+                    style="font-size:0.8rem;padding:0.25rem 0.75rem;opacity:0.4;cursor:not-allowed;"
+                    disabled>
+              Delete selected
+            </button>
+            <span id="runs-selected-count" class="muted" style="font-size:0.8rem;"></span>
+          </div>
+          <table class="table">
+            <thead>
               <tr>
-                <td><a href="/?run_id={{ r.id }}"><code>{{ r.id[-8:] }}</code></a></td>
-                <td>{{ r.topic or "—" }}</td>
-                <td class="muted">{{ r.submitted_by or "—" }}</td>
-                <td>
-                  {% if r.status == "completed" %}
-                    <span class="pill pill-good">{{ r.status }}</span>
-                  {% elif r.status == "running" %}
-                    <span class="pill pill-info">{{ r.status }}</span>
-                  {% elif r.status == "failed" or r.status == "cancelled" %}
-                    <span class="pill pill-bad">{{ r.status }}</span>
-                  {% else %}
-                    <span class="pill">{{ r.status }}</span>
-                  {% endif %}
-                </td>
-                <td><code>{{ r.current_stage or "—" }}</code></td>
-                <td class="text-right mono">${{ "%.4f"|format(r.total_cost_usd or 0) }}</td>
-                <td class="muted fs-sm">{{ (r.created_at or "")[:16] }}</td>
+                <th style="width:2rem;"></th>
+                <th>ID</th>
+                <th>Topic</th>
+                <th>By</th>
+                <th>Status</th>
+                <th>Stage</th>
+                <th class="text-right">Cost</th>
+                <th>Created</th>
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {% for r in all_runs %}
+                <tr>
+                  <td>
+                    <input type="checkbox" name="run_id" value="{{ r.id }}"
+                           class="run-checkbox"
+                           style="cursor:pointer;width:1rem;height:1rem;"
+                           onchange="updateDeleteBtn()">
+                  </td>
+                  <td><a href="/?run_id={{ r.id }}"><code>{{ r.id[-8:] }}</code></a></td>
+                  <td>{{ r.topic or "—" }}</td>
+                  <td class="muted">{{ r.submitted_by or "—" }}</td>
+                  <td>
+                    {% if r.status == "completed" %}
+                      <span class="pill pill-good">{{ r.status }}</span>
+                    {% elif r.status == "running" %}
+                      <span class="pill pill-info">{{ r.status }}</span>
+                    {% elif r.status == "failed" or r.status == "cancelled" %}
+                      <span class="pill pill-bad">{{ r.status }}</span>
+                    {% else %}
+                      <span class="pill">{{ r.status }}</span>
+                    {% endif %}
+                  </td>
+                  <td><code>{{ r.current_stage or "—" }}</code></td>
+                  <td class="text-right mono">${{ "%.4f"|format(r.total_cost_usd or 0) }}</td>
+                  <td class="muted fs-sm">{{ (r.created_at or "")[:16] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </form>
       {% else %}
         <div class="empty">
           <div class="empty-icon">📭</div>
@@ -173,6 +194,62 @@
       {% endif %}
     </div>
   </div>
+
+  <script>
+  function updateDeleteBtn() {
+    var checked = document.querySelectorAll('.run-checkbox:checked').length;
+    var btn = document.getElementById('btn-delete-runs');
+    var lbl = document.getElementById('runs-selected-count');
+    if (checked > 0) {
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      lbl.textContent = checked + ' selected';
+    } else {
+      btn.disabled = true;
+      btn.style.opacity = '0.4';
+      btn.style.cursor = 'not-allowed';
+      lbl.textContent = '';
+    }
+  }
+  var _allRunsSelected = false;
+  function toggleAllRuns() {
+    _allRunsSelected = !_allRunsSelected;
+    document.querySelectorAll('.run-checkbox').forEach(function(cb) { cb.checked = _allRunsSelected; });
+    document.querySelector('[onclick="toggleAllRuns()"]').textContent = _allRunsSelected ? 'Deselect all' : 'Select all';
+    updateDeleteBtn();
+  }
+  function confirmDeleteRuns(form) {
+    var n = form.querySelectorAll('.run-checkbox:checked').length;
+    if (n === 0) return false;
+    return confirm('Permanently delete ' + n + ' run(s) and all their files? This cannot be undone.');
+  }
+  // Auto-activate tab from ?tab= param and show delete flash message
+  (function() {
+    var p = new URLSearchParams(window.location.search);
+    var tabName = p.get('tab');
+    if (tabName) {
+      var btn = document.querySelector('.tab[data-tab="' + tabName + '"]');
+      var panel = document.getElementById('tab-' + tabName);
+      if (btn && panel) {
+        document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function(pp) { pp.classList.remove('active'); });
+        btn.classList.add('active');
+        panel.classList.add('active');
+      }
+    }
+    var del = p.get('deleted');
+    if (del) {
+      var skip = p.get('skipped') || '0';
+      var msg = 'Deleted ' + del + ' run(s).' + (skip !== '0' ? ' ' + skip + ' not found.' : '');
+      var banner = document.createElement('div');
+      banner.textContent = msg;
+      banner.style.cssText = 'background:#d4edda;color:#155724;border:1px solid #c3e6cb;padding:0.5rem 1rem;border-radius:4px;margin-bottom:0.75rem;font-size:0.875rem;';
+      var runsPanel = document.getElementById('tab-runs');
+      if (runsPanel) runsPanel.insertBefore(banner, runsPanel.firstChild);
+    }
+  })();
+  </script>
 
   {# ─── PANEL: CONFIG & API KEYS ────────────────────────────── #}
   <div class="tab-panel" id="tab-config">

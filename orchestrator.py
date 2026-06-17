@@ -18,6 +18,7 @@ NEW in v7:
     3. Updates the run's current_stage to "interlink_ready"
 """
 from pathlib import Path
+import time
 import traceback
 
 from db.artifacts import (
@@ -29,6 +30,25 @@ from db.sqlite_ops import init_db, get_articles_by_cluster
 
 init_db()
 init_artifact_tables()
+
+
+_RUNS_DIR = Path(__file__).parent / "runs"
+
+
+def _pause_flag(run_id: str) -> Path:
+    return _RUNS_DIR / run_id / ".paused"
+
+
+def check_pause(run_id: str):
+    """Block between nodes while a pause flag file exists. Checks every second."""
+    flag = _pause_flag(run_id)
+    if flag.exists():
+        print(f"[Pipeline {run_id}] ⏸ Paused — waiting for resume...")
+        update_pipeline_run(run_id, status="paused")
+        while flag.exists():
+            time.sleep(1)
+        print(f"[Pipeline {run_id}] ▶ Resumed")
+        update_pipeline_run(run_id, status="running")
 
 
 def start_pipeline_run(topic, notes="", submitted_by="", tenant_id="alldoors"):
@@ -99,6 +119,7 @@ def run_layer1(run_id):
         for node_name, node_output in event.items():
             print(f"  ✓ Node done: {node_name}")
             final_state = node_output
+            check_pause(run_id)
 
     update_pipeline_run(run_id, current_stage="gate_pending", gate_status="pending")
     return final_state
@@ -120,6 +141,7 @@ def run_layer2(run_id):
         for node_name, node_output in event.items():
             print(f"  ✓ Node done: {node_name}")
             final_state = node_output
+            check_pause(run_id)
     # Pause for research doc ingestion before Layer 3 begins
     update_pipeline_run(run_id, current_stage="awaiting_research_doc")
     return final_state
@@ -147,6 +169,7 @@ def run_layer3(run_id, article_ids=None):
         for node_name, node_output in event.items():
             print(f"  ✓ Node done: {node_name}")
             final_state = node_output
+            check_pause(run_id)
 
     update_pipeline_run(run_id, status="completed", current_stage="done")
 

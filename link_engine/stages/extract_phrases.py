@@ -43,7 +43,7 @@ def compute_extraction_cache_key(content_hash: str, model: str) -> str:
 
 def _call_llm_for_phrases(title: str, body: str, cfg: dict) -> list:
     client = anthropic.Anthropic(api_key=cfg["anthropic_api_key"])
-    model = cfg.get("llm_model", "claude-sonnet-4-20250514")
+    model = cfg.get("llm_model", "claude-sonnet-4-6")
 
     # Use up to 12,000 chars — covers a full 2,500-word article (avg 5 chars/word).
     # Truncation only affects unusually long articles (>2,500 words).
@@ -107,7 +107,7 @@ def extract_phrases_for_article(article: Article, body: str, session, run_id: st
       - Otherwise, call the LLM and persist the result.
     """
     cfg = get_config()
-    model = cfg.get("llm_model", "claude-sonnet-4-20250514")
+    model = cfg.get("llm_model", "claude-sonnet-4-6")
     cache_key = compute_extraction_cache_key(article.content_hash, model)
 
     # Reuse existing phrases if the cache marker matches

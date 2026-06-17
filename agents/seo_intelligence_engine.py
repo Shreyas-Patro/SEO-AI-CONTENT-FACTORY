@@ -798,13 +798,26 @@ class SeoIntelligenceEngine(AgentBase):
             supporting  = group.get("supporting_keywords", []) or []
             all_kws     = [primary_kw] + supporting
 
-            # Volume — try primary keyword first, then supporting
+            # Volume — try primary keyword first, then supporting, then
+            # highest-volume KP idea (KP returns idea keywords, not input keywords,
+            # so exact-string lookup almost always misses without this fallback)
             volume_data = keyword_volumes.get(primary_kw, {})
             if not volume_data:
                 for kw in supporting:
                     if kw in keyword_volumes:
                         volume_data = keyword_volumes[kw]
                         break
+            if not volume_data and keyword_volumes:
+                # KP returns idea keywords (not the original inputs), so do a
+                # word-overlap match to find the best proxy volume
+                group_words = set((primary_kw + " " + " ".join(supporting)).lower().split())
+                best_kp_key, best_overlap = None, 0
+                for kp_kw in keyword_volumes:
+                    overlap = len(group_words & set(kp_kw.lower().split()))
+                    if overlap > best_overlap:
+                        best_overlap, best_kp_key = overlap, kp_kw
+                if best_kp_key and best_overlap >= 1:
+                    volume_data = {**keyword_volumes[best_kp_key], "source": "kp_proxy"}
 
             # Collect matching SERP signals across all keywords in this group
             group_own     = [own_by_q[kw]    for kw in all_kws if kw in own_by_q]

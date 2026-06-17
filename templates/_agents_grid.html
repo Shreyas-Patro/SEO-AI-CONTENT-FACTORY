@@ -39,7 +39,35 @@
 
   <div class="grid grid-auto mb-4">
     {% for a in layer.agents %}
-      {% if a.key == 'competitor_spy' and a.status == 'done' %}
+      {% if a.key == 'research_prompt_generator' %}
+        <div class="agent-card {{ a.status }}" style="display:flex;flex-direction:column;">
+          <a href="/runs/{{ run_id }}/agent/{{ a.key }}/view"
+             style="display:block;text-decoration:none;color:inherit;flex:1;">
+            <div class="agent-name">{{ a.label }}</div>
+            <div class="agent-meta">
+              {% if a.status == 'done' %}✓ Complete
+              {% elif a.status == 'failed' %}✗ Failed
+              {% elif a.status == 'active' %}<span class="dot dot-pulse dot-good"></span> Running
+              {% else %}Pending{% endif %}
+              {% if a.meta.attempts and a.meta.attempts > 1 %} · ×{{ a.meta.attempts }}{% endif %}
+            </div>
+            {% if a.meta.cost_usd %}
+              <div class="agent-cost">
+                ${{ "%.4f"|format(a.meta.cost_usd) }} ·
+                {{ a.meta.duration_seconds|int }}s ·
+                {{ a.meta.llm_calls or 0 }} calls
+              </div>
+            {% endif %}
+          </a>
+          {% if a.status in ['done', 'failed'] %}
+          <button
+            style="margin-top:0.5rem;font-size:0.75rem;padding:0.25rem 0.5rem;cursor:pointer;background:#f3f4f6;border:1px solid #d1d5db;border-radius:4px;width:100%;text-align:center;"
+            onclick="(function(b,r){b.disabled=true;b.textContent='Rerunning…';fetch('/runs/'+r+'/agent/research_prompt_generator/rerun',{method:'POST'}).then(function(){b.textContent='↺ Queued';setTimeout(function(){location.reload()},2500)}).catch(function(e){alert(e.message);b.disabled=false;b.textContent='↺ Rerun Research Prompt'})})(this,'{{ run_id }}')">
+            ↺ Rerun Research Prompt
+          </button>
+          {% endif %}
+        </div>
+      {% elif a.key == 'competitor_spy' and a.status == 'done' %}
         <a href="/runs/{{ run_id }}/intelligence"
            class="agent-card done agent-card-intel"
            title="Open SEO Intelligence Report">

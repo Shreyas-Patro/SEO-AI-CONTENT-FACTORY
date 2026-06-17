@@ -68,7 +68,7 @@ def evaluate_match(match: Match, session, run_id: str = None) -> bool:
         return True
 
     client = anthropic.Anthropic(api_key=cfg["anthropic_api_key"])
-    model = cfg.get("llm_model", "claude-sonnet-4-20250514")
+    model = cfg.get("llm_model", "claude-sonnet-4-6")
     min_confidence = cfg.get("llm_confidence_threshold", 3)
 
     # Build target intro: title + first chunk text

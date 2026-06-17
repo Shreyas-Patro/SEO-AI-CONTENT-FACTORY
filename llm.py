@@ -22,7 +22,7 @@ from db.sqlite_ops import cache_get, cache_set
 client = anthropic.Anthropic(api_key=get_anthropic_key())
 
 PRICING = {
-    "claude-sonnet-4-20250514": {"input": 3.0, "output": 15.0},
+    "claude-sonnet-4-6": {"input": 3.0, "output": 15.0},
     "claude-haiku-4-5-20251001": {"input": 0.80, "output": 4.0},
 }
 
@@ -197,7 +197,6 @@ def call_llm_json(prompt, system="", model_role="bulk", max_tokens=4096, retries
             max_tokens,
             temperature=0.1 if attempt == 0 else 0,
             use_cache=(attempt == 0),
-            prefill="{",
             cache_namespace=cache_namespace,
         )
 
@@ -230,7 +229,6 @@ Now return valid JSON ONLY:"""
                 max_tokens=8000,    # bumped to 8000 for big keyword maps / competitor matrices
                 temperature=0,
                 use_cache=False,
-                prefill="{",
                 cache_namespace=cache_namespace,
             )
 
