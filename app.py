@@ -938,6 +938,44 @@ async def header_partial(
     ))
 
 
+@app.get("/runs/{run_id}/rdoc-panel", response_class=HTMLResponse)
+async def rdoc_panel_partial(
+    request: Request,
+    run_id: str,
+    user: dict = Depends(require_user),
+):
+    run = get_pipeline_run(run_id)
+    ingestion_summary = None
+    gap_analysis_result = None
+    cluster_size = 0
+    try:
+        ingestion_summary = load_artifact(run_id, "ingestion_doc", "summary")
+    except Exception:
+        pass
+    try:
+        gap_analysis_result = load_artifact(run_id, "gap_analysis", "output")
+    except Exception:
+        pass
+    if run and run.get("cluster_id"):
+        try:
+            from db.sqlite_ops import get_cluster
+            cluster = get_cluster(run["cluster_id"])
+            if cluster:
+                hub   = json.loads(cluster.get("hub_article_ids",   "[]") or "[]")
+                spoke = json.loads(cluster.get("spoke_article_ids", "[]") or "[]")
+                cluster_size = len(hub) + len(spoke)
+        except Exception:
+            pass
+    return templates.TemplateResponse(request, "_research_doc_panel.html", _ctx(user, request=request,
+        run=run,
+        run_id=run_id,
+        job_state=_job_state_for_run(run_id),
+        ingestion_summary=ingestion_summary,
+        gap_analysis_result=gap_analysis_result,
+        cluster_size=cluster_size,
+    ))
+
+
 @app.get("/runs/{run_id}/log", response_class=HTMLResponse)
 async def log_partial(
     request: Request,

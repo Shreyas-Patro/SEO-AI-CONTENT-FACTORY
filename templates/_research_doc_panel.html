@@ -59,8 +59,8 @@
           dropZone.style.borderColor  = '#c8ff00';
           dropZone.style.background   = 'rgba(200,255,0,0.04)';
           btn.disabled = false;
-          // Tell HTMX: don't swap while we have a file ready
-          window._rdocFileReady = true;
+          // Tell HTMX guard: don't swap the panel while user has a file ready
+          window._rdocActive = true;
         }
 
         fileInput.addEventListener('change', function() {
@@ -80,8 +80,9 @@
           setFile(f);
         };
 
-        // Click on zone re-opens picker even if file already chosen
+        // Mark active the moment user opens the picker
         dropZone.addEventListener('click', function() {
+          window._rdocActive = true;
           fileInput.click();
         });
 
@@ -103,7 +104,7 @@
               }
               return r.json().then(function(data) {
                 btn.textContent = 'Ingesting…';
-                window._rdocFileReady = false;
+                window._rdocActive = false;
                 window.startIngestionModal(data.job_id, filename, function() {
                   location.reload();
                 });

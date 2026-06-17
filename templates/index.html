@@ -93,8 +93,13 @@
         {% include "_header.html" %}
       </div>
 
-      {# Research doc panel — static, never touched by HTMX polling #}
-      {% include "_research_doc_panel.html" %}
+      {# Research doc panel — own 20s poll, guarded from swap while user interacts #}
+      <div id="rdocPanelWrap"
+           hx-get="/runs/{{ run_id }}/rdoc-panel"
+           hx-trigger="load, every 20s"
+           hx-swap="innerHTML">
+        {% include "_research_doc_panel.html" %}
+      </div>
 
       {# Tab nav #}
       <div class="tabs">
@@ -152,5 +157,20 @@
   </main>
 
 </div>
+
+{% block scripts_extra %}
+<script>
+// Stop the rdoc panel HTMX poll the moment the user interacts with it.
+// window._rdocActive is set by the panel's own JS when the drop zone is clicked.
+// It is cleared after upload starts; location.reload() finishes the job.
+document.body.addEventListener('htmx:beforeSwap', function(e) {
+  if (e.detail && e.detail.target && e.detail.target.id === 'rdocPanelWrap') {
+    if (window._rdocActive) {
+      e.detail.shouldSwap = false;
+    }
+  }
+});
+</script>
+{% endblock %}
 
 {% endblock %}
