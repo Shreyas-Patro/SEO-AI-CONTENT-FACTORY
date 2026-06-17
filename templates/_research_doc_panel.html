@@ -4,7 +4,28 @@
 <div class="card" style="margin-top:1rem;padding:1rem 1.25rem;border-left:3px solid #6366f1;">
   <h4 style="margin:0 0 0.75rem;font-size:0.95rem;color:#6366f1;">Research Document</h4>
 
-  {% if rdoc_stage in ['awaiting_research_doc', 'layer2_done'] %}
+  {% if active_ingest_job_id %}
+    {# Ingestion already running — show progress and reconnect button #}
+    {% set aj = active_ingest_job or {} %}
+    <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
+      <div style="width:8px;height:8px;border-radius:50%;background:#c8ff00;box-shadow:0 0 6px rgba(200,255,0,0.5);animation:dot-pulse 1.4s ease-in-out infinite;flex-shrink:0;"></div>
+      <span style="font-size:0.85rem;color:#c8c8d4;font-weight:500;">Ingestion in progress…</span>
+      <span style="font-size:0.78rem;color:#5c5c75;font-family:monospace;">{{ aj.get('overall_pct', 0) }}%</span>
+    </div>
+    <div style="height:4px;background:#1c1c28;border-radius:3px;margin-bottom:0.75rem;overflow:hidden;">
+      <div style="height:100%;width:{{ aj.get('overall_pct', 0) }}%;background:linear-gradient(90deg,#c8ff00,#9ed100);border-radius:3px;transition:width 0.4s;"></div>
+    </div>
+    <p style="margin:0 0 0.6rem;font-size:0.8rem;color:#5c5c75;">
+      Stage: <code style="font-size:0.75rem;">{{ aj.get('stage', '…') }}</code>
+      {% if aj.get('chunks_total') %} · {{ aj.get('chunks_done', 0) }}/{{ aj.get('chunks_total') }} chunks{% endif %}
+      {% if aj.get('facts_found') %} · {{ aj.get('facts_found') }} facts found{% endif %}
+    </p>
+    <button onclick="window.startIngestionModal('{{ active_ingest_job_id }}', 'ingestion', function(){ location.reload(); })"
+            class="btn-primary" style="font-size:0.8rem;padding:0.25rem 0.75rem;">
+      📊 View progress
+    </button>
+
+  {% elif rdoc_stage in ['awaiting_research_doc', 'layer2_done'] %}
     <p style="margin:0 0 0.75rem;font-size:0.85rem;color:#6b7280;">
       Upload a research document to constrain article writing to its extracted facts.
       Facts from this document will be used exclusively during Layer 3 writing.

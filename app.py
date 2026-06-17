@@ -83,6 +83,7 @@ from jobs import job_manager
 
 # ─── Ingestion job store ───────────────────────────────────────────────────
 ingestion_jobs: dict = {}
+_run_ingest_active: dict = {}  # run_id -> job_id for the currently running ingestion
 
 _STAGE_RANGES = {
     "extract":      (0,  10),
@@ -123,6 +124,8 @@ def _run_ingest(
     from ingestion.pipeline import ingest_document
 
     job = ingestion_jobs[job_id]
+    if run_id:
+        _run_ingest_active[run_id] = job_id
 
     def cb(stage, pct, **extra):
         lo, hi = _STAGE_RANGES.get(stage, (0, 100))
@@ -170,6 +173,8 @@ def _run_ingest(
         job["status"] = "error"
         job["error"] = str(exc)
     finally:
+        if run_id:
+            _run_ingest_active.pop(run_id, None)
         try:
             os.unlink(tmp_path)
         except OSError:
@@ -804,6 +809,8 @@ async def home(
         gap_analysis_result=gap_analysis_result,
         cluster_size=cluster_size,
         run_paused=run_paused,
+        active_ingest_job_id=_run_ingest_active.get(run_id) if run_id else None,
+        active_ingest_job=ingestion_jobs.get(_run_ingest_active.get(run_id, "")) if run_id else None,
     ))
 
 
@@ -966,6 +973,8 @@ async def rdoc_panel_partial(
                 cluster_size = len(hub) + len(spoke)
         except Exception:
             pass
+    active_job_id = _run_ingest_active.get(run_id)
+    active_job = ingestion_jobs.get(active_job_id) if active_job_id else None
     return templates.TemplateResponse(request, "_research_doc_panel.html", _ctx(user, request=request,
         run=run,
         run_id=run_id,
@@ -973,6 +982,8 @@ async def rdoc_panel_partial(
         ingestion_summary=ingestion_summary,
         gap_analysis_result=gap_analysis_result,
         cluster_size=cluster_size,
+        active_ingest_job_id=active_job_id,
+        active_ingest_job=active_job,
     ))
 
 
