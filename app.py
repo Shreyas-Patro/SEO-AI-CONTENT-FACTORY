@@ -766,6 +766,31 @@ async def home(
     if run_id is None and runs:
         run_id = runs[0]["id"]
     run = get_pipeline_run(run_id) if run_id else None
+    ingestion_summary = None
+    gap_analysis_result = None
+    cluster_size = 0
+    run_paused = False
+    if run_id and run:
+        try:
+            ingestion_summary = load_artifact(run_id, "ingestion_doc", "summary")
+        except Exception:
+            pass
+        try:
+            gap_analysis_result = load_artifact(run_id, "gap_analysis", "output")
+        except Exception:
+            pass
+        if run.get("cluster_id"):
+            try:
+                from db.sqlite_ops import get_cluster
+                cluster = get_cluster(run["cluster_id"])
+                if cluster:
+                    hub   = json.loads(cluster.get("hub_article_ids",   "[]") or "[]")
+                    spoke = json.loads(cluster.get("spoke_article_ids", "[]") or "[]")
+                    cluster_size = len(hub) + len(spoke)
+            except Exception:
+                pass
+        from orchestrator import _pause_flag
+        run_paused = _pause_flag(run_id).exists()
     return templates.TemplateResponse(request, "index.html", _ctx(user, request=request,
         runs=runs,
         run=run,
@@ -775,6 +800,10 @@ async def home(
         job_state=_job_state_for_run(run_id) if run_id else {
             "l1": False, "l2": False, "l3": False, "errors": {}
         },
+        ingestion_summary=ingestion_summary,
+        gap_analysis_result=gap_analysis_result,
+        cluster_size=cluster_size,
+        run_paused=run_paused,
     ))
 
 

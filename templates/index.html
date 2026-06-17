@@ -93,6 +93,9 @@
         {% include "_header.html" %}
       </div>
 
+      {# Research doc panel — static, never touched by HTMX polling #}
+      {% include "_research_doc_panel.html" %}
+
       {# Tab nav #}
       <div class="tabs">
         <button class="tab active" data-tab="pipeline">Pipeline</button>
