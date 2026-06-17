@@ -9,6 +9,9 @@ import json
 import os
 import sys
 import io
+import threading
+import time as _time
+import uuid
 import zipfile
 import re
 from auth import optional_user
@@ -76,6 +79,105 @@ from db.sqlite_ops import (
     update_article,
 )
 from jobs import job_manager
+
+# ─── Ingestion job store ───────────────────────────────────────────────────
+ingestion_jobs: dict = {}
+
+_STAGE_RANGES = {
+    "extract":      (0,  10),
+    "chunk":        (10, 20),
+    "fact_extract": (20, 85),
+    "plausibility": (85, 100),
+}
+
+
+def _make_job() -> tuple:
+    job_id = str(uuid.uuid4())
+    job = {
+        "status": "running",
+        "stage": "extract",
+        "stage_pct": 0,
+        "overall_pct": 0,
+        "chunks_total": 0,
+        "chunks_done": 0,
+        "facts_found": 0,
+        "flagged": 0,
+        "cost_usd": 0.0,
+        "error": None,
+        "summary": None,
+    }
+    ingestion_jobs[job_id] = job
+    return job_id, job
+
+
+def _run_ingest(
+    job_id: str,
+    tmp_path: str,
+    topic: str,
+    source_url: str,
+    tenant_id: str,
+    run_id,
+    source_name: str,
+):
+    from ingestion.pipeline import ingest_document
+
+    job = ingestion_jobs[job_id]
+
+    def cb(stage, pct, **extra):
+        lo, hi = _STAGE_RANGES.get(stage, (0, 100))
+        job["stage"] = stage
+        job["stage_pct"] = pct
+        job["overall_pct"] = int(lo + (hi - lo) * pct / 100)
+        if "chunks_total" in extra:
+            job["chunks_total"] = extra["chunks_total"]
+        if "chunk" in extra:
+            job["chunks_done"] = extra["chunk"]
+        if "facts" in extra:
+            job["facts_found"] = extra["facts"]
+        if "flagged" in extra:
+            job["flagged"] = extra["flagged"]
+
+    try:
+        summary = ingest_document(
+            tmp_path,
+            run_id=run_id,
+            topic=topic,
+            source_url=source_url,
+            progress_cb=cb,
+            tenant_id=tenant_id,
+        )
+        plaus = summary.get("stages", {}).get("plausibility", {})
+        chunk_stage = summary.get("stages", {}).get("chunk", {})
+        job["status"] = "done"
+        job["overall_pct"] = 100
+        job["facts_found"] = summary.get("total_facts", 0)
+        job["flagged"] = plaus.get("flagged", 0)
+        job["cost_usd"] = summary.get("total_cost_usd", 0.0)
+        job["chunks_total"] = chunk_stage.get("chunk_count", 0)
+        job["chunks_done"] = job["chunks_total"]
+        job["summary"] = summary
+
+        if run_id:
+            update_pipeline_run(run_id, current_stage="research_doc_ingested")
+            save_artifact(run_id, "ingestion_doc", "summary", {
+                "source_name": source_name,
+                "total_facts": summary.get("total_facts", 0),
+                "stages": summary.get("stages", {}),
+            })
+
+    except Exception as exc:
+        job["status"] = "error"
+        job["error"] = str(exc)
+    finally:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+
+        def _evict():
+            _time.sleep(3600)
+            ingestion_jobs.pop(job_id, None)
+        threading.Thread(target=_evict, daemon=True).start()
 from orchestrator import (
     approve_gate,
     edit_agent_output,
@@ -1607,6 +1709,15 @@ async def artifacts_view(
     )
 # ─── Ingestion ────────────────────────────────────────────────────────────
 
+@app.get("/ingestion/status/{job_id}")
+async def ingestion_status(job_id: str):
+    """Poll endpoint — no auth needed, job IDs are UUIDs."""
+    job = ingestion_jobs.get(job_id)
+    if job is None:
+        raise HTTPException(404, "Unknown job")
+    return JSONResponse(job)
+
+
 @app.get("/ingestion", response_class=HTMLResponse)
 async def ingestion_view(request: Request, user: dict = Depends(require_user)):
     # Tolerant imports — these helpers may not all exist yet
@@ -1660,7 +1771,6 @@ async def ingestion_upload(
     """Accepts a multipart upload of a research document and ingests it."""
     from fastapi import UploadFile
     import tempfile
-    from ingestion.pipeline import ingest_document
 
     form = await request.form()
     upload: UploadFile = form.get("file")
@@ -1670,7 +1780,6 @@ async def ingestion_upload(
     if not upload:
         raise HTTPException(400, "No file uploaded")
 
-    # Save to a temp file
     suffix = Path(upload.filename or "").suffix.lower() or ".txt"
     if suffix not in (".md", ".txt", ".pdf", ".docx"):
         raise HTTPException(400, f"Unsupported file type: {suffix}")
@@ -1681,20 +1790,13 @@ async def ingestion_upload(
         tmp_path = tmp.name
 
     tenant_id = getattr(request.state, "tenant_id", "alldoors") or "alldoors"
-    try:
-        summary = ingest_document(
-            tmp_path,
-            topic=topic,
-            source_url=source_url,
-            tenant_id=tenant_id,
-        )
-    finally:
-        try:
-            os.unlink(tmp_path)
-        except OSError:
-            pass
-
-    return JSONResponse({"ok": True, "summary": summary})
+    job_id, _ = _make_job()
+    threading.Thread(
+        target=_run_ingest,
+        args=(job_id, tmp_path, topic, source_url, tenant_id, None, upload.filename or ""),
+        daemon=True,
+    ).start()
+    return JSONResponse({"ok": True, "job_id": job_id})
 
 
 
@@ -1706,9 +1808,8 @@ async def run_ingest_doc(
     run_id: str,
     user: dict = Depends(require_user),
 ):
-    """Ingest a research doc scoped to a specific run. Sets run stage to research_doc_ingested."""
+    """Ingest a research doc scoped to a run. Returns job_id for frontend polling."""
     import tempfile
-    from ingestion.pipeline import ingest_document
 
     run = get_pipeline_run(run_id)
     if not run:
@@ -1725,34 +1826,20 @@ async def run_ingest_doc(
     if suffix not in (".md", ".txt", ".pdf", ".docx"):
         raise HTTPException(400, f"Unsupported file type: {suffix}")
 
-    tenant_id = getattr(request.state, "tenant_id", "alldoors") or "alldoors"
-
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
         content = await upload.read()
         tmp.write(content)
         tmp_path = tmp.name
 
-    try:
-        summary = ingest_document(
-            tmp_path,
-            run_id=run_id,
-            topic=run.get("topic", ""),
-            source_url=source_url,
-            tenant_id=tenant_id,
-        )
-    finally:
-        try:
-            os.unlink(tmp_path)
-        except OSError:
-            pass
-
-    update_pipeline_run(run_id, current_stage="research_doc_ingested")
-    save_artifact(run_id, "ingestion_doc", "summary", {
-        "source_name": upload.filename,
-        "total_facts": summary.get("total_facts", 0),
-        "stages": summary.get("stages", {}),
-    })
-    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+    tenant_id = getattr(request.state, "tenant_id", "alldoors") or "alldoors"
+    job_id, _ = _make_job()
+    threading.Thread(
+        target=_run_ingest,
+        args=(job_id, tmp_path, run.get("topic", ""), source_url,
+              tenant_id, run_id, upload.filename or ""),
+        daemon=True,
+    ).start()
+    return JSONResponse({"ok": True, "job_id": job_id})
 
 
 @app.post("/runs/{run_id}/analyze-gaps")
