@@ -194,10 +194,10 @@ def ingest_document(
     if not p.exists():
         raise FileNotFoundError(filepath)
 
-    def _progress(stage, pct):
+    def _progress(stage, pct, **extra):
         if progress_cb:
             try:
-                progress_cb(stage, pct)
+                progress_cb(stage, pct, **extra)
             except Exception:
                 pass
 
@@ -215,7 +215,7 @@ def ingest_document(
         "char_count": len(text),
         "word_count": len(text.split()),
     }
-    _progress("extract", 100)
+    _progress("extract", 100, chars=len(text), words=len(text.split()))
 
     # Register the source
     source_id = insert_source(
@@ -235,7 +235,7 @@ def ingest_document(
         "chunk_count": len(chunks),
         "table_preprocessing": len(text_processed) != len(text),
     }
-    _progress("chunk", 100)
+    _progress("chunk", 100, chunks_total=len(chunks))
 
     # ─── Stage 3: Fact extraction (one LLM call per chunk) ────────────────
     _progress("fact_extract", 0)
@@ -329,7 +329,13 @@ def ingest_document(
             traceback.print_exc()
             continue
 
-        _progress("fact_extract", int((i + 1) / len(chunks) * 100))
+        _progress(
+            "fact_extract",
+            int((i + 1) / len(chunks) * 100),
+            chunk=i + 1,
+            chunks_total=len(chunks),
+            facts=len(all_facts),
+        )
 
     save_graph(G)
 
@@ -375,7 +381,13 @@ def ingest_document(
             print(f"  ⚠️  Plausibility batch {batch_start//PLAUSIBILITY_BATCH_SIZE+1} failed: {e}")
 
         checked += len(batch)
-        _progress("plausibility", int(checked / len(all_facts) * 100) if all_facts else 100)
+        _progress(
+            "plausibility",
+            int(checked / len(all_facts) * 100) if all_facts else 100,
+            checked=checked,
+            total=len(all_facts),
+            flagged=flagged,
+        )
 
     summary["stages"]["plausibility"] = {
         "checked": checked,
