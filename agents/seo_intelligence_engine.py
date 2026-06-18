@@ -485,10 +485,18 @@ class SeoIntelligenceEngine(AgentBase):
             schema_vacuums, aeo_quick_wins, paa_questions
         )
 
+        # ── 7. Keyword Plan (volume-ranked per-group plan with density targets) ─
+        keyword_plan = self._build_keyword_plan(keyword_volumes, keyword_groups, topic)
+
         # ── Summary ──────────────────────────────────────────────────────────
         n_sniper_high   = sum(1 for s in snippet_sniper if s["sniper_score"] >= 70)
         n_vacuums       = len(schema_vacuums)
         n_aeo_wins      = len(aeo_quick_wins)
+
+        top_kw_str = ""
+        if keyword_plan.get("top_keywords_by_volume"):
+            top = keyword_plan["top_keywords_by_volume"][0]
+            top_kw_str = f" | top keyword: {top['keyword']} ({top['volume']:,}/mo)"
 
         summary = (
             f"{topic!r}: "
@@ -496,6 +504,7 @@ class SeoIntelligenceEngine(AgentBase):
             f"{n_vacuums} schema vacuums | "
             f"{n_aeo_wins} AEO quick wins | "
             f"volumes via {volume_source}"
+            f"{top_kw_str}"
         )
         print(f"  {summary}")
 
@@ -508,6 +517,7 @@ class SeoIntelligenceEngine(AgentBase):
             "keyword_volumes": keyword_volumes,
             "volume_source": volume_source,
             "content_brief_signals": content_brief_signals,
+            "keyword_plan": keyword_plan,
             "summary": summary,
         }
 
@@ -756,7 +766,137 @@ class SeoIntelligenceEngine(AgentBase):
         return wins[:_MAX_AEO_WINS]
 
     # ─────────────────────────────────────────────────────────────────────────
-    # 6. CONTENT BRIEF SIGNALS (per keyword group)
+    # 6. KEYWORD PLAN (volume-ranked per-group plan with density targets)
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def _build_keyword_plan(
+        self,
+        keyword_volumes: dict,
+        keyword_groups: list,
+        topic: str,
+        default_word_target: int = 2000,
+    ) -> dict:
+        """
+        Build a data-backed keyword plan from real SerpAPI volumes.
+
+        For each keyword group from keyword_mapper, finds the highest-volume
+        SerpAPI keyword matching that group, classifies secondary/long-tail
+        keywords, and computes density targets via _density_targets().
+        """
+        sorted_all = sorted(
+            [(kw, d) for kw, d in keyword_volumes.items()
+             if d.get("avg_monthly_searches", 0) > 0],
+            key=lambda x: x[1]["avg_monthly_searches"],
+            reverse=True,
+        )
+        top_keywords = [
+            {
+                "keyword":      kw,
+                "volume":       d["avg_monthly_searches"],
+                "volume_range": d.get("volume_range", ""),
+                "competition":  d.get("competition", "medium"),
+            }
+            for kw, d in sorted_all[:30]
+        ]
+
+        group_plans = []
+        for group in keyword_groups:
+            if not isinstance(group, dict):
+                continue
+
+            original_primary = group.get("primary_keyword", "")
+            supporting       = group.get("supporting_keywords", []) or []
+            group_name       = group.get("group_name", original_primary)
+
+            group_text = (original_primary + " " + group_name + " " + " ".join(supporting)).lower()
+            group_words = {
+                w for w in group_text.split()
+                if len(w) > 3 and w not in _STOPWORDS
+            }
+
+            matching = []
+            for kp_kw, kp_data in keyword_volumes.items():
+                kp_words = {
+                    w for w in kp_kw.lower().split()
+                    if len(w) > 3 and w not in _STOPWORDS
+                }
+                if len(group_words & kp_words) >= 1 and kp_data.get("avg_monthly_searches", 0) > 0:
+                    matching.append({
+                        "keyword":      kp_kw,
+                        "volume":       kp_data["avg_monthly_searches"],
+                        "volume_range": kp_data.get("volume_range", ""),
+                        "competition":  kp_data.get("competition", "medium"),
+                        "overlap":      len(group_words & kp_words),
+                    })
+
+            if not matching:
+                group_plans.append({
+                    "group_name":                group_name,
+                    "original_primary":          original_primary,
+                    "recommended_primary":       original_primary,
+                    "recommended_primary_volume": 0,
+                    "primary_justification":     "No SerpAPI volume data found for this group",
+                    "secondary_keywords":        [],
+                    "long_tail_keywords":        [],
+                    "density_targets":           _density_targets(original_primary, 0, default_word_target),
+                })
+                continue
+
+            matching.sort(key=lambda x: (x["volume"], x["overlap"]), reverse=True)
+            recommended = matching[0]
+            secondary   = [kw for kw in matching[1:11] if kw["volume"] >= 100][:5]
+            long_tail   = [kw for kw in matching[1:16] if kw["volume"] < 100][:5]
+
+            original_lower = original_primary.lower()
+            rec_lower      = recommended["keyword"].lower()
+            if original_lower == rec_lower or original_lower in rec_lower:
+                justification = (
+                    f"{recommended['volume']:,}/mo via SerpAPI "
+                    f"({recommended['volume_range']}, {recommended['competition']} competition)"
+                )
+            else:
+                orig_vol = next(
+                    (kw["volume"] for kw in matching if kw["keyword"].lower() == original_lower),
+                    0,
+                )
+                orig_str = f"{orig_vol:,}/mo" if orig_vol else "no volume data"
+                justification = (
+                    f"Switched from '{original_primary}' ({orig_str}) to "
+                    f"'{recommended['keyword']}' ({recommended['volume']:,}/mo, "
+                    f"{recommended['volume_range']}, {recommended['competition']} competition) "
+                    f"— higher search volume"
+                )
+
+            group_plans.append({
+                "group_name":                group_name,
+                "original_primary":          original_primary,
+                "recommended_primary":       recommended["keyword"],
+                "recommended_primary_volume": recommended["volume"],
+                "primary_justification":     justification,
+                "secondary_keywords":        secondary,
+                "long_tail_keywords":        long_tail,
+                "density_targets":           _density_targets(
+                    recommended["keyword"],
+                    recommended["volume"],
+                    default_word_target,
+                ),
+            })
+
+        if top_keywords:
+            top = top_keywords[0]
+            print(
+                f"  Keyword plan: {len(group_plans)} groups | "
+                f"top keyword: {top['keyword']} ({top['volume']:,}/mo)"
+            )
+        return {
+            "groups":                  group_plans,
+            "top_keywords_by_volume":  top_keywords,
+            "total_keywords_analyzed": len(keyword_volumes),
+            "volume_source":           "SerpAPI" if keyword_volumes else "none",
+        }
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # 7. CONTENT BRIEF SIGNALS (per keyword group)
     # ─────────────────────────────────────────────────────────────────────────
 
     def _build_content_brief_signals(
@@ -801,23 +941,44 @@ class SeoIntelligenceEngine(AgentBase):
             # Volume — try primary keyword first, then supporting, then
             # highest-volume KP idea (KP returns idea keywords, not input keywords,
             # so exact-string lookup almost always misses without this fallback)
-            volume_data = keyword_volumes.get(primary_kw, {})
+            # 1. Exact match (case-insensitive)
+            volume_data = (
+                keyword_volumes.get(primary_kw)
+                or keyword_volumes.get(primary_kw.lower())
+                or {}
+            )
+            # 2. Supporting keyword exact match
             if not volume_data:
                 for kw in supporting:
-                    if kw in keyword_volumes:
-                        volume_data = keyword_volumes[kw]
+                    vol = keyword_volumes.get(kw) or keyword_volumes.get(kw.lower())
+                    if vol:
+                        volume_data = vol
                         break
+            # 3. Best-volume word-overlap match across entire keyword_volumes dict
+            #    Ranks by (has_overlap, volume DESC) so highest-traffic keyword wins.
             if not volume_data and keyword_volumes:
-                # KP returns idea keywords (not the original inputs), so do a
-                # word-overlap match to find the best proxy volume
-                group_words = set((primary_kw + " " + " ".join(supporting)).lower().split())
-                best_kp_key, best_overlap = None, 0
-                for kp_kw in keyword_volumes:
-                    overlap = len(group_words & set(kp_kw.lower().split()))
-                    if overlap > best_overlap:
-                        best_overlap, best_kp_key = overlap, kp_kw
-                if best_kp_key and best_overlap >= 1:
-                    volume_data = {**keyword_volumes[best_kp_key], "source": "kp_proxy"}
+                group_text = (primary_kw + " " + " ".join(supporting)).lower()
+                group_words = {
+                    w for w in group_text.split()
+                    if len(w) > 3 and w not in _STOPWORDS
+                }
+                best_vol, best_kp_key = 0, None
+                for kp_kw, kp_data in keyword_volumes.items():
+                    kp_words = {
+                        w for w in kp_kw.lower().split()
+                        if len(w) > 3 and w not in _STOPWORDS
+                    }
+                    if len(group_words & kp_words) >= 1:
+                        vol = kp_data.get("avg_monthly_searches", 0)
+                        if vol > best_vol:
+                            best_vol, best_kp_key = vol, kp_kw
+                if best_kp_key:
+                    volume_data = {
+                        **keyword_volumes[best_kp_key],
+                        "matched_from": best_kp_key,
+                        "source": "kp_best_volume",
+                    }
+            _suggested_primary = volume_data.get("matched_from", "")
 
             # Collect matching SERP signals across all keywords in this group
             group_own     = [own_by_q[kw]    for kw in all_kws if kw in own_by_q]
@@ -886,6 +1047,7 @@ class SeoIntelligenceEngine(AgentBase):
 
                 # Volume
                 "volume":               volume_data,
+                "suggested_primary_keyword": _suggested_primary,
 
                 # Schema + format signals
                 "recommended_schema":  recommended_schema,
@@ -928,3 +1090,26 @@ def _classify_opportunity(
     if comp_opportunity == "medium" or aeo_score >= 50:
         return "medium"
     return "low"
+
+
+def _density_targets(primary_kw: str, avg_volume: int, word_target: int) -> dict:
+    """Compute keyword frequency targets from monthly search volume and word count."""
+    if avg_volume > 10_000:
+        per_1000 = 3.0
+    elif avg_volume > 2_000:
+        per_1000 = 2.5
+    elif avg_volume > 500:
+        per_1000 = 2.0
+    else:
+        per_1000 = 1.5
+
+    primary_count   = max(3, min(15, round(per_1000 * word_target / 1000)))
+    secondary_count = max(2, primary_count // 2)
+    lsi_count       = max(1, primary_count // 4)
+
+    return {
+        "primary":   {"keyword": primary_kw, "target_count": primary_count, "per_1000_words": per_1000},
+        "secondary": {"target_count": secondary_count},
+        "lsi":       {"target_count": lsi_count},
+        "word_target_assumed": word_target,
+    }
