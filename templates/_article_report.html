@@ -72,12 +72,22 @@
         <div class="stat">
           <div class="stat-label">Monthly Searches</div>
           <div class="stat-value" style="font-size:var(--fs-xl);">
-            {% set vol = seo_brief.get('volume', {}) or {} %}
-            {{ vol.volume_range or seo_brief.volume_range or '—' }}
+            {% set kdp = seo_brief.keyword_density_plan if seo_brief else none %}
+            {% if kdp and kdp.primary_volume %}
+              {{ '{:,}'.format(kdp.primary_volume) }}
+            {% else %}
+              {% set vol = seo_brief.get('volume', {}) or {} %}
+              {{ vol.volume_range or seo_brief.volume_range or '—' }}
+            {% endif %}
           </div>
           <div class="muted fs-xs">
-            {% set vol_src = vol.source or seo_brief.volume_source or '' %}
-            {% if vol_src %}via {{ vol_src }}{% endif %}
+            {% if kdp and kdp.primary_volume %}
+              /mo via SerpAPI
+            {% else %}
+              {% set vol = seo_brief.get('volume', {}) or {} %}
+              {% set vol_src = vol.source or seo_brief.volume_source or '' %}
+              {% if vol_src %}via {{ vol_src }}{% endif %}
+            {% endif %}
           </div>
         </div>
         <div class="stat">
@@ -299,6 +309,108 @@
     </div>
     {% endif %}
   </div>
+
+  {# ── Section F: Full Keyword Plan ────────────────────────────────────── #}
+  {% if seo_brief and seo_brief.keyword_density_plan %}
+  {% set kdp = seo_brief.keyword_density_plan %}
+  <div class="ar-section">
+    <h2><span class="sec-label">F</span> Full Keyword Plan — Writer Brief</h2>
+
+    <div class="card" style="margin-bottom:var(--s-3);">
+      <div class="muted fs-xs" style="margin-bottom:var(--s-2);">Primary Keyword (data-backed)</div>
+      <div style="display:flex; align-items:baseline; gap:var(--s-3); flex-wrap:wrap; margin-bottom:var(--s-2);">
+        <span class="pill" style="background:var(--accent-dim); color:var(--accent); font-family:var(--font-mono); font-size:var(--fs-md); padding:var(--s-1) var(--s-3);">
+          {{ kdp.primary_keyword }}
+        </span>
+        {% if kdp.primary_volume %}
+          <span class="strong mono" style="font-size:var(--fs-lg); color:var(--accent);">
+            {{ '{:,}'.format(kdp.primary_volume) }}/mo
+          </span>
+        {% endif %}
+        {% if kdp.primary_target_count %}
+          <span class="muted fs-sm">→ writer told to use <strong>{{ kdp.primary_target_count }}×</strong> in this article</span>
+        {% endif %}
+      </div>
+      {% if kdp.primary_justification %}
+        <div class="muted fs-xs" style="font-style:italic;">
+          Rationale: {{ kdp.primary_justification }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% set dt = kdp.density_targets or {} %}
+    {% set secondary_target = (dt.secondary or {}).get('target_count', '—') %}
+    {% set lsi_target = (dt.lsi or {}).get('target_count', '—') %}
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table style="width:100%; border-collapse:collapse; font-size:var(--fs-sm);">
+        <thead>
+          <tr style="background:var(--bg-deep);">
+            <th style="text-align:left; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); font-size:var(--fs-xs); font-weight:600; border-bottom:1px solid var(--border);">Tier</th>
+            <th style="text-align:left; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); font-size:var(--fs-xs); font-weight:600; border-bottom:1px solid var(--border);">Keyword</th>
+            <th style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); font-size:var(--fs-xs); font-weight:600; border-bottom:1px solid var(--border);">Volume/mo</th>
+            <th style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); font-size:var(--fs-xs); font-weight:600; border-bottom:1px solid var(--border);">Target&nbsp;Uses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:var(--s-2) var(--s-3); border-bottom:1px solid var(--border);">
+              <span class="pill" style="background:var(--accent-dim); color:var(--accent); font-size:var(--fs-xs);">Primary</span>
+            </td>
+            <td style="padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border);">
+              <strong>{{ kdp.primary_keyword }}</strong>
+            </td>
+            <td style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border); color:var(--accent);">
+              {{ '{:,}'.format(kdp.primary_volume) if kdp.primary_volume else '—' }}
+            </td>
+            <td style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border); color:var(--accent); font-weight:700;">
+              {{ kdp.primary_target_count }}×
+            </td>
+          </tr>
+          {% for kw in (kdp.secondary_keywords or [])[:5] %}
+          {% set kw_name = kw.keyword if kw is mapping else kw %}
+          {% set kw_vol  = kw.volume  if kw is mapping else 0 %}
+          <tr>
+            <td style="padding:var(--s-2) var(--s-3); border-bottom:1px solid var(--border);">
+              <span class="pill mono fs-xs" style="background:rgba(80,160,255,0.12); color:#5ba3f5;">Secondary</span>
+            </td>
+            <td style="padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border);">{{ kw_name }}</td>
+            <td style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border); color:var(--text-faint);">
+              {{ '{:,}'.format(kw_vol) if kw_vol else '—' }}
+            </td>
+            <td style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border); color:var(--text-faint);">
+              {{ secondary_target }}×
+            </td>
+          </tr>
+          {% endfor %}
+          {% for kw in (kdp.long_tail_keywords or [])[:5] %}
+          {% set kw_name = kw.keyword if kw is mapping else kw %}
+          {% set kw_vol  = kw.volume  if kw is mapping else 0 %}
+          <tr>
+            <td style="padding:var(--s-2) var(--s-3); border-bottom:1px solid var(--border);">
+              <span class="pill mono fs-xs" style="background:var(--bg-elevated); color:var(--text-faint);">Long-tail</span>
+            </td>
+            <td style="padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border);">{{ kw_name }}</td>
+            <td style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border); color:var(--text-faint);">
+              {{ '{:,}'.format(kw_vol) if kw_vol else '—' }}
+            </td>
+            <td style="text-align:right; padding:var(--s-2) var(--s-3); font-family:var(--font-mono); border-bottom:1px solid var(--border); color:var(--text-faint);">
+              {{ lsi_target }}-{{ (lsi_target | int + 1) if lsi_target != '—' else '—' }}×
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if dt and dt.primary %}
+    <div class="muted fs-xs" style="margin-top:var(--s-2);">
+      Density basis: {{ dt.primary.per_1000_words }} uses per 1,000 words at this volume tier
+      · word target assumed: {{ dt.word_target_assumed or '—' }}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
 
 </div>
 {% endblock %}
