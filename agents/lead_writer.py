@@ -465,31 +465,80 @@ Write the complete article now."""
 
     def _build_keyword_frequency_block(self, target_keywords: dict, seo_brief: dict, word_target: int) -> str:
         """
-        Emit a keyword usage directive based on search volume.
-        Tells the writer exactly how many times to use each keyword.
+        Emit a keyword usage directive.
+
+        Primary path: uses keyword_density_plan from the SEO brief (data-backed,
+        real volumes from SerpAPI via seo_intelligence_engine).
+
+        Fallback: infers counts from est_monthly_searches (proxy volumes).
         """
+        # ── Primary path: use pre-computed keyword density plan ──────────────
+        kdp = (seo_brief or {}).get("keyword_density_plan") if seo_brief else None
+        if kdp and kdp.get("primary_keyword") and kdp.get("primary_target_count"):
+            primary_kw    = kdp["primary_keyword"]
+            vol           = kdp.get("primary_volume", 0)
+            primary_freq  = kdp["primary_target_count"]
+            dt            = kdp.get("density_targets") or {}
+            secondary_freq = (dt.get("secondary") or {}).get("target_count", max(2, primary_freq // 2))
+            lsi_freq       = (dt.get("lsi") or {}).get("target_count", max(1, primary_freq // 4))
+            justification  = kdp.get("primary_justification", "")
+            vol_str        = f"{vol:,}/mo" if vol else "unknown volume"
+
+            lines = [
+                f"KEYWORD USAGE TARGETS (data-backed from SerpAPI: {vol_str}, "
+                f"{word_target}-word article):"
+            ]
+            if justification:
+                lines.append(f"Rationale: {justification}")
+            lines.append(f'- Primary "{primary_kw}": use exactly {primary_freq} times')
+            lines.append("  Place in: H1, first paragraph, 2-3 H2 headings, conclusion.")
+
+            secondary_kws = kdp.get("secondary_keywords") or []
+            if secondary_kws:
+                lines.append(f"- Secondary keywords — use each {secondary_freq} times:")
+                for kw_obj in secondary_kws[:5]:
+                    kw  = kw_obj["keyword"] if isinstance(kw_obj, dict) else str(kw_obj)
+                    v   = kw_obj.get("volume", 0) if isinstance(kw_obj, dict) else 0
+                    tag = f" ({v:,}/mo)" if v else ""
+                    lines.append(f'    "{kw}"{tag}')
+
+            long_tail_kws = kdp.get("long_tail_keywords") or []
+            if long_tail_kws:
+                lines.append(
+                    f"- Long-tail / LSI keywords — use each {lsi_freq}-{lsi_freq + 1} times "
+                    f"(natural placement only):"
+                )
+                for kw_obj in long_tail_kws[:5]:
+                    kw  = kw_obj["keyword"] if isinstance(kw_obj, dict) else str(kw_obj)
+                    v   = kw_obj.get("volume", 0) if isinstance(kw_obj, dict) else 0
+                    tag = f" ({v:,}/mo)" if v else ""
+                    lines.append(f'    "{kw}"{tag}')
+
+            lines.append("Do NOT stuff keywords — every use must read naturally in context.")
+            return "\n".join(lines)
+
+        # ── Fallback: infer from est_monthly_searches (proxy volumes) ────────
         if not target_keywords or not isinstance(target_keywords, dict):
             return ""
 
         vol = int(seo_brief.get("est_monthly_searches", 0) if seo_brief else 0)
 
-        # Primary keyword frequency: density scales with volume
-        if vol > 10000:
+        if vol > 10_000:
             base_per_1000 = 3.0
-        elif vol > 2000:
+        elif vol > 2_000:
             base_per_1000 = 2.5
         elif vol > 500:
             base_per_1000 = 2.0
         else:
             base_per_1000 = 1.5
 
-        primary_freq = max(3, min(15, round(base_per_1000 * word_target / 1000)))
+        primary_freq   = max(3, min(15, round(base_per_1000 * word_target / 1000)))
         secondary_freq = max(2, primary_freq // 2)
-        lsi_freq = max(1, primary_freq // 4)
+        lsi_freq       = max(1, primary_freq // 4)
 
-        primary_kw = target_keywords.get("primary", "")
+        primary_kw    = target_keywords.get("primary", "")
         secondary_kws = target_keywords.get("secondary", []) or []
-        lsi_kws = target_keywords.get("lsi", target_keywords.get("supporting", [])) or []
+        lsi_kws       = target_keywords.get("lsi", target_keywords.get("supporting", [])) or []
 
         if not primary_kw:
             return ""
@@ -507,7 +556,6 @@ Write the complete article now."""
             for kw in lsi_kws[:5]:
                 lines.append(f'    "{kw}"')
         lines.append("Do NOT stuff keywords — every use must read naturally in context.")
-
         return "\n".join(lines)
 
     _SEMANTIC_COVERAGE_THRESHOLD = 60  # % of LSI terms that must appear; below this triggers gap fill

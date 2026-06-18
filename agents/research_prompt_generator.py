@@ -141,13 +141,32 @@ def _match_article_to_signal(article: dict, content_brief_signals: list) -> dict
     return best_signal if best_score >= 1 else {}
 
 
-def _build_article_seo_brief(article: dict, signal: dict, article_faqs: list) -> dict:
+def _build_article_seo_brief(
+    article: dict,
+    signal: dict,
+    article_faqs: list,
+    group_plan: dict | None = None,
+) -> dict:
     """
     Assemble the per-article SEO brief that lead_writer will receive.
-    Merges article metadata with matched intelligence signals.
+    Merges article metadata with matched intelligence signals and,
+    when available, the volume-ranked keyword plan from seo_intelligence_engine.
     """
-    volume = signal.get("volume", {})
+    volume     = signal.get("volume", {})
     competitor = signal.get("competitor_to_beat")
+
+    keyword_density_plan = None
+    if group_plan and group_plan.get("recommended_primary"):
+        dt = group_plan.get("density_targets") or {}
+        keyword_density_plan = {
+            "primary_keyword":      group_plan["recommended_primary"],
+            "primary_volume":       group_plan.get("recommended_primary_volume", 0),
+            "primary_target_count": (dt.get("primary") or {}).get("target_count", 0),
+            "secondary_keywords":   group_plan.get("secondary_keywords", []),
+            "long_tail_keywords":   group_plan.get("long_tail_keywords", []),
+            "density_targets":      dt,
+            "primary_justification": group_plan.get("primary_justification", ""),
+        }
 
     return {
         # Article identity
@@ -181,6 +200,9 @@ def _build_article_seo_brief(article: dict, signal: dict, article_faqs: list) ->
             signal.get("recommended_schema", "Article"),
             competitor,
         ),
+
+        # Volume-backed keyword density plan (None when seo_intel ran without volumes)
+        "keyword_density_plan": keyword_density_plan,
     }
 
 
@@ -355,6 +377,13 @@ class ResearchPromptGeneratorAgent(AgentBase):
         content_brief_signals = intelligence_brief.get("content_brief_signals") or []
         volume_source = intelligence_brief.get("volume_source", "proxy")
 
+        keyword_plan        = intelligence_brief.get("keyword_plan") or {}
+        group_plans_by_name = {
+            g["group_name"]: g
+            for g in (keyword_plan.get("groups") or [])
+            if isinstance(g, dict) and g.get("group_name")
+        }
+
         seo_enriched = bool(content_brief_signals)
         print(
             f"[{self.NAME}] Building research prompt for: {topic!r} "
@@ -370,8 +399,9 @@ class ResearchPromptGeneratorAgent(AgentBase):
 
         for article in articles:
             article_faqs = faqs_by_article.get(article.get("db_id"), []) or []
-            signal = _match_article_to_signal(article, content_brief_signals)
-            seo_brief = _build_article_seo_brief(article, signal, article_faqs)
+            signal     = _match_article_to_signal(article, content_brief_signals)
+            group_plan = group_plans_by_name.get(signal.get("keyword_group", ""))
+            seo_brief  = _build_article_seo_brief(article, signal, article_faqs, group_plan)
             article_seo_briefs.append(seo_brief)
 
             kw = article.get("target_keywords") or {}
@@ -459,12 +489,14 @@ Build the master research prompt as JSON.
         output["volume_source"] = volume_source
 
         n_with_signals = sum(1 for b in article_seo_briefs if b.get("competitor_to_beat"))
-        n_with_paa = sum(1 for b in article_seo_briefs if b.get("paa_questions_to_answer"))
+        n_with_paa     = sum(1 for b in article_seo_briefs if b.get("paa_questions_to_answer"))
+        n_with_kdp     = sum(1 for b in article_seo_briefs if b.get("keyword_density_plan"))
         print(
             f"  Articles: {len(articles)} | "
             f"SEO-matched: {sum(1 for b in article_seo_briefs if b.get('est_monthly_searches', 0) > 0)} | "
             f"With competitor target: {n_with_signals} | "
-            f"With PAA questions: {n_with_paa}"
+            f"With PAA questions: {n_with_paa} | "
+            f"With keyword density plan: {n_with_kdp}"
         )
 
         return output
