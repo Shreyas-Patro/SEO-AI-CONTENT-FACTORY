@@ -1,28 +1,43 @@
 {# templates/_articles.html — articles list with REAL meta from your schema #}
 
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-  <h2 style="margin:0;font-size:18px">📄 Articles ({{ articles|length }})</h2>
+  <div style="display:flex;align-items:center;gap:12px">
+    <h2 style="margin:0;font-size:18px">📄 Articles ({{ articles|length }})</h2>
+    {% if articles %}
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#888;cursor:pointer;user-select:none">
+      <input type="checkbox" id="select-all-articles" onchange="toggleSelectAll(this)" style="cursor:pointer">
+      Select all
+    </label>
+    {% endif %}
+  </div>
   {% if articles %}
-    <div style="display:flex;gap:8px">
-  <a href="/runs/{{ run_id }}/articles/download"
-     class="btn-small"
-     style="text-decoration:none;display:inline-block"
-     title="Hugo/Astro frontmatter, with JSON-LD schema">
-    ⬇ Download All (publish-ready)
-  </a>
-  <a href="/runs/{{ run_id }}/interlink"
-   class="btn-small"
-   style="text-decoration:none;display:inline-block;background:#1a0a3a;border-color:#609"
-   title="Open interlinking dashboard">
-  🔗 Interlink Dashboard →
-</a>
-  <a href="/runs/{{ run_id }}/articles/download_for_link_engine"
-     class="btn-primary"
-     style="text-decoration:none;display:inline-block"
-     title="Link engine format — upload to Streamlit interlink dashboard">
-    🔗 Download for Link Engine
-  </a>
-</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="bulk-delete-btn"
+              onclick="bulkDeleteArticles('{{ run_id }}')"
+              class="btn-small"
+              style="display:none;background:#3a0a0a;border-color:#844;color:#f88"
+              title="Delete selected articles">
+        🗑 Delete Selected (<span id="selected-count">0</span>)
+      </button>
+      <a href="/runs/{{ run_id }}/articles/download"
+         class="btn-small"
+         style="text-decoration:none;display:inline-block"
+         title="Hugo/Astro frontmatter, with JSON-LD schema">
+        ⬇ Download All (publish-ready)
+      </a>
+      <a href="/runs/{{ run_id }}/interlink"
+         class="btn-small"
+         style="text-decoration:none;display:inline-block;background:#1a0a3a;border-color:#609"
+         title="Open interlinking dashboard">
+        🔗 Interlink Dashboard →
+      </a>
+      <a href="/runs/{{ run_id }}/articles/download_for_link_engine"
+         class="btn-primary"
+         style="text-decoration:none;display:inline-block"
+         title="Link engine format — upload to Streamlit interlink dashboard">
+        🔗 Download for Link Engine
+      </a>
+    </div>
   {% endif %}
 </div>
 
@@ -37,10 +52,14 @@
   {% if a.status == 'written' %}{% set border_color = '#0a3a0a' %}{% endif %}
   {% if a.status == 'needs_human_review' %}{% set border_color = '#3a2a0a' %}{% endif %}
 
-  <div style="background:#1a1a1a;border:1px solid {{ border_color }};border-radius:8px;padding:16px;margin-bottom:12px">
+  <div id="article-card-{{ a.id }}" style="background:#1a1a1a;border:1px solid {{ border_color }};border-radius:8px;padding:16px;margin-bottom:12px">
 
     <!-- Header row -->
     <div style="display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:8px">
+      <div style="display:flex;align-items:start;gap:10px;flex:1;min-width:0">
+        <input type="checkbox" class="article-select-cb" value="{{ a.id }}"
+               onchange="onArticleCheckboxChange()"
+               style="margin-top:3px;cursor:pointer;flex-shrink:0">
       <div style="flex:1;min-width:0">
         <h3 style="margin:0 0 4px 0;font-size:16px">
           <a href="/runs/{{ run_id }}/articles/{{ a.id }}"
@@ -57,6 +76,7 @@
           </div>
         {% endif %}
       </div>
+      </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
         <a href="/runs/{{ run_id }}/articles/{{ a.id }}"
            class="btn-small" style="text-decoration:none">Edit</a>
@@ -70,7 +90,7 @@
    class="btn-small" style="text-decoration:none;background:#0a3a1a;border-color:#0a6"
    title="Link engine format">🔗 .md</a>
 
-        <button onclick="deleteArticle('{{ a.id }}')"
+        <button onclick="deleteArticle('{{ a.id }}', this)"
                 class="btn-small" style="background:#3a0a0a;border-color:#844;color:#f88">Delete</button>
       </div>
     </div>
@@ -236,13 +256,79 @@
     }
   }
 
-  async function deleteArticle(id) {
+  async function deleteArticle(id, btn) {
     if (!confirm('Delete this article? Cannot be undone.')) return;
+    if (btn) { btn.disabled = true; btn.textContent = '…'; }
     try {
       const r = await fetch(`/articles/${id}/delete`, { method: 'POST' });
       const data = await r.json();
-      if (data.ok) location.reload();
-      else alert('Failed: ' + (data.error || 'unknown'));
-    } catch (e) { alert('Error: ' + e.message); }
+      if (data.ok) {
+        const card = document.getElementById('article-card-' + id);
+        if (card) card.remove();
+        onArticleCheckboxChange();
+      } else {
+        alert('Failed: ' + (data.error || 'unknown'));
+        if (btn) { btn.disabled = false; btn.textContent = 'Delete'; }
+      }
+    } catch (e) {
+      alert('Error: ' + e.message);
+      if (btn) { btn.disabled = false; btn.textContent = 'Delete'; }
+    }
+  }
+
+  function onArticleCheckboxChange() {
+    const checked = document.querySelectorAll('.article-select-cb:checked');
+    const btn = document.getElementById('bulk-delete-btn');
+    const countEl = document.getElementById('selected-count');
+    const selectAll = document.getElementById('select-all-articles');
+    const all = document.querySelectorAll('.article-select-cb');
+    if (btn) btn.style.display = checked.length > 0 ? 'inline-block' : 'none';
+    if (countEl) countEl.textContent = checked.length;
+    if (selectAll) {
+      selectAll.indeterminate = checked.length > 0 && checked.length < all.length;
+      selectAll.checked = all.length > 0 && checked.length === all.length;
+    }
+  }
+
+  function toggleSelectAll(masterCb) {
+    document.querySelectorAll('.article-select-cb').forEach(cb => {
+      cb.checked = masterCb.checked;
+    });
+    onArticleCheckboxChange();
+  }
+
+  async function bulkDeleteArticles(runId) {
+    const ids = Array.from(document.querySelectorAll('.article-select-cb:checked')).map(cb => cb.value);
+    if (!ids.length) return;
+    if (!confirm(`Delete ${ids.length} article${ids.length > 1 ? 's' : ''}? Cannot be undone.`)) return;
+
+    const btn = document.getElementById('bulk-delete-btn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Deleting…'; }
+
+    try {
+      const r = await fetch('/articles/bulk-delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ article_ids: ids }),
+      });
+      const data = await r.json();
+      if (data.ok) {
+        ids.forEach(id => {
+          const card = document.getElementById('article-card-' + id);
+          if (card) card.remove();
+        });
+        const selectAll = document.getElementById('select-all-articles');
+        if (selectAll) selectAll.checked = false;
+        onArticleCheckboxChange();
+      } else {
+        alert('Failed: ' + (data.error || 'unknown'));
+        if (btn) { btn.disabled = false; }
+        onArticleCheckboxChange();
+      }
+    } catch (e) {
+      alert('Error: ' + e.message);
+      if (btn) { btn.disabled = false; }
+      onArticleCheckboxChange();
+    }
   }
 </script>

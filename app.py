@@ -870,6 +870,51 @@ async def layer1_rerun(run_id: str, user: dict = Depends(require_user)):
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
 
 
+@app.post("/runs/{run_id}/layer/l2/rerun")
+async def layer2_rerun(run_id: str, user: dict = Depends(require_user)):
+    """
+    Rerun Layer 2 from scratch:
+    - Deletes on-disk outputs for content_architect, faq_architect, research_prompt_generator
+    - Strips Layer 2 keys from PipelineState.shared so agents rebuild from Layer 1 outputs
+    - Resets run to gate_pending (gate_status stays approved so run_layer2 can proceed)
+    """
+    import shutil
+    from pathlib import Path
+    from db.artifacts import load_state, save_state
+
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise HTTPException(404, "Run not found")
+
+    _L2_AGENTS = ["content_architect", "faq_architect", "research_prompt_generator"]
+    _L2_STATE_KEYS = ["cluster_plan", "article_briefs", "faq_plan", "research_prompt",
+                      "article_seo_briefs"]
+
+    # 1. Delete agent output directories
+    artifact_path = Path(run["artifact_path"])
+    for agent in _L2_AGENTS:
+        agent_dir = artifact_path / agent
+        if agent_dir.exists():
+            shutil.rmtree(agent_dir)
+
+    # 2. Strip Layer 2 keys from PipelineState.shared
+    state = load_state(run_id)
+    shared = state.get("shared", {})
+    for key in _L2_STATE_KEYS:
+        shared.pop(key, None)
+    # Remove L2 agents from completed/failed lists
+    state["shared"] = shared
+    state["agents_completed"] = [a for a in state.get("agents_completed", []) if a not in _L2_AGENTS]
+    state["agents_failed"]    = [a for a in state.get("agents_failed", [])    if a not in _L2_AGENTS]
+    save_state(run_id, state)
+
+    # 3. Reset run status — keep gate_status=approved so run_layer2 can proceed
+    update_pipeline_run(run_id, status="running", current_stage="gate_pending")
+
+    job_manager.submit(f"{run_id}:l2", run_layer2, run_id)
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
 @app.post("/runs/{run_id}/layer/{layer}")
 async def run_layer(run_id: str, layer: str, user: dict = Depends(require_user)):
     if layer not in ("l1", "l2", "l3"):
@@ -1353,6 +1398,19 @@ async def article_delete(article_id: str, user: dict = Depends(require_user)):
         conn.execute("DELETE FROM articles WHERE id = ?", (article_id,))
         conn.commit()
     return JSONResponse({"ok": True})
+
+
+@app.post("/articles/bulk-delete")
+async def articles_bulk_delete(request: Request, user: dict = Depends(require_user)):
+    body = await request.json()
+    article_ids = body.get("article_ids") or []
+    if not article_ids or not isinstance(article_ids, list):
+        raise HTTPException(400, "article_ids must be a non-empty list")
+    placeholders = ",".join("?" * len(article_ids))
+    with db_conn() as conn:
+        conn.execute(f"DELETE FROM articles WHERE id IN ({placeholders})", article_ids)
+        conn.commit()
+    return JSONResponse({"ok": True, "deleted": len(article_ids)})
 
 
 @app.post("/articles/{article_id}/save")

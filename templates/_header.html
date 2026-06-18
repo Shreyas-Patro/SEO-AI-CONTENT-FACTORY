@@ -51,6 +51,15 @@
       </button>
     </form>
 
+    {% if l2_done and not l2_running %}
+    <form method="post" action="/runs/{{ run.id }}/layer/l2/rerun" style="display:inline"
+          onsubmit="return confirm('Rerun Layer 2? This deletes content_architect, faq_architect and research_prompt_generator outputs and reruns them from scratch.')">
+      <button type="submit" class="btn-warn" style="font-size:0.8em;">
+        ↺ Rerun L2
+      </button>
+    </form>
+    {% endif %}
+
     <form method="post" action="/runs/{{ run.id }}/layer/l3" style="display:inline">
       <button type="submit" class="btn-primary"
               {% if l3_running or not run.cluster_id or status == 'cancelled' or not l3_ready %}disabled{% endif %}>

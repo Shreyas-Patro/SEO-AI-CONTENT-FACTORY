@@ -95,6 +95,9 @@
       <div class="row gap-2 mb-3">
         <button class="btn btn-sm" onclick="toggleView('output')">Toggle pretty / raw</button>
         <button class="btn btn-sm" onclick="downloadJson('{{ agent }}-output.json', document.getElementById('output-text').value)">Download JSON</button>
+        {% if agent == 'research_prompt_generator' %}
+        <button class="btn btn-sm" id="btn-copy-perplexity" onclick="copyForPerplexity()">📋 Copy for Perplexity</button>
+        {% endif %}
         <span class="muted fs-sm" style="margin-left:auto;">Edit and click Save to persist.</span>
       </div>
 
@@ -214,6 +217,47 @@
       ta.focus();
       ta.select();
     }
+  }
+
+  // Build a minimal Perplexity-ready text from research_questions and copy to clipboard.
+  function copyForPerplexity() {
+    const btn = document.getElementById('btn-copy-perplexity');
+    let data;
+    try {
+      data = JSON.parse(document.getElementById('output-text').value);
+    } catch (e) {
+      toast('Invalid JSON in output', 'bad');
+      return;
+    }
+
+    const sections = data.research_questions || [];
+    if (!sections.length) {
+      toast('No research_questions found in output', 'bad');
+      return;
+    }
+
+    const lines = [];
+    sections.forEach(function(sec) {
+      lines.push('[' + sec.section + ']');
+      (sec.questions || []).forEach(function(q) { lines.push('- ' + q); });
+      lines.push('');
+    });
+    const text = lines.join('\n').trim();
+
+    navigator.clipboard.writeText(text).then(function() {
+      if (btn) { btn.textContent = '✓ Copied!'; setTimeout(function() { btn.textContent = '📋 Copy for Perplexity'; }, 2000); }
+      toast('Copied — paste directly into Perplexity.', 'good');
+    }).catch(function() {
+      // Fallback: select all text in a temp textarea
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      if (btn) { btn.textContent = '✓ Copied!'; setTimeout(function() { btn.textContent = '📋 Copy for Perplexity'; }, 2000); }
+    });
   }
 
   // Download the editor contents as a .json file the browser can save.
