@@ -92,9 +92,8 @@
 
 /* ── Stage 1: AEO Quick Wins ── */
 .aeo-wins-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; }
-.aeo-win-card { background:#0a1628; border:1px solid #1e3a5f; border-radius:8px; padding:12px 14px; position:relative; }
-.aeo-win-score { position:absolute; top:10px; right:10px; }
-.aeo-win-query { font-size:12px; font-weight:600; color:#f1f5f9; margin-bottom:6px; line-height:1.3; padding-right:48px; }
+.aeo-win-card { background:#0a1628; border:1px solid #1e3a5f; border-radius:8px; padding:12px 14px; }
+.aeo-win-query { font-size:12px; font-weight:600; color:#f1f5f9; margin-bottom:6px; line-height:1.3; }
 .aeo-win-format { font-size:11px; color:#93c5fd; line-height:1.5; margin-bottom:8px; font-style:italic; }
 .aeo-win-flags { display:flex; flex-wrap:wrap; gap:4px; }
 
@@ -159,6 +158,12 @@
 .bsc-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:4px; }
 .bsc-value { font-size:13px; font-weight:600; color:#e2e8f0; }
 
+/* ── Info button + panel ── */
+.info-btn { background:none; border:1px solid #374151; color:#6b7280; border-radius:50%; width:17px; height:17px; font-size:9px; cursor:pointer; padding:0; line-height:17px; text-align:center; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; transition:border-color .12s,color .12s; }
+.info-btn:hover { border-color:#60a5fa; color:#60a5fa; }
+.info-panel { background:#0a1628; border:1px solid #1e3a5f; border-radius:6px; padding:11px 14px; font-size:12px; color:#93c5fd; line-height:1.7; margin-top:8px; display:none; }
+.info-panel strong { color:#e2e8f0; }
+
 /* ── Stage 5: Article ── */
 .art-stats-bar { display:flex; gap:20px; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:12px 18px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
 .art-stat { display:flex; flex-direction:column; gap:2px; }
@@ -218,7 +223,7 @@
       <div class="jny-tabs">
         <div class="jny-tab active" onclick="showTab(1)">1 · Trend</div>
         <div class="jny-tab" onclick="showTab(2)">2 · Keywords</div>
-        <div class="jny-tab" onclick="showTab(3)">3 · SERP</div>
+        <div class="jny-tab" onclick="showTab(3)">3 · Competitors</div>
         <div class="jny-tab" onclick="showTab(4)">4 · Brief</div>
         <div class="jny-tab" onclick="showTab(5)">5 · Article</div>
       </div>
@@ -247,6 +252,11 @@ function esc(s) {
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function el(id) { return document.getElementById(id); }
+
+window.toggleInfo = function(id) {
+  const p = el(id);
+  if (p) p.style.display = p.style.display === 'none' ? 'block' : 'none';
+};
 
 function showTab(n) {
   currentTab = n;
@@ -277,24 +287,25 @@ function updateRailSelection() {
 }
 
 // ── Shared: AEO Quick Wins ─────────────────────────────────────────────────
-function renderAeoQuickWinsHtml(wins) {
+function renderAeoQuickWinsHtml(wins, infoId) {
   if (!wins || !wins.length) return '';
+  const uid = infoId || 'info-aeo';
   return `
     <div class="jny-section">
       <div class="jny-section-title">
-        <span data-tip="Queries where Google has no definitive featured snippet or AI overview yet. Writing a focused, direct answer in the recommended format gives you a real shot at winning that position.">
-          Google Answer Gaps (${wins.length})
-        </span>
+        <span>Google Answer Gaps (${wins.length})</span>
+        <button class="info-btn" onclick="toggleInfo('${uid}')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="${uid}">
+        <strong>What is this?</strong> Queries where Google currently shows no featured snippet and no AI Overview — meaning no site "owns" the answer slot yet.<br>
+        <strong>Where does it come from?</strong> The SEO Intelligence agent ran each query through SerpAPI and checked for featured snippets and AI Overviews. Empty = opportunity.<br>
+        <strong>How to use it:</strong> Write a focused, direct answer in the recommended format for each gap. This is the fastest path to winning a featured position without strong domain authority.
       </div>
       <div class="aeo-wins-grid">
         ${wins.slice(0, 8).map(w => `
           <div class="aeo-win-card">
-            <div class="aeo-win-score badge ${(w.opportunity_score||0)>=80?'badge-up':'badge-med'}"
-                 data-tip="Opportunity score for this answer gap. Higher = better chance of winning the featured snippet.">
-              ${w.opportunity_score||'?'}
-            </div>
             <div class="aeo-win-query">${esc(w.query)}</div>
-            <div class="aeo-win-format">${esc(w.recommended_format||'')}</div>
+            <div class="aeo-win-format">Format: <em>${esc(w.recommended_format||'direct answer paragraph')}</em></div>
             <div class="aeo-win-flags">
               ${!w.has_featured_snippet?'<span class="feat-badge feat-snippet">No snippet</span>':''}
               ${!w.has_ai_overview?'<span class="feat-badge">No AI overview</span>':''}
@@ -329,56 +340,103 @@ function groupRelatedSearches(searches, topic) {
   return groups;
 }
 
+function buildAnalysisHtml(analysis) {
+  if (!analysis || typeof analysis !== 'object') return '';
+  const summary    = analysis.trend_summary || '';
+  const gaps       = analysis.content_gaps || [];
+  const topQ       = analysis.top_5_priority_queries || [];
+  const competes   = analysis.competitor_insights || [];
+  const related    = analysis.related_topics_to_explore || [];
+  if (!summary && !gaps.length && !topQ.length) return '';
+
+  const gapItems = gaps.slice(0, 4).map(g => {
+    const text = typeof g === 'object' ? (g.gap || '') : String(g);
+    return `<div style="color:#fbbf24;font-size:12px;padding:4px 0;border-bottom:1px solid #1a2030;line-height:1.5">• ${esc(text)}</div>`;
+  }).join('');
+
+  const qItems = topQ.slice(0, 5).map((q, i) => {
+    const query  = typeof q === 'object' ? (q.query || '') : String(q);
+    const reason = typeof q === 'object' && q.reason ? q.reason.slice(0, 100) : '';
+    return `<div style="color:#94a3b8;font-size:12px;padding:4px 0;border-bottom:1px solid #1a2030;line-height:1.5">
+      <span style="color:#60a5fa;font-weight:600;margin-right:6px">${i+1}.</span>${esc(query)}
+      ${reason ? `<div style="color:#4b5563;font-size:11px;margin-top:2px">${esc(reason)}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  const compItems = competes.slice(0, 3).map(c => {
+    const name = typeof c === 'object' ? (c.competitor || '') : String(c);
+    const str  = typeof c === 'object' ? (c.strength  || '') : '';
+    return `<div style="color:#f87171;font-size:12px;padding:3px 0"><strong>${esc(name)}</strong>${str ? `: <span style="color:#6b7280">${esc(str.slice(0,100))}</span>` : ''}</div>`;
+  }).join('');
+
+  const relatedItems = related.slice(0, 6).map(r =>
+    `<span class="rs-tag">${esc(String(r))}</span>`).join('');
+
+  return `
+    <div class="jny-callout" style="margin-bottom:20px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#60a5fa;font-weight:700">AI Strategic Analysis</div>
+        <button class="info-btn" onclick="toggleInfo('info-analysis')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-analysis">
+        <strong>What is this?</strong> An AI-generated strategic brief produced by the Trend Scout agent after analyzing Google Trends data, live SERP results (SerpAPI), autocomplete patterns, and People Also Ask boxes for this topic.<br>
+        <strong>How to use it:</strong> The content gaps and priority queries directly inform which articles to write first and what angles are missing from the current search landscape.
+      </div>
+      ${summary ? `<div style="color:#cbd5e1;line-height:1.7;margin-bottom:${gaps.length || topQ.length ? '14px' : '0'}">${esc(summary)}</div>` : ''}
+      ${gaps.length ? `<div style="margin-bottom:12px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Content Gaps</div>${gapItems}</div>` : ''}
+      ${topQ.length ? `<div style="margin-bottom:${competes.length ? '12px' : '0'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Priority Targets (write these first)</div>${qItems}</div>` : ''}
+      ${competes.length ? `<div style="margin-bottom:${relatedItems ? '12px' : '0'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Key Competitors</div>${compItems}</div>` : ''}
+      ${relatedItems ? `<div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Explore Adjacent Topics</div><div class="rs-tags">${relatedItems}</div></div>` : ''}
+    </div>`;
+}
+
 function renderStage1() {
-  const t = journeyData.trend || {};
-  const tr = t.trends || {};
-  const analysis = journeyData.analysis || {};
+  const t          = journeyData.trend || {};
+  const tr         = t.trends || {};
+  const analysis   = journeyData.analysis || {};
   const paaCoverage = buildPaaCoverage(journeyData.brief_signals);
+  const totalRelated = (t.related_searches || []).length;
+  const totalAC      = (t.autocomplete || []).length;
 
-  const dir = tr.direction === 'up' ? 'badge-up' : tr.direction === 'down' ? 'badge-down' : 'badge-flat';
+  // Hero — simplified: just topic + direction text
+  const dirCls  = tr.direction === 'up' ? 'badge-up' : tr.direction === 'down' ? 'badge-down' : 'badge-flat';
   const dirText = tr.direction === 'up' ? '▲ Trending up' : tr.direction === 'down' ? '▼ Declining' : '→ Stable';
-  const dirTip = 'Based on Google Trends 12-month data. Trending up = growing search demand. Declining = cooling interest. Stable = consistent volume.';
-
-  // Hero
   const heroHtml = `
     <div class="jny-hero">
       <span class="jny-hero-kw">${esc(journeyData.run.topic)}</span>
-      <span class="badge ${dir}" data-tip="${esc(dirTip)}">${dirText}</span>
-      ${tr.average_interest ? `<span class="badge badge-flat" data-tip="Average Google Trends interest score (0–100) over the past 12 months.">avg ${tr.average_interest}</span>` : ''}
-      ${tr.peak_interest    ? `<span class="badge badge-flat" data-tip="Peak interest score in the past 12 months. 100 = highest relative popularity.">peak ${tr.peak_interest}</span>` : ''}
+      <span class="badge ${dirCls}" data-tip="Based on Google Trends 12-month data. Trending up = growing search demand. Declining = cooling interest. Stable = consistent volume.">${dirText}</span>
     </div>`;
 
-  // AI analysis callout
-  const analysisSummary = typeof analysis === 'object'
-    ? (analysis.trend_summary || '')
-    : String(analysis || '');
-  const analysisHtml = analysisSummary ? `
-    <div class="jny-callout" style="margin-bottom:20px">
-      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#60a5fa;margin-bottom:5px;font-weight:700">AI Analysis</div>
-      ${esc(analysisSummary)}
-    </div>` : '';
+  // Holistic AI analysis callout
+  const analysisHtml = buildAnalysisHtml(analysis);
 
-  // AEO quick wins
-  const quickWinsHtml = renderAeoQuickWinsHtml(journeyData.aeo_quick_wins || []);
+  // AEO quick wins (with unique info id for stage 1)
+  const quickWinsHtml = renderAeoQuickWinsHtml(journeyData.aeo_quick_wins || [], 'info-aeo-s1');
 
   // PAA pills
-  const paaList = t.paa_questions || [];
+  const paaList     = t.paa_questions || [];
   const coveredCount = paaList.filter(q => paaCoverage[q]).length;
   const paaHtml = paaList.map(q => {
     const covered = paaCoverage[q];
-    const cls = covered ? 'paa-pill covered' : 'paa-pill';
+    const cls     = covered ? 'paa-pill covered' : 'paa-pill';
     const tipText = covered
       ? `Covered in brief for: ${covered.join(', ')}`
       : 'Not yet covered by any article brief in this cluster.';
     return `<span class="${cls}" data-tip="${esc(tipText)}">${esc(q)}</span>`;
   }).join('');
 
-  // SERP landscape
+  // SERP landscape with info button
   const serpSummary = t.serp_results_summary || [];
   const serpHtml = serpSummary.length ? `
     <div class="jny-section">
       <div class="jny-section-title">
-        <span data-tip="Top organic results from live Google searches for your topic keywords. This is who your content competes against.">Current SERP Landscape</span>
+        <span>Current SERP Landscape</span>
+        <button class="info-btn" onclick="toggleInfo('info-serp-landscape')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-serp-landscape">
+        <strong>What is this?</strong> The top 3 organic Google results for this topic's main keywords — captured via a live SerpAPI call when the pipeline ran.<br>
+        <strong>Why show it?</strong> These are the pages your content must beat. Study their titles, domains, and snippets to understand what Google rewards for this topic.<br>
+        <strong>What to do:</strong> For each result you see here, your article should be more comprehensive, better structured, and more directly answer the query intent.
       </div>
       ${serpSummary.slice(0, 3).map(s => `
         <div class="serp-block">
@@ -395,7 +453,7 @@ function renderStage1() {
         </div>`).join('')}
     </div>` : '';
 
-  // Related searches
+  // Related searches with info button
   const rsGroups = groupRelatedSearches(t.related_searches, journeyData.run.topic);
   const rsHtml = Object.entries(rsGroups)
     .sort((a,b) => b[1].length - a[1].length)
@@ -406,7 +464,7 @@ function renderStage1() {
         <div class="rs-tags">${items.slice(0, 12).map(s => `<span class="rs-tag">${esc(s)}</span>`).join('')}</div>
       </div>`).join('');
 
-  // Autocomplete
+  // Autocomplete with info button
   const acHtml = (t.autocomplete || []).map(s =>
     `<div style="padding:3px 0;color:#94a3b8;font-family:monospace;font-size:11px">${esc(s)}</div>`).join('');
 
@@ -417,10 +475,14 @@ function renderStage1() {
 
     <div class="jny-section">
       <div class="jny-section-title">
-        <span data-tip="People Also Ask — the expandable question boxes Google shows under search results. Answering these directly can win a featured snippet. Green = already covered by an article brief in this cluster.">
-          People Also Ask (${paaList.length})
-        </span>
+        <span>People Also Ask (${paaList.length})</span>
+        <button class="info-btn" onclick="toggleInfo('info-paa')">ⓘ</button>
         ${coveredCount ? `<span style="font-size:11px;color:#4ade80;font-weight:400;text-transform:none;letter-spacing:0">${coveredCount} covered</span>` : ''}
+      </div>
+      <div class="info-panel" id="info-paa">
+        <strong>What is this?</strong> The expandable question boxes Google shows under search results (People Also Ask). Answering these directly is one of the fastest ways to win a featured snippet position.<br>
+        <strong>Green pills</strong> = already covered by an article brief in this cluster.<br>
+        <strong>How to use:</strong> Each uncovered PAA is an article gap. The brief for the closest keyword article should include a direct ≤40-word answer to each uncovered question.
       </div>
       ${paaList.length ? `<div class="paa-grid">${paaHtml}</div>` : '<div style="color:#4b5563;font-size:12px">No PAA data for this run.</div>'}
     </div>
@@ -429,38 +491,48 @@ function renderStage1() {
 
     <div class="jny-section">
       <div class="jny-section-title">
-        <span data-tip="Queries Google suggests when searching your topic. Shows how people extend or vary the search — useful for finding supporting keywords.">
-          Related Searches (${(t.related_searches || []).length})
-        </span>
+        <span>Related Searches (${totalRelated})</span>
+        <button class="info-btn" onclick="toggleInfo('info-related')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-related">
+        <strong>What are these?</strong> The ${totalRelated} queries Google suggests when users search your topic — showing how people extend and vary the search.<br>
+        <strong>Are they used downstream?</strong> Yes — these are fed into the Keyword Mapper as seed queries. It groups them into the ${(journeyData.keyword_groups||[]).length} keyword clusters you see in the Keywords tab. They're the raw material for keyword discovery.<br>
+        <strong>Why not use them all directly?</strong> The Keyword Mapper clusters by intent and topic, so similar queries become one group rather than ${totalRelated} separate articles.
       </div>
       ${rsHtml || '<div style="color:#4b5563;font-size:12px">No related searches for this run.</div>'}
     </div>
 
     <div class="jny-section">
       <div class="jny-section-title">
-        <span data-tip="Phrases Google autocompletes when someone starts typing your topic. Reveals related sub-topics and natural language patterns people actually use.">
-          Autocomplete Suggestions
-        </span>
+        <span>Autocomplete Suggestions (${totalAC})</span>
+        <button class="info-btn" onclick="toggleInfo('info-ac')">ⓘ</button>
       </div>
-      <div style="background:#111827;border:1px solid #1f2937;border-radius:6px;padding:10px 14px;max-height:200px;overflow-y:auto">
+      <div class="info-panel" id="info-ac">
+        <strong>What is this?</strong> The ${totalAC} phrases Google autocompletes when someone starts typing your topic — collected via the Google Autocomplete API.<br>
+        <strong>Are they used?</strong> These feed into the Trend Scout's keyword discovery pool alongside PAA and related searches. Together they form the ${(journeyData.analysis||{}).total_queries_discovered || '200+'} queries the agent analyzed.<br>
+        <strong>Tip:</strong> Look for unexpected completions — they often reveal sub-topics with real search demand that aren't obvious from the main keyword.
+      </div>
+      <div style="background:#111827;border:1px solid #1f2937;border-radius:6px;padding:10px 14px;max-height:240px;overflow-y:auto;columns:2;column-gap:16px">
         ${acHtml || '<div style="color:#4b5563;font-size:12px">No autocomplete data.</div>'}
       </div>
     </div>`;
 }
 
 // ── Stage 2: Keywords ──────────────────────────────────────────────────────
-function getVolume(primaryKeyword) {
-  if (!primaryKeyword || !journeyData.keyword_volumes) return null;
-  const key = primaryKeyword.toLowerCase().trim();
-  // Direct match
-  if (journeyData.keyword_volumes[key]) return journeyData.keyword_volumes[key];
-  // Case-insensitive scan
-  for (const [k, v] of Object.entries(journeyData.keyword_volumes)) {
+function getVolume(primaryKeyword, groupName) {
+  if (!primaryKeyword) return null;
+  const key = (primaryKeyword || '').toLowerCase().trim();
+  const kvol = journeyData.keyword_volumes || {};
+  // Direct match in keyword_volumes (439 entries from KP)
+  if (kvol[key]) return kvol[key];
+  for (const [k, v] of Object.entries(kvol)) {
     if (k.toLowerCase() === key) return v;
   }
-  // Try matching via brief_signals (which already has volumes joined)
-  const brief = (journeyData.brief_signals || []).find(
-    b => (b.primary_keyword || '').toLowerCase() === key
+  // Brief signals have real volumes for every group (joined during seo_intel run)
+  const briefs = journeyData.brief_signals || [];
+  const brief = briefs.find(b =>
+    (b.primary_keyword || '').toLowerCase() === key ||
+    (groupName && (b.keyword_group || '').toLowerCase() === (groupName || '').toLowerCase())
   );
   if (brief && brief.volume) return brief.volume;
   return null;
@@ -468,63 +540,111 @@ function getVolume(primaryKeyword) {
 
 function renderStage2() {
   const groups = [...(journeyData.keyword_groups || [])].sort((a,b) => (b.opportunity_score||0) - (a.opportunity_score||0));
-  const intentColor = { informational:'badge-info', transactional:'badge-up', navigational:'badge-flat', commercial:'badge-med' };
-  const volSrcLabel = journeyData.volume_source === 'kp_proxy' ? 'Google Keyword Planner' : 'LLM estimate';
+
+  // Fix volume source label — pipeline returns "Google Keyword Planner (cached)" not "kp_proxy"
+  const vs = journeyData.volume_source || '';
+  const isKP = vs.toLowerCase().includes('keyword planner') || vs === 'kp_proxy';
+  const volSrcLabel = isKP ? 'Google Keyword Planner' : (vs || 'LLM estimate');
 
   const rows = groups.map((g, i) => {
-    const barW = Math.min(80, Math.round((g.opportunity_score||0) / 100 * 80));
+    const barW   = Math.min(80, Math.round((g.opportunity_score||0) / 100 * 80));
     const compCls = g.competition === 'low' ? 'badge-low' : g.competition === 'high' ? 'badge-high' : 'badge-med';
-    const compTip = g.competition === 'low'
-      ? 'LOW — Few established sites target this keyword. Easier to rank organically.'
+    const vol    = getVolume(g.primary_keyword, g.group_name);
+    const volNum = vol && vol.avg_monthly_searches != null
+      ? `<span style="font-family:monospace;color:#34d399;font-weight:600">${Number(vol.avg_monthly_searches).toLocaleString()}</span>`
+      : `<span style="color:#4b5563">—</span>`;
+
+    // Categorize supporting keywords by word count
+    const sup      = g.supporting_keywords || [];
+    const secondary = sup.filter(k => k.trim().split(/\s+/).length <= 3);
+    const longTail  = sup.filter(k => k.trim().split(/\s+/).length >= 4);
+
+    // Competition explanation
+    const compExplain = g.competition === 'low'
+      ? 'LOW — Few established sites rank for this. Easier to break in with well-structured content targeting the right intent.'
       : g.competition === 'high'
-        ? 'HIGH — Authoritative sites dominate this keyword. Hard to break in without strong domain authority.'
-        : 'MEDIUM — Moderate competition. Achievable with good content and solid on-page SEO.';
-    const vol = getVolume(g.primary_keyword);
-    const volNum = vol ? `<span style="font-family:monospace;color:#34d399;font-weight:600">${(vol.avg_monthly_searches||0).toLocaleString()}</span>` : `<span style="color:#4b5563">—</span>`;
-    const volRange = vol ? `<span class="badge badge-flat" style="font-size:10px">${esc(vol.volume_range||'?')}</span>` : `<span style="color:#4b5563;font-size:10px">est.</span>`;
-    const supKws = (g.supporting_keywords||[]).map(k => `<span class="kw-chip">${esc(k)}</span>`).join('');
+        ? 'HIGH — Major portals (MagicBricks, 99acres, NoBroker) dominate. Strong domain authority required to compete for top positions.'
+        : 'MEDIUM — Achievable. Requires thorough, well-structured content that fully covers the topic and its related sub-queries.';
+
+    // Opp score explanation
+    const volStr  = vol && vol.avg_monthly_searches != null ? `${Number(vol.avg_monthly_searches).toLocaleString()}/mo` : 'no data';
+    const oppExpl = `Score ${g.opportunity_score||0} = volume (${volStr}) + competition (${g.competition||'?'}) + SERP feature availability.`;
+
     return `
       <tr class="clickable" onclick="toggleKwExpand(${i})">
         <td style="font-weight:600;color:#cbd5e1;max-width:160px">${esc(g.group_name||'')}</td>
-        <td style="color:#60a5fa;max-width:180px">${esc(g.primary_keyword||'')}</td>
-        <td><span class="badge ${intentColor[g.intent]||'badge-flat'}" data-tip="${esc(intentTip(g.intent))}">${esc(g.intent||'?')}</span></td>
+        <td style="color:#60a5fa;max-width:200px">${esc(g.primary_keyword||'')}</td>
         <td>${volNum}</td>
-        <td>${volRange}</td>
-        <td><span class="badge ${compCls}" data-tip="${esc(compTip)}">${esc(g.competition||'?')}</span></td>
+        <td><span class="badge ${compCls}">${esc(g.competition||'?')}</span></td>
         <td style="white-space:nowrap">
           <span class="opp-bar" style="width:${barW}px"></span>
           <span style="font-size:11px;color:#6b7280;margin-left:4px">${g.opportunity_score||0}</span>
         </td>
       </tr>
       <tr class="kw-expand-row" id="kw-exp-${i}" style="display:none">
-        <td colspan="7">
-          <div style="color:#6b7280;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Supporting keywords</div>
-          <div class="kw-chips">${supKws || '<span style="color:#4b5563;font-size:11px">None listed</span>'}</div>
+        <td colspan="5" style="padding:10px 16px 14px">
+          ${secondary.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;margin-bottom:4px">Secondary keywords (2–3 words)</div>
+              <div class="kw-chips">${secondary.map(k=>`<span class="kw-chip">${esc(k)}</span>`).join('')}</div>
+            </div>` : ''}
+          ${longTail.length ? `
+            <div style="margin-bottom:10px">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6d28d9;margin-bottom:4px">Long-tail keywords (4+ words) — lower competition, higher purchase intent</div>
+              <div class="kw-chips">${longTail.map(k=>`<span class="kw-chip" style="background:#2d1b69;color:#c4b5fd;border-color:#6d28d9">${esc(k)}</span>`).join('')}</div>
+            </div>` : ''}
+          <div style="font-size:11px;color:#4b5563;line-height:1.6;border-top:1px solid #1a2030;padding-top:8px">
+            <span style="color:#6b7280;font-weight:600">Competition:</span> ${esc(compExplain)}<br>
+            <span style="color:#6b7280;font-weight:600">Opp. Score:</span> ${esc(oppExpl)} Higher volume + lower competition + open SERP features = higher score.
+          </div>
         </td>
       </tr>`;
   }).join('');
 
+  // Keyword summary callout — smarter presentation
+  const summaryHtml = journeyData.keyword_summary ? `
+    <div class="jny-callout" style="margin-bottom:20px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#60a5fa;font-weight:700">Keyword Strategy Summary</div>
+        <button class="info-btn" onclick="toggleInfo('info-kw-summary')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-kw-summary">
+        <strong>What is this?</strong> An AI-generated strategic overview produced by the Keyword Mapper agent after clustering ${(journeyData.keyword_groups||[]).length} keyword groups from the ${(journeyData.analysis||{}).total_queries_discovered || '200+'} queries discovered in the Trend phase.<br>
+        <strong>How to use it:</strong> This tells you which content opportunities are highest priority and why — use it to decide which articles to write first.
+      </div>
+      <div style="color:#93c5fd;line-height:1.6;font-size:12px">${esc(journeyData.keyword_summary)}</div>
+    </div>` : '';
+
   el('stage-2').innerHTML = `
-    ${journeyData.keyword_summary ? `<div class="jny-callout">${esc(journeyData.keyword_summary)}</div>` : ''}
+    ${summaryHtml}
     <div class="jny-section">
       <div class="jny-section-title" style="justify-content:space-between">
-        <span>Keyword Groups (${groups.length})</span>
-        <span style="font-size:10px;font-weight:400;color:#4b5563;text-transform:none;letter-spacing:0" data-tip="Where the volume numbers come from. Google Keyword Planner = real monthly search data. LLM estimate = approximate, used when Keyword Planner is unavailable.">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span>Keyword Clusters (${groups.length})</span>
+          <button class="info-btn" onclick="toggleInfo('info-kw-clusters')">ⓘ</button>
+        </div>
+        <span style="font-size:10px;font-weight:400;color:${isKP ? '#34d399' : '#fbbf24'};text-transform:none;letter-spacing:0"
+              data-tip="${isKP ? 'Real monthly search data from Google Keyword Planner via API proxy.' : 'Approximate volumes estimated by AI. Keyword Planner not available for this run.'}">
           Volume: ${esc(volSrcLabel)}
         </span>
+      </div>
+      <div class="info-panel" id="info-kw-clusters" style="margin-bottom:12px">
+        <strong>What is a keyword cluster?</strong> A group of related search queries sharing the same topic and intent. One article targets the primary keyword and naturally incorporates secondary and long-tail variations.<br>
+        <strong>Secondary keywords</strong> (2–3 words): shorter, closely related phrases to use in headings and intro.<br>
+        <strong>Long-tail keywords</strong> (4+ words): specific, lower-competition phrases — weave into body paragraphs. Higher purchase intent, easier to rank.<br>
+        <strong>Competition:</strong> How the Keyword Mapper rated organic difficulty — based on which types of sites dominate SerpAPI results for this keyword cluster.<br>
+        <strong>Opp. Score (0–100):</strong> Composite score combining real search volume, competition difficulty, and whether SERP feature slots (PAA, snippets) are still open. Higher = better opportunity.
       </div>
       <div style="overflow-x:auto">
         <table class="kw-table">
           <thead><tr>
-            <th data-tip="Keyword cluster name — all supporting keywords are related variations. Click a row to expand them.">Group</th>
-            <th data-tip="The main keyword this article should target. Supporting keywords are woven in naturally throughout the content.">Primary Keyword</th>
-            <th data-tip="Why someone searches this. Informational = learning something. Commercial = comparing options before deciding. Transactional = ready to take action. Navigational = looking for a specific website.">Intent</th>
-            <th data-tip="Average monthly searches from Google Keyword Planner — how many people type this exact phrase per month in India. LLM estimate shown when Keyword Planner data is unavailable.">Monthly Searches</th>
-            <th data-tip="The volume band from Keyword Planner: &lt;100 · 100–1K · 1K–10K · 10K–100K · 100K+. Useful when the exact number isn't available.">Range</th>
-            <th data-tip="How many established websites actively target this keyword in organic search. Hover the badge for details.">Competition</th>
-            <th data-tip="Composite 0–100 score. Higher = better opportunity. Factors: search volume (more = better), competition (lower = better), intent alignment, and SERP feature availability — open PAA slots, no featured snippet = higher score.">Opp. Score</th>
+            <th data-tip="Keyword cluster name. Click a row to expand secondary and long-tail keywords for this cluster.">Cluster</th>
+            <th data-tip="The main keyword this article should target. Incorporate secondary and long-tail variants naturally throughout the content.">Primary Keyword</th>
+            <th data-tip="Average monthly searches from Google Keyword Planner — how many people search this exact phrase per month. Click row to see how this score was calculated.">Monthly Searches</th>
+            <th data-tip="Organic ranking difficulty for this keyword. Click a row to see the full explanation. Low = easier, High = harder.">Competition</th>
+            <th data-tip="Composite opportunity score (0–100). Combines: search volume + competition + SERP feature availability. Click a row to see how it was calculated.">Opp. Score</th>
           </tr></thead>
-          <tbody>${rows || '<tr><td colspan="7" style="color:#4b5563;text-align:center;padding:20px">No keyword groups for this run.</td></tr>'}</tbody>
+          <tbody>${rows || '<tr><td colspan="5" style="color:#4b5563;text-align:center;padding:20px">No keyword groups for this run.</td></tr>'}</tbody>
         </table>
       </div>
     </div>`;
@@ -535,17 +655,7 @@ window.toggleKwExpand = function(i) {
   if (row) row.style.display = row.style.display === 'none' ? '' : 'none';
 };
 
-function intentTip(intent) {
-  const tips = {
-    informational: 'Someone is learning or researching. Great for top-of-funnel awareness content.',
-    commercial:    'Someone is comparing options or reading reviews before deciding. High purchase intent.',
-    transactional: 'Someone is ready to act — visit, buy, contact. Highest conversion potential.',
-    navigational:  'Someone is looking for a specific website or brand. Lower opportunity for new content.',
-  };
-  return tips[intent] || 'The likely reason behind this search query.';
-}
-
-// ── Stage 3: SERP ──────────────────────────────────────────────────────────
+// ── Stage 3: Competitors ───────────────────────────────────────────────────
 function renderStage3() {
   const serp = journeyData.serp || {};
 
@@ -612,20 +722,26 @@ function renderStage3() {
 
   el('stage-3').innerHTML = `
     <div class="jny-callout" style="margin-bottom:20px">
-      This data comes from live Google searches (SerpAPI) run for each keyword in this cluster when Layer 1 executed. It shows who wins each query today and where content gaps exist.
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#60a5fa;font-weight:700">Competitive Intelligence</div>
+        <button class="info-btn" onclick="toggleInfo('info-comp-intel')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-comp-intel">
+        <strong>What is this?</strong> Data from live Google searches (SerpAPI) run per keyword cluster when Layer 1 executed. It shows exactly who is winning each query right now and which SERP features (PAA, featured snippets, AI overviews) are present.<br>
+        <strong>Domain Ownership</strong> tells you which sites appear most often in #1 positions across all clusters — your primary competitors.<br>
+        <strong>SERP Features</strong> shows per-query which special result types Google is showing. PAA and snippet slots without strong competitors = the easiest opportunities to win.
+      </div>
     </div>
-
-    ${renderAeoQuickWinsHtml(journeyData.aeo_quick_wins || [])}
 
     <div class="jny-section">
       <div class="jny-section-title">
-        <span data-tip="How many keyword queries in this cluster each domain currently ranks #1 for. High count = this site dominates the search landscape for your topic.">Competitor Ownership</span>
+        <span data-tip="How many keyword queries in this cluster each domain currently ranks #1 for. High count = this site dominates the search landscape for your topic.">Who Dominates These SERPs</span>
       </div>
       <div class="domain-strip">${ownershipHtml}</div>
     </div>
 
     <div class="jny-section">
-      <div class="jny-section-title">SERP Features — click a row to see its top organic results</div>
+      <div class="jny-section-title">Per-Query SERP Features — click a row to see its top organic results</div>
       <div style="overflow-x:auto">
         <table class="serp-table">
           <thead><tr>

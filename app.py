@@ -1222,7 +1222,7 @@ async def journey_api(run_id: str, user: dict = Depends(require_user)):
         "trend": {
             "paa_questions":        raw_data.get("paa_questions", []),
             "related_searches":     raw_data.get("related_searches", []),
-            "autocomplete":         raw_data.get("autocomplete", [])[:30],
+            "autocomplete":         raw_data.get("autocomplete", []),
             "trends":               raw_data.get("trends", {}),
             "serp_results_summary": raw_data.get("serp_results_summary", []),
         },
