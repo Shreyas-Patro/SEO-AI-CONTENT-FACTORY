@@ -1,0 +1,625 @@
+{% extends "base.html" %}
+{% block title %}Journey — {{ run.topic or run_id }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  /* ── Shell ── */
+  .jny-wrap { display:flex; flex-direction:column; height:calc(100vh - 52px); overflow:hidden; background:#0d0f1a; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:13px; }
+  .jny-topbar { background:#111827; border-bottom:1px solid #1f2937; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-shrink:0; }
+  .jny-topbar select { background:#1f2937; border:1px solid #374151; border-radius:6px; color:#e2e8f0; padding:4px 10px; font-size:12px; cursor:pointer; }
+  .jny-topbar a { color:#6b7280; font-size:12px; text-decoration:none; }
+  .jny-topbar a:hover { color:#e2e8f0; }
+  .jny-body { display:flex; flex:1; overflow:hidden; }
+
+  /* ── Left Rail ── */
+  .jny-rail { width:240px; flex-shrink:0; background:#111827; border-right:1px solid #1f2937; display:flex; flex-direction:column; overflow:hidden; }
+  .jny-rail-meta { padding:12px; border-bottom:1px solid #1f2937; flex-shrink:0; }
+  .jny-topic { font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:4px; }
+  .jny-meta-row { font-size:11px; color:#6b7280; }
+  .jny-art-head { padding:8px 12px 4px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; flex-shrink:0; }
+  .jny-art-list { flex:1; overflow-y:auto; }
+  .jny-art-item { padding:8px 12px; cursor:pointer; border-bottom:1px solid #1a2030; }
+  .jny-art-item:hover { background:#1a2535; }
+  .jny-art-item.selected { background:#1e3a5f; border-left:3px solid #3b82f6; }
+  .jny-art-title { font-size:12px; color:#cbd5e1; line-height:1.3; margin-bottom:3px; }
+  .jny-art-kw { font-size:10px; color:#60a5fa; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .jny-art-score { font-size:10px; color:#34d399; float:right; }
+
+  /* ── Main Panel ── */
+  .jny-main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+  .jny-tabs { display:flex; background:#0d0f1a; border-bottom:1px solid #1f2937; padding:0 16px; flex-shrink:0; }
+  .jny-tab { padding:10px 16px; font-size:12px; font-weight:500; color:#6b7280; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
+  .jny-tab:hover { color:#94a3b8; }
+  .jny-tab.active { color:#60a5fa; border-bottom-color:#3b82f6; }
+  .jny-stage { flex:1; overflow-y:auto; padding:20px 24px; display:none; }
+  .jny-stage.active { display:block; }
+
+  /* ── Stage shared components ── */
+  .jny-section { margin-bottom:28px; }
+  .jny-section-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#4b5563; margin-bottom:10px; }
+  .jny-hero { display:flex; align-items:center; gap:12px; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
+  .jny-hero-kw { font-size:18px; font-weight:700; color:#f1f5f9; }
+  .badge { font-size:11px; padding:3px 9px; border-radius:10px; font-weight:600; white-space:nowrap; }
+  .badge-up { background:#052e16; color:#4ade80; border:1px solid #166534; }
+  .badge-down { background:#450a0a; color:#f87171; border:1px solid #991b1b; }
+  .badge-flat { background:#1f2937; color:#9ca3af; border:1px solid #374151; }
+  .badge-info { background:#1e3a5f; color:#93c5fd; border:1px solid #1d4ed8; }
+  .badge-hub { background:#2d1b69; color:#c4b5fd; border:1px solid #6d28d9; }
+  .badge-spoke { background:#1c3535; color:#5eead4; border:1px solid #0f766e; }
+  .badge-faq { background:#3b1f00; color:#fb923c; border:1px solid #c2410c; }
+  .badge-low { background:#052e16; color:#4ade80; }
+  .badge-med { background:#2d1b00; color:#fbbf24; }
+  .badge-high { background:#450a0a; color:#f87171; }
+  .jny-callout { background:#0f1e35; border:1px solid #1e3a5f; border-radius:6px; padding:12px 16px; font-size:12px; color:#93c5fd; line-height:1.6; margin-bottom:16px; }
+
+  /* ── Stage 1: PAA pills ── */
+  .paa-grid { display:flex; flex-wrap:wrap; gap:6px; }
+  .paa-pill { font-size:11px; padding:5px 11px; border-radius:14px; cursor:pointer; border:1px solid #374151; background:#1f2937; color:#cbd5e1; transition:background .15s; position:relative; }
+  .paa-pill.covered { background:#052e16; color:#4ade80; border-color:#166534; }
+  .paa-pill:hover .paa-tooltip { display:block; }
+  .paa-tooltip { display:none; position:absolute; bottom:calc(100% + 6px); left:0; background:#1e293b; border:1px solid #334155; border-radius:6px; padding:6px 10px; font-size:11px; color:#e2e8f0; white-space:nowrap; z-index:10; min-width:180px; max-width:300px; white-space:normal; }
+
+  /* ── Stage 1: related searches ── */
+  .rs-group { margin-bottom:14px; }
+  .rs-group-name { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:6px; }
+  .rs-tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .rs-tag { font-size:11px; padding:3px 9px; border-radius:10px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+
+  /* ── Stage 2: keyword table ── */
+  .kw-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .kw-table th { background:#0d0f1a; padding:8px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; }
+  .kw-table td { padding:8px 10px; border-bottom:1px solid #1a2030; vertical-align:middle; }
+  .kw-table tr:hover td { background:#111827; }
+  .kw-table tr.expanded td { background:#111827; }
+  .kw-expand-row td { background:#0d1525 !important; padding:8px 16px 12px; }
+  .kw-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+  .kw-chip { font-size:10px; padding:2px 8px; border-radius:8px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+  .opp-bar { display:inline-block; height:6px; border-radius:3px; background:#1d4ed8; vertical-align:middle; }
+
+  /* ── Stage 3: SERP ── */
+  .domain-strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .domain-pill { font-size:11px; padding:4px 12px; border-radius:12px; background:#1f2937; border:1px solid #374151; color:#e2e8f0; }
+  .domain-pill span { color:#60a5fa; font-weight:700; }
+  .serp-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .serp-table th { background:#0d0f1a; padding:8px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; }
+  .serp-table td { padding:8px 10px; border-bottom:1px solid #1a2030; vertical-align:top; }
+  .serp-table tr.clickable { cursor:pointer; }
+  .serp-table tr.clickable:hover td { background:#111827; }
+  .serp-accordion td { background:#0d1525 !important; padding:0 !important; }
+  .serp-results-inner { padding:10px 16px; }
+  .sr-item { padding:8px 0; border-bottom:1px solid #1a2030; }
+  .sr-item:last-child { border-bottom:none; }
+  .sr-pos { display:inline-block; width:22px; height:22px; border-radius:50%; background:#1f2937; color:#9ca3af; font-size:10px; font-weight:700; text-align:center; line-height:22px; margin-right:8px; }
+  .sr-title { color:#60a5fa; font-size:12px; }
+  .sr-url { color:#4ade80; font-size:10px; font-family:monospace; margin:2px 0; }
+  .sr-snippet { color:#94a3b8; font-size:11px; line-height:1.5; }
+  .feat-badge { font-size:10px; padding:2px 6px; border-radius:8px; margin-right:3px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+  .feat-paa { background:#1e3a5f; color:#93c5fd; }
+  .feat-snippet { background:#052e16; color:#4ade80; }
+  .feat-ai { background:#2d1b69; color:#c4b5fd; }
+
+  /* ── Stage 4: Brief ── */
+  .brief-hero { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
+  .brief-art-title { font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:8px; }
+  .brief-art-meta { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .brief-kw-primary { font-size:14px; font-weight:700; color:#60a5fa; margin-bottom:8px; }
+  .brief-kw-sec { display:flex; flex-wrap:wrap; gap:5px; }
+  .vol-table { width:100%; border-collapse:collapse; font-size:12px; }
+  .vol-table th { background:#0d0f1a; padding:7px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; }
+  .vol-table td { padding:7px 10px; border-bottom:1px solid #1a2030; }
+  .paa-answer-list { list-style:none; padding:0; margin:0; }
+  .paa-answer-list li { padding:6px 0; border-bottom:1px solid #1a2030; color:#cbd5e1; font-size:12px; display:flex; gap:8px; }
+  .paa-num { color:#3b82f6; font-weight:700; font-size:11px; min-width:16px; }
+  .brief-signals-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+  .brief-signal-card { background:#111827; border:1px solid #1f2937; border-radius:6px; padding:10px; }
+  .bsc-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:4px; }
+  .bsc-value { font-size:13px; font-weight:600; color:#e2e8f0; }
+  .brief-all-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .brief-card { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px; }
+  .brief-card-title { font-size:12px; font-weight:600; color:#f1f5f9; margin-bottom:6px; }
+  .brief-card-kw { font-size:12px; color:#60a5fa; margin-bottom:8px; }
+
+  /* ── Stage 5: Article ── */
+  .art-stats-bar { display:flex; gap:20px; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:12px 18px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
+  .art-stat { display:flex; flex-direction:column; gap:2px; }
+  .art-stat-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; }
+  .art-stat-value { font-size:14px; font-weight:700; color:#e2e8f0; }
+  .wc-bar-wrap { background:#1f2937; border-radius:3px; height:6px; width:120px; overflow:hidden; }
+  .wc-bar-fill { height:100%; background:#1d4ed8; border-radius:3px; transition:width .3s; }
+  .serp-card { background:#080d14; border:1px solid #1e3a5f; border-radius:8px; padding:12px 16px; margin-bottom:20px; max-width:600px; }
+  .serp-card-url { color:#4ade80; font-size:11px; margin-bottom:3px; }
+  .serp-card-title { color:#60a5fa; font-size:15px; font-weight:600; margin-bottom:4px; }
+  .serp-card-desc { color:#94a3b8; font-size:12px; line-height:1.5; }
+  .art-two-col { display:grid; grid-template-columns:240px 1fr; gap:20px; }
+  .art-outline { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px; font-size:12px; height:fit-content; position:sticky; top:0; }
+  .outline-item { padding:3px 0; color:#94a3b8; }
+  .outline-h2 { color:#cbd5e1; font-weight:600; margin-top:6px; }
+  .outline-h3 { color:#6b7280; padding-left:12px; font-size:11px; }
+  .art-content { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:20px; }
+  .art-content h1,.art-content h2 { color:#f1f5f9; border-bottom:1px solid #1f2937; padding-bottom:6px; margin-top:20px; }
+  .art-content h3 { color:#cbd5e1; margin-top:16px; }
+  .art-content p { color:#94a3b8; line-height:1.7; }
+  .art-content a { color:#60a5fa; }
+  .art-content code { background:#1f2937; padding:2px 6px; border-radius:4px; font-size:11px; }
+  .art-content blockquote { border-left:3px solid #3b82f6; padding-left:12px; color:#6b7280; }
+  .art-no-select { display:flex; align-items:center; justify-content:center; height:200px; color:#4b5563; font-size:14px; flex-direction:column; gap:8px; }
+  .jny-open-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#1d4ed8; color:#fff; border-radius:6px; font-size:12px; font-weight:500; text-decoration:none; margin-bottom:16px; }
+  .jny-open-btn:hover { background:#2563eb; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="jny-wrap">
+
+  <!-- Topbar -->
+  <div class="jny-topbar">
+    <span style="color:#6b7280;font-size:11px;text-transform:uppercase;letter-spacing:.08em;">Pipeline Journey</span>
+    <span id="jny-topic-chip" style="font-size:13px;font-weight:600;color:#f1f5f9;">{{ run.topic or run_id }}</span>
+    <span style="flex:1"></span>
+    <a href="/runs/{{ run_id }}">← back to run</a>
+  </div>
+
+  <div class="jny-body">
+    <!-- Left Rail -->
+    <div class="jny-rail">
+      <div class="jny-rail-meta">
+        <div class="jny-topic" id="jny-rail-topic">{{ run.topic or run_id }}</div>
+        <div class="jny-meta-row" id="jny-rail-date">{{ (run.created_at or '')[:10] }}</div>
+        <div class="jny-meta-row" id="jny-rail-cost"></div>
+      </div>
+      <div class="jny-art-head">Articles</div>
+      <div class="jny-art-list" id="jny-art-list">
+        <div style="padding:12px;color:#4b5563;font-size:12px;">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="jny-main">
+      <div class="jny-tabs">
+        <div class="jny-tab active" onclick="showTab(1)">1 · Trend</div>
+        <div class="jny-tab" onclick="showTab(2)">2 · Keywords</div>
+        <div class="jny-tab" onclick="showTab(3)">3 · SERP</div>
+        <div class="jny-tab" onclick="showTab(4)">4 · Brief</div>
+        <div class="jny-tab" onclick="showTab(5)">5 · Article</div>
+      </div>
+
+      <!-- Stage 1: Trend -->
+      <div class="jny-stage active" id="stage-1">
+        <div style="color:#4b5563;font-size:13px;">Loading…</div>
+      </div>
+
+      <!-- Stage 2: Keywords -->
+      <div class="jny-stage" id="stage-2">
+        <div style="color:#4b5563;font-size:13px;">Loading…</div>
+      </div>
+
+      <!-- Stage 3: SERP -->
+      <div class="jny-stage" id="stage-3">
+        <div style="color:#4b5563;font-size:13px;">Loading…</div>
+      </div>
+
+      <!-- Stage 4: Brief -->
+      <div class="jny-stage" id="stage-4">
+        <div style="color:#4b5563;font-size:13px;">Select an article in the left rail to see its brief.</div>
+      </div>
+
+      <!-- Stage 5: Article -->
+      <div class="jny-stage" id="stage-5">
+        <div style="color:#4b5563;font-size:13px;">Select an article in the left rail to view it.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const RUN_ID          = {{ run_id | tojson }};
+const INITIAL_ARTICLE = {{ initial_article | tojson }};
+let journeyData    = null;
+let selectedId     = null;
+let briefData      = null;
+let articleContent = null;
+let currentTab     = 1;
+
+// ── Utilities ──────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function el(id) { return document.getElementById(id); }
+
+function showTab(n) {
+  currentTab = n;
+  document.querySelectorAll('.jny-tab').forEach((t,i) => t.classList.toggle('active', i+1===n));
+  document.querySelectorAll('.jny-stage').forEach((s,i) => s.classList.toggle('active', i+1===n));
+}
+
+// ── Left rail ──────────────────────────────────────────────────────────────
+function renderRail(articles) {
+  if (!articles.length) {
+    el('jny-art-list').innerHTML = '<div style="padding:12px;color:#4b5563;font-size:12px;">No articles found.</div>';
+    return;
+  }
+  el('jny-art-list').innerHTML = articles.map(a => `
+    <div class="jny-art-item${selectedId===a.article_id?' selected':''}"
+         id="rail-${esc(a.article_id)}"
+         onclick="selectArticle(${JSON.stringify(a.article_id)})">
+      <div class="jny-art-score">${a.opportunity_score||''}</div>
+      <div class="jny-art-title">${esc(a.title)}</div>
+      <div class="jny-art-kw">${esc(a.primary_keyword||a.slug)}</div>
+    </div>`).join('');
+}
+
+function updateRailSelection() {
+  document.querySelectorAll('.jny-art-item').forEach(el => el.classList.remove('selected'));
+  const node = document.getElementById(`rail-${selectedId}`);
+  if (node) node.classList.add('selected');
+}
+
+// ── Stage 1: Trend ─────────────────────────────────────────────────────────
+function buildPaaCoverage(briefSignals) {
+  const map = {};
+  for (const b of briefSignals) {
+    for (const q of (b.paa_questions_to_answer || [])) {
+      if (!map[q]) map[q] = [];
+      map[q].push(b.primary_keyword);
+    }
+  }
+  return map;
+}
+
+function groupRelatedSearches(searches, topic) {
+  const stopWords = new Set(topic.toLowerCase().split(/\s+/));
+  const groups = {};
+  for (const s of searches) {
+    const words = s.toLowerCase().split(/\s+/).filter(w => !stopWords.has(w) && w.length > 2);
+    const key = words[0] || 'other';
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(s);
+  }
+  return groups;
+}
+
+function renderStage1() {
+  const t = journeyData.trend;
+  const tr = t.trends || {};
+  const dir = tr.direction === 'up' ? 'badge-up' : tr.direction === 'down' ? 'badge-down' : 'badge-flat';
+  const dirText = tr.direction === 'up' ? '▲ Trending up' : tr.direction === 'down' ? '▼ Trending down' : '→ Stable';
+  const paaCoverage = buildPaaCoverage(journeyData.brief_signals);
+  const rsGroups = groupRelatedSearches(t.related_searches, journeyData.run.topic);
+
+  const paaHtml = t.paa_questions.map(q => {
+    const covered = paaCoverage[q];
+    const cls = covered ? 'paa-pill covered' : 'paa-pill';
+    const tip = covered
+      ? `<span class="paa-tooltip">Covered by: ${esc(covered.join(', '))}</span>`
+      : `<span class="paa-tooltip">Not covered by any article brief</span>`;
+    return `<span class="${cls}">${esc(q)}${tip}</span>`;
+  }).join('');
+
+  const rsHtml = Object.entries(rsGroups).sort((a,b) => b[1].length - a[1].length).slice(0, 15).map(([key, items]) =>
+    `<div class="rs-group">
+      <div class="rs-group-name">${esc(key)}</div>
+      <div class="rs-tags">${items.slice(0,12).map(s => `<span class="rs-tag">${esc(s)}</span>`).join('')}</div>
+    </div>`
+  ).join('');
+
+  const acHtml = t.autocomplete.map(s => `<div style="padding:3px 0;color:#94a3b8;font-family:monospace;font-size:11px;">${esc(s)}</div>`).join('');
+
+  el('stage-1').innerHTML = `
+    <div class="jny-hero">
+      <span class="jny-hero-kw">${esc(journeyData.run.topic)}</span>
+      <span class="badge ${dir}">${dirText}</span>
+      ${tr.average_interest ? `<span class="badge badge-flat">avg interest: ${tr.average_interest}</span>` : ''}
+      ${tr.peak_interest ? `<span class="badge badge-flat">peak: ${tr.peak_interest}</span>` : ''}
+    </div>
+
+    <div class="jny-section">
+      <div class="jny-section-title">People Also Ask (${t.paa_questions.length}) — <span style="color:#4ade80">green = covered in a brief</span></div>
+      <div class="paa-grid">${paaHtml}</div>
+    </div>
+
+    <div class="jny-section">
+      <div class="jny-section-title">Related Searches (${t.related_searches.length})</div>
+      ${rsHtml}
+    </div>
+
+    <div class="jny-section">
+      <div class="jny-section-title">Autocomplete Suggestions</div>
+      <div style="background:#111827;border:1px solid #1f2937;border-radius:6px;padding:10px 14px;max-height:200px;overflow-y:auto;">
+        ${acHtml}
+      </div>
+    </div>`;
+}
+
+// ── Stage 2: Keywords ──────────────────────────────────────────────────────
+function renderStage2() {
+  const groups = [...journeyData.keyword_groups].sort((a,b) => (b.opportunity_score||0) - (a.opportunity_score||0));
+
+  const intentColor = { informational:'badge-info', transactional:'badge-up', navigational:'badge-flat', commercial:'badge-med' };
+
+  const rows = groups.map((g, i) => {
+    const barW = Math.round((g.opportunity_score||0) / 100 * 80);
+    const compCls = g.competition === 'low' ? 'badge-low' : g.competition === 'high' ? 'badge-high' : 'badge-med';
+    const supKws = (g.supporting_keywords||[]).map(k => `<span class="kw-chip">${esc(k)}</span>`).join('');
+    return `
+      <tr class="clickable" onclick="toggleKwExpand(${i})">
+        <td style="font-weight:600;color:#cbd5e1">${esc(g.group_name||'')}</td>
+        <td style="color:#60a5fa">${esc(g.primary_keyword||'')}</td>
+        <td><span class="badge ${intentColor[g.intent]||'badge-flat'}">${esc(g.intent||'')}</span></td>
+        <td style="color:#94a3b8">${esc(g.estimated_volume||'')}</td>
+        <td><span class="badge ${compCls}">${esc(g.competition||'')}</span></td>
+        <td><span class="opp-bar" style="width:${barW}px"></span> <span style="font-size:11px;color:#6b7280">${g.opportunity_score||0}</span></td>
+      </tr>
+      <tr class="kw-expand-row" id="kw-exp-${i}" style="display:none">
+        <td colspan="6">
+          <div style="color:#6b7280;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Supporting keywords</div>
+          <div class="kw-chips">${supKws}</div>
+        </td>
+      </tr>`;
+  }).join('');
+
+  el('stage-2').innerHTML = `
+    ${journeyData.keyword_summary ? `<div class="jny-callout">${esc(journeyData.keyword_summary)}</div>` : ''}
+    <div class="jny-section">
+      <div class="jny-section-title">Keyword Groups (${groups.length}) — click row to expand supporting keywords</div>
+      <div style="overflow-x:auto">
+        <table class="kw-table">
+          <thead><tr>
+            <th>Group</th><th>Primary Keyword</th><th>Intent</th>
+            <th>Est. Volume</th><th>Competition</th><th>Opp. Score</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+window.toggleKwExpand = function(i) {
+  const row = document.getElementById(`kw-exp-${i}`);
+  if (row) row.style.display = row.style.display === 'none' ? '' : 'none';
+};
+
+// ── Stage 3: SERP ──────────────────────────────────────────────────────────
+function renderStage3() {
+  const serp = journeyData.serp;
+
+  const ownershipHtml = serp.ownership_summary.length
+    ? serp.ownership_summary.slice(0, 8).map(([domain, count]) =>
+        `<span class="domain-pill">${esc(domain)} <span>${count}</span></span>`
+      ).join('')
+    : '<span style="color:#4b5563;font-size:12px;">No ownership data</span>';
+
+  const rawByQuery = {};
+  for (const r of (serp.raw_results||[])) {
+    rawByQuery[(r.query||'').toLowerCase()] = r.results || [];
+  }
+
+  const featRows = (serp.serp_features_table||[]).map((row, i) => {
+    const domains = (row.top_domains||[]).slice(0,3).map(d =>
+      `<span style="font-size:11px;color:#94a3b8;display:block">${esc(d)}</span>`).join('');
+    const feats = (row.serp_features||[]).map(f => {
+      const cls = f.includes('people_also') ? 'feat-badge feat-paa'
+                : f.includes('featured') ? 'feat-badge feat-snippet'
+                : f.includes('ai') ? 'feat-badge feat-ai'
+                : 'feat-badge';
+      const label = f.replace(/_/g,' ').replace('people also ask','PAA').replace('featured snippet','FS').replace('ai overview','AI');
+      return `<span class="${cls}">${esc(label)}</span>`;
+    }).join('');
+    const oppCls = row.opportunity==='high' ? 'badge-up' : row.opportunity==='low' ? 'badge-high' : 'badge-med';
+    const rawResults = rawByQuery[(row.query||'').toLowerCase()] || [];
+    const resultsHtml = rawResults.slice(0,5).map(r => `
+      <div class="sr-item">
+        <span class="sr-pos">${r.position||'?'}</span>
+        <span class="sr-title">${esc(r.title||'')}</span><br>
+        <div class="sr-url">${esc((r.link||'').replace(/^https?:\/\//,'').split('/')[0])}</div>
+        <div class="sr-snippet">${esc(r.snippet||'')}</div>
+      </div>`).join('');
+    return `
+      <tr class="clickable" onclick="toggleSerpAccordion(${i})">
+        <td style="color:#cbd5e1;max-width:220px">${esc(row.query||'')}</td>
+        <td>${domains}</td>
+        <td>${feats}</td>
+        <td style="text-align:center;font-family:monospace;font-size:12px;color:#94a3b8">${row.aeo_score||'—'}</td>
+        <td><span class="badge ${oppCls}">${esc(row.opportunity||'—')}</span></td>
+      </tr>
+      <tr class="serp-accordion" id="serp-acc-${i}" style="display:none">
+        <td colspan="5">
+          <div class="serp-results-inner">
+            ${rawResults.length ? resultsHtml : '<span style="color:#4b5563;font-size:12px;">No raw results stored</span>'}
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+
+  el('stage-3').innerHTML = `
+    <div class="jny-section">
+      <div class="jny-section-title">Competitor Ownership (queries dominated)</div>
+      <div class="domain-strip">${ownershipHtml}</div>
+    </div>
+    <div class="jny-section">
+      <div class="jny-section-title">SERP Features — click row to see top organic results</div>
+      <div style="overflow-x:auto">
+        <table class="serp-table">
+          <thead><tr>
+            <th>Query</th><th>Top Domains</th><th>Features</th><th>AEO</th><th>Opportunity</th>
+          </tr></thead>
+          <tbody>${featRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+window.toggleSerpAccordion = function(i) {
+  const row = document.getElementById(`serp-acc-${i}`);
+  if (row) row.style.display = row.style.display === 'none' ? '' : 'none';
+};
+
+// ── Article selection ───────────────────────────────────────────────────────
+async function selectArticle(articleId) {
+  selectedId = articleId;
+  updateRailSelection();
+  [briefData, articleContent] = await Promise.all([
+    fetch(`/api/journey/${RUN_ID}/article/${articleId}/brief`).then(r => r.json()),
+    fetch(`/api/viewer/articles/${articleId}`).then(r => r.json()),
+  ]);
+  renderStage4();
+  renderStage5();
+  if (currentTab >= 4) showTab(currentTab);
+}
+
+// ── Stage 4: Brief ─────────────────────────────────────────────────────────
+function renderStage4() {
+  if (!briefData) {
+    el('stage-4').innerHTML = '<div class="art-no-select"><span>Select an article in the left rail to see its brief.</span></div>';
+    return;
+  }
+  const a = briefData.article;
+  const b = briefData.brief || {};
+  const typeCls = a.type === 'hub' ? 'badge-hub' : a.type === 'faq' ? 'badge-faq' : 'badge-spoke';
+
+  const volRows = Object.entries(briefData.keyword_volumes).map(([kw, v]) => {
+    const compCls = (v.competition||'') === 'low' ? 'badge-low' : (v.competition||'') === 'high' ? 'badge-high' : 'badge-med';
+    return `<tr>
+      <td style="color:#cbd5e1">${esc(kw)}</td>
+      <td style="font-family:monospace;color:#34d399">${v.avg_monthly_searches != null ? v.avg_monthly_searches.toLocaleString() : '—'}</td>
+      <td><span class="badge ${compCls}">${esc(v.volume_range||'—')}</span></td>
+      <td><span class="badge ${compCls}">${esc(v.competition||'—')}</span></td>
+    </tr>`;
+  }).join('');
+
+  const paaHtml = (b.paa_questions_to_answer||[]).map((q,i) =>
+    `<li><span class="paa-num">${i+1}.</span>${esc(q)}</li>`
+  ).join('');
+
+  const signals = [
+    { label: 'Schema',         value: b.recommended_schema || '—' },
+    { label: 'Snippet Format', value: b.snippet_format || '—' },
+    { label: 'Opp. Score',    value: b.opportunity_score ?? '—' },
+    { label: 'AEO Score',     value: b.aeo_opportunity_score ?? '—' },
+    { label: 'Competitor',    value: b.competitor_to_beat || 'None' },
+  ];
+  const signalsHtml = signals.map(s =>
+    `<div class="brief-signal-card"><div class="bsc-label">${esc(s.label)}</div><div class="bsc-value">${esc(String(s.value))}</div></div>`
+  ).join('');
+
+  el('stage-4').innerHTML = `
+    <div class="brief-hero">
+      <div class="brief-art-title">${esc(a.title)}</div>
+      <div class="brief-art-meta">
+        <span class="badge ${typeCls}">${esc(a.type||'article')}</span>
+        <span style="font-family:monospace;font-size:11px;color:#60a5fa">/${esc(a.slug)}</span>
+        <span style="font-size:11px;color:#6b7280">target: ${a.word_count_target.toLocaleString()} words</span>
+      </div>
+    </div>
+
+    <div class="jny-section">
+      <div class="jny-section-title">Target Keywords</div>
+      <div class="brief-kw-primary">${esc(briefData.primary_keyword)}</div>
+      <div class="brief-kw-sec">
+        ${(briefData.secondary_keywords||[]).map(k => `<span class="kw-chip" style="font-size:12px">${esc(k)}</span>`).join('')}
+      </div>
+    </div>
+
+    ${volRows ? `
+    <div class="jny-section">
+      <div class="jny-section-title">Keyword Volumes</div>
+      <table class="vol-table">
+        <thead><tr><th>Keyword</th><th>Avg Monthly</th><th>Volume Range</th><th>Competition</th></tr></thead>
+        <tbody>${volRows}</tbody>
+      </table>
+    </div>` : ''}
+
+    ${paaHtml ? `
+    <div class="jny-section">
+      <div class="jny-section-title">PAA Questions to Answer (${(b.paa_questions_to_answer||[]).length})</div>
+      <ul class="paa-answer-list">${paaHtml}</ul>
+    </div>` : ''}
+
+    <div class="jny-section">
+      <div class="jny-section-title">Brief Signals</div>
+      <div class="brief-signals-grid">${signalsHtml}</div>
+    </div>
+
+    ${briefData.seo_summary ? `
+    <div class="jny-section">
+      <div class="jny-section-title">Why this brief?</div>
+      <div class="jny-callout">${esc(briefData.seo_summary)}</div>
+    </div>` : ''}`;
+}
+
+// ── Stage 5: Article ────────────────────────────────────────────────────────
+function renderStage5() {
+  if (!briefData || !articleContent) {
+    el('stage-5').innerHTML = '<div class="art-no-select"><span>Select an article in the left rail to view it.</span></div>';
+    return;
+  }
+  const a = briefData.article;
+  const wca = a.word_count_actual || 0;
+  const wct = a.word_count_target || 1;
+  const wcPct = Math.min(100, Math.round(wca / wct * 100));
+  const fcs   = a.fact_check_score != null ? `${a.fact_check_score}%` : '—';
+
+  const outlineHtml = (a.outline||[]).map(line => {
+    const trimmed = line.trimStart();
+    if (trimmed.startsWith('H2:')) return `<div class="outline-item outline-h2">${esc(trimmed.slice(3).trim())}</div>`;
+    if (trimmed.startsWith('H3:')) return `<div class="outline-item outline-h3">${esc(trimmed.slice(3).trim())}</div>`;
+    return `<div class="outline-item" style="color:#4b5563">${esc(trimmed)}</div>`;
+  }).join('');
+
+  const content = articleContent.content || '';
+  const rendered = typeof marked !== 'undefined' ? marked.parse(content) : `<pre>${esc(content)}</pre>`;
+
+  el('stage-5').innerHTML = `
+    <a class="jny-open-btn" href="/output-viewer?run=${RUN_ID}&article=${esc(a.id)}" target="_blank">↗ Open in Viewer</a>
+
+    <div class="art-stats-bar">
+      <div class="art-stat">
+        <div class="art-stat-label">Words</div>
+        <div class="art-stat-value">${wca.toLocaleString()} <span style="font-size:11px;color:#4b5563">/ ${wct.toLocaleString()}</span></div>
+        <div class="wc-bar-wrap"><div class="wc-bar-fill" style="width:${wcPct}%"></div></div>
+      </div>
+      <div class="art-stat">
+        <div class="art-stat-label">Fact Score</div>
+        <div class="art-stat-value">${fcs}</div>
+      </div>
+      <div class="art-stat">
+        <div class="art-stat-label">Internal Links</div>
+        <div class="art-stat-value">${a.internal_link_count}</div>
+      </div>
+    </div>
+
+    ${(a.meta_title || a.meta_description) ? `
+    <div class="serp-card">
+      <div class="serp-card-url">${esc((a.slug||'').replace(/^\/*/,''))}</div>
+      <div class="serp-card-title">${esc(a.meta_title||a.title||'')}</div>
+      <div class="serp-card-desc">${esc(a.meta_description||'')}</div>
+    </div>` : ''}
+
+    <div class="art-two-col">
+      <div class="art-outline">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;margin-bottom:8px;">Outline</div>
+        ${outlineHtml || '<div style="color:#4b5563;font-size:12px;">No outline data</div>'}
+      </div>
+      <div class="art-content">${rendered}</div>
+    </div>`;
+}
+
+// ── Init ────────────────────────────────────────────────────────────────────
+async function init() {
+  journeyData = await fetch(`/api/journey/${RUN_ID}`).then(r => r.json());
+  if (journeyData.run.total_cost_usd) {
+    el('jny-rail-cost').textContent = `$${Number(journeyData.run.total_cost_usd).toFixed(4)}`;
+  }
+  renderRail(journeyData.articles);
+  renderStage1();
+  renderStage2();
+  renderStage3();
+  if (INITIAL_ARTICLE) {
+    await selectArticle(INITIAL_ARTICLE);
+    showTab(4);
+  }
+}
+
+init();
+</script>
+{% endblock %}
