@@ -1280,6 +1280,34 @@ async def journey_article_brief(
     relevant_kws = {k.lower() for k in ([primary_kw] + secondary_kws) if k}
     volumes      = {k: v for k, v in all_volumes.items() if k.lower() in relevant_kws}
 
+    # Competitor articles for this keyword cluster
+    comp_spy     = load_agent_output(run_id, "competitor_spy") or {}
+    url_inventory = comp_spy.get("url_inventory", [])
+    competitor_articles: list = []
+    if primary_kw:
+        pk_words = set(primary_kw.lower().split())
+        seen: set = set()
+        for u in sorted(url_inventory, key=lambda x: x.get("position", 99)):
+            url = u.get("url") or ""
+            if not url or url in seen:
+                continue
+            query_words = set((u.get("query") or "").lower().split())
+            if pk_words & query_words and u.get("position", 99) <= 5:
+                seen.add(url)
+                competitor_articles.append({
+                    "url":      url,
+                    "title":    u.get("title", ""),
+                    "domain":   u.get("domain", ""),
+                    "position": u.get("position"),
+                    "query":    u.get("query", ""),
+                })
+        competitor_articles = competitor_articles[:5]
+
+    # All supporting keywords with volumes (primary + secondary + brief supporting)
+    brief_sup = (matched_brief or {}).get("supporting_keywords", [])
+    all_target_kws = list({k.lower() for k in ([primary_kw] + secondary_kws + brief_sup) if k})
+    all_volumes = {k: v for k, v in all_volumes.items() if k.lower() in set(all_target_kws)}
+
     return JSONResponse({
         "article": {
             "id":                  article["id"],
@@ -1296,8 +1324,10 @@ async def journey_article_brief(
         },
         "primary_keyword":    primary_kw,
         "secondary_keywords": secondary_kws,
+        "supporting_keywords": brief_sup,
         "brief":              matched_brief,
-        "keyword_volumes":    volumes,
+        "keyword_volumes":    all_volumes,
+        "competitor_articles": competitor_articles,
         "seo_summary":        seo_intel.get("summary", ""),
     })
 
