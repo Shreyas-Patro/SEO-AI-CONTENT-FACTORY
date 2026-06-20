@@ -1236,6 +1236,10 @@ async def journey_api(run_id: str, user: dict = Depends(require_user)):
         "brief_signals":   brief_signals,
         "keyword_volumes": seo_intel.get("keyword_volumes", {}),
         "seo_summary":     seo_intel.get("summary", ""),
+        "analysis":        trend.get("analysis", {}),
+        "aeo_scores":      raw_data.get("aeo_scores", []),
+        "aeo_quick_wins":  seo_intel.get("aeo_quick_wins", []),
+        "volume_source":   seo_intel.get("volume_source", ""),
     })
 
 

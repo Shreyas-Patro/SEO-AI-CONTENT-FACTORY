@@ -4,148 +4,187 @@
 {% block head_extra %}
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
-  /* ── Shell ── */
-  .jny-wrap { display:flex; flex-direction:column; height:calc(100vh - 52px); overflow:hidden; background:#0d0f1a; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:13px; }
-  .jny-topbar { background:#111827; border-bottom:1px solid #1f2937; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-shrink:0; }
-  .jny-topbar select { background:#1f2937; border:1px solid #374151; border-radius:6px; color:#e2e8f0; padding:4px 10px; font-size:12px; cursor:pointer; }
-  .jny-topbar a { color:#6b7280; font-size:12px; text-decoration:none; }
-  .jny-topbar a:hover { color:#e2e8f0; }
-  .jny-body { display:flex; flex:1; overflow:hidden; }
+/* ── Shell ── */
+.jny-wrap { display:flex; flex-direction:column; height:calc(100vh - 52px); overflow:hidden; background:#0d0f1a; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:13px; }
+.jny-topbar { background:#111827; border-bottom:1px solid #1f2937; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.jny-topbar a { color:#6b7280; font-size:12px; text-decoration:none; }
+.jny-topbar a:hover { color:#e2e8f0; }
+.jny-body { display:flex; flex:1; overflow:hidden; }
 
-  /* ── Left Rail ── */
-  .jny-rail { width:240px; flex-shrink:0; background:#111827; border-right:1px solid #1f2937; display:flex; flex-direction:column; overflow:hidden; }
-  .jny-rail-meta { padding:12px; border-bottom:1px solid #1f2937; flex-shrink:0; }
-  .jny-topic { font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:4px; }
-  .jny-meta-row { font-size:11px; color:#6b7280; }
-  .jny-art-head { padding:8px 12px 4px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; flex-shrink:0; }
-  .jny-art-list { flex:1; overflow-y:auto; }
-  .jny-art-item { padding:8px 12px; cursor:pointer; border-bottom:1px solid #1a2030; }
-  .jny-art-item:hover { background:#1a2535; }
-  .jny-art-item.selected { background:#1e3a5f; border-left:3px solid #3b82f6; }
-  .jny-art-title { font-size:12px; color:#cbd5e1; line-height:1.3; margin-bottom:3px; }
-  .jny-art-kw { font-size:10px; color:#60a5fa; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .jny-art-score { font-size:10px; color:#34d399; float:right; }
+/* ── Left Rail ── */
+.jny-rail { width:240px; flex-shrink:0; background:#111827; border-right:1px solid #1f2937; display:flex; flex-direction:column; overflow:hidden; }
+.jny-rail-meta { padding:12px; border-bottom:1px solid #1f2937; flex-shrink:0; }
+.jny-topic { font-size:14px; font-weight:700; color:#f1f5f9; margin-bottom:4px; line-height:1.3; }
+.jny-meta-row { font-size:11px; color:#6b7280; }
+.jny-art-head { padding:8px 12px 4px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; flex-shrink:0; }
+.jny-art-list { flex:1; overflow-y:auto; }
+.jny-art-item { padding:8px 12px; cursor:pointer; border-bottom:1px solid #1a2030; transition:background .12s; }
+.jny-art-item:hover { background:#1a2535; }
+.jny-art-item.selected { background:#1e3a5f; border-left:3px solid #3b82f6; }
+.jny-art-title { font-size:12px; color:#cbd5e1; line-height:1.3; margin-bottom:3px; }
+.jny-art-kw { font-size:10px; color:#60a5fa; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.jny-art-score { font-size:10px; color:#34d399; float:right; font-family:monospace; font-weight:700; }
 
-  /* ── Main Panel ── */
-  .jny-main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
-  .jny-tabs { display:flex; background:#0d0f1a; border-bottom:1px solid #1f2937; padding:0 16px; flex-shrink:0; }
-  .jny-tab { padding:10px 16px; font-size:12px; font-weight:500; color:#6b7280; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
-  .jny-tab:hover { color:#94a3b8; }
-  .jny-tab.active { color:#60a5fa; border-bottom-color:#3b82f6; }
-  .jny-stage { flex:1; overflow-y:auto; padding:20px 24px; display:none; }
-  .jny-stage.active { display:block; }
+/* ── Main Panel ── */
+.jny-main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+.jny-tabs { display:flex; background:#0d0f1a; border-bottom:1px solid #1f2937; padding:0 16px; flex-shrink:0; overflow-x:auto; }
+.jny-tab { padding:10px 16px; font-size:12px; font-weight:500; color:#6b7280; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:color .12s; }
+.jny-tab:hover { color:#94a3b8; }
+.jny-tab.active { color:#60a5fa; border-bottom-color:#3b82f6; }
+.jny-stage { flex:1; overflow-y:auto; padding:20px 24px; display:none; }
+.jny-stage.active { display:block; }
 
-  /* ── Stage shared components ── */
-  .jny-section { margin-bottom:28px; }
-  .jny-section-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#4b5563; margin-bottom:10px; }
-  .jny-hero { display:flex; align-items:center; gap:12px; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
-  .jny-hero-kw { font-size:18px; font-weight:700; color:#f1f5f9; }
-  .badge { font-size:11px; padding:3px 9px; border-radius:10px; font-weight:600; white-space:nowrap; }
-  .badge-up { background:#052e16; color:#4ade80; border:1px solid #166534; }
-  .badge-down { background:#450a0a; color:#f87171; border:1px solid #991b1b; }
-  .badge-flat { background:#1f2937; color:#9ca3af; border:1px solid #374151; }
-  .badge-info { background:#1e3a5f; color:#93c5fd; border:1px solid #1d4ed8; }
-  .badge-hub { background:#2d1b69; color:#c4b5fd; border:1px solid #6d28d9; }
-  .badge-spoke { background:#1c3535; color:#5eead4; border:1px solid #0f766e; }
-  .badge-faq { background:#3b1f00; color:#fb923c; border:1px solid #c2410c; }
-  .badge-low { background:#052e16; color:#4ade80; }
-  .badge-med { background:#2d1b00; color:#fbbf24; }
-  .badge-high { background:#450a0a; color:#f87171; }
-  .jny-callout { background:#0f1e35; border:1px solid #1e3a5f; border-radius:6px; padding:12px 16px; font-size:12px; color:#93c5fd; line-height:1.6; margin-bottom:16px; }
+/* ── Tooltip system ── */
+[data-tip] { position:relative; }
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position:absolute;
+  bottom:calc(100% + 7px);
+  left:50%;
+  transform:translateX(-50%);
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:6px;
+  padding:7px 12px;
+  font-size:11px;
+  font-weight:400;
+  color:#e2e8f0;
+  white-space:normal;
+  min-width:220px;
+  max-width:340px;
+  z-index:200;
+  line-height:1.5;
+  pointer-events:none;
+  text-transform:none;
+  letter-spacing:0;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+[data-tip].tip-left:hover::after { left:0; transform:none; }
+[data-tip].tip-right:hover::after { left:auto; right:0; transform:none; }
 
-  /* ── Stage 1: PAA pills ── */
-  .paa-grid { display:flex; flex-wrap:wrap; gap:6px; }
-  .paa-pill { font-size:11px; padding:5px 11px; border-radius:14px; cursor:pointer; border:1px solid #374151; background:#1f2937; color:#cbd5e1; transition:background .15s; position:relative; }
-  .paa-pill.covered { background:#052e16; color:#4ade80; border-color:#166534; }
-  .paa-pill:hover .paa-tooltip { display:block; }
-  .paa-tooltip { display:none; position:absolute; bottom:calc(100% + 6px); left:0; background:#1e293b; border:1px solid #334155; border-radius:6px; padding:6px 10px; font-size:11px; color:#e2e8f0; white-space:nowrap; z-index:10; min-width:180px; max-width:300px; white-space:normal; }
+/* ── Shared section components ── */
+.jny-section { margin-bottom:28px; }
+.jny-section-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#4b5563; margin-bottom:10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.jny-section-title [data-tip] { display:inline-block; }
+.jny-hero { display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
+.jny-hero-kw { font-size:17px; font-weight:700; color:#f1f5f9; }
+.jny-callout { background:#0f1e35; border:1px solid #1e3a5f; border-radius:6px; padding:12px 16px; font-size:12px; color:#93c5fd; line-height:1.6; margin-bottom:16px; }
+.jny-callout.green { background:#052e16; border-color:#166534; color:#4ade80; }
+.jny-callout.amber { background:#1c1000; border-color:#92400e; color:#fcd34d; }
 
-  /* ── Stage 1: related searches ── */
-  .rs-group { margin-bottom:14px; }
-  .rs-group-name { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:6px; }
-  .rs-tags { display:flex; flex-wrap:wrap; gap:5px; }
-  .rs-tag { font-size:11px; padding:3px 9px; border-radius:10px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+/* ── Badges ── */
+.badge { display:inline-block; font-size:11px; padding:3px 9px; border-radius:10px; font-weight:600; white-space:nowrap; }
+.badge-up    { background:#052e16; color:#4ade80; border:1px solid #166534; }
+.badge-down  { background:#450a0a; color:#f87171; border:1px solid #991b1b; }
+.badge-flat  { background:#1f2937; color:#9ca3af; border:1px solid #374151; }
+.badge-info  { background:#1e3a5f; color:#93c5fd; border:1px solid #1d4ed8; }
+.badge-hub   { background:#2d1b69; color:#c4b5fd; border:1px solid #6d28d9; }
+.badge-spoke { background:#1c3535; color:#5eead4; border:1px solid #0f766e; }
+.badge-faq   { background:#3b1f00; color:#fb923c; border:1px solid #c2410c; }
+.badge-low   { background:#052e16; color:#4ade80; border:1px solid #166534; }
+.badge-med   { background:#2d1b00; color:#fbbf24; border:1px solid #92400e; }
+.badge-high  { background:#450a0a; color:#f87171; border:1px solid #991b1b; }
 
-  /* ── Stage 2: keyword table ── */
-  .kw-table { width:100%; border-collapse:collapse; font-size:12px; }
-  .kw-table th { background:#0d0f1a; padding:8px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; }
-  .kw-table td { padding:8px 10px; border-bottom:1px solid #1a2030; vertical-align:middle; }
-  .kw-table tr:hover td { background:#111827; }
-  .kw-table tr.expanded td { background:#111827; }
-  .kw-expand-row td { background:#0d1525 !important; padding:8px 16px 12px; }
-  .kw-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
-  .kw-chip { font-size:10px; padding:2px 8px; border-radius:8px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
-  .opp-bar { display:inline-block; height:6px; border-radius:3px; background:#1d4ed8; vertical-align:middle; }
+/* ── Stage 1: PAA ── */
+.paa-grid { display:flex; flex-wrap:wrap; gap:6px; }
+.paa-pill { font-size:11px; padding:5px 11px; border-radius:14px; border:1px solid #374151; background:#1f2937; color:#cbd5e1; display:inline-flex; align-items:center; gap:5px; }
+.paa-pill.covered { background:#052e16; color:#4ade80; border-color:#166534; }
 
-  /* ── Stage 3: SERP ── */
-  .domain-strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-  .domain-pill { font-size:11px; padding:4px 12px; border-radius:12px; background:#1f2937; border:1px solid #374151; color:#e2e8f0; }
-  .domain-pill span { color:#60a5fa; font-weight:700; }
-  .serp-table { width:100%; border-collapse:collapse; font-size:12px; }
-  .serp-table th { background:#0d0f1a; padding:8px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; }
-  .serp-table td { padding:8px 10px; border-bottom:1px solid #1a2030; vertical-align:top; }
-  .serp-table tr.clickable { cursor:pointer; }
-  .serp-table tr.clickable:hover td { background:#111827; }
-  .serp-accordion td { background:#0d1525 !important; padding:0 !important; }
-  .serp-results-inner { padding:10px 16px; }
-  .sr-item { padding:8px 0; border-bottom:1px solid #1a2030; }
-  .sr-item:last-child { border-bottom:none; }
-  .sr-pos { display:inline-block; width:22px; height:22px; border-radius:50%; background:#1f2937; color:#9ca3af; font-size:10px; font-weight:700; text-align:center; line-height:22px; margin-right:8px; }
-  .sr-title { color:#60a5fa; font-size:12px; }
-  .sr-url { color:#4ade80; font-size:10px; font-family:monospace; margin:2px 0; }
-  .sr-snippet { color:#94a3b8; font-size:11px; line-height:1.5; }
-  .feat-badge { font-size:10px; padding:2px 6px; border-radius:8px; margin-right:3px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
-  .feat-paa { background:#1e3a5f; color:#93c5fd; }
-  .feat-snippet { background:#052e16; color:#4ade80; }
-  .feat-ai { background:#2d1b69; color:#c4b5fd; }
+/* ── Stage 1: AEO Quick Wins ── */
+.aeo-wins-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; }
+.aeo-win-card { background:#0a1628; border:1px solid #1e3a5f; border-radius:8px; padding:12px 14px; position:relative; }
+.aeo-win-score { position:absolute; top:10px; right:10px; }
+.aeo-win-query { font-size:12px; font-weight:600; color:#f1f5f9; margin-bottom:6px; line-height:1.3; padding-right:48px; }
+.aeo-win-format { font-size:11px; color:#93c5fd; line-height:1.5; margin-bottom:8px; font-style:italic; }
+.aeo-win-flags { display:flex; flex-wrap:wrap; gap:4px; }
 
-  /* ── Stage 4: Brief ── */
-  .brief-hero { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
-  .brief-art-title { font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:8px; }
-  .brief-art-meta { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  .brief-kw-primary { font-size:14px; font-weight:700; color:#60a5fa; margin-bottom:8px; }
-  .brief-kw-sec { display:flex; flex-wrap:wrap; gap:5px; }
-  .vol-table { width:100%; border-collapse:collapse; font-size:12px; }
-  .vol-table th { background:#0d0f1a; padding:7px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; }
-  .vol-table td { padding:7px 10px; border-bottom:1px solid #1a2030; }
-  .paa-answer-list { list-style:none; padding:0; margin:0; }
-  .paa-answer-list li { padding:6px 0; border-bottom:1px solid #1a2030; color:#cbd5e1; font-size:12px; display:flex; gap:8px; }
-  .paa-num { color:#3b82f6; font-weight:700; font-size:11px; min-width:16px; }
-  .brief-signals-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
-  .brief-signal-card { background:#111827; border:1px solid #1f2937; border-radius:6px; padding:10px; }
-  .bsc-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:4px; }
-  .bsc-value { font-size:13px; font-weight:600; color:#e2e8f0; }
-  .brief-all-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
-  .brief-card { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px; }
-  .brief-card-title { font-size:12px; font-weight:600; color:#f1f5f9; margin-bottom:6px; }
-  .brief-card-kw { font-size:12px; color:#60a5fa; margin-bottom:8px; }
+/* ── Stage 1: SERP Landscape ── */
+.serp-landscape-query { font-size:10px; color:#4b5563; font-family:monospace; margin-bottom:6px; }
+.serp-result-row { display:flex; gap:8px; padding:7px 0; border-bottom:1px solid #1a2030; align-items:flex-start; }
+.serp-result-row:last-child { border-bottom:none; }
+.serp-block { background:#111827; border:1px solid #1f2937; border-radius:6px; padding:10px 14px; margin-bottom:10px; }
 
-  /* ── Stage 5: Article ── */
-  .art-stats-bar { display:flex; gap:20px; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:12px 18px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
-  .art-stat { display:flex; flex-direction:column; gap:2px; }
-  .art-stat-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; }
-  .art-stat-value { font-size:14px; font-weight:700; color:#e2e8f0; }
-  .wc-bar-wrap { background:#1f2937; border-radius:3px; height:6px; width:120px; overflow:hidden; }
-  .wc-bar-fill { height:100%; background:#1d4ed8; border-radius:3px; transition:width .3s; }
-  .serp-card { background:#080d14; border:1px solid #1e3a5f; border-radius:8px; padding:12px 16px; margin-bottom:20px; max-width:600px; }
-  .serp-card-url { color:#4ade80; font-size:11px; margin-bottom:3px; }
-  .serp-card-title { color:#60a5fa; font-size:15px; font-weight:600; margin-bottom:4px; }
-  .serp-card-desc { color:#94a3b8; font-size:12px; line-height:1.5; }
-  .art-two-col { display:grid; grid-template-columns:240px 1fr; gap:20px; }
-  .art-outline { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px; font-size:12px; height:fit-content; position:sticky; top:0; }
-  .outline-item { padding:3px 0; color:#94a3b8; }
-  .outline-h2 { color:#cbd5e1; font-weight:600; margin-top:6px; }
-  .outline-h3 { color:#6b7280; padding-left:12px; font-size:11px; }
-  .art-content { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:20px; }
-  .art-content h1,.art-content h2 { color:#f1f5f9; border-bottom:1px solid #1f2937; padding-bottom:6px; margin-top:20px; }
-  .art-content h3 { color:#cbd5e1; margin-top:16px; }
-  .art-content p { color:#94a3b8; line-height:1.7; }
-  .art-content a { color:#60a5fa; }
-  .art-content code { background:#1f2937; padding:2px 6px; border-radius:4px; font-size:11px; }
-  .art-content blockquote { border-left:3px solid #3b82f6; padding-left:12px; color:#6b7280; }
-  .art-no-select { display:flex; align-items:center; justify-content:center; height:200px; color:#4b5563; font-size:14px; flex-direction:column; gap:8px; }
-  .jny-open-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#1d4ed8; color:#fff; border-radius:6px; font-size:12px; font-weight:500; text-decoration:none; margin-bottom:16px; }
-  .jny-open-btn:hover { background:#2563eb; }
+/* ── Stage 1: Related searches ── */
+.rs-group { margin-bottom:14px; }
+.rs-group-name { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:6px; }
+.rs-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.rs-tag { font-size:11px; padding:3px 9px; border-radius:10px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+
+/* ── Stage 2: keyword table ── */
+.kw-table { width:100%; border-collapse:collapse; font-size:12px; }
+.kw-table th { background:#0d0f1a; padding:8px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; cursor:help; white-space:nowrap; }
+.kw-table td { padding:8px 10px; border-bottom:1px solid #1a2030; vertical-align:middle; }
+.kw-table tr.clickable:hover td { background:#111827; cursor:pointer; }
+.kw-expand-row td { background:#0d1525 !important; padding:8px 16px 12px; }
+.kw-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+.kw-chip { font-size:10px; padding:2px 8px; border-radius:8px; background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+.opp-bar { display:inline-block; height:6px; border-radius:3px; background:#1d4ed8; vertical-align:middle; }
+
+/* ── Stage 3: SERP ── */
+.domain-strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.domain-pill { font-size:11px; padding:4px 12px; border-radius:12px; background:#1f2937; border:1px solid #374151; color:#e2e8f0; }
+.domain-pill strong { color:#60a5fa; }
+.serp-table { width:100%; border-collapse:collapse; font-size:12px; }
+.serp-table th { background:#0d0f1a; padding:8px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; cursor:help; white-space:nowrap; }
+.serp-table td { padding:8px 10px; border-bottom:1px solid #1a2030; vertical-align:top; }
+.serp-table tr.clickable { cursor:pointer; }
+.serp-table tr.clickable:hover td { background:#111827; }
+.serp-accordion td { background:#0d1525 !important; padding:0 !important; }
+.serp-results-inner { padding:10px 16px; }
+.sr-item { padding:8px 0; border-bottom:1px solid #1a2030; }
+.sr-item:last-child { border-bottom:none; }
+.sr-pos { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:#1f2937; color:#9ca3af; font-size:10px; font-weight:700; flex-shrink:0; margin-right:6px; }
+.sr-title { color:#60a5fa; font-size:12px; font-weight:500; }
+.sr-url { color:#4ade80; font-size:10px; font-family:monospace; margin:2px 0; }
+.sr-snippet { color:#94a3b8; font-size:11px; line-height:1.5; }
+.feat-badge { font-size:10px; padding:2px 6px; border-radius:8px; margin-right:3px; background:#1f2937; color:#94a3b8; border:1px solid #374151; white-space:nowrap; }
+.feat-paa { background:#1e3a5f; color:#93c5fd; border-color:#1d4ed8; }
+.feat-snippet { background:#052e16; color:#4ade80; border-color:#166534; }
+.feat-ai { background:#2d1b69; color:#c4b5fd; border-color:#6d28d9; }
+
+/* ── Stage 4: Brief ── */
+.brief-hero { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
+.brief-art-title { font-size:15px; font-weight:700; color:#f1f5f9; margin-bottom:8px; }
+.brief-art-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+.brief-kw-primary { font-size:14px; font-weight:700; color:#60a5fa; margin-bottom:8px; }
+.brief-kw-sec { display:flex; flex-wrap:wrap; gap:5px; }
+.vol-table { width:100%; border-collapse:collapse; font-size:12px; }
+.vol-table th { background:#0d0f1a; padding:7px 10px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; text-align:left; border-bottom:1px solid #1f2937; cursor:help; }
+.vol-table td { padding:7px 10px; border-bottom:1px solid #1a2030; }
+.paa-answer-list { list-style:none; padding:0; margin:0; }
+.paa-answer-list li { padding:6px 0; border-bottom:1px solid #1a2030; color:#cbd5e1; font-size:12px; display:flex; gap:8px; align-items:flex-start; }
+.paa-num { color:#3b82f6; font-weight:700; font-size:11px; min-width:18px; flex-shrink:0; }
+.brief-signals-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+.brief-signal-card { background:#111827; border:1px solid #1f2937; border-radius:6px; padding:10px; }
+.bsc-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; margin-bottom:4px; }
+.bsc-value { font-size:13px; font-weight:600; color:#e2e8f0; }
+
+/* ── Stage 5: Article ── */
+.art-stats-bar { display:flex; gap:20px; background:#111827; border:1px solid #1f2937; border-radius:8px; padding:12px 18px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
+.art-stat { display:flex; flex-direction:column; gap:2px; }
+.art-stat-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#4b5563; }
+.art-stat-value { font-size:14px; font-weight:700; color:#e2e8f0; }
+.wc-bar-wrap { background:#1f2937; border-radius:3px; height:6px; width:120px; overflow:hidden; margin-top:3px; }
+.wc-bar-fill { height:100%; background:#1d4ed8; border-radius:3px; }
+.serp-preview-card { background:#080d14; border:1px solid #1e3a5f; border-radius:8px; padding:12px 16px; margin-bottom:20px; max-width:600px; }
+.serp-preview-url { color:#4ade80; font-size:11px; margin-bottom:3px; }
+.serp-preview-title { color:#60a5fa; font-size:15px; font-weight:600; margin-bottom:4px; }
+.serp-preview-desc { color:#94a3b8; font-size:12px; line-height:1.5; }
+.art-two-col { display:grid; grid-template-columns:220px 1fr; gap:20px; }
+.art-outline { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:14px; font-size:12px; height:fit-content; position:sticky; top:0; }
+.outline-h2 { color:#cbd5e1; font-weight:600; margin-top:6px; padding:2px 0; }
+.outline-h3 { color:#6b7280; padding-left:12px; font-size:11px; padding-top:2px; padding-bottom:2px; }
+.art-md { background:#111827; border:1px solid #1f2937; border-radius:8px; padding:20px; }
+.art-md h1,.art-md h2 { color:#f1f5f9; border-bottom:1px solid #1f2937; padding-bottom:6px; margin-top:20px; }
+.art-md h3 { color:#cbd5e1; margin-top:16px; }
+.art-md p { color:#94a3b8; line-height:1.7; }
+.art-md a { color:#60a5fa; }
+.art-md code { background:#1f2937; padding:2px 6px; border-radius:4px; font-size:11px; }
+.art-md blockquote { border-left:3px solid #3b82f6; padding-left:12px; color:#6b7280; margin:12px 0; }
+.art-md ul,.art-md ol { color:#94a3b8; line-height:1.7; padding-left:20px; }
+.art-no-select { display:flex; align-items:center; justify-content:center; height:160px; color:#4b5563; font-size:13px; flex-direction:column; gap:8px; }
+.jny-open-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#1d4ed8; color:#fff; border-radius:6px; font-size:12px; font-weight:500; text-decoration:none; margin-bottom:16px; }
+.jny-open-btn:hover { background:#2563eb; }
 </style>
 {% endblock %}
 
@@ -154,8 +193,8 @@
 
   <!-- Topbar -->
   <div class="jny-topbar">
-    <span style="color:#6b7280;font-size:11px;text-transform:uppercase;letter-spacing:.08em;">Pipeline Journey</span>
-    <span id="jny-topic-chip" style="font-size:13px;font-weight:600;color:#f1f5f9;">{{ run.topic or run_id }}</span>
+    <span style="color:#6b7280;font-size:11px;text-transform:uppercase;letter-spacing:.08em">Pipeline Journey</span>
+    <span style="font-size:13px;font-weight:600;color:#f1f5f9">{{ run.topic or run_id }}</span>
     <span style="flex:1"></span>
     <a href="/runs/{{ run_id }}">← back to run</a>
   </div>
@@ -168,9 +207,9 @@
         <div class="jny-meta-row" id="jny-rail-date">{{ (run.created_at or '')[:10] }}</div>
         <div class="jny-meta-row" id="jny-rail-cost"></div>
       </div>
-      <div class="jny-art-head">Articles</div>
+      <div class="jny-art-head" data-tip="Click any article to load its keyword brief (Tab 4) and full content (Tab 5).">Articles</div>
       <div class="jny-art-list" id="jny-art-list">
-        <div style="padding:12px;color:#4b5563;font-size:12px;">Loading…</div>
+        <div style="padding:12px;color:#4b5563;font-size:12px">Loading…</div>
       </div>
     </div>
 
@@ -184,30 +223,11 @@
         <div class="jny-tab" onclick="showTab(5)">5 · Article</div>
       </div>
 
-      <!-- Stage 1: Trend -->
-      <div class="jny-stage active" id="stage-1">
-        <div style="color:#4b5563;font-size:13px;">Loading…</div>
-      </div>
-
-      <!-- Stage 2: Keywords -->
-      <div class="jny-stage" id="stage-2">
-        <div style="color:#4b5563;font-size:13px;">Loading…</div>
-      </div>
-
-      <!-- Stage 3: SERP -->
-      <div class="jny-stage" id="stage-3">
-        <div style="color:#4b5563;font-size:13px;">Loading…</div>
-      </div>
-
-      <!-- Stage 4: Brief -->
-      <div class="jny-stage" id="stage-4">
-        <div style="color:#4b5563;font-size:13px;">Select an article in the left rail to see its brief.</div>
-      </div>
-
-      <!-- Stage 5: Article -->
-      <div class="jny-stage" id="stage-5">
-        <div style="color:#4b5563;font-size:13px;">Select an article in the left rail to view it.</div>
-      </div>
+      <div class="jny-stage active" id="stage-1"><div style="color:#4b5563;font-size:13px">Loading…</div></div>
+      <div class="jny-stage" id="stage-2"><div style="color:#4b5563;font-size:13px">Loading…</div></div>
+      <div class="jny-stage" id="stage-3"><div style="color:#4b5563;font-size:13px">Loading…</div></div>
+      <div class="jny-stage" id="stage-4"><div class="art-no-select"><span>Click an article in the left rail to see its brief.</span></div></div>
+      <div class="jny-stage" id="stage-5"><div class="art-no-select"><span>Click an article in the left rail to view it.</span></div></div>
     </div>
   </div>
 </div>
@@ -221,9 +241,10 @@ let briefData      = null;
 let articleContent = null;
 let currentTab     = 1;
 
-// ── Utilities ──────────────────────────────────────────────────────────────
+// ── Utils ──────────────────────────────────────────────────────────────────
 function esc(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function el(id) { return document.getElementById(id); }
 
@@ -236,29 +257,58 @@ function showTab(n) {
 // ── Left rail ──────────────────────────────────────────────────────────────
 function renderRail(articles) {
   if (!articles.length) {
-    el('jny-art-list').innerHTML = '<div style="padding:12px;color:#4b5563;font-size:12px;">No articles found.</div>';
+    el('jny-art-list').innerHTML = '<div style="padding:12px;color:#4b5563;font-size:12px">No articles found.</div>';
     return;
   }
   el('jny-art-list').innerHTML = articles.map(a => `
-    <div class="jny-art-item${selectedId===a.article_id?' selected':''}"
-         id="rail-${esc(a.article_id)}"
-         onclick="selectArticle(${JSON.stringify(a.article_id)})">
-      <div class="jny-art-score">${a.opportunity_score||''}</div>
+    <div class="jny-art-item"
+         data-article-id="${esc(a.article_id)}"
+         id="rail-${esc(a.article_id)}">
+      <div class="jny-art-score">${a.opportunity_score || ''}</div>
       <div class="jny-art-title">${esc(a.title)}</div>
-      <div class="jny-art-kw">${esc(a.primary_keyword||a.slug)}</div>
+      <div class="jny-art-kw">${esc(a.primary_keyword || a.slug)}</div>
     </div>`).join('');
 }
 
 function updateRailSelection() {
-  document.querySelectorAll('.jny-art-item').forEach(el => el.classList.remove('selected'));
-  const node = document.getElementById(`rail-${selectedId}`);
+  document.querySelectorAll('.jny-art-item').forEach(node => node.classList.remove('selected'));
+  const node = el('rail-' + selectedId);
   if (node) node.classList.add('selected');
+}
+
+// ── Shared: AEO Quick Wins ─────────────────────────────────────────────────
+function renderAeoQuickWinsHtml(wins) {
+  if (!wins || !wins.length) return '';
+  return `
+    <div class="jny-section">
+      <div class="jny-section-title">
+        <span data-tip="Queries where Google has no definitive featured snippet or AI overview yet. Writing a focused, direct answer in the recommended format gives you a real shot at winning that position.">
+          Google Answer Gaps (${wins.length})
+        </span>
+      </div>
+      <div class="aeo-wins-grid">
+        ${wins.slice(0, 8).map(w => `
+          <div class="aeo-win-card">
+            <div class="aeo-win-score badge ${(w.opportunity_score||0)>=80?'badge-up':'badge-med'}"
+                 data-tip="Opportunity score for this answer gap. Higher = better chance of winning the featured snippet.">
+              ${w.opportunity_score||'?'}
+            </div>
+            <div class="aeo-win-query">${esc(w.query)}</div>
+            <div class="aeo-win-format">${esc(w.recommended_format||'')}</div>
+            <div class="aeo-win-flags">
+              ${!w.has_featured_snippet?'<span class="feat-badge feat-snippet">No snippet</span>':''}
+              ${!w.has_ai_overview?'<span class="feat-badge">No AI overview</span>':''}
+              ${!w.competitor_present?'<span class="feat-badge feat-snippet">No competitor</span>':''}
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
 }
 
 // ── Stage 1: Trend ─────────────────────────────────────────────────────────
 function buildPaaCoverage(briefSignals) {
   const map = {};
-  for (const b of briefSignals) {
+  for (const b of (briefSignals || [])) {
     for (const q of (b.paa_questions_to_answer || [])) {
       if (!map[q]) map[q] = [];
       map[q].push(b.primary_keyword);
@@ -268,9 +318,9 @@ function buildPaaCoverage(briefSignals) {
 }
 
 function groupRelatedSearches(searches, topic) {
-  const stopWords = new Set(topic.toLowerCase().split(/\s+/));
+  const stopWords = new Set((topic || '').toLowerCase().split(/\s+/));
   const groups = {};
-  for (const s of searches) {
+  for (const s of (searches || [])) {
     const words = s.toLowerCase().split(/\s+/).filter(w => !stopWords.has(w) && w.length > 2);
     const key = words[0] || 'other';
     if (!groups[key]) groups[key] = [];
@@ -280,80 +330,176 @@ function groupRelatedSearches(searches, topic) {
 }
 
 function renderStage1() {
-  const t = journeyData.trend;
+  const t = journeyData.trend || {};
   const tr = t.trends || {};
-  const dir = tr.direction === 'up' ? 'badge-up' : tr.direction === 'down' ? 'badge-down' : 'badge-flat';
-  const dirText = tr.direction === 'up' ? '▲ Trending up' : tr.direction === 'down' ? '▼ Trending down' : '→ Stable';
+  const analysis = journeyData.analysis || {};
   const paaCoverage = buildPaaCoverage(journeyData.brief_signals);
-  const rsGroups = groupRelatedSearches(t.related_searches, journeyData.run.topic);
 
-  const paaHtml = t.paa_questions.map(q => {
-    const covered = paaCoverage[q];
-    const cls = covered ? 'paa-pill covered' : 'paa-pill';
-    const tip = covered
-      ? `<span class="paa-tooltip">Covered by: ${esc(covered.join(', '))}</span>`
-      : `<span class="paa-tooltip">Not covered by any article brief</span>`;
-    return `<span class="${cls}">${esc(q)}${tip}</span>`;
-  }).join('');
+  const dir = tr.direction === 'up' ? 'badge-up' : tr.direction === 'down' ? 'badge-down' : 'badge-flat';
+  const dirText = tr.direction === 'up' ? '▲ Trending up' : tr.direction === 'down' ? '▼ Declining' : '→ Stable';
+  const dirTip = 'Based on Google Trends 12-month data. Trending up = growing search demand. Declining = cooling interest. Stable = consistent volume.';
 
-  const rsHtml = Object.entries(rsGroups).sort((a,b) => b[1].length - a[1].length).slice(0, 15).map(([key, items]) =>
-    `<div class="rs-group">
-      <div class="rs-group-name">${esc(key)}</div>
-      <div class="rs-tags">${items.slice(0,12).map(s => `<span class="rs-tag">${esc(s)}</span>`).join('')}</div>
-    </div>`
-  ).join('');
-
-  const acHtml = t.autocomplete.map(s => `<div style="padding:3px 0;color:#94a3b8;font-family:monospace;font-size:11px;">${esc(s)}</div>`).join('');
-
-  el('stage-1').innerHTML = `
+  // Hero
+  const heroHtml = `
     <div class="jny-hero">
       <span class="jny-hero-kw">${esc(journeyData.run.topic)}</span>
-      <span class="badge ${dir}">${dirText}</span>
-      ${tr.average_interest ? `<span class="badge badge-flat">avg interest: ${tr.average_interest}</span>` : ''}
-      ${tr.peak_interest ? `<span class="badge badge-flat">peak: ${tr.peak_interest}</span>` : ''}
+      <span class="badge ${dir}" data-tip="${esc(dirTip)}">${dirText}</span>
+      ${tr.average_interest ? `<span class="badge badge-flat" data-tip="Average Google Trends interest score (0–100) over the past 12 months.">avg ${tr.average_interest}</span>` : ''}
+      ${tr.peak_interest    ? `<span class="badge badge-flat" data-tip="Peak interest score in the past 12 months. 100 = highest relative popularity.">peak ${tr.peak_interest}</span>` : ''}
+    </div>`;
+
+  // AI analysis callout
+  const analysisSummary = typeof analysis === 'object'
+    ? (analysis.trend_summary || '')
+    : String(analysis || '');
+  const analysisHtml = analysisSummary ? `
+    <div class="jny-callout" style="margin-bottom:20px">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#60a5fa;margin-bottom:5px;font-weight:700">AI Analysis</div>
+      ${esc(analysisSummary)}
+    </div>` : '';
+
+  // AEO quick wins
+  const quickWinsHtml = renderAeoQuickWinsHtml(journeyData.aeo_quick_wins || []);
+
+  // PAA pills
+  const paaList = t.paa_questions || [];
+  const coveredCount = paaList.filter(q => paaCoverage[q]).length;
+  const paaHtml = paaList.map(q => {
+    const covered = paaCoverage[q];
+    const cls = covered ? 'paa-pill covered' : 'paa-pill';
+    const tipText = covered
+      ? `Covered in brief for: ${covered.join(', ')}`
+      : 'Not yet covered by any article brief in this cluster.';
+    return `<span class="${cls}" data-tip="${esc(tipText)}">${esc(q)}</span>`;
+  }).join('');
+
+  // SERP landscape
+  const serpSummary = t.serp_results_summary || [];
+  const serpHtml = serpSummary.length ? `
+    <div class="jny-section">
+      <div class="jny-section-title">
+        <span data-tip="Top organic results from live Google searches for your topic keywords. This is who your content competes against.">Current SERP Landscape</span>
+      </div>
+      ${serpSummary.slice(0, 3).map(s => `
+        <div class="serp-block">
+          <div class="serp-landscape-query">${esc(s.query)}</div>
+          ${(s.top_results || []).slice(0, 3).map(r => `
+            <div class="serp-result-row">
+              <span class="sr-pos">${r.position || '?'}</span>
+              <div style="flex:1;min-width:0">
+                <div class="sr-title">${esc(r.title || '')}</div>
+                <div class="sr-url">${esc((r.link || '').replace(/^https?:\/\//,'').split('/')[0])}</div>
+                <div class="sr-snippet">${esc((r.snippet || '').slice(0, 130))}${(r.snippet || '').length > 130 ? '…' : ''}</div>
+              </div>
+            </div>`).join('')}
+        </div>`).join('')}
+    </div>` : '';
+
+  // Related searches
+  const rsGroups = groupRelatedSearches(t.related_searches, journeyData.run.topic);
+  const rsHtml = Object.entries(rsGroups)
+    .sort((a,b) => b[1].length - a[1].length)
+    .slice(0, 15)
+    .map(([key, items]) => `
+      <div class="rs-group">
+        <div class="rs-group-name">${esc(key)}</div>
+        <div class="rs-tags">${items.slice(0, 12).map(s => `<span class="rs-tag">${esc(s)}</span>`).join('')}</div>
+      </div>`).join('');
+
+  // Autocomplete
+  const acHtml = (t.autocomplete || []).map(s =>
+    `<div style="padding:3px 0;color:#94a3b8;font-family:monospace;font-size:11px">${esc(s)}</div>`).join('');
+
+  el('stage-1').innerHTML = `
+    ${heroHtml}
+    ${analysisHtml}
+    ${quickWinsHtml}
+
+    <div class="jny-section">
+      <div class="jny-section-title">
+        <span data-tip="People Also Ask — the expandable question boxes Google shows under search results. Answering these directly can win a featured snippet. Green = already covered by an article brief in this cluster.">
+          People Also Ask (${paaList.length})
+        </span>
+        ${coveredCount ? `<span style="font-size:11px;color:#4ade80;font-weight:400;text-transform:none;letter-spacing:0">${coveredCount} covered</span>` : ''}
+      </div>
+      ${paaList.length ? `<div class="paa-grid">${paaHtml}</div>` : '<div style="color:#4b5563;font-size:12px">No PAA data for this run.</div>'}
+    </div>
+
+    ${serpHtml}
+
+    <div class="jny-section">
+      <div class="jny-section-title">
+        <span data-tip="Queries Google suggests when searching your topic. Shows how people extend or vary the search — useful for finding supporting keywords.">
+          Related Searches (${(t.related_searches || []).length})
+        </span>
+      </div>
+      ${rsHtml || '<div style="color:#4b5563;font-size:12px">No related searches for this run.</div>'}
     </div>
 
     <div class="jny-section">
-      <div class="jny-section-title">People Also Ask (${t.paa_questions.length}) — <span style="color:#4ade80">green = covered in a brief</span></div>
-      <div class="paa-grid">${paaHtml}</div>
-    </div>
-
-    <div class="jny-section">
-      <div class="jny-section-title">Related Searches (${t.related_searches.length})</div>
-      ${rsHtml}
-    </div>
-
-    <div class="jny-section">
-      <div class="jny-section-title">Autocomplete Suggestions</div>
-      <div style="background:#111827;border:1px solid #1f2937;border-radius:6px;padding:10px 14px;max-height:200px;overflow-y:auto;">
-        ${acHtml}
+      <div class="jny-section-title">
+        <span data-tip="Phrases Google autocompletes when someone starts typing your topic. Reveals related sub-topics and natural language patterns people actually use.">
+          Autocomplete Suggestions
+        </span>
+      </div>
+      <div style="background:#111827;border:1px solid #1f2937;border-radius:6px;padding:10px 14px;max-height:200px;overflow-y:auto">
+        ${acHtml || '<div style="color:#4b5563;font-size:12px">No autocomplete data.</div>'}
       </div>
     </div>`;
 }
 
 // ── Stage 2: Keywords ──────────────────────────────────────────────────────
-function renderStage2() {
-  const groups = [...journeyData.keyword_groups].sort((a,b) => (b.opportunity_score||0) - (a.opportunity_score||0));
+function getVolume(primaryKeyword) {
+  if (!primaryKeyword || !journeyData.keyword_volumes) return null;
+  const key = primaryKeyword.toLowerCase().trim();
+  // Direct match
+  if (journeyData.keyword_volumes[key]) return journeyData.keyword_volumes[key];
+  // Case-insensitive scan
+  for (const [k, v] of Object.entries(journeyData.keyword_volumes)) {
+    if (k.toLowerCase() === key) return v;
+  }
+  // Try matching via brief_signals (which already has volumes joined)
+  const brief = (journeyData.brief_signals || []).find(
+    b => (b.primary_keyword || '').toLowerCase() === key
+  );
+  if (brief && brief.volume) return brief.volume;
+  return null;
+}
 
+function renderStage2() {
+  const groups = [...(journeyData.keyword_groups || [])].sort((a,b) => (b.opportunity_score||0) - (a.opportunity_score||0));
   const intentColor = { informational:'badge-info', transactional:'badge-up', navigational:'badge-flat', commercial:'badge-med' };
+  const volSrcLabel = journeyData.volume_source === 'kp_proxy' ? 'Google Keyword Planner' : 'LLM estimate';
 
   const rows = groups.map((g, i) => {
-    const barW = Math.round((g.opportunity_score||0) / 100 * 80);
+    const barW = Math.min(80, Math.round((g.opportunity_score||0) / 100 * 80));
     const compCls = g.competition === 'low' ? 'badge-low' : g.competition === 'high' ? 'badge-high' : 'badge-med';
+    const compTip = g.competition === 'low'
+      ? 'LOW — Few established sites target this keyword. Easier to rank organically.'
+      : g.competition === 'high'
+        ? 'HIGH — Authoritative sites dominate this keyword. Hard to break in without strong domain authority.'
+        : 'MEDIUM — Moderate competition. Achievable with good content and solid on-page SEO.';
+    const vol = getVolume(g.primary_keyword);
+    const volNum = vol ? `<span style="font-family:monospace;color:#34d399;font-weight:600">${(vol.avg_monthly_searches||0).toLocaleString()}</span>` : `<span style="color:#4b5563">—</span>`;
+    const volRange = vol ? `<span class="badge badge-flat" style="font-size:10px">${esc(vol.volume_range||'?')}</span>` : `<span style="color:#4b5563;font-size:10px">est.</span>`;
     const supKws = (g.supporting_keywords||[]).map(k => `<span class="kw-chip">${esc(k)}</span>`).join('');
     return `
       <tr class="clickable" onclick="toggleKwExpand(${i})">
-        <td style="font-weight:600;color:#cbd5e1">${esc(g.group_name||'')}</td>
-        <td style="color:#60a5fa">${esc(g.primary_keyword||'')}</td>
-        <td><span class="badge ${intentColor[g.intent]||'badge-flat'}">${esc(g.intent||'')}</span></td>
-        <td style="color:#94a3b8">${esc(g.estimated_volume||'')}</td>
-        <td><span class="badge ${compCls}">${esc(g.competition||'')}</span></td>
-        <td><span class="opp-bar" style="width:${barW}px"></span> <span style="font-size:11px;color:#6b7280">${g.opportunity_score||0}</span></td>
+        <td style="font-weight:600;color:#cbd5e1;max-width:160px">${esc(g.group_name||'')}</td>
+        <td style="color:#60a5fa;max-width:180px">${esc(g.primary_keyword||'')}</td>
+        <td><span class="badge ${intentColor[g.intent]||'badge-flat'}" data-tip="${esc(intentTip(g.intent))}">${esc(g.intent||'?')}</span></td>
+        <td>${volNum}</td>
+        <td>${volRange}</td>
+        <td><span class="badge ${compCls}" data-tip="${esc(compTip)}">${esc(g.competition||'?')}</span></td>
+        <td style="white-space:nowrap">
+          <span class="opp-bar" style="width:${barW}px"></span>
+          <span style="font-size:11px;color:#6b7280;margin-left:4px">${g.opportunity_score||0}</span>
+        </td>
       </tr>
       <tr class="kw-expand-row" id="kw-exp-${i}" style="display:none">
-        <td colspan="6">
-          <div style="color:#6b7280;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Supporting keywords</div>
-          <div class="kw-chips">${supKws}</div>
+        <td colspan="7">
+          <div style="color:#6b7280;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Supporting keywords</div>
+          <div class="kw-chips">${supKws || '<span style="color:#4b5563;font-size:11px">None listed</span>'}</div>
         </td>
       </tr>`;
   }).join('');
@@ -361,96 +507,142 @@ function renderStage2() {
   el('stage-2').innerHTML = `
     ${journeyData.keyword_summary ? `<div class="jny-callout">${esc(journeyData.keyword_summary)}</div>` : ''}
     <div class="jny-section">
-      <div class="jny-section-title">Keyword Groups (${groups.length}) — click row to expand supporting keywords</div>
+      <div class="jny-section-title" style="justify-content:space-between">
+        <span>Keyword Groups (${groups.length})</span>
+        <span style="font-size:10px;font-weight:400;color:#4b5563;text-transform:none;letter-spacing:0" data-tip="Where the volume numbers come from. Google Keyword Planner = real monthly search data. LLM estimate = approximate, used when Keyword Planner is unavailable.">
+          Volume: ${esc(volSrcLabel)}
+        </span>
+      </div>
       <div style="overflow-x:auto">
         <table class="kw-table">
           <thead><tr>
-            <th>Group</th><th>Primary Keyword</th><th>Intent</th>
-            <th>Est. Volume</th><th>Competition</th><th>Opp. Score</th>
+            <th data-tip="Keyword cluster name — all supporting keywords are related variations. Click a row to expand them.">Group</th>
+            <th data-tip="The main keyword this article should target. Supporting keywords are woven in naturally throughout the content.">Primary Keyword</th>
+            <th data-tip="Why someone searches this. Informational = learning something. Commercial = comparing options before deciding. Transactional = ready to take action. Navigational = looking for a specific website.">Intent</th>
+            <th data-tip="Average monthly searches from Google Keyword Planner — how many people type this exact phrase per month in India. LLM estimate shown when Keyword Planner data is unavailable.">Monthly Searches</th>
+            <th data-tip="The volume band from Keyword Planner: &lt;100 · 100–1K · 1K–10K · 10K–100K · 100K+. Useful when the exact number isn't available.">Range</th>
+            <th data-tip="How many established websites actively target this keyword in organic search. Hover the badge for details.">Competition</th>
+            <th data-tip="Composite 0–100 score. Higher = better opportunity. Factors: search volume (more = better), competition (lower = better), intent alignment, and SERP feature availability — open PAA slots, no featured snippet = higher score.">Opp. Score</th>
           </tr></thead>
-          <tbody>${rows}</tbody>
+          <tbody>${rows || '<tr><td colspan="7" style="color:#4b5563;text-align:center;padding:20px">No keyword groups for this run.</td></tr>'}</tbody>
         </table>
       </div>
     </div>`;
 }
 
 window.toggleKwExpand = function(i) {
-  const row = document.getElementById(`kw-exp-${i}`);
+  const row = el('kw-exp-' + i);
   if (row) row.style.display = row.style.display === 'none' ? '' : 'none';
 };
 
+function intentTip(intent) {
+  const tips = {
+    informational: 'Someone is learning or researching. Great for top-of-funnel awareness content.',
+    commercial:    'Someone is comparing options or reading reviews before deciding. High purchase intent.',
+    transactional: 'Someone is ready to act — visit, buy, contact. Highest conversion potential.',
+    navigational:  'Someone is looking for a specific website or brand. Lower opportunity for new content.',
+  };
+  return tips[intent] || 'The likely reason behind this search query.';
+}
+
 // ── Stage 3: SERP ──────────────────────────────────────────────────────────
 function renderStage3() {
-  const serp = journeyData.serp;
+  const serp = journeyData.serp || {};
 
-  const ownershipHtml = serp.ownership_summary.length
+  const ownershipHtml = (serp.ownership_summary || []).length
     ? serp.ownership_summary.slice(0, 8).map(([domain, count]) =>
-        `<span class="domain-pill">${esc(domain)} <span>${count}</span></span>`
+        `<span class="domain-pill" data-tip="Ranks #1 for ${count} queries in this cluster.">${esc(domain)} <strong>${count}</strong></span>`
       ).join('')
-    : '<span style="color:#4b5563;font-size:12px;">No ownership data</span>';
+    : '<span style="color:#4b5563;font-size:12px">No ownership data collected.</span>';
 
   const rawByQuery = {};
-  for (const r of (serp.raw_results||[])) {
+  for (const r of (serp.raw_results || [])) {
     rawByQuery[(r.query||'').toLowerCase()] = r.results || [];
   }
 
-  const featRows = (serp.serp_features_table||[]).map((row, i) => {
+  const featRows = (serp.serp_features_table || []).map((row, i) => {
     const domains = (row.top_domains||[]).slice(0,3).map(d =>
       `<span style="font-size:11px;color:#94a3b8;display:block">${esc(d)}</span>`).join('');
     const feats = (row.serp_features||[]).map(f => {
       const cls = f.includes('people_also') ? 'feat-badge feat-paa'
-                : f.includes('featured') ? 'feat-badge feat-snippet'
-                : f.includes('ai') ? 'feat-badge feat-ai'
+                : f.includes('featured')    ? 'feat-badge feat-snippet'
+                : f.includes('ai')          ? 'feat-badge feat-ai'
                 : 'feat-badge';
-      const label = f.replace(/_/g,' ').replace('people also ask','PAA').replace('featured snippet','FS').replace('ai overview','AI');
-      return `<span class="${cls}">${esc(label)}</span>`;
+      const label = f.replace(/_/g,' ')
+        .replace('people also ask','PAA')
+        .replace('featured snippet','FS')
+        .replace('ai overview','AI');
+      const tip = f.includes('people_also') ? 'People Also Ask box present — answering these questions may earn a position here.'
+                : f.includes('featured')    ? 'Featured Snippet present — a direct answer box at the top of results. Can be won by writing a clear, concise answer.'
+                : f.includes('ai')          ? 'AI Overview present — Google is summarising AI-generated answers for this query.'
+                : 'SERP feature present for this query.';
+      return `<span class="${cls}" data-tip="${esc(tip)}">${esc(label)}</span>`;
     }).join('');
-    const oppCls = row.opportunity==='high' ? 'badge-up' : row.opportunity==='low' ? 'badge-high' : 'badge-med';
+    const oppCls = row.opportunity === 'high' ? 'badge-up' : row.opportunity === 'low' ? 'badge-high' : 'badge-med';
+    const oppTip = row.opportunity === 'high'
+      ? 'HIGH — Few strong competitors and SERP feature slots are available. Good conditions to rank.'
+      : row.opportunity === 'low'
+        ? 'LOW — Authoritative sites dominate with thorough, complete content. Harder to break through.'
+        : 'MEDIUM — Competitive but achievable with better content quality and structure.';
     const rawResults = rawByQuery[(row.query||'').toLowerCase()] || [];
-    const resultsHtml = rawResults.slice(0,5).map(r => `
+    const resultsHtml = rawResults.slice(0, 5).map(r => `
       <div class="sr-item">
         <span class="sr-pos">${r.position||'?'}</span>
         <span class="sr-title">${esc(r.title||'')}</span><br>
         <div class="sr-url">${esc((r.link||'').replace(/^https?:\/\//,'').split('/')[0])}</div>
         <div class="sr-snippet">${esc(r.snippet||'')}</div>
       </div>`).join('');
+
     return `
       <tr class="clickable" onclick="toggleSerpAccordion(${i})">
-        <td style="color:#cbd5e1;max-width:220px">${esc(row.query||'')}</td>
+        <td style="color:#cbd5e1;max-width:200px">${esc(row.query||'')}</td>
         <td>${domains}</td>
         <td>${feats}</td>
-        <td style="text-align:center;font-family:monospace;font-size:12px;color:#94a3b8">${row.aeo_score||'—'}</td>
-        <td><span class="badge ${oppCls}">${esc(row.opportunity||'—')}</span></td>
+        <td style="text-align:center;font-family:monospace;font-size:12px;color:#94a3b8">${row.aeo_score != null ? row.aeo_score : '—'}</td>
+        <td><span class="badge ${oppCls}" data-tip="${esc(oppTip)}">${esc(row.opportunity||'—')}</span></td>
       </tr>
       <tr class="serp-accordion" id="serp-acc-${i}" style="display:none">
         <td colspan="5">
           <div class="serp-results-inner">
-            ${rawResults.length ? resultsHtml : '<span style="color:#4b5563;font-size:12px;">No raw results stored</span>'}
+            ${rawResults.length ? resultsHtml : '<span style="color:#4b5563;font-size:12px">No raw results stored for this query.</span>'}
           </div>
         </td>
       </tr>`;
   }).join('');
 
   el('stage-3').innerHTML = `
+    <div class="jny-callout" style="margin-bottom:20px">
+      This data comes from live Google searches (SerpAPI) run for each keyword in this cluster when Layer 1 executed. It shows who wins each query today and where content gaps exist.
+    </div>
+
+    ${renderAeoQuickWinsHtml(journeyData.aeo_quick_wins || [])}
+
     <div class="jny-section">
-      <div class="jny-section-title">Competitor Ownership (queries dominated)</div>
+      <div class="jny-section-title">
+        <span data-tip="How many keyword queries in this cluster each domain currently ranks #1 for. High count = this site dominates the search landscape for your topic.">Competitor Ownership</span>
+      </div>
       <div class="domain-strip">${ownershipHtml}</div>
     </div>
+
     <div class="jny-section">
-      <div class="jny-section-title">SERP Features — click row to see top organic results</div>
+      <div class="jny-section-title">SERP Features — click a row to see its top organic results</div>
       <div style="overflow-x:auto">
         <table class="serp-table">
           <thead><tr>
-            <th>Query</th><th>Top Domains</th><th>Features</th><th>AEO</th><th>Opportunity</th>
+            <th>Query</th>
+            <th data-tip="Domains currently ranking in top positions for this query. These are your direct competitors for this keyword.">Top Domains</th>
+            <th data-tip="SERP features Google shows for this query. PAA = People Also Ask boxes. FS = Featured Snippet. AI = AI Overview. Each represents a content opportunity.">Features</th>
+            <th data-tip="Answer Engine Optimization score (0–100). A high score means Google has no definitive answer yet — no featured snippet, no AI overview. Writing a clear, direct answer gives you a real shot at winning that position.">AEO</th>
+            <th data-tip="Content opportunity rating for this query. High = few strong competitors + open SERP slots. Low = authoritative sites dominate. Hover the badge for details.">Opportunity</th>
           </tr></thead>
-          <tbody>${featRows}</tbody>
+          <tbody>${featRows || '<tr><td colspan="5" style="color:#4b5563;text-align:center;padding:20px">No SERP data collected for this run.</td></tr>'}</tbody>
         </table>
       </div>
     </div>`;
 }
 
 window.toggleSerpAccordion = function(i) {
-  const row = document.getElementById(`serp-acc-${i}`);
+  const row = el('serp-acc-' + i);
   if (row) row.style.display = row.style.display === 'none' ? '' : 'none';
 };
 
@@ -458,10 +650,26 @@ window.toggleSerpAccordion = function(i) {
 async function selectArticle(articleId) {
   selectedId = articleId;
   updateRailSelection();
-  [briefData, articleContent] = await Promise.all([
-    fetch(`/api/journey/${RUN_ID}/article/${articleId}/brief`).then(r => r.json()),
-    fetch(`/api/viewer/articles/${articleId}`).then(r => r.json()),
-  ]);
+
+  el('stage-4').innerHTML = '<div style="padding:24px;color:#4b5563;font-size:13px">Loading brief…</div>';
+  el('stage-5').innerHTML = '<div style="padding:24px;color:#4b5563;font-size:13px">Loading article…</div>';
+
+  try {
+    const [briefRes, contentRes] = await Promise.all([
+      fetch(`/api/journey/${RUN_ID}/article/${articleId}/brief`),
+      fetch(`/api/viewer/articles/${articleId}`),
+    ]);
+    if (!briefRes.ok)   throw new Error(`Brief not found (${briefRes.status})`);
+    if (!contentRes.ok) throw new Error(`Article not found (${contentRes.status})`);
+    [briefData, articleContent] = await Promise.all([briefRes.json(), contentRes.json()]);
+  } catch (err) {
+    el('stage-4').innerHTML = `<div style="padding:24px;color:#f87171;font-size:13px">Failed to load: ${esc(err.message)}</div>`;
+    el('stage-5').innerHTML = `<div style="padding:24px;color:#f87171;font-size:13px">Failed to load: ${esc(err.message)}</div>`;
+    briefData = null;
+    articleContent = null;
+    return;
+  }
+
   renderStage4();
   renderStage5();
   if (currentTab >= 4) showTab(currentTab);
@@ -470,50 +678,87 @@ async function selectArticle(articleId) {
 // ── Stage 4: Brief ─────────────────────────────────────────────────────────
 function renderStage4() {
   if (!briefData) {
-    el('stage-4').innerHTML = '<div class="art-no-select"><span>Select an article in the left rail to see its brief.</span></div>';
+    el('stage-4').innerHTML = '<div class="art-no-select"><span>Click an article in the left rail to see its brief.</span></div>';
     return;
   }
   const a = briefData.article;
   const b = briefData.brief || {};
   const typeCls = a.type === 'hub' ? 'badge-hub' : a.type === 'faq' ? 'badge-faq' : 'badge-spoke';
 
-  const volRows = Object.entries(briefData.keyword_volumes).map(([kw, v]) => {
+  // Priority badge
+  const priorityHtml = b.priority != null
+    ? `<span class="badge badge-flat" data-tip="Internal priority score (0–100). Higher = should be written earlier. Calculated from search volume, competition, and strategic importance.">${b.priority} priority</span>`
+    : '';
+
+  // SERP signals
+  const serpSignalsHtml = b.serp_signals_matched != null
+    ? `<span style="font-size:11px;color:#6b7280" data-tip="How many SERP features (PAA boxes, featured snippet slots, etc.) were confirmed for this keyword. More signals = stronger data foundation for the brief.">${b.serp_signals_matched} SERP signals</span>`
+    : '';
+
+  // Competitor word count
+  const compWcHtml = b.competitor_max_word_count
+    ? `<div style="font-size:12px;color:#94a3b8;margin-top:8px" data-tip="The longest competitor article currently ranking for this keyword. Exceeding it with better structure and more complete information generally improves ranking potential.">
+        Longest competitor: <strong style="color:#f87171">${Number(b.competitor_max_word_count).toLocaleString()} words</strong>
+        → your target: <strong style="color:#34d399">${Number(a.word_count_target||0).toLocaleString()} words</strong>
+       </div>`
+    : '';
+
+  // Schema vacuum callout
+  const schemaHtml = b.has_schema_vacuum && b.recommended_schema
+    ? `<div class="jny-callout green" style="margin-bottom:20px">
+        <strong>Schema opportunity</strong> — No competitor currently uses <strong>${esc(b.recommended_schema)}</strong> markup for this keyword. Adding it gives Google a clearer signal about your content and can earn rich results in search.
+       </div>`
+    : '';
+
+  // Keyword volumes table
+  const volRows = Object.entries(briefData.keyword_volumes || {}).map(([kw, v]) => {
     const compCls = (v.competition||'') === 'low' ? 'badge-low' : (v.competition||'') === 'high' ? 'badge-high' : 'badge-med';
     return `<tr>
       <td style="color:#cbd5e1">${esc(kw)}</td>
-      <td style="font-family:monospace;color:#34d399">${v.avg_monthly_searches != null ? v.avg_monthly_searches.toLocaleString() : '—'}</td>
-      <td><span class="badge ${compCls}">${esc(v.volume_range||'—')}</span></td>
-      <td><span class="badge ${compCls}">${esc(v.competition||'—')}</span></td>
+      <td style="font-family:monospace;color:#34d399;font-weight:600">${v.avg_monthly_searches != null ? Number(v.avg_monthly_searches).toLocaleString() : '—'}</td>
+      <td><span class="badge badge-flat" style="font-size:10px">${esc(v.volume_range||'—')}</span></td>
+      <td><span class="badge ${compCls}" data-tip="${esc(v.competition === 'low' ? 'LOW — fewer competitors, easier to rank.' : v.competition === 'high' ? 'HIGH — authoritative sites dominate, harder to rank.' : 'MEDIUM — achievable with solid content.')}">
+        ${esc(v.competition||'—')}</span></td>
     </tr>`;
   }).join('');
 
+  // PAA to answer
   const paaHtml = (b.paa_questions_to_answer||[]).map((q,i) =>
-    `<li><span class="paa-num">${i+1}.</span>${esc(q)}</li>`
-  ).join('');
+    `<li><span class="paa-num">${i+1}.</span>${esc(q)}</li>`).join('');
 
+  // Brief signal cards
   const signals = [
-    { label: 'Schema',         value: b.recommended_schema || '—' },
-    { label: 'Snippet Format', value: b.snippet_format || '—' },
-    { label: 'Opp. Score',    value: b.opportunity_score ?? '—' },
-    { label: 'AEO Score',     value: b.aeo_opportunity_score ?? '—' },
-    { label: 'Competitor',    value: b.competitor_to_beat || 'None' },
+    { label:'Schema',          value: b.recommended_schema || '—', tip: 'Structured data markup type. Adding this gives Google a clearer signal and can earn rich search results.' },
+    { label:'Snippet Format',  value: b.snippet_format || '—',     tip: 'The recommended content format to win a featured snippet. E.g. "Direct-answer paragraph ≤40 words at top." Google tends to pull structured, scannable answers.' },
+    { label:'Opp. Score',      value: b.opportunity_score ?? '—',  tip: 'Composite opportunity score for this keyword (0–100). Higher = better conditions to rank and drive traffic.' },
+    { label:'AEO Score',       value: b.aeo_opportunity_score ?? '—', tip: 'Answer Engine Optimization score. High score = Google has no definitive answer yet. Great chance to win a featured snippet or AI overview slot.' },
+    { label:'Competitor to Beat', value: b.competitor_to_beat || 'None', tip: 'The site currently performing best for this keyword. Study their content structure, depth, and schema to outperform them.' },
   ];
   const signalsHtml = signals.map(s =>
-    `<div class="brief-signal-card"><div class="bsc-label">${esc(s.label)}</div><div class="bsc-value">${esc(String(s.value))}</div></div>`
-  ).join('');
+    `<div class="brief-signal-card" data-tip="${esc(s.tip)}">
+      <div class="bsc-label">${esc(s.label)}</div>
+      <div class="bsc-value">${esc(String(s.value))}</div>
+     </div>`).join('');
 
   el('stage-4').innerHTML = `
     <div class="brief-hero">
       <div class="brief-art-title">${esc(a.title)}</div>
       <div class="brief-art-meta">
-        <span class="badge ${typeCls}">${esc(a.type||'article')}</span>
+        <span class="badge ${typeCls}" data-tip="${esc(a.type === 'hub' ? 'Hub article — the main piece covering the full topic. Other spoke articles link back to it.' : a.type === 'faq' ? 'FAQ article — answers common questions. Good for PAA rankings and voice search.' : 'Spoke article — covers a specific sub-topic and links back to the hub.')}">${esc(a.type||'article')}</span>
+        ${priorityHtml}
         <span style="font-family:monospace;font-size:11px;color:#60a5fa">/${esc(a.slug)}</span>
-        <span style="font-size:11px;color:#6b7280">target: ${a.word_count_target.toLocaleString()} words</span>
+        <span style="font-size:11px;color:#6b7280">target: ${Number(a.word_count_target||0).toLocaleString()} words</span>
+        ${serpSignalsHtml}
       </div>
+      ${compWcHtml}
     </div>
 
+    ${schemaHtml}
+
     <div class="jny-section">
-      <div class="jny-section-title">Target Keywords</div>
+      <div class="jny-section-title">
+        <span data-tip="The keywords this article is built around. The primary keyword is the main target. Secondary keywords are related terms to naturally include.">Target Keywords</span>
+      </div>
       <div class="brief-kw-primary">${esc(briefData.primary_keyword)}</div>
       <div class="brief-kw-sec">
         ${(briefData.secondary_keywords||[]).map(k => `<span class="kw-chip" style="font-size:12px">${esc(k)}</span>`).join('')}
@@ -522,21 +767,32 @@ function renderStage4() {
 
     ${volRows ? `
     <div class="jny-section">
-      <div class="jny-section-title">Keyword Volumes</div>
+      <div class="jny-section-title">
+        <span data-tip="Real search volume data for this article's target keywords. Source: Google Keyword Planner or LLM estimate.">Keyword Volumes</span>
+      </div>
       <table class="vol-table">
-        <thead><tr><th>Keyword</th><th>Avg Monthly</th><th>Volume Range</th><th>Competition</th></tr></thead>
+        <thead><tr>
+          <th data-tip="The keyword phrase.">Keyword</th>
+          <th data-tip="Average monthly searches — how many people type this phrase per month.">Avg Monthly</th>
+          <th data-tip="Volume band: &lt;100 · 100–1K · 1K–10K · 10K–100K · 100K+">Range</th>
+          <th data-tip="Paid search competition in Google Ads. Low/Medium/High.">Competition</th>
+        </tr></thead>
         <tbody>${volRows}</tbody>
       </table>
     </div>` : ''}
 
     ${paaHtml ? `
     <div class="jny-section">
-      <div class="jny-section-title">PAA Questions to Answer (${(b.paa_questions_to_answer||[]).length})</div>
+      <div class="jny-section-title">
+        <span data-tip="People Also Ask questions this article should answer directly. Covering these increases the chance of winning PAA box positions in search results.">PAA Questions to Answer (${(b.paa_questions_to_answer||[]).length})</span>
+      </div>
       <ul class="paa-answer-list">${paaHtml}</ul>
     </div>` : ''}
 
     <div class="jny-section">
-      <div class="jny-section-title">Brief Signals</div>
+      <div class="jny-section-title">
+        <span data-tip="Key signals that shaped this article's brief — recommended schema, content format, and scores from the SEO intelligence engine.">Brief Signals</span>
+      </div>
       <div class="brief-signals-grid">${signalsHtml}</div>
     </div>
 
@@ -550,57 +806,57 @@ function renderStage4() {
 // ── Stage 5: Article ────────────────────────────────────────────────────────
 function renderStage5() {
   if (!briefData || !articleContent) {
-    el('stage-5').innerHTML = '<div class="art-no-select"><span>Select an article in the left rail to view it.</span></div>';
+    el('stage-5').innerHTML = '<div class="art-no-select"><span>Click an article in the left rail to view it.</span></div>';
     return;
   }
   const a = briefData.article;
   const wca = a.word_count_actual || 0;
-  const wct = a.word_count_target || 1;
+  const wct = a.word_count_target  || 1;
   const wcPct = Math.min(100, Math.round(wca / wct * 100));
-  const fcs   = a.fact_check_score != null ? `${a.fact_check_score}%` : '—';
+  const fcs = a.fact_check_score != null ? `${a.fact_check_score}%` : '—';
 
   const outlineHtml = (a.outline||[]).map(line => {
-    const trimmed = line.trimStart();
-    if (trimmed.startsWith('H2:')) return `<div class="outline-item outline-h2">${esc(trimmed.slice(3).trim())}</div>`;
-    if (trimmed.startsWith('H3:')) return `<div class="outline-item outline-h3">${esc(trimmed.slice(3).trim())}</div>`;
-    return `<div class="outline-item" style="color:#4b5563">${esc(trimmed)}</div>`;
+    const t = line.trimStart();
+    if (t.startsWith('H2:')) return `<div class="outline-h2">${esc(t.slice(3).trim())}</div>`;
+    if (t.startsWith('H3:')) return `<div class="outline-h3">${esc(t.slice(3).trim())}</div>`;
+    return `<div style="color:#4b5563;padding:2px 0;font-size:11px">${esc(t)}</div>`;
   }).join('');
 
   const content = articleContent.content || '';
-  const rendered = typeof marked !== 'undefined' ? marked.parse(content) : `<pre>${esc(content)}</pre>`;
+  const rendered = typeof marked !== 'undefined' ? marked.parse(content) : `<pre style="white-space:pre-wrap;color:#94a3b8;font-size:12px">${esc(content)}</pre>`;
 
   el('stage-5').innerHTML = `
-    <a class="jny-open-btn" href="/output-viewer?run=${RUN_ID}&article=${esc(a.id)}" target="_blank">↗ Open in Viewer</a>
+    <a class="jny-open-btn" href="/output-viewer?run=${RUN_ID}&article=${esc(a.id)}" target="_blank">↗ Open in full viewer</a>
 
     <div class="art-stats-bar">
-      <div class="art-stat">
+      <div class="art-stat" data-tip="Actual word count vs the target. Blue bar shows progress to target.">
         <div class="art-stat-label">Words</div>
         <div class="art-stat-value">${wca.toLocaleString()} <span style="font-size:11px;color:#4b5563">/ ${wct.toLocaleString()}</span></div>
         <div class="wc-bar-wrap"><div class="wc-bar-fill" style="width:${wcPct}%"></div></div>
       </div>
-      <div class="art-stat">
+      <div class="art-stat" data-tip="Percentage of article claims that were verified against the research knowledge base. Higher = more factually grounded.">
         <div class="art-stat-label">Fact Score</div>
         <div class="art-stat-value">${fcs}</div>
       </div>
-      <div class="art-stat">
+      <div class="art-stat" data-tip="Number of internal links injected into this article by the Link Engine.">
         <div class="art-stat-label">Internal Links</div>
         <div class="art-stat-value">${a.internal_link_count}</div>
       </div>
     </div>
 
     ${(a.meta_title || a.meta_description) ? `
-    <div class="serp-card">
-      <div class="serp-card-url">${esc((a.slug||'').replace(/^\/*/,''))}</div>
-      <div class="serp-card-title">${esc(a.meta_title||a.title||'')}</div>
-      <div class="serp-card-desc">${esc(a.meta_description||'')}</div>
+    <div class="serp-preview-card" title="This is how the article will appear in Google search results">
+      <div class="serp-preview-url">${esc((a.slug||'').replace(/^\/*/,''))}</div>
+      <div class="serp-preview-title">${esc(a.meta_title||a.title||'')}</div>
+      <div class="serp-preview-desc">${esc(a.meta_description||'')}</div>
     </div>` : ''}
 
     <div class="art-two-col">
       <div class="art-outline">
-        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;margin-bottom:8px;">Outline</div>
-        ${outlineHtml || '<div style="color:#4b5563;font-size:12px;">No outline data</div>'}
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;margin-bottom:8px">Outline</div>
+        ${outlineHtml || '<div style="color:#4b5563;font-size:12px">No outline data available.</div>'}
       </div>
-      <div class="art-content">${rendered}</div>
+      <div class="art-md">${rendered}</div>
     </div>`;
 }
 
@@ -619,6 +875,12 @@ async function init() {
     showTab(4);
   }
 }
+
+// Event delegation for article clicks (replaces broken inline onclick)
+el('jny-art-list').addEventListener('click', e => {
+  const item = e.target.closest('[data-article-id]');
+  if (item) selectArticle(item.dataset.articleId);
+});
 
 init();
 </script>
