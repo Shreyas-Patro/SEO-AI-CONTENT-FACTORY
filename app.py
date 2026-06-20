@@ -1147,6 +1147,157 @@ async def intelligence_view(
     ))
 
 
+# ─── Pipeline Journey ──────────────────────────────────────────────────────
+
+@app.get("/runs/{run_id}/journey", response_class=HTMLResponse)
+async def journey_view(
+    request: Request,
+    run_id: str,
+    article: str = "",
+    user: dict = Depends(require_user),
+):
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise HTTPException(status_code=404, detail="Run not found")
+    return templates.TemplateResponse(request, "_journey.html", _ctx(user, request=request,
+        run_id=run_id,
+        run=run,
+        initial_article=article,
+        active_page="pipeline",
+    ))
+
+
+@app.get("/api/journey/{run_id}")
+async def journey_api(run_id: str, user: dict = Depends(require_user)):
+    run = get_pipeline_run(run_id)
+    if not run:
+        raise HTTPException(status_code=404, detail="Run not found")
+
+    trend       = load_agent_output(run_id, "trend_scout") or {}
+    keyword_map = load_agent_output(run_id, "keyword_mapper") or {}
+    competitor  = load_agent_output(run_id, "competitor_spy") or {}
+    seo_intel   = load_agent_output(run_id, "seo_intelligence_engine") or {}
+    ca          = load_agent_output(run_id, "content_architect") or {}
+
+    brief_signals = seo_intel.get("content_brief_signals", [])
+    brief_by_kw   = {b.get("primary_keyword", "").lower(): b for b in brief_signals}
+
+    ca_articles = (ca.get("cluster_plan") or {}).get("articles", [])
+    ca_by_db_id = {a.get("db_id"): a for a in ca_articles if a.get("db_id")}
+    ca_by_slug  = {a.get("slug"): a for a in ca_articles if a.get("slug")}
+
+    articles = []
+    if run.get("cluster_id"):
+        for a in get_articles_by_cluster(run["cluster_id"]):
+            ca_art = ca_by_db_id.get(a["id"]) or ca_by_slug.get(a.get("slug", "")) or {}
+            tk = ca_art.get("target_keywords") or {}
+            primary_kw = tk.get("primary", "") if isinstance(tk, dict) else ""
+            opp_score  = brief_by_kw.get(primary_kw.lower(), {}).get("opportunity_score", 0)
+            articles.append({
+                "article_id":        a["id"],
+                "title":             a.get("title", ""),
+                "slug":              a.get("slug", ""),
+                "type":              a.get("article_type", ""),
+                "primary_keyword":   primary_kw,
+                "opportunity_score": opp_score,
+            })
+
+    domain_counts: dict = {}
+    for row in competitor.get("serp_ownership", []):
+        w = row.get("winner", "")
+        if w:
+            domain_counts[w] = domain_counts.get(w, 0) + 1
+    ownership_summary = sorted(domain_counts.items(), key=lambda x: -x[1])
+
+    raw_data = trend.get("raw_data", {})
+
+    return JSONResponse({
+        "run": {
+            "id":             run["id"],
+            "topic":          run.get("topic", ""),
+            "created_at":     run.get("created_at", ""),
+            "total_cost_usd": run.get("total_cost_usd"),
+        },
+        "articles":        articles,
+        "trend": {
+            "paa_questions":        raw_data.get("paa_questions", []),
+            "related_searches":     raw_data.get("related_searches", []),
+            "autocomplete":         raw_data.get("autocomplete", [])[:30],
+            "trends":               raw_data.get("trends", {}),
+            "serp_results_summary": raw_data.get("serp_results_summary", []),
+        },
+        "keyword_groups":  keyword_map.get("keyword_groups", []),
+        "keyword_summary": keyword_map.get("summary", ""),
+        "serp": {
+            "ownership_summary":   ownership_summary,
+            "serp_features_table": seo_intel.get("serp_ownership_map", []),
+            "raw_results":         competitor.get("raw_results", []),
+        },
+        "brief_signals":   brief_signals,
+        "keyword_volumes": seo_intel.get("keyword_volumes", {}),
+        "seo_summary":     seo_intel.get("summary", ""),
+    })
+
+
+@app.get("/api/journey/{run_id}/article/{article_id}/brief")
+async def journey_article_brief(
+    run_id: str,
+    article_id: str,
+    user: dict = Depends(require_user),
+):
+    article = get_article(article_id)
+    if not article:
+        raise HTTPException(status_code=404, detail="Article not found")
+
+    seo_intel = load_agent_output(run_id, "seo_intelligence_engine") or {}
+    ca        = load_agent_output(run_id, "content_architect") or {}
+
+    ca_articles = (ca.get("cluster_plan") or {}).get("articles", [])
+    ca_art = next(
+        (a for a in ca_articles
+         if a.get("db_id") == article_id or a.get("slug") == article.get("slug")),
+        {}
+    )
+
+    tk = ca_art.get("target_keywords") or {}
+    primary_kw      = tk.get("primary", "") if isinstance(tk, dict) else ""
+    secondary_kws   = tk.get("secondary", []) if isinstance(tk, dict) else []
+    word_count_target = ca_art.get("word_count_target") or article.get("word_count") or 0
+    outline = ca_art.get("outline", [])
+
+    brief_signals = seo_intel.get("content_brief_signals", [])
+    matched_brief = next(
+        (b for b in brief_signals
+         if primary_kw and b.get("primary_keyword", "").lower() == primary_kw.lower()),
+        None
+    )
+
+    all_volumes  = seo_intel.get("keyword_volumes", {})
+    relevant_kws = {k.lower() for k in ([primary_kw] + secondary_kws) if k}
+    volumes      = {k: v for k, v in all_volumes.items() if k.lower() in relevant_kws}
+
+    return JSONResponse({
+        "article": {
+            "id":                  article["id"],
+            "title":               article.get("title", ""),
+            "slug":                article.get("slug", ""),
+            "type":                article.get("article_type", ""),
+            "word_count_actual":   article.get("word_count") or 0,
+            "word_count_target":   word_count_target,
+            "fact_check_score":    article.get("fact_check_score"),
+            "internal_link_count": article.get("internal_link_count") or 0,
+            "meta_title":          article.get("meta_title", ""),
+            "meta_description":    article.get("meta_description", ""),
+            "outline":             outline,
+        },
+        "primary_keyword":    primary_kw,
+        "secondary_keywords": secondary_kws,
+        "brief":              matched_brief,
+        "keyword_volumes":    volumes,
+        "seo_summary":        seo_intel.get("summary", ""),
+    })
+
+
 @app.post("/runs/{run_id}/agent/{agent}/rerun")
 async def agent_rerun_route(
     run_id: str,
@@ -2361,17 +2512,30 @@ async def viewer_save_article(
         except Exception:
             pass
 
+    # Fallback: no injected file → save to content_md in the DB
     if not file_path:
-        raise HTTPException(
-            status_code=409,
-            detail="No file path found — article may not have been injected yet",
-        )
+        import re as _re
+        wc = len(content.split())
+        with db_conn() as conn:
+            conn.execute(
+                "UPDATE articles SET content_md=?, word_count=?, updated_at=datetime('now') WHERE id=?",
+                (content, wc, article_id),
+            )
+            conn.commit()
+        return JSONResponse({"success": True, "saved_to": "db"})
 
     fp = Path(file_path)
     if not fp.exists():
-        raise HTTPException(
-            status_code=409, detail=f"File not found on disk: {file_path}"
-        )
+        # file_path recorded but file deleted — save to DB instead
+        import re as _re
+        wc = len(content.split())
+        with db_conn() as conn:
+            conn.execute(
+                "UPDATE articles SET content_md=?, word_count=?, updated_at=datetime('now') WHERE id=?",
+                (content, wc, article_id),
+            )
+            conn.commit()
+        return JSONResponse({"success": True, "saved_to": "db", "note": "file missing on disk"})
 
     # Back up original on first save
     bak = fp.with_suffix(".md.bak")
@@ -2379,7 +2543,7 @@ async def viewer_save_article(
         bak.write_text(fp.read_text(encoding="utf-8"), encoding="utf-8")
 
     fp.write_text(content, encoding="utf-8")
-    return JSONResponse({"success": True, "file_path": str(fp)})
+    return JSONResponse({"success": True, "saved_to": "file", "file_path": str(fp)})
 
 
 @app.get("/api/viewer/articles/{article_id}/facts")
