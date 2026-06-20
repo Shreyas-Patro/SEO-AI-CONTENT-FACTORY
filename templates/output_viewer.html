@@ -323,10 +323,33 @@ function setStatus(state) {
     b.textContent = '● All saved';
     b.className   = 'vw-badge badge-saved';
     isDirty = false;
+  } else if (state === 'saving') {
+    b.textContent = '● Saving…';
+    b.className   = 'vw-badge badge-unsaved';
   } else {
     b.textContent = '● Unsaved changes';
     b.className   = 'vw-badge badge-unsaved';
   }
+}
+
+let _autoSaveTimer = null;
+async function doSave() {
+  if (!currentArticleId) return;
+  setStatus('saving');
+  try {
+    const res = await fetch(`/api/viewer/articles/${currentArticleId}/save`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ content: editor.state.doc.toString() }),
+    });
+    res.ok ? setStatus('saved') : showToast(`Save failed (${res.status})`);
+  } catch (err) {
+    showToast('Save failed — ' + err.message);
+  }
+}
+function scheduleAutoSave() {
+  clearTimeout(_autoSaveTimer);
+  _autoSaveTimer = setTimeout(doSave, 2000);
 }
 
 function showToast(msg) {
@@ -392,6 +415,7 @@ editor = new EditorView({
       syncFmBar(c);
       syncSerp(c);
       if (!isDirty) { isDirty = true; setStatus('unsaved'); }
+      scheduleAutoSave();
     }),
   ],
   parent: el('vw-ed'),
@@ -428,6 +452,7 @@ async function loadArticles(runId, preselect) {
 }
 
 async function loadArticle(articleId) {
+  clearTimeout(_autoSaveTimer);
   currentArticleId = articleId;
   el('vw-save').disabled     = false;
   el('vw-download').disabled = false;
@@ -467,18 +492,9 @@ el('vw-art').addEventListener('change', e => {
   if (e.target.value) loadArticle(e.target.value);
 });
 
-el('vw-save').addEventListener('click', async () => {
-  if (!currentArticleId) return;
-  try {
-    const res = await fetch(`/api/viewer/articles/${currentArticleId}/save`, {
-      method:  'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body:    JSON.stringify({ content: editor.state.doc.toString() }),
-    });
-    res.ok ? setStatus('saved') : showToast(`Save failed (${res.status})`);
-  } catch (err) {
-    showToast('Save failed — ' + err.message);
-  }
+el('vw-save').addEventListener('click', () => {
+  clearTimeout(_autoSaveTimer);
+  doSave();
 });
 
 el('vw-download').addEventListener('click', () => {
