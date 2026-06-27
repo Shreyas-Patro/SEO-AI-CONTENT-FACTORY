@@ -85,15 +85,16 @@ def _force_haiku():
     call_llm always uses JUDGE_MODEL (Haiku) regardless of the active
     model override set in config.yaml.
     """
-    orig = _cl.get_model
-    _cl.get_model = lambda role="bulk": JUDGE_MODEL
+    orig_cl  = _cl.get_model
     import llm as _llm
-    _llm.get_model = _cl.get_model
+    orig_llm = _llm.get_model
+    _cl.get_model  = lambda role="bulk": JUDGE_MODEL
+    _llm.get_model = lambda role="bulk": JUDGE_MODEL
     try:
         yield
     finally:
-        _cl.get_model = orig
-        _llm.get_model = orig
+        _cl.get_model  = orig_cl
+        _llm.get_model = orig_llm
 
 
 def judge_article(

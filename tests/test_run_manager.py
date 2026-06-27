@@ -214,7 +214,12 @@ def clone_baseline_cluster(baseline_run_id: str, test_run_id: str) -> tuple:
             f"INSERT INTO clusters ({', '.join(cluster_cols)}) VALUES ({', '.join('?' * len(cluster_cols))})",
             [cluster.get(c) for c in cluster_cols],
         )
-        hub_article_id = new_hub_ids[0] if new_hub_ids else (list(id_map.values())[0] if id_map else None)
+        if not new_hub_ids:
+            raise RuntimeError(
+                f"Baseline cluster {baseline_cluster_id} has empty hub_article_ids — "
+                "re-run baseline with --reset-baseline"
+            )
+        hub_article_id = new_hub_ids[0]
 
         conn.commit()
 

@@ -223,7 +223,7 @@ TEST_CONFIGS = [
         "model_map": DEFAULT_MODELS,
         "zero_out_agents": [],
         "skip_l2_agents": [],
-        "skip_l3_agents": ["fact_verifier", "brand_auditor", "rewriter"],
+        "skip_l3_agents": ["fact_verifier", "brand_auditor"],   # keep rewriter: no QA checks but still rewrites
         "word_count_target": DEFAULT_WC,
         "rerun_from": RERUN_L3_ONLY,
     },

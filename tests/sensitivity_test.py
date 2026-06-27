@@ -45,9 +45,22 @@ def get_or_create_baseline(reset: bool = False) -> str:
         # Verify baseline artifacts still exist
         runs_dir = Path(__file__).parent.parent / "runs" / run_id
         if runs_dir.exists() and (runs_dir / "trend_scout").exists():
-            print(f"[baseline] Reusing existing baseline: {run_id}")
-            return run_id
-        print("[baseline] Baseline directory missing — regenerating...")
+            # Also verify cluster_id exists in DB (needed for l3_only configs)
+            try:
+                import sys as _sys
+                _sys.path.insert(0, str(Path(__file__).parent.parent))
+                from db.artifacts import get_pipeline_run
+                from db.sqlite_ops import get_cluster
+                run_rec = get_pipeline_run(run_id)
+                cluster_id = (run_rec or {}).get("cluster_id")
+                if cluster_id and get_cluster(cluster_id):
+                    print(f"[baseline] Reusing existing baseline: {run_id}")
+                    return run_id
+                print("[baseline] Baseline cluster not found in DB — regenerating...")
+            except Exception as e:
+                print(f"[baseline] DB check failed ({e}) — regenerating baseline...")
+        else:
+            print("[baseline] Baseline directory missing — regenerating...")
 
     print("[baseline] Running full L1+L2 baseline...")
     run_id = run_baseline("HSR Layout")
@@ -204,7 +217,7 @@ def main():
     parser.add_argument("--reset-baseline",  action="store_true")
     parser.add_argument("--groups",          nargs="+")
     parser.add_argument("--configs",         nargs="+")
-    parser.add_argument("--concurrency",     type=int, default=4)
+    parser.add_argument("--concurrency",     type=int, default=1)
     parser.add_argument("--failed-only",     action="store_true")
     parser.add_argument("--no-judge",        action="store_true")
     parser.add_argument("--report-only",     action="store_true")
@@ -246,6 +259,11 @@ def main():
     print(f"  Baseline: {baseline_run_id}")
     print(f"  Configs to run: {len(pending)} / {len(configs)}")
     print(f"  Concurrency: {args.concurrency}")
+    if args.concurrency > 1:
+        print(f"  [WARNING] --concurrency > 1 with model_variants/l1_data_ablations configs")
+        print(f"            produces invalid results (monkeypatching is not thread-safe).")
+        print(f"            Use --concurrency 1 for configs that use model overrides.")
+        print(f"            --concurrency > 1 is safe only for l3_only configs (no model patches).")
     print(f"  Judge: {'disabled' if args.no_judge else 'enabled (Haiku)'}")
     print(f"{'='*60}\n")
 
