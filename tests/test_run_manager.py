@@ -199,21 +199,22 @@ def clone_baseline_cluster(baseline_run_id: str, test_run_id: str) -> tuple:
             "SELECT * FROM clusters WHERE id = ?", (baseline_cluster_id,)
         ).fetchone()
 
-        hub_article_id = None
-        if cluster_row:
-            cluster = dict(zip(cluster_cols, cluster_row))
-            old_hub_ids   = json.loads(cluster.get("hub_article_ids",   "[]") or "[]")
-            old_spoke_ids = json.loads(cluster.get("spoke_article_ids", "[]") or "[]")
-            new_hub_ids   = [id_map.get(i, i) for i in old_hub_ids]
-            new_spoke_ids = [id_map.get(i, i) for i in old_spoke_ids]
-            cluster["id"]                = new_cluster_id
-            cluster["hub_article_ids"]   = json.dumps(new_hub_ids)
-            cluster["spoke_article_ids"] = json.dumps(new_spoke_ids)
-            conn.execute(
-                f"INSERT INTO clusters ({', '.join(cluster_cols)}) VALUES ({', '.join('?' * len(cluster_cols))})",
-                [cluster.get(c) for c in cluster_cols],
-            )
-            hub_article_id = new_hub_ids[0] if new_hub_ids else (list(id_map.values())[0] if id_map else None)
+        if not cluster_row:
+            raise RuntimeError(f"Cluster {baseline_cluster_id} not found in DB")
+
+        cluster = dict(zip(cluster_cols, cluster_row))
+        old_hub_ids   = json.loads(cluster.get("hub_article_ids",   "[]") or "[]")
+        old_spoke_ids = json.loads(cluster.get("spoke_article_ids", "[]") or "[]")
+        new_hub_ids   = [id_map.get(i, i) for i in old_hub_ids]
+        new_spoke_ids = [id_map.get(i, i) for i in old_spoke_ids]
+        cluster["id"]                = new_cluster_id
+        cluster["hub_article_ids"]   = json.dumps(new_hub_ids)
+        cluster["spoke_article_ids"] = json.dumps(new_spoke_ids)
+        conn.execute(
+            f"INSERT INTO clusters ({', '.join(cluster_cols)}) VALUES ({', '.join('?' * len(cluster_cols))})",
+            [cluster.get(c) for c in cluster_cols],
+        )
+        hub_article_id = new_hub_ids[0] if new_hub_ids else (list(id_map.values())[0] if id_map else None)
 
         conn.commit()
 
@@ -250,7 +251,6 @@ def build_writer_input_snapshot(run_id: str, article_id: str) -> dict:
     Extract a summary of what the lead_writer received as input.
     Reads from the lead_writer's saved input artifact.
     """
-    writer_input = load_artifact(run_id, "lead_writer", "input") or {}
     rpg_out = load_artifact(run_id, "research_prompt_generator", "output") or {}
     faq_out = load_artifact(run_id, "faq_architect", "output") or {}
     ca_out  = load_artifact(run_id, "content_architect", "output") or {}
