@@ -197,10 +197,14 @@ from orchestrator import (
     run_layer1,
     run_layer2,
     run_layer3,
+    run_focused_l1,
+    run_focused_l2,
+    start_focused_article_run,
     start_pipeline_run,
 )
 from scheduler import start_scheduler
 from citation_stripper import strip_citations
+import config_loader
 
 # ─── App setup ────────────────────────────────────────────────────────────
 
@@ -289,6 +293,7 @@ ALL_AGENTS = [
     ("competitor_spy",             "🕵️ Comp Spy",         1),
     ("keyword_mapper",             "🗺️ KW Mapper",        1),
     ("content_architect",          "🏗️ Architect",        2),
+    ("outline_generator",          "📐 Outline",          2),
     ("faq_architect",              "❓ FAQs",             2),
     ("research_prompt_generator",  "🔬 Research",         2),
     ("lead_writer",                "✍️ Writer",           3),
@@ -826,6 +831,50 @@ async def create_run(
         topic, submitted_by=user["username"],
         tenant_id=request.state.tenant_id,
     )
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
+# ─── Focused single-article mode ─────────────────────────────────────────
+
+@app.post("/focused/new")
+async def create_focused_run(
+    request: Request,
+    title: str = Form(...),
+    brief: str = Form(""),
+    user: dict = Depends(require_user),
+):
+    import orchestrator as _orch
+    import db.artifacts as _artifacts
+    if not config_loader.is_feature_enabled("focused_article_mode"):
+        raise HTTPException(404)
+    run_id = _orch.start_focused_article_run(
+        title,
+        brief=brief,
+        submitted_by=user["username"],
+        tenant_id=request.state.tenant_id,
+    )
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
+@app.post("/runs/{run_id}/layer/focused-l1")
+async def run_focused_layer1(run_id: str, user: dict = Depends(require_user)):
+    import orchestrator as _orch
+    if not config_loader.is_feature_enabled("focused_article_mode"):
+        raise HTTPException(404)
+    job_manager.submit(f"{run_id}:fl1", _orch.run_focused_l1, run_id)
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
+@app.post("/runs/{run_id}/layer/focused-l2")
+async def run_focused_layer2(run_id: str, user: dict = Depends(require_user)):
+    import orchestrator as _orch
+    import db.artifacts as _artifacts
+    if not config_loader.is_feature_enabled("focused_article_mode"):
+        raise HTTPException(404)
+    run = _artifacts.get_pipeline_run(run_id)
+    if not run or run.get("gate_status") != "approved":
+        raise HTTPException(400, "Gate not approved — approve L1 intel before running L2")
+    job_manager.submit(f"{run_id}:fl2", _orch.run_focused_l2, run_id)
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
 
 
