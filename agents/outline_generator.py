@@ -67,8 +67,10 @@ def _build_prompt(title: str, brief: str, keyword_map: dict, intel_brief: dict) 
     paa = list(dict.fromkeys(paa))[:8]  # deduplicate, cap at 8
 
     # Derive suggested word count from keyword volumes
+    # keyword_mapper writes estimated_volume as "high"/"medium"/"low" strings
+    _VOL_MAP = {"high": 15_000, "medium": 3_000, "low": 200}
     max_vol = max(
-        (g.get("est_monthly_searches") or 0 for g in groups),
+        (_VOL_MAP.get(g.get("estimated_volume", "low"), 0) for g in groups),
         default=0
     )
     suggested_wc = _derive_word_count_target(max_vol)
@@ -88,7 +90,7 @@ Generate the complete H2/H3 outline for this single article. Return JSON only.""
 class OutlineGeneratorAgent(AgentBase):
     NAME = "outline_generator"
     READS_STATE = [StateKeys.KEYWORD_MAP, StateKeys.INTELLIGENCE_BRIEF]
-    WRITES_STATE = [StateKeys.CLUSTER_PLAN]
+    WRITES_STATE = []
     OUTPUT_REQUIRED = ["cluster_id", "article_id"]
     OUTPUT_NON_EMPTY = ["outline"]
     MAX_VALIDATION_RETRIES = 2
@@ -143,9 +145,10 @@ class OutlineGeneratorAgent(AgentBase):
         )
 
         # Create single article record
+        title_slug = _slugify(title)
         article_id = create_article(
             title=title,
-            slug=_slugify(title),
+            slug=title_slug,
             cluster_id=cluster_id,
             article_type=article_type,
             target_keywords=target_keywords,
@@ -162,7 +165,7 @@ class OutlineGeneratorAgent(AgentBase):
             "articles": [{
                 "db_id": article_id,
                 "title": title,
-                "slug": _slugify(title),
+                "slug": title_slug,
                 "type": article_type,
                 "word_count_target": word_count_target,
                 "outline": outline,

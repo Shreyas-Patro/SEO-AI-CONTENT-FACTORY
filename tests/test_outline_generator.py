@@ -59,7 +59,6 @@ def test_word_count_target_low_volume():
 
 def test_agent_validate_output_rejects_empty_outline():
     from agents.outline_generator import OutlineGeneratorAgent
-    from unittest.mock import MagicMock
     agent = OutlineGeneratorAgent.__new__(OutlineGeneratorAgent)
     agent.run_id = "test"
     agent.cluster_id = None
