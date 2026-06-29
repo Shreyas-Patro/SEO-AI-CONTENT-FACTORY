@@ -844,7 +844,6 @@ async def create_focused_run(
     user: dict = Depends(require_user),
 ):
     import orchestrator as _orch
-    import db.artifacts as _artifacts
     if not config_loader.is_feature_enabled("focused_article_mode"):
         raise HTTPException(404)
     run_id = _orch.start_focused_article_run(
