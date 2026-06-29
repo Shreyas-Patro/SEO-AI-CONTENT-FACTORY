@@ -62,7 +62,7 @@ class RewriterAgent(AgentBase):
         print(f"[rewriter] {article['title']} — "
               f"{len(fact_issues)} fact issues, {len(brand_issues)} brand issues")
 
-        # ── Build the issues block ──
+        # -- Build the issues block --
         issues_text = []
         for c in fact_issues[:15]:
             claim = c.get("claim_text", "")
@@ -118,7 +118,7 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
             current_stage="rewriter",
         )
 
-        # ── Validate no citations leaked into the clean version ──
+        # -- Validate no citations leaked into the clean version --
         from citation_stripper import validate_no_citations
         try:
             validate_no_citations(new_content_clean, article_id)
@@ -132,7 +132,7 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
             new_content_clean[:500],
         )
 
-        print(f"  ✅ Rewrite complete — {new_word_count} words")
+        print(f"  [ok] Rewrite complete — {new_word_count} words")
 
         return {
             "article_id": article_id,

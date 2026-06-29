@@ -1,0 +1,232 @@
+{
+  "config_name": "no_brand_auditor",
+  "group": "l3_ablations",
+  "status": "completed",
+  "config_definition": {
+    "name": "no_brand_auditor",
+    "group": "l3_ablations",
+    "model_map": {
+      "writer": "claude-haiku-4-5-20251001",
+      "architect": "claude-haiku-4-5-20251001",
+      "bulk": "claude-haiku-4-5-20251001"
+    },
+    "zero_out_agents": [],
+    "skip_l2_agents": [],
+    "skip_l3_agents": [
+      "brand_auditor"
+    ],
+    "word_count_target": 1100,
+    "rerun_from": "l3_only"
+  },
+  "run_id": "prun-d849473b-f82",
+  "baseline_run_id": "prun-acc8005a-005",
+  "started_at": "2026-06-29T14:54:32.328653",
+  "completed_at": "2026-06-29T14:57:33.391192",
+  "total_cost_usd": 0.739138,
+  "total_duration_seconds": 181.1,
+  "total_llm_calls": 12,
+  "total_tokens_in": 35567,
+  "total_tokens_out": 56839,
+  "total_serp_calls": 25,
+  "agent_metrics": {
+    "trend_scout": {
+      "status": "completed",
+      "cost_usd": 0.001479,
+      "duration_seconds": 0,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "serp_calls": 15,
+      "serp_cache_hits": 0,
+      "attempts": 0,
+      "validation_problems": []
+    },
+    "competitor_spy": {
+      "status": "completed",
+      "cost_usd": 0.100782,
+      "duration_seconds": 220.87,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 3919,
+      "tokens_out": 5935,
+      "serp_calls": 10,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "keyword_mapper": {
+      "status": "completed",
+      "cost_usd": 0.008361,
+      "duration_seconds": 10.96,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 2646,
+      "tokens_out": 1561,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "seo_intelligence_engine": {
+      "status": "completed",
+      "cost_usd": 0,
+      "duration_seconds": 0.24,
+      "llm_calls": 0,
+      "llm_cache_hits": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "content_architect": {
+      "status": "completed",
+      "cost_usd": 0.248817,
+      "duration_seconds": 256.46,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 3924,
+      "tokens_out": 15803,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "faq_architect": {
+      "status": "completed",
+      "cost_usd": 0.200307,
+      "duration_seconds": 223.42,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 1794,
+      "tokens_out": 12995,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "research_prompt_generator": {
+      "status": "completed",
+      "cost_usd": 0.10716,
+      "duration_seconds": 149.05,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 4800,
+      "tokens_out": 6184,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "lead_writer": {
+      "status": "completed",
+      "cost_usd": 0.019179,
+      "duration_seconds": 33.22,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 5054,
+      "tokens_out": 3784,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "fact_verifier": {
+      "status": "completed",
+      "cost_usd": 0.019878,
+      "duration_seconds": 25.01,
+      "llm_calls": 3,
+      "llm_cache_hits": 5,
+      "tokens_in": 6067,
+      "tokens_out": 3756,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "brand_auditor": {
+      "status": "skipped",
+      "cost_usd": 0,
+      "duration_seconds": 0,
+      "llm_calls": 0,
+      "llm_cache_hits": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 0,
+      "validation_problems": []
+    },
+    "rewriter": {
+      "status": "completed",
+      "cost_usd": 0.019157,
+      "duration_seconds": 34.24,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 4591,
+      "tokens_out": 3871,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    },
+    "meta_tagger": {
+      "status": "completed",
+      "cost_usd": 0.014018,
+      "duration_seconds": 18.61,
+      "llm_calls": 1,
+      "llm_cache_hits": 0,
+      "tokens_in": 2772,
+      "tokens_out": 2950,
+      "serp_calls": 0,
+      "serp_cache_hits": 0,
+      "attempts": 1,
+      "validation_problems": []
+    }
+  },
+  "writer_input_snapshot": {
+    "seo_brief_present": false,
+    "faq_count": 0,
+    "competitor_signals_in_brief": false,
+    "keyword_density_plan_present": false,
+    "word_count_target": 1100,
+    "outline_sections": 0,
+    "paa_questions_in_brief": 0
+  },
+  "article": {
+    "word_count": 1865,
+    "brand_tone_score": null,
+    "fact_check_score": 0.1613,
+    "readability_score": null,
+    "meta_title": "HSR Layout Rent Guide 2026: PG, 1/2/3 BHK Prices",
+    "meta_description": "HSR Layout rent guide: 2 BHK \u20b922k-35k, 1 BHK \u20b914k-22k, PG \u20b96k-15k. Compare sectors & find your budget. Read now.",
+    "faq_count": 7
+  },
+  "judge": {
+    "model_used": "claude-haiku-4-5-20251001",
+    "tokens_in": 3357,
+    "tokens_out": 256,
+    "cost_usd": 0.00371,
+    "cached": false,
+    "article_quality": {
+      "h2_structure": 3,
+      "keyword_density": 4,
+      "data_richness": 8,
+      "paa_coverage": 4,
+      "tone_compliance": 7,
+      "subtotal": 26
+    },
+    "input_utilisation": {
+      "seo_brief_followed": false,
+      "competitor_signals_used": true,
+      "trend_data_used": true,
+      "faq_data_incorporated": false,
+      "research_prompt_followed": false,
+      "subtotal": 20
+    },
+    "total_score": 46,
+    "verdict": "Article delivers strong rent data and competitor comparisons but critically fails to meet the 9-H2 structure requirement (only 3 present), lacks required sections on Metro/Schools/Startup Hub/Property Rates/HSR Layout definition, has weak keyword density (~0.7% vs 1.2% target), and includes no FAQ section despite PAA questions being answerable; tone is generally compliant but article is incomplete against brief specification."
+  }
+}

@@ -39,7 +39,7 @@ from db.pipeline_state import StateKeys, PipelineState
 from db.sqlite_ops import cache_get, cache_set
 
 
-# ── Thresholds ────────────────────────────────────────────────────────────────
+# -- Thresholds ----------------------------------------------------------------
 _THIN_SNIPPET_CHARS = 120   # snippets shorter than this = vulnerable to takeover
 _WEAK_POSITION = 5          # position 5+ with a snippet = contestable
 _AEO_WIN_THRESHOLD = 70     # AEO score ≥ this = quick-win target
@@ -48,7 +48,7 @@ _MAX_AEO_WINS = 25          # cap on returned AEO quick wins
 _PAA_MIN_OVERLAP = 2        # min shared meaningful words to match PAA to a group
 
 
-# ── Schema type inference ─────────────────────────────────────────────────────
+# -- Schema type inference -----------------------------------------------------
 
 def _infer_schema_type(query: str) -> str:
     """Map a query to the most appropriate schema.org type."""
@@ -78,7 +78,7 @@ def _infer_snippet_format(query: str) -> str:
     return "paragraph"
 
 
-# ── Snippet sniper scoring ────────────────────────────────────────────────────
+# -- Snippet sniper scoring ----------------------------------------------------
 
 def _sniper_score(url_entry: dict, has_featured_snippet: bool) -> int:
     """
@@ -140,7 +140,7 @@ def _takeover_strategy(query: str, sniper_score: int) -> str:
     )
 
 
-# ── PAA matching ──────────────────────────────────────────────────────────────
+# -- PAA matching --------------------------------------------------------------
 
 _STOPWORDS = {
     "in", "of", "the", "a", "an", "to", "for", "and", "or",
@@ -166,17 +166,71 @@ def _match_paa_to_group(paa_questions: list, keywords: list) -> list:
     return matched[:5]
 
 
-# ── Priority scoring ──────────────────────────────────────────────────────────
+# -- Priority scoring ----------------------------------------------------------
 
-def _compute_priority(group: dict, volume_data: dict, aeo_score: int, has_vacuum: bool) -> int:
+# Inline copy of question prefixes (mirrors RPG — kept here to avoid circular import)
+_QUESTION_PREFIXES_SEO = (
+    "what is ", "what are ", "what does ", "what do ", "what was ",
+    "how to ", "how does ", "how do ", "how is ", "how are ", "how much ",
+    "why is ", "why are ", "why does ", "why do ",
+    "who is ", "who are ", "who owns ", "who founded ", "who built ",
+    "when is ", "when are ", "when does ", "when was ",
+    "where is ", "where are ", "where to ",
+    "which is ", "which are ",
+    "can i ", "can you ", "should i ", "should you ",
+    "is it ", "is there ", "are there ", "will it ",
+    "define ", "meaning of ", "difference between ",
+)
+
+
+def _extract_head_term_seo(keyword: str) -> str | None:
+    """'what is sale deed?' → 'sale deed'. Returns None for non-question keywords."""
+    kw = keyword.lower().strip().rstrip("?").strip()
+    for prefix in _QUESTION_PREFIXES_SEO:
+        if kw.startswith(prefix):
+            head = kw[len(prefix):].strip()
+            if len(head) > 2:
+                return head
+    return None
+
+
+def _best_subphrase_seo(keyword: str, vols_lower: dict) -> tuple[str | None, int]:
+    """Find the highest-volume n-gram sub-phrase of `keyword`, skipping the exact keyword.
+    N-gram only — no word-overlap — so only literally-contained phrases qualify.
+    Used for TCV: 'sale deed documents required' (90/mo) → 'sale deed' (14,800/mo)."""
+    kw_clean = keyword.lower().strip().rstrip("?").strip()
+    words = [w for w in kw_clean.split() if len(w) > 2]
+    best_kw, best_vol = None, 0
+
+    for length in range(min(len(words), 5), 1, -1):
+        for start in range(len(words) - length + 1):
+            phrase = " ".join(words[start:start + length])
+            if phrase == kw_clean:
+                continue
+            d = vols_lower.get(phrase)
+            if d:
+                v = d.get("avg_monthly_searches", 0)
+                if v > best_vol:
+                    best_kw, best_vol = phrase, v
+
+    return (best_kw, best_vol) if best_vol > 0 else (None, 0)
+
+
+def _compute_priority(
+    group: dict, volume_data: dict, aeo_score: int, has_vacuum: bool,
+    total_capturable_vol: int = 0,
+) -> int:
     score = min(group.get("opportunity_score", 50), 100)
 
-    avg_vol = volume_data.get("avg_monthly_searches", 0)
-    if avg_vol >= 10000:
+    # Use total capturable volume (primary + head term + secondary keywords)
+    # if available; fall back to just the primary keyword volume.
+    effective_vol = total_capturable_vol if total_capturable_vol > 0 \
+                    else volume_data.get("avg_monthly_searches", 0)
+    if effective_vol >= 10000:
         score += 20
-    elif avg_vol >= 1000:
+    elif effective_vol >= 1000:
         score += 10
-    elif avg_vol >= 100:
+    elif effective_vol >= 100:
         score += 5
 
     if aeo_score >= 80:
@@ -190,7 +244,7 @@ def _compute_priority(group: dict, volume_data: dict, aeo_score: int, has_vacuum
     return min(score, 100)
 
 
-# ── Keyword Planner integration ───────────────────────────────────────────────
+# -- Keyword Planner integration -----------------------------------------------
 
 _KP_REQUIRED_ENV = [
     "GOOGLE_DEVELOPER_TOKEN",
@@ -218,48 +272,126 @@ def _volume_to_range(avg: int) -> str:
     return "<100"
 
 
+def _gkp_client():
+    """Build and return a GoogleAdsClient from env vars."""
+    from google.ads.googleads.client import GoogleAdsClient  # type: ignore
+    customer_ids_raw = os.environ["GOOGLE_CUSTOMER_IDS"]
+    child_customer_id = customer_ids_raw.split(",")[0].strip()
+    client = GoogleAdsClient.load_from_dict({
+        "developer_token": os.environ["GOOGLE_DEVELOPER_TOKEN"],
+        "client_id":       os.environ["GOOGLE_CLIENT_ID"],
+        "client_secret":   os.environ["GOOGLE_CLIENT_SECRET"],
+        "refresh_token":   os.environ["GOOGLE_REFRESH_TOKEN"],
+        "login_customer_id": os.environ["GOOGLE_LOGIN_CUSTOMER_ID"],
+        "use_proto_plus":  True,
+    })
+    return client, child_customer_id
+
+
+def _call_keyword_planner_historical(keywords: list) -> tuple:
+    """
+    Direct volume lookup via GenerateKeywordHistoricalMetrics.
+
+    Returns (results_dict, error_str_or_None).
+    results_dict: {keyword_text: {"avg_monthly_searches": int, ...}}
+    error_str:    None on success, human-readable error on failure.
+
+    Processes keywords in batches of 20 with retry-on-429.
+    The API rate-limits to ~1 call/sec per method; we sleep 5 s between
+    batches and retry once on 429 with the suggested backoff + 2 s buffer.
+    """
+    import time, re as _re
+    if not keywords:
+        return {}, None
+    try:
+        client, customer_id = _gkp_client()
+        kpi_service = client.get_service("KeywordPlanIdeaService")
+        results = {}
+
+        def _do_batch(batch):
+            req = client.get_type("GenerateKeywordHistoricalMetricsRequest")
+            req.customer_id = customer_id
+            req.language = "languageConstants/1000"
+            req.geo_target_constants.append("geoTargetConstants/2356")  # India
+            req.keywords.extend(batch)
+            return kpi_service.generate_keyword_historical_metrics(request=req)
+
+        for i in range(0, len(keywords), 20):
+            batch = [k for k in keywords[i:i + 20] if k]
+            if not batch:
+                continue
+            # Pause between batches to stay under the per-method rate limit
+            if i > 0:
+                time.sleep(5)
+            for attempt in range(3):
+                try:
+                    response = _do_batch(batch)
+                    break
+                except Exception as retry_err:
+                    err_str = str(retry_err)
+                    if "429" in err_str or "exhausted" in err_str.lower():
+                        # Parse "Retry in N seconds" from error message
+                        m = _re.search(r"Retry in (\d+) second", err_str)
+                        wait = int(m.group(1)) + 2 if m else 10
+                        print(f"  [seo_intel] GKP rate limit hit, waiting {wait}s (attempt {attempt+1}/3)")
+                        time.sleep(wait)
+                        if attempt == 2:
+                            raise
+                    else:
+                        raise
+            for result in response.results:
+                kw = result.text
+                m  = result.keyword_metrics
+                if m is None:
+                    avg, comp = 0, "n/a"
+                else:
+                    avg  = m.avg_monthly_searches or 0
+                    comp = str(m.competition.name).lower() if hasattr(m, "competition") else "n/a"
+                results[kw] = {
+                    "avg_monthly_searches": avg,
+                    "volume_range": _volume_to_range(avg),
+                    "competition":  comp,
+                    "source": "Google Keyword Planner",
+                }
+        return results, None
+    except Exception as e:
+        err = str(e)
+        print(f"  [seo_intel] GKP historical metrics error: {err}")
+        return {}, err
+
+
 def _call_keyword_planner(keywords: list) -> dict:
     """
-    Call Google Ads Keyword Planner API.
-    Returns {keyword: {"avg_monthly_searches": int, "volume_range": str, "competition": str}}
+    Keyword discovery via GenerateKeywordIdeas.
 
-    Requires:  pip install google-ads
-    Docs:      https://developers.google.com/google-ads/api/docs/keyword-planning/generate-keyword-ideas
+    Used during the initial SEO intelligence run to discover high-volume keyword
+    IDEAS from a topic seed.  For looking up volumes for specific known keywords
+    (secondary keywords, PAA questions, long-tail terms) use
+    _call_keyword_planner_historical() which is a direct lookup.
+
+    Returns {keyword: {"avg_monthly_searches": int, "volume_range": str, "competition": str}}
     """
     try:
-        from google.ads.googleads.client import GoogleAdsClient  # type: ignore
-
-        customer_ids_raw = os.environ["GOOGLE_CUSTOMER_IDS"]
-        child_customer_id = customer_ids_raw.split(",")[0].strip()
-
-        client = GoogleAdsClient.load_from_dict({
-            "developer_token": os.environ["GOOGLE_DEVELOPER_TOKEN"],
-            "client_id": os.environ["GOOGLE_CLIENT_ID"],
-            "client_secret": os.environ["GOOGLE_CLIENT_SECRET"],
-            "refresh_token": os.environ["GOOGLE_REFRESH_TOKEN"],
-            "login_customer_id": os.environ["GOOGLE_LOGIN_CUSTOMER_ID"],
-            "use_proto_plus": True,
-        })
-
+        client, customer_id = _gkp_client()
         kpi_service = client.get_service("KeywordPlanIdeaService")
-        customer_id = child_customer_id
 
         request = client.get_type("GenerateKeywordIdeasRequest")
         request.customer_id = customer_id
-        request.language = "languageConstants/1000"          # English
+        request.language = "languageConstants/1000"
         request.geo_target_constants.append("geoTargetConstants/2356")  # India
         request.include_adult_keywords = False
-        request.keyword_seed.keywords.extend(keywords[:20])  # API limit per call
+        request.keyword_seed.keywords.extend(keywords[:20])
 
         results = {}
         for idea in kpi_service.generate_keyword_ideas(request=request):
-            kw = idea.text
-            metrics = idea.keyword_idea_metrics
-            avg = metrics.avg_monthly_searches or 0
+            kw  = idea.text
+            m   = idea.keyword_idea_metrics
+            avg = m.avg_monthly_searches or 0
             results[kw] = {
                 "avg_monthly_searches": avg,
                 "volume_range": _volume_to_range(avg),
-                "competition": str(metrics.competition.name).lower(),
+                "competition":  str(m.competition.name).lower(),
+                "source": "Google Keyword Planner",
             }
         return results
 
@@ -311,16 +443,38 @@ def _get_volumes_via_serpapi(keywords: list, serpapi_key: str) -> dict:
                     avg = int(sum(m.get("monthly_searches", 0) for m in monthly) / len(monthly))
                 elif isinstance(monthly, (int, float)):
                     avg = int(monthly)
-                if kw and avg:
+                if kw:
                     volumes[kw] = {
                         "avg_monthly_searches": avg,
                         "volume_range": _volume_to_range(avg),
-                        "competition": kw_result.get("competition", "medium"),
+                        "competition": kw_result.get("competition", "medium") if avg else "n/a",
                         "source": "serpapi",
                     }
         except Exception as e:
             print(f"  [seo_intel] SerpAPI volume batch failed: {e}")
     return volumes
+
+
+def fill_missing_with_placeholders(requested: list, volumes: dict) -> None:
+    """
+    For every keyword we tried to fetch that wasn't returned by GKP or SerpAPI,
+    add a placeholder entry so the UI shows '<100' instead of '—'.
+
+    GKP is an ideas generator — it doesn't do direct lookups.  Niche keywords
+    simply don't appear in its response even when used as seeds.  A placeholder
+    makes it explicit that we tried, and that the keyword has negligible volume.
+    Mutates `volumes` in place.
+    """
+    existing_lower = {k.lower() for k in volumes}
+    for kw in requested:
+        if kw and kw.lower() not in existing_lower:
+            volumes[kw] = {
+                "avg_monthly_searches": 0,
+                "volume_range": "<100",
+                "competition": "n/a",
+                "source": "not_in_gkp",
+            }
+            existing_lower.add(kw.lower())
 
 
 # Enhanced proxy: maps keyword_mapper's estimated_volume to a concrete number
@@ -379,7 +533,7 @@ def _fetch_keyword_volumes(keyword_groups: list, topic: str) -> tuple[dict, str]
     return _proxy_volumes(keyword_groups), "enhanced proxy"
 
 
-# ── Main agent ────────────────────────────────────────────────────────────────
+# -- Main agent ----------------------------------------------------------------
 
 class SeoIntelligenceEngine(AgentBase):
     NAME = "seo_intelligence_engine"
@@ -415,7 +569,7 @@ class SeoIntelligenceEngine(AgentBase):
 
         print(f"[seo_intelligence_engine] Processing: {topic!r}")
 
-        # ── Unpack upstream signals ──────────────────────────────────────────
+        # -- Unpack upstream signals ------------------------------------------
         raw_data = trend_data.get("raw_data") or {}
         aeo_scores       = raw_data.get("aeo_scores") or []
         paa_questions    = raw_data.get("paa_questions") or []
@@ -428,7 +582,7 @@ class SeoIntelligenceEngine(AgentBase):
 
         keyword_groups   = keyword_map.get("keyword_groups") or []
 
-        # ── Build index structures ────────────────────────────────────────────
+        # -- Build index structures --------------------------------------------
         # aeo_scores indexed by query
         aeo_by_query: dict = {}
         for a in aeo_scores:
@@ -460,35 +614,35 @@ class SeoIntelligenceEngine(AgentBase):
             f"{len(keyword_groups)} keyword groups"
         )
 
-        # ── 1. SERP Ownership Map ────────────────────────────────────────────
+        # -- 1. SERP Ownership Map --------------------------------------------
         serp_ownership_map = self._build_serp_ownership_map(
             aeo_scores, aeo_by_query, serp_by_query, urls_by_query, comp_own_by_query
         )
 
-        # ── 2. Snippet Sniper ────────────────────────────────────────────────
+        # -- 2. Snippet Sniper ------------------------------------------------
         snippet_sniper = self._build_snippet_sniper(aeo_by_query, urls_by_query)
 
-        # ── 3. Schema Vacuums ────────────────────────────────────────────────
+        # -- 3. Schema Vacuums ------------------------------------------------
         schema_vacuums = self._find_schema_vacuums(aeo_scores)
 
-        # ── 4. AEO Quick Wins ────────────────────────────────────────────────
+        # -- 4. AEO Quick Wins ------------------------------------------------
         aeo_quick_wins = self._find_aeo_quick_wins(aeo_scores, comp_aeo_opps)
 
-        # ── 5. Keyword Volumes ────────────────────────────────────────────────
+        # -- 5. Keyword Volumes ------------------------------------------------
         print("  Fetching keyword volumes...")
         keyword_volumes, volume_source = _fetch_keyword_volumes(keyword_groups, topic)
 
-        # ── 6. Content Brief Signals (per keyword group) ─────────────────────
+        # -- 6. Content Brief Signals (per keyword group) ---------------------
         content_brief_signals = self._build_content_brief_signals(
             keyword_groups, keyword_volumes,
             serp_ownership_map, snippet_sniper,
             schema_vacuums, aeo_quick_wins, paa_questions
         )
 
-        # ── 7. Keyword Plan (volume-ranked per-group plan with density targets) ─
+        # -- 7. Keyword Plan (volume-ranked per-group plan with density targets) -
         keyword_plan = self._build_keyword_plan(keyword_volumes, keyword_groups, topic)
 
-        # ── Summary ──────────────────────────────────────────────────────────
+        # -- Summary ----------------------------------------------------------
         n_sniper_high   = sum(1 for s in snippet_sniper if s["sniper_score"] >= 70)
         n_vacuums       = len(schema_vacuums)
         n_aeo_wins      = len(aeo_quick_wins)
@@ -521,9 +675,9 @@ class SeoIntelligenceEngine(AgentBase):
             "summary": summary,
         }
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
     # 1. SERP OWNERSHIP MAP
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
 
     def _build_serp_ownership_map(
         self,
@@ -599,9 +753,9 @@ class SeoIntelligenceEngine(AgentBase):
         print(f"  SERP ownership map: {len(ownership_map)} queries")
         return ownership_map
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
     # 2. SNIPPET SNIPER
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
 
     def _build_snippet_sniper(
         self, aeo_by_query: dict, urls_by_query: dict
@@ -651,9 +805,9 @@ class SeoIntelligenceEngine(AgentBase):
         print(f"  Snippet sniper: {len(targets)} targets ({n_high} high-priority ≥70)")
         return targets
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
     # 3. SCHEMA VACUUMS
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
 
     def _find_schema_vacuums(self, aeo_scores: list) -> list:
         """
@@ -696,9 +850,9 @@ class SeoIntelligenceEngine(AgentBase):
         print(f"  Schema vacuums: {len(vacuums)} found")
         return vacuums
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
     # 4. AEO QUICK WINS
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
 
     def _find_aeo_quick_wins(
         self, aeo_scores: list, comp_aeo_opps: list
@@ -765,9 +919,9 @@ class SeoIntelligenceEngine(AgentBase):
         print(f"  AEO quick wins: {len(wins[:_MAX_AEO_WINS])} (score ≥ {_AEO_WIN_THRESHOLD})")
         return wins[:_MAX_AEO_WINS]
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
     # 6. KEYWORD PLAN (volume-ranked per-group plan with density targets)
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
 
     def _build_keyword_plan(
         self,
@@ -895,9 +1049,9 @@ class SeoIntelligenceEngine(AgentBase):
             "volume_source":           "SerpAPI" if keyword_volumes else "none",
         }
 
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
     # 7. CONTENT BRIEF SIGNALS (per keyword group)
-    # ─────────────────────────────────────────────────────────────────────────
+    # -------------------------------------------------------------------------
 
     def _build_content_brief_signals(
         self,
@@ -938,9 +1092,12 @@ class SeoIntelligenceEngine(AgentBase):
             supporting  = group.get("supporting_keywords", []) or []
             all_kws     = [primary_kw] + supporting
 
-            # Volume — try primary keyword first, then supporting, then
-            # highest-volume KP idea (KP returns idea keywords, not input keywords,
-            # so exact-string lookup almost always misses without this fallback)
+            # Volume lookup: try exact → supporting → n-gram sub-phrase → word-overlap.
+            # IMPORTANT: check for non-zero volume at each step — an exact 0-volume
+            # match is not "found" and must still fall through to the overlap search.
+            def _has_vol(d):
+                return bool(d and d.get("avg_monthly_searches", 0))
+
             # 1. Exact match (case-insensitive)
             volume_data = (
                 keyword_volumes.get(primary_kw)
@@ -948,15 +1105,34 @@ class SeoIntelligenceEngine(AgentBase):
                 or {}
             )
             # 2. Supporting keyword exact match
-            if not volume_data:
+            if not _has_vol(volume_data):
                 for kw in supporting:
                     vol = keyword_volumes.get(kw) or keyword_volumes.get(kw.lower())
-                    if vol:
+                    if _has_vol(vol):
                         volume_data = vol
                         break
-            # 3. Best-volume word-overlap match across entire keyword_volumes dict
-            #    Ranks by (has_overlap, volume DESC) so highest-traffic keyword wins.
-            if not volume_data and keyword_volumes:
+            # 3. N-gram sub-phrase search: find highest-volume sub-phrase in the dict
+            if not _has_vol(volume_data) and keyword_volumes:
+                words = [w for w in primary_kw.lower().split() if len(w) > 2]
+                best_vol, best_kp_key = 0, None
+                for length in range(min(len(words), 5), 1, -1):
+                    for start in range(len(words) - length + 1):
+                        phrase = " ".join(words[start:start + length])
+                        if phrase == primary_kw.lower():
+                            continue
+                        kp_data = keyword_volumes.get(phrase)
+                        if kp_data:
+                            vol = kp_data.get("avg_monthly_searches", 0)
+                            if vol > best_vol:
+                                best_vol, best_kp_key = vol, phrase
+                if best_kp_key:
+                    volume_data = {
+                        **keyword_volumes[best_kp_key],
+                        "matched_from": best_kp_key,
+                        "source": "kp_subphrase",
+                    }
+            # 4. Word-overlap fallback: highest-traffic keyword with ≥1 shared word
+            if not _has_vol(volume_data) and keyword_volumes:
                 group_text = (primary_kw + " " + " ".join(supporting)).lower()
                 group_words = {
                     w for w in group_text.split()
@@ -1034,7 +1210,27 @@ class SeoIntelligenceEngine(AgentBase):
                     default=0,
                 )
 
-            priority = _compute_priority(group, volume_data, max_aeo, has_vacuum)
+            # Total capturable volume: primary + head term + secondary keywords (deduplicated)
+            # This is the realistic monthly search pool the article can rank across —
+            # not just its primary keyword.
+            _vols_lc = {k.lower(): v for k, v in keyword_volumes.items()}
+            _head_kw  = _extract_head_term_seo(primary_kw)
+            _head_vol = (_vols_lc.get((_head_kw or "").lower()) or {}).get("avg_monthly_searches", 0)
+            _tcv_seen = {primary_kw.lower()} | ({_head_kw.lower()} if _head_kw else set())
+            total_capturable_vol = volume_data.get("avg_monthly_searches", 0) + _head_vol
+            # Sub-phrase cluster head: add even when primary has its own volume.
+            # E.g. "sale deed documents required" (90/mo) → "sale deed" (14,800/mo).
+            _sub_ph, _sub_ph_vol = _best_subphrase_seo(primary_kw, _vols_lc)
+            if _sub_ph and _sub_ph not in _tcv_seen and _sub_ph_vol > 0:
+                _tcv_seen.add(_sub_ph)
+                total_capturable_vol += _sub_ph_vol
+            for _sk in (group.get("secondary_keywords") or []) + supporting:
+                _skn = (_sk.get("keyword", "") if isinstance(_sk, dict) else str(_sk)).lower()
+                if _skn and _skn not in _tcv_seen:
+                    _tcv_seen.add(_skn)
+                    total_capturable_vol += (_vols_lc.get(_skn) or {}).get("avg_monthly_searches", 0)
+
+            priority = _compute_priority(group, volume_data, max_aeo, has_vacuum, total_capturable_vol)
 
             brief_signals.append({
                 "keyword_group":        group.get("group_name", primary_kw),
@@ -1047,6 +1243,7 @@ class SeoIntelligenceEngine(AgentBase):
 
                 # Volume
                 "volume":               volume_data,
+                "total_capturable_volume": total_capturable_vol,
                 "suggested_primary_keyword": _suggested_primary,
 
                 # Schema + format signals
@@ -1071,7 +1268,7 @@ class SeoIntelligenceEngine(AgentBase):
         return brief_signals
 
 
-# ── Stand-alone helpers ───────────────────────────────────────────────────────
+# -- Stand-alone helpers -------------------------------------------------------
 
 def _classify_opportunity(
     has_snippet: bool,
@@ -1093,7 +1290,12 @@ def _classify_opportunity(
 
 
 def _density_targets(primary_kw: str, avg_volume: int, word_target: int) -> dict:
-    """Compute keyword frequency targets from monthly search volume and word count."""
+    """Compute keyword frequency targets from monthly search volume.
+
+    Counts are fixed against a 1,200-word density basis — they do NOT scale
+    with the article's word_target. This prevents inflated word counts from
+    bloating keyword quotas and pressuring the writer to pad content.
+    """
     if avg_volume > 10_000:
         per_1000 = 3.0
     elif avg_volume > 2_000:
@@ -1103,9 +1305,10 @@ def _density_targets(primary_kw: str, avg_volume: int, word_target: int) -> dict
     else:
         per_1000 = 1.5
 
-    primary_count   = max(3, min(15, round(per_1000 * word_target / 1000)))
-    secondary_count = max(2, primary_count // 2)
-    lsi_count       = max(1, primary_count // 4)
+    DENSITY_BASIS = 1_200
+    primary_count   = max(2, min(6, round(per_1000 * DENSITY_BASIS / 1000)))
+    secondary_count = max(1, min(4, primary_count - 1))
+    lsi_count       = max(1, primary_count // 3)
 
     return {
         "primary":   {"keyword": primary_kw, "target_count": primary_count, "per_1000_words": per_1000},

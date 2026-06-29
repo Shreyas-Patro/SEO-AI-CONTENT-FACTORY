@@ -128,7 +128,7 @@ class AgentBase:
             f"{type(self).__name__!r} object has no attribute {name!r}"
         )
 
-    # ─── Cost tracking ─────────────────────────────────────────────────
+    # --- Cost tracking -------------------------------------------------
     def track_serp(self, cache_hit=False):
         if cache_hit:
             self.serp_cache_hits += 1
@@ -162,7 +162,7 @@ class AgentBase:
             return f":retry{self._retry_attempt}"
         return ""
 
-    # ─── Validation ────────────────────────────────────────────────────
+    # --- Validation ----------------------------------------------------
     def _validate_and_merge_input(self, state, agent_input):
         merged = dict(agent_input) if agent_input else {}
         missing = []
@@ -197,7 +197,7 @@ class AgentBase:
                 problems.append(f"output key {key!r} is empty")
         return problems
 
-    # ─── Execution ─────────────────────────────────────────────────────
+    # --- Execution -----------------------------------------------------
     def _call_execute(self, state, agent_input):
         sig = inspect.signature(self._execute)
         n_params = len(sig.parameters)
@@ -211,7 +211,7 @@ class AgentBase:
         )
 
     def run(self, agent_input: dict) -> dict:
-        print(f"\n┌─ [{self.NAME}] starting (run={self.run_id})")
+        print(f"\n+- [{self.NAME}] starting (run={self.run_id})")
         t_start = time.time()
 
         state = PipelineState.load(self.run_id)
@@ -220,7 +220,7 @@ class AgentBase:
         try:
             merged_input = self._validate_and_merge_input(state, agent_input)
         except ValidationError as e:
-            print(f"└─ [{self.NAME}] INPUT VALIDATION FAILED: {e}")
+            print(f"+- [{self.NAME}] INPUT VALIDATION FAILED: {e}")
             save_artifact(self.run_id, self.NAME, "input", agent_input or {})
             save_artifact(self.run_id, self.NAME, "metadata", {
                 "agent": self.NAME, "status": "failed",
@@ -327,11 +327,11 @@ class AgentBase:
 
         if validation_passed:
             state.mark_agent_complete(self.NAME)
-            print(f"└─ [{self.NAME}] complete in {meta['duration_seconds']}s "
+            print(f"+- [{self.NAME}] complete in {meta['duration_seconds']}s "
                   f"(${self.cost_usd:.4f}, {self.serp_calls} SERP, {self.llm_calls} LLM)")
         else:
             state.mark_agent_failed(self.NAME, error=str(last_problems))
-            print(f"└─ [{self.NAME}] FAILED validation: {last_problems}")
+            print(f"+- [{self.NAME}] FAILED validation: {last_problems}")
             raise ValidationError(
                 f"{self.NAME} output validation failed: {last_problems}"
             )

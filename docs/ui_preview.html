@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Recommendations Preview</title>
+  <link rel="stylesheet" href="../static/tokens.css">
+  <link rel="stylesheet" href="../static/styles.css">
+  <style>
+    /* ── Preview scaffold ─────────────────────────────── */
+    body { padding: 0; margin: 0; background: var(--bg); }
+    .preview-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(14,14,20,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--s-6);
+      display: flex; align-items: center; gap: var(--s-6); height: 48px;
+    }
+    .preview-nav .brand { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; }
+    .preview-nav a { font-size: 12px; color: var(--text-muted); text-decoration: none; }
+    .preview-nav a:hover { color: var(--text-strong); }
+    .preview-section {
+      max-width: 1100px; margin: 0 auto;
+      padding: var(--s-16) var(--s-6);
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-label {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      padding: 2px 8px; border-radius: 3px; display: inline-block;
+      margin-bottom: var(--s-3);
+    }
+    .label-before { background: var(--c-bad-bg); color: var(--c-bad); border: 1px solid var(--c-bad); }
+    .label-after  { background: var(--c-good-bg); color: var(--c-good); border: 1px solid var(--c-good); }
+    .compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6);
+      margin-top: var(--s-5);
+    }
+    .compare-col { display: flex; flex-direction: column; gap: var(--s-3); }
+    .compare-col h5 {
+      font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--text-faint); margin: 0 0 var(--s-2) 0;
+      font-weight: 500;
+    }
+    .preview-box {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--r-3); padding: var(--s-5);
+    }
+    .preview-box.dark { background: var(--bg-deep); }
+    .section-num {
+      font-family: var(--font-mono); font-size: 10px; color: var(--text-faint);
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: var(--s-2);
+    }
+    .preview-section h2 {
+      font-size: var(--fs-xl); margin: 0 0 var(--s-2) 0; color: var(--text-strong);
+    }
+    .preview-section p.lead {
+      color: var(--text-muted); font-size: var(--fs-md); max-width: 600px;
+      line-height: var(--lh-relaxed); margin: 0 0 var(--s-6) 0;
+    }
+
+    /* ── 1. Accent color ───────────────────────────────── */
+    /* Current: hardcoded indigo */
+    .old-accent-modal {
+      background: #1c1c1c; border: 1px solid #333; border-radius: 8px;
+      padding: 16px; font-size: 13px; color: #ddd;
+    }
+    .old-accent-bar {
+      height: 4px; background: linear-gradient(90deg, #6366f1, #818cf8);
+      border-radius: 3px; margin-bottom: 12px; width: 65%;
+    }
+    .old-accent-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #6366f1; display: inline-block;
+    }
+    .old-accent-link { color: #6366f1; }
+    .old-accent-border { border-left: 3px solid #6366f1; padding-left: 10px; margin-top: 10px; font-size: 12px; color: #9ca3af; }
+    /* Proposed: uses token --accent (lime) */
+    .new-accent-bar {
+      height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      border-radius: 3px; margin-bottom: 12px; width: 65%;
+      transition: width 0.4s var(--ease-out);
+    }
+    .new-accent-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block;
+      box-shadow: 0 0 6px var(--accent-edge);
+    }
+    .new-accent-border { border-left: 3px solid var(--accent); padding-left: 10px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .new-accent-pill {
+      background: var(--accent-dim); border: 1px solid var(--accent-edge); color: var(--accent);
+      padding: 1px 8px; border-radius: 2px; font-family: var(--font-mono); font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    /* ── 2. Agent card states ──────────────────────────── */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3);
+    }
+    /* OLD cards — current state */
+    .old-agent-card {
+      background: #14141c; border: 1px solid #2a2a3a; border-radius: 6px;
+      padding: 12px; font-size: 12px;
+    }
+    .old-agent-card.running-old { border-left: 3px solid #6366f1; }
+    .old-agent-card.done-old { border-left: 3px solid #4ade80; }
+    .old-agent-card.failed-old { border-left: 3px solid #ef4444; }
+    .old-card-name { font-weight: 600; font-size: 13px; color: #f5f5f8; margin-bottom: 4px; }
+    .old-card-meta { font-family: monospace; font-size: 10px; color: #5c5c75; text-transform: uppercase; letter-spacing: 0.1em; }
+    .old-card-cost { font-family: monospace; font-size: 11px; color: #8d8da8; margin-top: 4px; }
+
+    /* NEW cards — proposed */
+    /* Running: pulsing border + glow */
+    @keyframes running-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200,255,0,0.0), 0 2px 8px rgba(0,0,0,0.3); border-color: var(--accent); }
+      50% { box-shadow: 0 0 16px rgba(200,255,0,0.18), 0 2px 8px rgba(0,0,0,0.3); border-color: var(--accent-soft); }
+    }
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .new-agent-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--r-3); padding: var(--s-3);
+      transition: all var(--dur-fast) var(--ease-out);
+      animation: card-enter var(--dur-slow) var(--ease-out) both;
+    }
+    .new-agent-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .new-agent-card.card-running {
+      border-color: var(--accent); background: var(--accent-dim);
+      animation: running-pulse 2s ease-in-out infinite, card-enter var(--dur-slow) var(--ease-out) both;
+    }
+    .new-agent-card.card-done {
+      border-left: 3px solid var(--c-good); opacity: 0.75;
+    }
+    .new-agent-card.card-done:hover { opacity: 1; }
+    .new-agent-card.card-failed {
+      border-left: 3px solid var(--c-bad); background: var(--c-bad-bg);
+    }
+    .new-agent-card.card-pending { opacity: 0.4; pointer-events: none; }
+    .new-card-name { font-weight: 600; font-size: var(--fs-md); color: var(--text-strong); margin-bottom: var(--s-1); }
+    .new-card-meta { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+    .new-card-cost { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--s-1); }
+    .new-card-spinner {
+      display: inline-block; width: 8px; height: 8px;
+      border: 1.5px solid rgba(200,255,0,0.25); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 4px; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── 3. Action bar ─────────────────────────────────── */
+    /* Old: flat row of all buttons */
+    .old-action-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      padding: 12px; background: #14141c; border: 1px solid #2a2a3a; border-radius: 6px;
+    }
+    .old-btn {
+      padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;
+      border: 1px solid; cursor: pointer;
+    }
+    .old-btn-primary { background: #c8ff00; color: #07070a; border-color: #c8ff00; }
+    .old-btn-good    { background: rgba(74,222,128,0.1); color: #4ade80; border-color: #4ade80; }
+    .old-btn-bad     { background: rgba(239,68,68,0.1);  color: #ef4444; border-color: #ef4444; }
+    .old-btn-ghost   { background: transparent; color: #8d8da8; border-color: #2a2a3a; }
+    .old-btn-warn    { background: rgba(251,191,36,0.1); color: #fbbf24; border-color: #fbbf24; }
+    .old-btn-disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* New: grouped, clear disabled, staged */
+    .new-action-bar {
+      display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center;
+      padding: var(--s-3) var(--s-4); background: var(--bg-deep);
+      border: 1px solid var(--border); border-radius: var(--r-3);
+    }
+    .action-group {
+      display: flex; gap: var(--s-2); align-items: center;
+      padding-right: var(--s-4);
+      border-right: 1px solid var(--border);
+    }
+    .action-group:last-child { border-right: 0; padding-right: 0; }
+    .action-group-label {
+      font-family: var(--font-mono); font-size: 9px; color: var(--text-faint);
+      text-transform: uppercase; letter-spacing: 0.12em; margin-right: var(--s-1);
+    }
+    .new-btn-disabled {
+      opacity: 0.22; cursor: not-allowed; pointer-events: none;
+      /* real disabled: greyed out, clearly non-interactive */
+    }
+
+    /* ── 4. Motion demo ────────────────────────────────── */
+    .motion-demo {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3);
+    }
+    .motion-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--r-3); padding: var(--s-4);
+      display: flex; flex-direction: column; gap: var(--s-2);
+    }
+    .motion-card .demo-label {
+      font-family: var(--font-mono); font-size: 10px; color: var(--text-faint);
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    /* Hover lift */
+    .demo-hover {
+      transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast);
+      cursor: pointer;
+    }
+    .demo-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    /* Progress bar */
+    .demo-progress-track { height: 5px; background: var(--bg-deep); border-radius: 3px; overflow: hidden; }
+    .demo-progress-fill {
+      height: 100%; width: 0%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transition: width 1.2s var(--ease-out);
+    }
+    .demo-progress-fill.done { background: var(--c-good); }
+    /* State transition pill */
+    .demo-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 8px; border-radius: 2px;
+      font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+      transition: all var(--dur-base) var(--ease-out); cursor: pointer;
+    }
+    .demo-pill.pending { border: 1px solid var(--border); color: var(--text-faint); background: transparent; }
+    .demo-pill.running { border: 1px solid var(--accent-edge); color: var(--accent); background: var(--accent-dim); }
+    .demo-pill.done    { border: 1px solid var(--c-good); color: var(--c-good); background: var(--c-good-bg); }
+    /* Button press */
+    .demo-btn-press {
+      background: var(--accent); color: var(--c-black); border: none; border-radius: var(--r-2);
+      padding: 6px 16px; font-weight: 600; font-size: 13px; cursor: pointer;
+      transition: all var(--dur-fast) var(--ease-out);
+      active-transform: translateY(1px);
+    }
+    .demo-btn-press:hover { background: var(--accent-soft); }
+    .demo-btn-press:active { transform: translateY(1px); filter: brightness(0.9); }
+
+    /* ── 5. Research doc panel ─────────────────────────── */
+    /* Old: inline styles */
+    .old-rdoc {
+      margin-top: 1rem; padding: 1rem 1.25rem;
+      border-left: 3px solid #6366f1;
+      background: #14141c; border-radius: 6px;
+    }
+    .old-rdoc h4 { margin: 0 0 0.75rem; font-size: 0.95rem; color: #6366f1; }
+    .old-rdoc p  { margin: 0 0 0.75rem; font-size: 0.85rem; color: #6b7280; }
+    .old-rdoc input[type=file] { font-size: 0.85rem; display: block; margin-bottom: 6px; }
+    .old-rdoc-btn {
+      background: #c8ff00; color: #07070a; border: none; border-radius: 4px;
+      padding: 6px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .old-rdoc-skip { background: none; border: none; color: #9ca3af; font-size: 0.8rem; text-decoration: underline; cursor: pointer; margin-top: 8px; display: block; }
+    /* New: token-based */
+    .new-rdoc {
+      margin-top: var(--s-4); padding: var(--s-4) var(--s-5);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-elevated); border-radius: var(--r-3);
+      border: 1px solid var(--border);
+    }
+    .new-rdoc-label {
+      font-family: var(--font-mono); font-size: var(--fs-2xs); text-transform: uppercase;
+      letter-spacing: var(--tracking-caps); color: var(--accent); margin-bottom: var(--s-3);
+    }
+    .new-rdoc-description { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: var(--s-4); line-height: var(--lh-relaxed); }
+    .new-rdoc-input {
+      width: 100%; background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: var(--r-2); color: var(--text-strong); padding: var(--s-2) var(--s-3);
+      font-family: var(--font-sans); font-size: var(--fs-sm); margin-bottom: var(--s-2);
+    }
+    .new-rdoc-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+    /* ── Nav brand updated ─────────────────────────────── */
+    .new-brand-mark {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: var(--accent-dim); border: 1px solid var(--accent-edge);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 800; font-size: 10px;
+      color: var(--accent); letter-spacing: -0.5px; flex-shrink: 0;
+      box-shadow: 0 0 0 1px var(--accent-edge), 0 2px 8px rgba(200,255,0,0.1);
+    }
+    .old-brand-mark {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: monospace; font-weight: 800; font-size: 10px;
+      color: #fff; letter-spacing: -0.5px; flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(124,58,237,0.4), 0 2px 8px rgba(124,58,237,0.25);
+    }
+    .brand-compare { display: flex; gap: var(--s-8); align-items: center; flex-wrap: wrap; }
+    .brand-item { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+    .brand-item .brand-row { display: flex; align-items: center; gap: 8px; }
+    .brand-item .brand-name { font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: var(--text-strong); letter-spacing: 0.12em; }
+    .brand-note { font-size: 11px; color: var(--text-faint); }
+  </style>
+</head>
+<body>
+
+<nav class="preview-nav">
+  <div class="brand">UI PREVIEW</div>
+  <a href="#accent">1. Accent</a>
+  <a href="#cards">2. Agent Cards</a>
+  <a href="#actionbar">3. Action Bar</a>
+  <a href="#motion">4. Motion</a>
+  <a href="#panel">5. Research Panel</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  1. ACCENT COLOR UNIFICATION                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="preview-section" id="accent">
+  <div class="section-num">Recommendation 01</div>
+  <h2>Unify the accent color</h2>
+  <p class="lead">
+    The token system defines lime <code>#c8ff00</code> as the brand accent.
+    But the nav brand mark, ingestion modal, and research doc panel all use
+    hardcoded indigo. Pick lime — it's more distinctive and already in the token file.
+  </p>
+
+  <div class="compare">
+    <div class="compare-col">
+      <h5>Current — mixed signals</h5>
+      <div class="preview-box dark">
+        <div class="brand-compare">
+          <div class="brand-item">
+            <div class="brand-row">
+              <div class="old-brand-mark">AI</div>
+              <div class="brand-name">IQOL SEO AI</div>
+            </div>
+            <div class="brand-note">Nav brand mark → purple gradient</div>
+          </div>
+        </div>
+        <div style="margin-top: 20px;">
+          <div class="old-accent-bar"></div>
+          <div style="font-size: 12px; color: #9ca3af;">Ingestion progress bar → indigo</div>
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px;">
+            <div class="old-accent-dot"></div>
+            <span style="font-size: 12px; color: #9ca3af;">Active agent dot → indigo</span>
+          </div>
+          <div class="old-accent-border">Research doc panel → indigo left-border</div>
+        </div>
+        <div style="margin-top: 14px; padding: 8px 10px; background: rgba(99,102,241,0.08); border: 1px solid #6366f1; border-radius: 4px; font-size: 12px; color: #818cf8;">
+          3 different blues/purples — none in tokens.css
+        </div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <h5>Proposed — one accent, from the token</h5>
+      <div class="preview-box dark">
+        <div class="brand-compare">
+          <div class="brand-item">
+            <div class="brand-row">
+              <div class="new-brand-mark">AI</div>
+              <div class="brand-name" style="color: var(--text-strong);">IQOL SEO AI</div>
+            </div>
+            <div class="brand-note">Nav brand mark → <code>--accent</code> (lime)</div>
+          </div>
+        </div>
+        <div style="margin-top: 20px;">
+          <div class="new-accent-bar" id="newBar" style="width: 65%;"></div>
+          <div style="font-size: 12px; color: var(--text-muted);">Progress bar → <code>--accent</code></div>
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 8px;">
+            <div class="new-accent-dot"></div>
+            <span style="font-size: 12px; color: var(--text-muted);">Active agent dot → <code>--accent</code></span>
+          </div>
+          <div class="new-accent-border">Research doc panel → <code>--accent</code> left-border</div>
+        </div>
+        <div style="margin-top: 14px; padding: 8px 10px; background: var(--accent-dim); border: 1px solid var(--accent-edge); border-radius: 4px; font-size: 12px; color: var(--accent); display: flex; align-items: center; gap: 8px;">
+          <span class="new-accent-pill">accent</span> one source — change <code>--c-lime</code> to rebrand everything
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  2. AGENT CARD STATES                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="preview-section" id="cards">
+  <div class="section-num">Recommendation 02</div>
+  <h2>Agent card visual states</h2>
+  <p class="lead">
+    Right now all cards look identical regardless of what's happening.
+    A running card should demand attention. A done card should recede.
+    A failed card should scream. The CSS classes for this already exist — the
+    template just needs to assign them correctly.
+  </p>
+
+  <div class="compare">
+    <div class="compare-col">
+      <h5>Current — all cards look the same</h5>
+      <div class="preview-box dark">
+        <div class="cards-grid">
+          <div class="old-agent-card running-old">
+            <div class="old-card-name">Keyword Mapper</div>
+            <div class="old-card-meta">Running • L1</div>
+            <div class="old-card-cost">$0.0041</div>
+          </div>
+          <div class="old-agent-card done-old">
+            <div class="old-card-name">Competitor Spy</div>
+            <div class="old-card-meta">Done • L1</div>
+            <div class="old-card-cost">$0.0182</div>
+          </div>
+          <div class="old-agent-card failed-old">
+            <div class="old-card-name">FAQ Architect</div>
+            <div class="old-card-meta">Failed • L2</div>
+            <div class="old-card-cost">$0.0091</div>
+          </div>
+          <div class="old-agent-card">
+            <div class="old-card-name">Lead Writer</div>
+            <div class="old-card-meta">Pending • L3</div>
+            <div class="old-card-cost">—</div>
+          </div>
+          <div class="old-agent-card done-old">
+            <div class="old-card-name">SEO Intelligence</div>
+            <div class="old-card-meta">Done • L1</div>
+            <div class="old-card-cost">$0.0240</div>
+          </div>
+          <div class="old-agent-card">
+            <div class="old-card-name">Fact Verifier</div>
+            <div class="old-card-meta">Pending • L3</div>
+            <div class="old-card-cost">—</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; color: #5c5c75; font-family: monospace;">
+          → can you tell at a glance which card needs attention?
+        </div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <h5>Proposed — state communicates instantly</h5>
+      <div class="preview-box dark">
+        <div class="cards-grid">
+          <div class="new-agent-card card-running" style="animation-delay: 0ms;">
+            <div class="new-card-name">
+              <span class="new-card-spinner"></span>Keyword Mapper
+            </div>
+            <div class="new-card-meta">Running • L1</div>
+            <div class="new-card-cost" style="color: var(--accent);">$0.0041</div>
+          </div>
+          <div class="new-agent-card card-done" style="animation-delay: 60ms;">
+            <div class="new-card-name">Competitor Spy</div>
+            <div class="new-card-meta">Done • L1</div>
+            <div class="new-card-cost">$0.0182</div>
+          </div>
+          <div class="new-agent-card card-failed" style="animation-delay: 120ms;">
+            <div class="new-card-name">FAQ Architect</div>
+            <div class="new-card-meta">Failed • L2</div>
+            <div class="new-card-cost" style="color: var(--c-bad);">$0.0091</div>
+          </div>
+          <div class="new-agent-card card-pending" style="animation-delay: 180ms;">
+            <div class="new-card-name">Lead Writer</div>
+            <div class="new-card-meta">Pending • L3</div>
+            <div class="new-card-cost">—</div>
+          </div>
+          <div class="new-agent-card card-done" style="animation-delay: 240ms;">
+            <div class="new-card-name">SEO Intelligence</div>
+            <div class="new-card-meta">Done • L1</div>
+            <div class="new-card-cost">$0.0240</div>
+          </div>
+          <div class="new-agent-card card-pending" style="animation-delay: 300ms;">
+            <div class="new-card-name">Fact Verifier</div>
+            <div class="new-card-meta">Pending • L3</div>
+            <div class="new-card-cost">—</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; color: var(--text-faint); font-family: var(--font-mono);">
+          → running glows, done recedes, failed has red bg, pending is ghosted
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  3. ACTION BAR                                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="preview-section" id="actionbar">
+  <div class="section-num">Recommendation 03</div>
+  <h2>Action bar — grouping and disabled clarity</h2>
+  <p class="lead">
+    The header action bar dumps all 7 buttons in a flat row. Most are disabled but
+    look nearly identical to enabled ones. Grouping by stage and giving disabled
+    buttons real visual separation makes it instantly scannable.
+  </p>
+
+  <div class="compare">
+    <div class="compare-col">
+      <h5>Current — flat row, disabled ambiguity</h5>
+      <div class="preview-box dark">
+        <div class="old-action-bar">
+          <button class="old-btn old-btn-primary">▶ Layer 1</button>
+          <button class="old-btn old-btn-good old-btn-disabled">✅ Approve</button>
+          <button class="old-btn old-btn-bad old-btn-disabled">✗ Reject</button>
+          <button class="old-btn old-btn-primary old-btn-disabled">▶ Layer 2</button>
+          <button class="old-btn old-btn-primary old-btn-disabled">▶ Layer 3</button>
+          <button class="old-btn old-btn-ghost old-btn-disabled">📊 Cluster Report</button>
+          <button class="old-btn old-btn-warn old-btn-disabled">⏸ Pause</button>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: #5c5c75; font-family: monospace;">
+          → which buttons are available right now?
+        </div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <h5>Proposed — staged groups, clear disabled state</h5>
+      <div class="preview-box dark">
+        <div class="new-action-bar">
+          <div class="action-group">
+            <span class="action-group-label">L1</span>
+            <button class="btn btn-sm btn-primary">▶ Layer 1</button>
+          </div>
+          <div class="action-group">
+            <span class="action-group-label">Gate</span>
+            <button class="btn btn-sm btn-good new-btn-disabled" disabled>✅ Approve</button>
+            <button class="btn btn-sm btn-bad new-btn-disabled" disabled>✗ Reject</button>
+          </div>
+          <div class="action-group">
+            <span class="action-group-label">L2</span>
+            <button class="btn btn-sm btn-primary new-btn-disabled" disabled>▶ Layer 2</button>
+          </div>
+          <div class="action-group">
+            <span class="action-group-label">L3</span>
+            <button class="btn btn-sm btn-primary new-btn-disabled" disabled>▶ Layer 3</button>
+            <button class="btn btn-sm btn-ghost new-btn-disabled" disabled>📊 Report</button>
+          </div>
+        </div>
+        <div style="margin-top: 10px; font-size: 11px; color: var(--text-faint); font-family: var(--font-mono);">
+          → disabled buttons are barely visible (0.22 opacity). Only Layer 1 is live.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  4. MOTION                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="preview-section" id="motion">
+  <div class="section-num">Recommendation 04</div>
+  <h2>Motion — use the tokens that already exist</h2>
+  <p class="lead">
+    <code>tokens.css</code> defines <code>--dur-fast</code>, <code>--dur-base</code>, <code>--ease-out</code> etc.
+    Nothing uses them for interactions yet. These four patterns cover 90% of what's needed.
+    Hover over each card to see it.
+  </p>
+  <div class="motion-demo">
+    <!-- Hover lift -->
+    <div class="motion-card demo-hover">
+      <div class="demo-label">Hover lift</div>
+      <div style="font-size: 13px; color: var(--text-strong); margin-top: var(--s-2);">Card</div>
+      <div style="font-size: 11px; color: var(--text-muted);">translateY(-3px) + shadow</div>
+      <div style="font-size: 10px; color: var(--text-faint); font-family: var(--font-mono); margin-top: var(--s-3);">200ms ease-out</div>
+    </div>
+    <!-- Progress bar -->
+    <div class="motion-card">
+      <div class="demo-label">Progress fill</div>
+      <div style="margin-top: var(--s-3);">
+        <div class="demo-progress-track">
+          <div class="demo-progress-fill" id="demoBar"></div>
+        </div>
+      </div>
+      <button onclick="animateBar()" class="btn btn-sm btn-ghost" style="margin-top: var(--s-3); font-size: 11px;">Run →</button>
+      <div style="font-size: 10px; color: var(--text-faint); font-family: var(--font-mono); margin-top: var(--s-1);">1.2s ease-out</div>
+    </div>
+    <!-- State pill transition -->
+    <div class="motion-card">
+      <div class="demo-label">State transition</div>
+      <div style="margin-top: var(--s-3);">
+        <span class="demo-pill pending" id="demoPill">pending</span>
+      </div>
+      <button onclick="cyclePill()" class="btn btn-sm btn-ghost" style="margin-top: var(--s-3); font-size: 11px;">Advance →</button>
+      <div style="font-size: 10px; color: var(--text-faint); font-family: var(--font-mono); margin-top: var(--s-1);">200ms ease-out</div>
+    </div>
+    <!-- Button press -->
+    <div class="motion-card">
+      <div class="demo-label">Button press</div>
+      <div style="margin-top: var(--s-3);">
+        <button class="demo-btn-press">▶ Layer 1</button>
+      </div>
+      <div style="font-size: 11px; color: var(--text-muted); margin-top: var(--s-3);">Click to feel micro-feedback</div>
+      <div style="font-size: 10px; color: var(--text-faint); font-family: var(--font-mono); margin-top: var(--s-1);">120ms ease-out</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  5. RESEARCH DOC PANEL                                         -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="preview-section" id="panel">
+  <div class="section-num">Recommendation 05</div>
+  <h2>Research doc panel — inline styles → token classes</h2>
+  <p class="lead">
+    The panel currently has 14 inline <code>style=""</code> attributes with hardcoded hex values.
+    Replacing them with token-based classes makes it consistent with the rest of the app
+    and means future color changes happen in one place.
+  </p>
+
+  <div class="compare">
+    <div class="compare-col">
+      <h5>Current — hardcoded indigo, inline styles</h5>
+      <div class="preview-box dark">
+        <div class="old-rdoc">
+          <h4>Research Document</h4>
+          <p>Upload a research document to constrain article writing to its extracted facts.</p>
+          <input type="file" accept=".pdf,.docx,.md,.txt" style="font-size:0.85rem;color:#9ca3af;">
+          <input type="text" placeholder="Source URL (optional)"
+                 style="width:100%;font-size:0.85rem;padding:6px 8px;border:1px solid #d1d5db;border-radius:4px;background:#1c1c1c;color:#ccc;margin-top:6px;">
+          <div style="margin-top:8px;">
+            <button class="old-rdoc-btn">Ingest Document</button>
+          </div>
+          <button class="old-rdoc-skip">Skip → Use Global KB instead</button>
+        </div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <h5>Proposed — token classes, unified accent</h5>
+      <div class="preview-box dark">
+        <div class="new-rdoc" style="border-left: 3px solid var(--accent);">
+          <div class="new-rdoc-label">Research Document</div>
+          <div class="new-rdoc-description">
+            Upload a research document to constrain article writing to its extracted facts.
+            Facts from this document will be used exclusively during Layer 3 writing.
+          </div>
+          <input type="file" accept=".pdf,.docx,.md,.txt" class="new-rdoc-input">
+          <input type="text" placeholder="Source URL (optional)" class="new-rdoc-input">
+          <div style="display:flex;gap:var(--s-2);margin-top:var(--s-2);">
+            <button class="btn btn-sm btn-primary">Ingest Document</button>
+          </div>
+          <button class="btn btn-sm btn-ghost" style="margin-top:var(--s-2);color:var(--text-faint);font-size:var(--fs-sm);padding-left:0;">
+            Skip → Use Global KB instead
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: var(--s-8); padding: var(--s-5); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--r-3);">
+    <div class="eyebrow" style="margin-bottom: var(--s-3);">Implementation effort summary</div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4);">
+      <div>
+        <div style="font-size: var(--fs-md); color: var(--text-strong); font-weight: 600; margin-bottom: var(--s-1);">Accent unification</div>
+        <div style="font-size: var(--fs-sm); color: var(--text-muted);">Change brand mark CSS in styles.css + replace 6 hardcoded hex values in templates</div>
+        <div style="margin-top: var(--s-2);"><span class="pill pill-good">~1 hour</span></div>
+      </div>
+      <div>
+        <div style="font-size: var(--fs-md); color: var(--text-strong); font-weight: 600; margin-bottom: var(--s-1);">Agent card states</div>
+        <div style="font-size: var(--fs-sm); color: var(--text-muted);">Add spinner to running cards, tweak .agent-card.done opacity, add animation — mostly CSS</div>
+        <div style="margin-top: var(--s-2);"><span class="pill pill-good">~2 hours</span></div>
+      </div>
+      <div>
+        <div style="font-size: var(--fs-md); color: var(--text-strong); font-weight: 600; margin-bottom: var(--s-1);">Action bar grouping</div>
+        <div style="font-size: var(--fs-sm); color: var(--text-muted);">Wrap button groups in dividers in _header.html, add CSS for group separators</div>
+        <div style="margin-top: var(--s-2);"><span class="pill pill-info">~1 hour</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: var(--s-8) var(--s-6); color: var(--text-faint); font-family: var(--font-mono); font-size: 10px; text-align: center;">
+  UI RECOMMENDATIONS PREVIEW — open this file in a browser, the server does not need to be running
+</div>
+
+<script>
+  // Animate progress bar demo
+  function animateBar() {
+    var bar = document.getElementById('demoBar');
+    bar.style.width = '0%';
+    bar.classList.remove('done');
+    setTimeout(function() {
+      bar.style.width = '65%';
+      setTimeout(function() {
+        bar.style.width = '100%';
+        bar.classList.add('done');
+      }, 1400);
+    }, 50);
+  }
+  // Cycle state pill
+  var pillStates = ['pending', 'running', 'done'];
+  var pillIdx = 0;
+  var pillLabels = { pending: 'pending', running: '⏳ running', done: '✓ done' };
+  function cyclePill() {
+    pillIdx = (pillIdx + 1) % pillStates.length;
+    var pill = document.getElementById('demoPill');
+    pill.className = 'demo-pill ' + pillStates[pillIdx];
+    pill.textContent = pillLabels[pillStates[pillIdx]];
+  }
+  // Animate the new bar on load
+  setTimeout(animateBar, 600);
+</script>
+</body>
+</html>

@@ -132,7 +132,7 @@ Return JSON with faqs_by_article containing ALL {len(articles)} article IDs as k
                 except Exception as e:
                     print(f"  Warning: Could not save FAQs for {art_id}: {e}")
 
-       # ── Gap-fill: re-prompt for any article with no FAQs ──────────
+       # -- Gap-fill: re-prompt for any article with no FAQs ----------
         all_article_ids = {a["id"] for a in articles}
         missing_ids = all_article_ids - set(faqs_by_article.keys())
 

@@ -142,7 +142,7 @@ class FactVerifierAgent(AgentBase):
                 '"kb_fact_id": null, "kb_fact_text": null, "reason": ""}]}'
             )
 
-        # ── Step 1: Extract all factual claims ──────────────────────────────
+        # -- Step 1: Extract all factual claims ------------------------------
         claims = _extract_claims(content, article["title"], self._track_llm)
         if not claims:
             print("  No factual claims extracted — article may be very thin")
@@ -160,14 +160,14 @@ class FactVerifierAgent(AgentBase):
 
         print(f"  Extracted {len(claims)} claims to verify")
 
-        # ── Step 2: Per-claim ChromaDB search ───────────────────────────────
+        # -- Step 2: Per-claim ChromaDB search -------------------------------
         kb_results_by_claim = {}
         for idx, claim in enumerate(claims):
             kb_results_by_claim[idx] = _search_kb_for_claim(
                 claim.get("claim_text", ""), top_k=5
             )
 
-        # ── Step 3: Batch verify (5 claims per LLM call) ────────────────────
+        # -- Step 3: Batch verify (5 claims per LLM call) --------------------
         all_results = []
         for batch_start in range(0, len(claims), BATCH_SIZE):
             batch_claims = claims[batch_start: batch_start + BATCH_SIZE]
@@ -184,7 +184,7 @@ class FactVerifierAgent(AgentBase):
                     res["location"] = batch_claims[j].get("location")
                 all_results.append(res)
 
-        # ── Step 3b: Enrich results with pre-linked fact IDs ────────────────
+        # -- Step 3b: Enrich results with pre-linked fact IDs ----------------
         # When the writer cited a specific fact via [Source: ...|fid:xxx], use that
         # as a fallback fact_id if KB matching didn't find one.
         if prelinked_fids:
@@ -202,7 +202,7 @@ class FactVerifierAgent(AgentBase):
                         res["prelinked"] = True
                         break
 
-        # ── Step 4: Aggregate ───────────────────────────────────────────────
+        # -- Step 4: Aggregate -----------------------------------------------
         sourced = sum(1 for r in all_results if r.get("status") == "sourced")
         unsourced = sum(1 for r in all_results if r.get("status") == "unsourced")
         conflicting = sum(1 for r in all_results if r.get("status") == "conflicting")
@@ -213,11 +213,11 @@ class FactVerifierAgent(AgentBase):
         print(f"  {sourced} sourced / {unsourced} unsourced / {conflicting} conflicting "
               f"({sourced_pct:.0%} sourced)")
 
-        # ── Step 5: Persist ─────────────────────────────────────────────────
+        # -- Step 5: Persist -------------------------------------------------
         update_article_fact_claims(article_id, all_results, sourced_pct)
         update_article(article_id, current_stage="fact_verifier")
 
-        # ── Step 5b: Populate fact_citations for sourced + pre-linked claims ──
+        # -- Step 5b: Populate fact_citations for sourced + pre-linked claims --
         try:
             from db.sqlite_ops import insert_fact_citation, get_fact_by_id
             for res in all_results:
@@ -246,7 +246,7 @@ class FactVerifierAgent(AgentBase):
         except Exception as e:
             print(f"  Warning: fact_citations insert failed: {e}")
 
-        # ── Step 6: Queue unsourced + conflicting for human review ──────────
+        # -- Step 6: Queue unsourced + conflicting for human review ----------
         for res in all_results:
             if res.get("status") in ("unsourced", "conflicting"):
                 try:

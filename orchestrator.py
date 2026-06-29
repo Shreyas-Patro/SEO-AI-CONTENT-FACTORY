@@ -117,7 +117,7 @@ def run_layer1(run_id):
     final_state = None
     for event in graph.stream(init_state, config=config):
         for node_name, node_output in event.items():
-            print(f"  ✓ Node done: {node_name}")
+            print(f"  [ok] {node_name}")
             final_state = node_output
             check_pause(run_id)
 
@@ -139,7 +139,7 @@ def run_layer2(run_id):
     final_state = None
     for event in graph.stream(init_state, config=config):
         for node_name, node_output in event.items():
-            print(f"  ✓ Node done: {node_name}")
+            print(f"  [ok] {node_name}")
             final_state = node_output
             check_pause(run_id)
     # Pause for research doc ingestion before Layer 3 begins
@@ -167,13 +167,13 @@ def run_layer3(run_id, article_ids=None):
     final_state = None
     for event in graph.stream(init_state, config=config):
         for node_name, node_output in event.items():
-            print(f"  ✓ Node done: {node_name}")
+            print(f"  [ok] {node_name}")
             final_state = node_output
             check_pause(run_id)
 
     update_pipeline_run(run_id, status="completed", current_stage="done")
 
-    # ── NEW: auto-trigger interlinking ingestion ────────────────────────
+    # -- NEW: auto-trigger interlinking ingestion ------------------------
     try:
         _post_layer3_hook(run_id)
     except Exception as e:
@@ -284,7 +284,7 @@ def _post_layer3_hook(run_id):
     print(f"[post-L3] Cluster {cluster_id} ready for interlink review.")
 
 
-# ── Single-agent reruns (kept for dashboard) ────────────────────────────
+# -- Single-agent reruns (kept for dashboard) ----------------------------
 def rerun_agent(run_id, agent_name, extra_input=None):
     AGENT_MAP = {
         "competitor_spy": "agents.competitor_spy:CompetitorSpyAgent",
@@ -345,7 +345,7 @@ def rerun_agent(run_id, agent_name, extra_input=None):
     return agent.run(inp)
 
 
-# ── Accessors used by dashboard ─────────────────────────────────────────
+# -- Accessors used by dashboard -----------------------------------------
 def load_agent_output(run_id, agent_name): return load_artifact(run_id, agent_name, "output")
 def load_agent_input(run_id, agent_name):  return load_artifact(run_id, agent_name, "input")
 def load_agent_metadata(run_id, agent_name): return load_artifact(run_id, agent_name, "metadata")

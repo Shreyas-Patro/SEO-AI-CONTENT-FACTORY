@@ -4,6 +4,7 @@ pipeline_runner.py — executes one sensitivity test configuration.
 No production files are modified. All overrides are applied via monkeypatching
 within a try/finally block to guarantee cleanup even on failure.
 """
+import contextlib
 import importlib
 import json
 import os
@@ -44,6 +45,10 @@ _L3_AGENT_MODULES = {
 def _make_skip_class(agent_name: str, run_id: str):
     """Return a no-op class that writes 'skipped' metadata and leaves DB untouched."""
     class _SkippedAgent:
+        cost_usd   = 0.0
+        serp_calls = 0
+        llm_calls  = 0
+
         def __init__(self, *args, **kwargs):
             self._run_id = run_id
 
@@ -106,6 +111,82 @@ def _suppress_post_l3_hook():
         _orch._post_layer3_hook = _ORIGINAL_HOOK
 
 
+@contextmanager
+def _hub_only_faq_patch():
+    """
+    Limit faq_architect to the hub article only.
+
+    In test configs only the hub article is written in L3, so generating FAQs
+    for all 15 cluster articles wastes ~$0.19 per applicable config.
+    Savings across ~16 configs: ~$3.
+
+    Works by temporarily replacing get_articles_by_cluster with a version that
+    filters to hub_article_ids from the cluster plan in PipelineState.
+    """
+    import agents.faq_architect as _fa
+    from db.pipeline_state import StateKeys as _SK
+
+    OrigClass = _fa.FAQArchitectAgent
+
+    class _HubOnlyFAQ(OrigClass):
+        def _validate_output(self, output):
+            # Skip the ≥3-article count check — hub-only intentionally returns 1
+            if not isinstance(output, dict):
+                return ["output is not a dict"]
+            problems = []
+            for key in ("faqs_by_article", "total_faqs"):
+                if key not in output:
+                    problems.append(f"Missing required key: {key}")
+            if not output.get("faqs_by_article"):
+                problems.append("faqs_by_article is empty")
+            return problems
+
+        def _execute(self, state, agent_input):
+            cluster_plan = state.get(_SK.CLUSTER_PLAN, {}) or {}
+            hub_ids = set(cluster_plan.get("hub_article_ids") or [])
+
+            if not hub_ids:
+                print("  [hub_only_faq] hub_article_ids absent — running full faq_architect")
+                return super()._execute(state, agent_input)
+
+            import db.sqlite_ops as _db
+            _orig_get = _db.get_articles_by_cluster
+
+            def _hub_only_get(cluster_id):
+                all_arts = _orig_get(cluster_id)
+                hub_arts = [a for a in all_arts if a["id"] in hub_ids]
+                print(f"  [hub_only_faq] {len(all_arts)} articles → {len(hub_arts)} hub only")
+                return hub_arts if hub_arts else all_arts[:1]
+
+            _db.get_articles_by_cluster = _hub_only_get
+            try:
+                return super()._execute(state, agent_input)
+            finally:
+                _db.get_articles_by_cluster = _orig_get
+
+    _fa.FAQArchitectAgent = _HubOnlyFAQ
+    try:
+        yield
+    finally:
+        _fa.FAQArchitectAgent = OrigClass
+
+
+@contextmanager
+def _frozen_kb_patch(facts: list):
+    """
+    Patch LeadWriterAgent._pull_kb_facts to return the same frozen fact list
+    for every article. Ensures all 30 configs see identical KB input so that
+    only the config variables — not KB data — differ between runs.
+    """
+    import agents.lead_writer as _lw
+    orig = _lw.LeadWriterAgent._pull_kb_facts
+    _lw.LeadWriterAgent._pull_kb_facts = lambda self, *args, **kwargs: facts[:20]
+    try:
+        yield
+    finally:
+        _lw.LeadWriterAgent._pull_kb_facts = orig
+
+
 def run_baseline(topic: str = "HSR Layout") -> str:
     """
     Run full L1+L2 for the given topic. Returns run_id.
@@ -129,51 +210,104 @@ def run_baseline(topic: str = "HSR Layout") -> str:
     return run_id
 
 
-def run_config(baseline_run_id: str, config: dict) -> dict:
+def _error_result(name: str, group: str, baseline_run_id: str,
+                  started_at: str, t0: float, error: str,
+                  run_id: str = None, config: dict = None) -> dict:
+    return {
+        "config_name":            name,
+        "group":                  group,
+        "status":                 "failed",
+        "error":                  error,
+        "run_id":                 run_id,
+        "baseline_run_id":        baseline_run_id,
+        "started_at":             started_at,
+        "completed_at":           datetime.now().isoformat(),
+        "total_duration_seconds": round(time.time() - t0, 1),
+        "config_definition":      config or {},
+    }
+
+
+def run_config(baseline_run_id: str, config: dict, frozen_kb_facts: list = None,
+               max_attempts: int = 3) -> dict:
     """
     Execute one test configuration. Returns the raw result dict
     (without judge scores — those are added in sensitivity_test.py).
-    """
-    name       = config["name"]
-    rerun_from = config["rerun_from"]
-    model_map  = config["model_map"]
-    skip_l2    = config.get("skip_l2_agents", [])
-    skip_l3    = config.get("skip_l3_agents", [])
-    wc_target  = config.get("word_count_target", 1100)
 
-    print(f"\n[{name}] Setting up test run (rerun_from={rerun_from})...")
+    Retries up to max_attempts times on transient failures (API errors,
+    network drops). Each retry creates a fresh test run so there is no
+    risk of reusing a partially-written run.
+
+    frozen_kb_facts: if provided, LeadWriterAgent._pull_kb_facts is patched to
+    return this list for all articles, guaranteeing identical KB input across
+    every config so that only the config variables differ.
+    """
+    name      = config["name"]
+    model_map = config["model_map"]
+    skip_l2   = config.get("skip_l2_agents", [])
+    skip_l3   = config.get("skip_l3_agents", [])
+
     started_at = datetime.now().isoformat()
     t0 = time.time()
 
-    run_id = setup_test_run(baseline_run_id, config)
-    print(f"[{name}] run_id={run_id}")
+    # ── Retry loop — each attempt creates a fresh run_id ─────────────────
+    run_id   = None
+    last_exc = None
 
+    for attempt in range(1, max_attempts + 1):
+        try:
+            attempt_run_id = setup_test_run(baseline_run_id, config)
+            print(f"\n[{name}] Attempt {attempt}/{max_attempts} | run_id={attempt_run_id}")
+
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(_model_override(model_map))
+                stack.enter_context(_agent_skips(skip_l2, skip_l3, attempt_run_id))
+                stack.enter_context(_suppress_post_l3_hook())
+                if frozen_kb_facts is not None:
+                    stack.enter_context(_frozen_kb_patch(frozen_kb_facts))
+                # Hub-only FAQ: only when faq_architect isn't already being skipped.
+                # Saves ~$0.19/config by not generating FAQs for 14 articles never written.
+                if "faq_architect" not in skip_l2:
+                    stack.enter_context(_hub_only_faq_patch())
+                _execute_layers(attempt_run_id, config, baseline_run_id)
+
+            run_id = attempt_run_id  # mark success
+            break
+
+        except KeyboardInterrupt:
+            raise  # propagate immediately — don't retry on manual abort
+
+        except Exception as exc:
+            last_exc = exc
+            if attempt < max_attempts:
+                wait = 30 * (2 ** (attempt - 1))  # 30s, 60s, 120s
+                print(f"[{name}] Attempt {attempt} failed ({type(exc).__name__}: {exc}). "
+                      f"Retrying in {wait}s...")
+                time.sleep(wait)
+            else:
+                print(f"[{name}] All {max_attempts} attempts failed. Last error: {exc}")
+
+    if run_id is None:
+        return _error_result(
+            name, config["group"], baseline_run_id, started_at, t0,
+            error=f"All {max_attempts} attempts failed. Last: {last_exc}",
+            config=config,
+        )
+
+    # ── Collect results (DB reads — no retry needed) ──────────────────────
     try:
-        with _model_override(model_map), _agent_skips(skip_l2, skip_l3, run_id), _suppress_post_l3_hook():
-            _execute_layers(run_id, config, baseline_run_id)
-
-        # After layers complete, get hub article id
         article_id = get_hub_article_id(run_id)
         print(f"[{name}] hub article_id={article_id}")
 
-        agent_metrics      = collect_agent_metrics(run_id)
-        writer_snapshot    = build_writer_input_snapshot(run_id, article_id)
-        article            = collect_article(run_id, article_id)
+        agent_metrics   = collect_agent_metrics(run_id)
+        writer_snapshot = build_writer_input_snapshot(run_id, article_id)
+        article         = collect_article(run_id, article_id)
 
     except Exception as exc:
-        elapsed = round(time.time() - t0, 1)
-        return {
-            "config_name":            name,
-            "group":                  config["group"],
-            "status":                 "failed",
-            "error":                  str(exc),
-            "run_id":                 run_id,
-            "baseline_run_id":        baseline_run_id,
-            "started_at":             started_at,
-            "completed_at":           datetime.now().isoformat(),
-            "total_duration_seconds": elapsed,
-            "config_definition":      config,
-        }
+        return _error_result(
+            name, config["group"], baseline_run_id, started_at, t0,
+            error=f"Failed collecting results after successful run: {exc}",
+            run_id=run_id, config=config,
+        )
 
     elapsed = round(time.time() - t0, 1)
 

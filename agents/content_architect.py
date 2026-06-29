@@ -165,7 +165,7 @@ class ContentArchitectAgent(AgentBase):
 
         kw_groups = kw_map.get("keyword_groups", [])
         if not kw_groups:
-            print(f"  ⚠️  No keyword_groups — building enriched fallback for {topic}")
+            print(f"  [!]  No keyword_groups — building enriched fallback for {topic}")
             trend_state = state.get(StateKeys.TREND_DATA, {}) or {}
             raw = trend_state.get("raw_data", {}) or {}
             paa = (raw.get("paa_questions") or [])[:8]
@@ -262,7 +262,7 @@ class ContentArchitectAgent(AgentBase):
         retry_clause = ""
         if self._retry_attempt > 1 and self._retry_problems:
             retry_clause = (
-                "\n\n⚠️ PREVIOUS RESPONSE WAS INVALID:\n"
+                "\n\n[!] PREVIOUS RESPONSE WAS INVALID:\n"
                 + "\n".join(f"  - {p}" for p in self._retry_problems)
                 + "\nFix every issue.\n"
             )
@@ -375,7 +375,7 @@ Return the full cluster plan as JSON."""
 
             except Exception as e:
                 failed_inserts += 1
-                print(f"  ⚠️  Insert failed for '{art.get('title','?')}': {e}")
+                print(f"  [!]  Insert failed for '{art.get('title','?')}': {e}")
 
         print(f"  Inserted {successful_inserts}/{len(articles)} articles")
 
@@ -389,7 +389,7 @@ Return the full cluster plan as JSON."""
                 keyword_map=json.dumps(kw_map),
             )
         except Exception as e:
-            print(f"  ⚠️  update_cluster failed: {e}")
+            print(f"  [!]  update_cluster failed: {e}")
 
         return {
             "cluster_id": cluster_id,

@@ -73,5 +73,5 @@ Return STRICT JSON. No markdown fences."""
                        current_stage="meta_tagger")
         add_article_history(article_id, "meta_tagger", "Meta tags generated", "")
 
-        print(f"  ✅ Meta tagged")
+        print(f"  [ok] Meta tagged")
         return {"article_id": article_id, "meta": meta}

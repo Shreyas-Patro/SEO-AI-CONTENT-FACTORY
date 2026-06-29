@@ -32,11 +32,11 @@ from serpapi import GoogleSearch
 from config_loader import current_year
 
 
-# ── CTR model (Sistrix 2023 study) ──────────────────────────────────────────
+# -- CTR model (Sistrix 2023 study) ------------------------------------------
 _CTR = {1: 0.284, 2: 0.148, 3: 0.103, 4: 0.073, 5: 0.052,
         6: 0.039, 7: 0.028, 8: 0.022, 9: 0.018, 10: 0.015}
 
-# ── Query volume proxies (monthly, Bangalore long-tail) ─────────────────────
+# -- Query volume proxies (monthly, Bangalore long-tail) ---------------------
 _VOL = {
     "core": 2000, "how_to": 1500, "comparison": 600,
     "faq_paa": 800, "official_portals": 700, "fees_timeline": 600,
@@ -218,7 +218,7 @@ class CompetitorSpyAgent(AgentBase):
         api_key = _get_serpapi_key()
         _competitors = getattr(self, "competitors", None) or COMPETITOR_DOMAINS
 
-        # ── Phase 1: SERP collection ─────────────────────────────────────────
+        # -- Phase 1: SERP collection -----------------------------------------
         domain_hits = {d: 0 for d in _competitors}
         raw_results = []
         url_inventory = []   # all competitor URLs found
@@ -289,7 +289,7 @@ class CompetitorSpyAgent(AgentBase):
             for d in _competitors:
                 domain_hits[d] = scout_coverage.get(d, 0)
 
-        # ── Fetch content depth for top competitor URLs ─────────────────────
+        # -- Fetch content depth for top competitor URLs ---------------------
         # Pick top-ranked URL per query (position ≤ 3), up to _MAX_CONTENT_FETCHES total
         fetched_urls: set = set()
         if api_key and url_inventory:
@@ -312,7 +312,7 @@ class CompetitorSpyAgent(AgentBase):
             if fetched_urls:
                 print(f"  Content depth: fetched {len(fetched_urls)} competitor pages")
 
-        # ── Build domain_stats ───────────────────────────────────────────────
+        # -- Build domain_stats -----------------------------------------------
         domain_stats = {}
         for domain in _competitors:
             urls = [u for u in url_inventory if u["domain"] == domain]
@@ -338,7 +338,7 @@ class CompetitorSpyAgent(AgentBase):
                 "best_ranking_position": best["position"],
             }
 
-        # ── Phase 2: LLM synthesis ───────────────────────────────────────────
+        # -- Phase 2: LLM synthesis -------------------------------------------
         print("  Running LLM intelligence synthesis...")
 
         paa_questions = []

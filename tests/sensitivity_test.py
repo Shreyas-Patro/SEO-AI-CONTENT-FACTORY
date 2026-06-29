@@ -12,9 +12,11 @@ Usage:
   python tests/sensitivity_test.py --report-only
 """
 import argparse
+import concurrent.futures
 import csv
 import json
 import os
+import signal
 import sys
 import threading
 import time
@@ -24,15 +26,97 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-RESULTS_DIR  = Path(__file__).parent / "sensitivity_results"
-ARTICLES_DIR = RESULTS_DIR / "articles"
+RESULTS_DIR      = Path(__file__).parent / "sensitivity_results"
+ARTICLES_DIR     = RESULTS_DIR / "articles"
 BASELINE_ID_FILE = RESULTS_DIR / ".baseline_run_id"
-REPORT_PATH  = Path(__file__).parent.parent / "sensitivity_report.html"
+REPORT_PATH      = Path(__file__).parent.parent / "sensitivity_report.html"
+LIVE_SPEND_PATH  = RESULTS_DIR / "_live_spend.json"
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
 
-_results_lock = threading.Lock()
+_results_lock     = threading.Lock()
+_live_spend_lock  = threading.Lock()
+_shutdown         = threading.Event()
+
+
+def _on_sigint(signum, frame):
+    """First Ctrl+C: abort within ~10s. Second: hard exit."""
+    if _shutdown.is_set():
+        print("\n[!] Second Ctrl+C — forcing exit now.")
+        sys.exit(1)
+    print("\n[!] Ctrl+C — aborting after current LLM call finishes (≤10s). Press again to force quit.")
+    _shutdown.set()
+
+
+def _make_timeout_result(config: dict, timeout_s: int) -> dict:
+    return {
+        "config_name":            config["name"],
+        "group":                  config["group"],
+        "status":                 "failed",
+        "error":                  f"Config timed out after {timeout_s}s",
+        "config_definition":      config,
+    }
+
+
+def _update_live_spend(session_results: list, pending_count: int) -> None:
+    """
+    Write _live_spend.json and print a formatted spend table.
+    Called under _results_lock — safe to call from multiple threads.
+
+    session_results: results completed *this* session (in order).
+    pending_count:   how many configs were queued at session start.
+    """
+    with _live_spend_lock:
+        ok  = [r for r in session_results if r.get("status") == "completed"]
+        bad = [r for r in session_results if r.get("status") != "completed"]
+        spent  = sum((r.get("total_cost_usd") or 0) for r in session_results)
+        n_done = len(session_results)
+        avg    = spent / n_done if n_done else 0
+        est_remaining = avg * (pending_count - n_done)
+
+        spend_data = {
+            "updated_at":      datetime.now().isoformat(),
+            "session_done":    n_done,
+            "session_total":   pending_count,
+            "completed":       len(ok),
+            "failed":          len(bad),
+            "spent_usd":       round(spent, 4),
+            "avg_usd":         round(avg, 4),
+            "est_remaining_usd": round(est_remaining, 4),
+            "results": [
+                {
+                    "name":      r.get("config_name"),
+                    "group":     r.get("group"),
+                    "status":    r.get("status"),
+                    "cost_usd":  r.get("total_cost_usd"),
+                    "words":     (r.get("article") or {}).get("word_count"),
+                    "duration_s": r.get("total_duration_seconds"),
+                    "error":     r.get("error"),
+                }
+                for r in session_results
+            ],
+        }
+        LIVE_SPEND_PATH.write_text(
+            json.dumps(spend_data, indent=2, default=str), encoding="utf-8"
+        )
+
+        W = 72
+        bar = "─" * W
+        print(f"\n{bar}")
+        est_str = f"~${est_remaining:.2f} remaining" if n_done < pending_count else "done"
+        print(f"  {n_done}/{pending_count} configs  │  ${spent:.4f} spent  │  "
+              f"avg ${avg:.4f}  │  {est_str}")
+        print(f"  {'Config':<28} {'Cost':>8}  {'Words':>6}  {'Time':>6}  St")
+        print(f"  {'─'*28} {'─'*8}  {'─'*6}  {'─'*6}  ──")
+        for r in session_results:
+            name  = (r.get("config_name") or "")[:28]
+            cost  = f"${r.get('total_cost_usd') or 0:.4f}"
+            words = str((r.get("article") or {}).get("word_count") or "-")
+            dur   = f"{r.get('total_duration_seconds') or 0:.0f}s"
+            st    = "ok" if r.get("status") == "completed" else "FAIL"
+            print(f"  {name:<28} {cost:>8}  {words:>6}  {dur:>6}  {st}")
+        print(bar + "\n")
 
 
 # ── Baseline management ────────────────────────────────────────────────────
@@ -71,12 +155,13 @@ def get_or_create_baseline(reset: bool = False) -> str:
 
 # ── Single config execution ────────────────────────────────────────────────
 
-def execute_config(baseline_run_id: str, config: dict, run_judge: bool) -> dict:
+def execute_config(baseline_run_id: str, config: dict, run_judge: bool,
+                   frozen_kb_facts: list = None) -> dict:
     """Run one config and return its full result dict (with judge if run_judge)."""
     from tests.pipeline_runner import run_config
     from tests.benchmark_judge import judge_article
 
-    result = run_config(baseline_run_id, config)
+    result = run_config(baseline_run_id, config, frozen_kb_facts=frozen_kb_facts)
 
     if run_judge and result["status"] == "completed":
         article   = result.get("article", {})
@@ -221,7 +306,11 @@ def main():
     parser.add_argument("--failed-only",     action="store_true")
     parser.add_argument("--no-judge",        action="store_true")
     parser.add_argument("--report-only",     action="store_true")
+    parser.add_argument("--timeout",         type=int, default=7200,
+                        help="Per-config timeout in seconds (default: 7200 = 2h)")
     args = parser.parse_args()
+
+    signal.signal(signal.SIGINT, _on_sigint)
 
     from tests.sensitivity_config import TEST_CONFIGS, ALL_GROUPS, get_configs_for_groups, get_config_by_name
     from tests import report_generator
@@ -236,6 +325,11 @@ def main():
 
     # ── Baseline ─────────────────────────────────────────────────────────
     baseline_run_id = get_or_create_baseline(reset=args.reset_baseline)
+
+    # ── Frozen KB — generate once, reuse for all 30 configs ──────────────
+    from tests.frozen_kb import ensure_frozen_kb
+    frozen_kb_facts = ensure_frozen_kb()
+    print(f"[kb] {len(frozen_kb_facts)} frozen facts ready for all configs\n")
 
     # ── Select configs ────────────────────────────────────────────────────
     if args.configs:
@@ -268,20 +362,51 @@ def main():
     print(f"{'='*60}\n")
 
     run_judge = not args.no_judge
-    completed_results = []
+    session_results = []  # results produced this session, in completion order
+    pending_count   = len(pending)
 
     # ── Parallel execution ────────────────────────────────────────────────
     with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
-        futures = {
-            pool.submit(execute_config, baseline_run_id, cfg, run_judge): cfg
-            for cfg in pending
-        }
+        submit_times: dict = {}
+        futures: dict = {}
+        for cfg in pending:
+            f = pool.submit(execute_config, baseline_run_id, cfg, run_judge, frozen_kb_facts)
+            futures[f]      = cfg
+            submit_times[f] = time.time()
+
         for future in as_completed(futures):
-            cfg    = futures[future]
-            result = future.result()
+            cfg      = futures[future]
+            deadline = submit_times[future] + args.timeout
+            result   = None
+
+            # Poll every 10s so Ctrl+C aborts within one poll interval
+            while result is None:
+                poll_for = min(10.0, max(0.1, deadline - time.time()))
+                try:
+                    result = future.result(timeout=poll_for)
+                except concurrent.futures.TimeoutError:
+                    if _shutdown.is_set():
+                        print(f"[!] Aborting '{cfg['name']}' — Ctrl+C received")
+                        result = _make_timeout_result(cfg, args.timeout)
+                        result["error"] = "Aborted by user (Ctrl+C)"
+                    elif time.time() >= deadline:
+                        print(f"[!] '{cfg['name']}' timed out after {args.timeout}s")
+                        result = _make_timeout_result(cfg, args.timeout)
+                except Exception as exc:
+                    print(f"[!] '{cfg['name']}' raised unexpectedly: {exc}")
+                    result = _make_timeout_result(cfg, args.timeout)
+                    result["error"] = str(exc)
+
             with _results_lock:
                 write_config_outputs(result)
-                completed_results.append(result)
+                session_results.append(result)
+                _update_live_spend(session_results, pending_count)
+
+            if _shutdown.is_set():
+                print("[!] Shutdown — cancelling queued configs and writing report...")
+                for f in futures:
+                    f.cancel()
+                break
 
     # ── Load existing completed results (for configs skipped via resume) ──
     all_results = _load_existing_results()
@@ -331,11 +456,14 @@ def _is_failed(config_name: str) -> bool:
 
 def _load_existing_results() -> list:
     results = []
+    _SKIP = {"master_export.json", "_live_spend.json", "metrics_summary.json"}
     for f in sorted(RESULTS_DIR.glob("*.json")):
-        if f.name == "master_export.json":
+        if f.name in _SKIP or f.name.startswith("_"):
             continue
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
+            if "config_name" not in d:  # not a config result file
+                continue
             # Re-attach article markdown
             md_path = ARTICLES_DIR / f"{d.get('config_name', f.stem)}.md"
             if md_path.exists() and d.get("article"):

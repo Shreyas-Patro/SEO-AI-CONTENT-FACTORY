@@ -131,7 +131,7 @@ class LeadWriterAgent(AgentBase):
 
         print(f"[lead_writer] Writing: {article['title']}")
 
-        # ── Article spec from cluster plan ──
+        # -- Article spec from cluster plan --
         cluster_plan = state.get(StateKeys.CLUSTER_PLAN, {}) or {}
         article_spec = self._find_spec(cluster_plan, article)
         word_target = article_spec.get("word_count_target", 2500) if article_spec else 2500
@@ -144,14 +144,14 @@ class LeadWriterAgent(AgentBase):
         )
         outline = json.loads(article.get("outline", "[]") or "[]")
 
-        # ── Pull SEO brief for this article (from research_prompt_generator v7) ──
+        # -- Pull SEO brief for this article (from research_prompt_generator v7) --
         seo_brief = self._pull_seo_brief(state, article_id)
         if seo_brief:
             print(f"  SEO brief: schema={seo_brief.get('recommended_schema')} | "
                   f"format={seo_brief.get('snippet_format')} | "
                   f"PAA questions={len(seo_brief.get('paa_questions_to_answer', []))}")
 
-        # ── Pull FAQs (from state OR article.faq_json) ──
+        # -- Pull FAQs (from state OR article.faq_json) --
         faqs = self._pull_faqs(state, article_id, article)
         print(f"  FAQs to embed: {len(faqs)}")
 
@@ -159,11 +159,11 @@ class LeadWriterAgent(AgentBase):
         if aeo_score >= AEO_SCORE_THRESHOLD and len(faqs) < 10:
             print(f"  AEO article (score {aeo_score}) has only {len(faqs)} FAQs — writer will be instructed to generate ≥10")
 
-        # ── Pull KB facts ──
+        # -- Pull KB facts --
         kb_facts = self._pull_kb_facts(article, primary_kw, topic, outline, state)
         print(f"  KB facts retrieved: {len(kb_facts)}")
 
-        # ── Identify gaps ──
+        # -- Identify gaps --
         sections_needing_facts = self._identify_fact_gaps(outline, kb_facts)
         gap_facts = {}
         if sections_needing_facts and GAP_FILL_ENABLED:
@@ -174,7 +174,7 @@ class LeadWriterAgent(AgentBase):
             print(f"  Note: {len(sections_needing_facts)} sections have no KB coverage. "
                   f"Writer will note 'limited data' for: {sections_needing_facts[:3]}")
 
-        # ── Build the writing prompt ──
+        # -- Build the writing prompt --
         try:
             bv = self.brand_voice if getattr(self, "brand_voice", "") else open("prompts/brand_voice.md", encoding="utf-8").read()
             writer_prompt = open("prompts/lead_writer.md", encoding="utf-8").read()
@@ -238,7 +238,7 @@ REWRITE FEEDBACK (if present, address these specifically):
 {rewrite_feedback or "None"}
 
 CRITICAL RULES:
-1. AT LEAST {word_target} words.
+1. Target {word_target} words. Stop when every section is fully covered — do NOT pad, repeat, or add filler content to reach the target.
 2. Every section has specific numbers, dates, prices, or named sources.
 3. Paragraphs: 2-3 sentences ideal, max 4.
 4. AT LEAST 3 internal links in [text](/slug) format.
@@ -264,18 +264,21 @@ Write the complete article now."""
         self._track_llm(result)
         content = result["text"]
 
-        # ── Post-processing ──
+        # -- Post-processing --
         content = _strip_em_dashes(content)
         content = _enforce_british_indian_english(content)
 
         word_count = len(content.split())
 
-        # ── Auto-extend if too short ──
-        if word_count < int(word_target * 0.85):
-            print(f"  Auto-extending: {word_count} < {int(word_target * 0.85)}")
+        # -- Auto-extend only for genuinely incomplete articles --
+        # Threshold is 55% of target — fires only when major outline sections are
+        # clearly missing, not when the writer finished the topic concisely.
+        if word_count < int(word_target * 0.55):
+            print(f"  Auto-extending: {word_count} < {int(word_target * 0.55)} (genuinely short)")
             extension = call_llm(
-                f"This article is {word_count} words but should be ≥{word_target}. "
-                f"Add 2-3 substantial NEW sections with NEW facts and data — do NOT repeat existing content. "
+                f"This article is {word_count} words and appears to be missing major sections. "
+                f"Review the article below and identify any topics from the outline that were not covered. "
+                f"Add ONLY those missing sections — do NOT add content for the sake of length. "
                 f"Keep British Indian English. NO em-dashes. Return ONLY the new sections in markdown:\n\n{content[:6000]}",
                 system=system, model_role="writer",
                 max_tokens=6000, temperature=0.4, use_cache=False,
@@ -286,7 +289,7 @@ Write the complete article now."""
             content = content.rstrip() + "\n\n" + extension_text
             word_count = len(content.split())
 
-       # ── Strip citations to make the published version ──
+       # -- Strip citations to make the published version --
         # content_md_with_citations: original, has [Source] markers, used by fact_verifier
         # content_md: clean, no markers, used by everyone else (auditor, rewriter, downloads, link engine)
         from citation_stripper import strip_citations_with_stats
@@ -297,7 +300,7 @@ Write the complete article now."""
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"({clean_word_count} clean words vs {word_count} raw)")
 
-        # ── Semantic gap fill ──
+        # -- Semantic gap fill --
         semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
         sem_coverage = semantic["coverage_pct"]
         missing_terms = semantic["missing_terms"]
@@ -322,7 +325,7 @@ Write the complete article now."""
             semantic_after = self._check_semantic_coverage(content_clean, keywords, seo_brief)
             print(f"  Semantic coverage after fill: {semantic_after['coverage_pct']}%")
 
-        # ── Persist BOTH versions ──
+        # -- Persist BOTH versions --
         update_article(
             article_id,
             content_md=content_clean,                       # clean, for everyone else
@@ -332,7 +335,7 @@ Write the complete article now."""
             current_stage="lead_writer",
         )
 
-        # ── Validate no citations leaked into the clean version ──
+        # -- Validate no citations leaked into the clean version --
         from citation_stripper import validate_no_citations
         try:
             validate_no_citations(content_clean, article_id)
@@ -371,7 +374,7 @@ Write the complete article now."""
             "word_count": clean_word_count,
             "semantic_coverage_pct": sem_coverage,
         }
-    # ─── SEO brief helpers ─────────────────────────────────────────────
+    # --- SEO brief helpers ---------------------------------------------
 
     def _pull_seo_brief(self, state: PipelineState, article_id: str) -> dict:
         """
@@ -472,7 +475,7 @@ Write the complete article now."""
 
         Fallback: infers counts from est_monthly_searches (proxy volumes).
         """
-        # ── Primary path: use pre-computed keyword density plan ──────────────
+        # -- Primary path: use pre-computed keyword density plan --------------
         kdp = (seo_brief or {}).get("keyword_density_plan") if seo_brief else None
         if kdp and kdp.get("primary_keyword") and kdp.get("primary_target_count"):
             primary_kw    = kdp["primary_keyword"]
@@ -517,7 +520,7 @@ Write the complete article now."""
             lines.append("Do NOT stuff keywords — every use must read naturally in context.")
             return "\n".join(lines)
 
-        # ── Fallback: infer from est_monthly_searches (proxy volumes) ────────
+        # -- Fallback: infer from est_monthly_searches (proxy volumes) --------
         if not target_keywords or not isinstance(target_keywords, dict):
             return ""
 
@@ -532,9 +535,10 @@ Write the complete article now."""
         else:
             base_per_1000 = 1.5
 
-        primary_freq   = max(3, min(15, round(base_per_1000 * word_target / 1000)))
-        secondary_freq = max(2, primary_freq // 2)
-        lsi_freq       = max(1, primary_freq // 4)
+        DENSITY_BASIS  = 1_200
+        primary_freq   = max(2, min(6, round(base_per_1000 * DENSITY_BASIS / 1000)))
+        secondary_freq = max(1, min(4, primary_freq - 1))
+        lsi_freq       = max(1, primary_freq // 3)
 
         primary_kw    = target_keywords.get("primary", "")
         secondary_kws = target_keywords.get("secondary", []) or []
@@ -578,7 +582,7 @@ Write the complete article now."""
             "total_expected": len(all_terms),
         }
 
-    # ─── Helpers ──────────────────────────────────────────────────────
+    # --- Helpers ------------------------------------------------------
     def _find_spec(self, cluster_plan, article):
         for a in cluster_plan.get("articles", []):
             if a.get("slug") == article["slug"] or a.get("db_id") == article["id"]:

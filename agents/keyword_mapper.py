@@ -84,11 +84,11 @@ class KeywordMapperAgent(AgentBase):
 
         print(f"[keyword_mapper] Mapping keywords for: {topic}")
 
-        # ── DIAGNOSTIC: show what trend_data has so we can fix payload extraction ─
+        # -- DIAGNOSTIC: show what trend_data has so we can fix payload extraction -
         if trend_data:
             print(f"  trend_data keys: {list(trend_data.keys())}")
         else:
-            print(f"  ⚠️  trend_data is EMPTY")
+            print(f"  [!]  trend_data is EMPTY")
         if competitor_data:
             print(f"  competitor_data keys: {list(competitor_data.keys())}")
 
@@ -152,8 +152,8 @@ class KeywordMapperAgent(AgentBase):
         print(f"  Extracted {len(groups_raw)} keyword groups")
 
         if not groups_raw:
-            print(f"  ❌ Result keys were: {list(result.keys())}")
-            print(f"  ❌ Result preview: {json.dumps(result, default=str)[:500]}")
+            print(f"  [x] Result keys were: {list(result.keys())}")
+            print(f"  [x] Result preview: {json.dumps(result, default=str)[:500]}")
 
         clean_groups = []
         for g in groups_raw:
@@ -169,7 +169,7 @@ class KeywordMapperAgent(AgentBase):
                 "opportunity_score":   g.get("opportunity_score") or g.get("score") or 50,
             })
 
-        print(f"  ✅ {len(clean_groups)} clean keyword groups produced")
+        print(f"  [ok] {len(clean_groups)} clean keyword groups produced")
 
         return {
             "topic": topic,
@@ -177,7 +177,7 @@ class KeywordMapperAgent(AgentBase):
             "summary": result.get("summary", ""),
         }
 
-    # ─── Helpers ───────────────────────────────────────────────────────────
+    # --- Helpers -----------------------------------------------------------
     def _extract_content(self, wrapper):
         """Pull the actual JSON content out of call_llm_json's wrapper response."""
         if not isinstance(wrapper, dict):

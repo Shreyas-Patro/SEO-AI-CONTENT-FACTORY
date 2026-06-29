@@ -1,0 +1,93 @@
+{
+  "updated_at": "2026-06-29T16:17:45.178737",
+  "session_done": 9,
+  "session_total": 9,
+  "completed": 9,
+  "failed": 0,
+  "spent_usd": 6.8198,
+  "avg_usd": 0.7578,
+  "est_remaining_usd": 0.0,
+  "results": [
+    {
+      "name": "writer_plus_meta_only",
+      "group": "l3_ablations",
+      "status": "completed",
+      "cost_usd": 0.707219,
+      "words": 2541,
+      "duration_s": 85.1,
+      "error": null
+    },
+    {
+      "name": "no_rewrite_only",
+      "group": "l3_ablations",
+      "status": "completed",
+      "cost_usd": 0.7059880000000001,
+      "words": 2269,
+      "duration_s": 151.0,
+      "error": null
+    },
+    {
+      "name": "short_form",
+      "group": "word_count_variants",
+      "status": "completed",
+      "cost_usd": 0.7383500000000002,
+      "words": 2207,
+      "duration_s": 169.8,
+      "error": null
+    },
+    {
+      "name": "medium_form",
+      "group": "word_count_variants",
+      "status": "completed",
+      "cost_usd": 0.7360310000000002,
+      "words": 2056,
+      "duration_s": 164.1,
+      "error": null
+    },
+    {
+      "name": "long_form",
+      "group": "word_count_variants",
+      "status": "completed",
+      "cost_usd": 0.7392400000000001,
+      "words": 2797,
+      "duration_s": 234.5,
+      "error": null
+    },
+    {
+      "name": "max_quality",
+      "group": "combined_extremes",
+      "status": "completed",
+      "cost_usd": 0.9260610000000001,
+      "words": 2325,
+      "duration_s": 406.7,
+      "error": null
+    },
+    {
+      "name": "min_cost",
+      "group": "combined_extremes",
+      "status": "completed",
+      "cost_usd": 0.7000810000000002,
+      "words": 1823,
+      "duration_s": 52.3,
+      "error": null
+    },
+    {
+      "name": "speed_optimized",
+      "group": "combined_extremes",
+      "status": "completed",
+      "cost_usd": 0.7056530000000002,
+      "words": 2335,
+      "duration_s": 59.6,
+      "error": null
+    },
+    {
+      "name": "production_candidate",
+      "group": "combined_extremes",
+      "status": "completed",
+      "cost_usd": 0.861206,
+      "words": 1900,
+      "duration_s": 267.6,
+      "error": null
+    }
+  ]
+}

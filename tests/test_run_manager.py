@@ -50,6 +50,19 @@ _COPY_FOR_STRATEGY = {
                           "content_architect", "faq_architect", "research_prompt_generator"],
 }
 
+# PipelineState.shared keys that must be present for each rerun_from strategy.
+# Agents read from PipelineState (not artifact files), so these must be seeded
+# from the baseline before any re-run agent or layer is executed.
+_STATE_KEYS_FOR_STRATEGY = {
+    "keyword_mapper":    ["trend_data", "competitor_data"],
+    "content_architect": ["trend_data", "competitor_data", "keyword_map", "intelligence_brief"],
+    "l2_and_l3":         ["trend_data", "competitor_data", "keyword_map", "intelligence_brief"],
+    "l3_only":           [
+        "trend_data", "competitor_data", "keyword_map", "intelligence_brief",
+        "cluster_plan", "faq_plan", "research_prompt",
+    ],
+}
+
 ALL_TRACKED_AGENTS = [
     "trend_scout", "competitor_spy", "keyword_mapper", "seo_intelligence_engine",
     "content_architect", "faq_architect", "research_prompt_generator",
@@ -105,9 +118,30 @@ def setup_test_run(baseline_run_id: str, config: dict) -> str:
     # Copy _pipeline input artifact so agents can read tenant_id
     _hardlink_tree(baseline_dir / "_pipeline", test_dir / "_pipeline")
 
+    # Seed test PipelineState with baseline shared data.
+    # Agents read from PipelineState.shared, not from artifact files, so
+    # without this the first re-run agent fails "missing required state keys".
+    from db.pipeline_state import PipelineState as _PS
+    baseline_ps = _PS.load(baseline_run_id)
+    test_ps     = _PS.load(run_id)
+    test_ps.topic = baseline_ps.topic
+    for key in _STATE_KEYS_FOR_STRATEGY.get(config["rerun_from"], []):
+        val = baseline_ps.shared.get(key)
+        if val is not None:
+            test_ps.shared[key] = val
+    test_ps.save()
+
     # Apply zero-outs (overwrite the hard-linked output with a stub)
     for agent_name in config.get("zero_out_agents", []):
         zero_out_agent(run_id, agent_name)
+
+    # Erase specific PipelineState shared keys so agents behave as if those
+    # L2 steps never ran (e.g. faq_plan for no_faq_architect configs).
+    for key in config.get("zero_out_state_keys", []):
+        if key in test_ps.shared:
+            del test_ps.shared[key]
+    if config.get("zero_out_state_keys"):
+        test_ps.save()
 
     # For l3_only: copy cluster_id from baseline so L3 can find articles
     if config["rerun_from"] == "l3_only":
@@ -137,15 +171,34 @@ def zero_out_agent(run_id: str, agent_name: str) -> None:
 
 def patch_word_count_target(run_id: str, word_count: int) -> None:
     """
-    Overwrite word_count_target in all articles in content_architect output.
-    Called before L3 runs.
+    Overwrite word_count_target in all articles before L3 runs.
+
+    Patches TWO places:
+      1. The content_architect artifact file (for dashboard display)
+      2. PipelineState.shared["cluster_plan"] — what lead_writer actually reads
+
+    Without patching PipelineState the target is silently ignored and the writer
+    produces whatever word count content_architect originally planned (~3000+).
     """
+    # 1. Artifact file (dashboard)
     ca_out = load_artifact(run_id, "content_architect", "output") or {}
     articles = (ca_out.get("cluster_plan") or {}).get("articles", [])
     for art in articles:
         art["word_count_target"] = word_count
     if articles:
         save_artifact(run_id, "content_architect", "output", ca_out)
+
+    # 2. PipelineState — the live data channel lead_writer reads from
+    from db.pipeline_state import PipelineState as _PS
+    ps = _PS.load(run_id)
+    cluster_plan = ps.shared.get("cluster_plan") or {}
+    ps_articles = cluster_plan.get("articles") or []
+    if ps_articles:
+        for art in ps_articles:
+            art["word_count_target"] = word_count
+        ps.shared["cluster_plan"] = cluster_plan
+        ps.save()
+    print(f"  [patch_wc] word_count_target={word_count} applied to {len(ps_articles)} articles")
 
 
 def clone_baseline_cluster(baseline_run_id: str, test_run_id: str) -> tuple:
@@ -163,50 +216,41 @@ def clone_baseline_cluster(baseline_run_id: str, test_run_id: str) -> tuple:
     id_map = {}  # old_id -> new_id
 
     with db_conn() as conn:
-        # Get column names for articles table
-        cursor = conn.execute("SELECT * FROM articles LIMIT 0")
-        art_cols = [d[0] for d in cursor.description]
-
-        rows = conn.execute(
-            "SELECT * FROM articles WHERE cluster_id = ?",
-            (baseline_cluster_id,)
-        ).fetchall()
-
-        for row in rows:
-            art = dict(zip(art_cols, row))
-            new_id = str(uuid.uuid4())
-            id_map[art["id"]] = new_id
-            art["id"] = new_id
-            art["cluster_id"] = new_cluster_id
-            # Reset L3 fields so they start fresh
-            for field in ("content_md", "word_count", "brand_tone_score",
-                          "fact_check_score", "readability_score",
-                          "meta_title", "meta_description", "slug"):
-                art[field] = None
-            art["status"] = "planned"
-            art["current_stage"] = "planned"
-            art["history"] = "[]"
-            placeholders = ", ".join("?" * len(art_cols))
-            conn.execute(
-                f"INSERT INTO articles ({', '.join(art_cols)}) VALUES ({placeholders})",
-                [art.get(c) for c in art_cols],
-            )
-
-        # Clone cluster record
+        # ── 1. Read baseline cluster + articles ───────────────────────────
         cluster_cursor = conn.execute("SELECT * FROM clusters LIMIT 0")
         cluster_cols = [d[0] for d in cluster_cursor.description]
         cluster_row = conn.execute(
             "SELECT * FROM clusters WHERE id = ?", (baseline_cluster_id,)
         ).fetchone()
-
         if not cluster_row:
             raise RuntimeError(f"Cluster {baseline_cluster_id} not found in DB")
 
         cluster = dict(zip(cluster_cols, cluster_row))
+
+        art_cursor = conn.execute("SELECT * FROM articles LIMIT 0")
+        art_cols = [d[0] for d in art_cursor.description]
+        rows = conn.execute(
+            "SELECT * FROM articles WHERE cluster_id = ?",
+            (baseline_cluster_id,)
+        ).fetchall()
+
+        # ── 2. Build new article ID map ───────────────────────────────────
+        for row in rows:
+            old_id = dict(zip(art_cols, row))["id"]
+            id_map[old_id] = str(uuid.uuid4())
+
         old_hub_ids   = json.loads(cluster.get("hub_article_ids",   "[]") or "[]")
         old_spoke_ids = json.loads(cluster.get("spoke_article_ids", "[]") or "[]")
         new_hub_ids   = [id_map.get(i, i) for i in old_hub_ids]
         new_spoke_ids = [id_map.get(i, i) for i in old_spoke_ids]
+
+        if not new_hub_ids:
+            raise RuntimeError(
+                f"Baseline cluster {baseline_cluster_id} has empty hub_article_ids — "
+                "re-run baseline with --reset-baseline"
+            )
+
+        # ── 3. Insert cluster first (articles FK → clusters) ─────────────
         cluster["id"]                = new_cluster_id
         cluster["hub_article_ids"]   = json.dumps(new_hub_ids)
         cluster["spoke_article_ids"] = json.dumps(new_spoke_ids)
@@ -214,17 +258,45 @@ def clone_baseline_cluster(baseline_run_id: str, test_run_id: str) -> tuple:
             f"INSERT INTO clusters ({', '.join(cluster_cols)}) VALUES ({', '.join('?' * len(cluster_cols))})",
             [cluster.get(c) for c in cluster_cols],
         )
-        if not new_hub_ids:
-            raise RuntimeError(
-                f"Baseline cluster {baseline_cluster_id} has empty hub_article_ids — "
-                "re-run baseline with --reset-baseline"
-            )
-        hub_article_id = new_hub_ids[0]
 
+        # ── 4. Insert cloned articles ─────────────────────────────────────
+        for row in rows:
+            art = dict(zip(art_cols, row))
+            art["id"]         = id_map[art["id"]]
+            art["cluster_id"] = new_cluster_id
+            for field in ("content_md", "word_count", "brand_tone_score",
+                          "fact_check_score", "readability_score",
+                          "meta_title", "meta_description", "slug"):
+                art[field] = None
+            art["status"]        = "planned"
+            art["current_stage"] = "planned"
+            art["history"]       = "[]"
+            placeholders = ", ".join("?" * len(art_cols))
+            conn.execute(
+                f"INSERT INTO articles ({', '.join(art_cols)}) VALUES ({placeholders})",
+                [art.get(c) for c in art_cols],
+            )
+
+        hub_article_id = new_hub_ids[0]
         conn.commit()
 
     # Link new cluster to test run
     update_pipeline_run(test_run_id, cluster_id=new_cluster_id)
+
+    # Update cluster_plan db_ids in PipelineState so _find_spec matches by db_id.
+    # Cloned articles have null slugs (slug UNIQUE constraint), so slug-matching
+    # fails — db_id is the only reliable match key.
+    from db.pipeline_state import PipelineState as _PS
+    ps = _PS.load(test_run_id)
+    cluster_plan = ps.shared.get("cluster_plan") or {}
+    for art in cluster_plan.get("articles", []):
+        old_id = art.get("db_id")
+        if old_id and old_id in id_map:
+            art["db_id"] = id_map[old_id]
+    if cluster_plan.get("articles"):
+        ps.shared["cluster_plan"] = cluster_plan
+        ps.save()
+
     return new_cluster_id, hub_article_id
 
 

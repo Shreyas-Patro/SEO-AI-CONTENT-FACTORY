@@ -29,9 +29,9 @@ from llm import call_llm_json
 
 SERPAPI_KEY = get_serpapi_key()
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # BANGALORE KNOWLEDGE (baked in — no API calls needed)
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 BANGALORE_LOCALITIES = [
     "MG Road", "Brigade Road", "Church Street", "Residency Road",
@@ -271,10 +271,10 @@ LOCALITY_NEIGHBORS = {
 }
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # VAULT PROPTECH — LEGAL SERVICES TOPIC CATEGORIES
 # (additive — does not change real-estate categories above)
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 VAULT_LEGAL_TOPICS = {
     "property_document": {
@@ -419,9 +419,9 @@ def _generate_queries_vault_scheme(topic):
     }
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # TOPIC CLASSIFIER
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 def classify_topic(topic):
     """Now detects builders too."""
@@ -473,9 +473,9 @@ def classify_topic(topic):
     }
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # QUERY GENERATORS (per topic type)
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 def _generate_queries_builder(topic, classification):
     """Generate search queries for a builder topic."""
     builder = classification["detected_builders"][0] if classification["detected_builders"] else topic
@@ -856,9 +856,9 @@ def generate_all_queries(topic, classification, max_serp_calls=15):
     return all_queries
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # SERP FEATURE DETECTION
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 def _search_serp_enhanced(query, num_results=10, tenant_id="alldoors"):
     """
@@ -1027,7 +1027,7 @@ def _get_google_trends(topic):
     try:
         kw = f"{topic} Bangalore"[:100]
 
-        # ── Fetch interest over time ──
+        # -- Fetch interest over time --
         params_time = {
             "engine": "google_trends",
             "q": kw,
@@ -1048,10 +1048,16 @@ def _get_google_trends(topic):
             }
 
         values = []
+        timeline_points = []
         for point in timeline:
-            for val in point.get("values", []):
-                extracted = val.get("extracted_value", 0)
+            pts = point.get("values", [])
+            if pts:
+                extracted = pts[0].get("extracted_value", 0)
                 values.append(extracted)
+                timeline_points.append({
+                    "date": point.get("date", ""),
+                    "value": extracted,
+                })
 
         if not values:
             return {
@@ -1078,7 +1084,7 @@ def _get_google_trends(topic):
 
         is_seasonal = (peak - trough) > (avg * 0.5) if avg > 0 else False
 
-        # ── Fetch related queries ──
+        # -- Fetch related queries --
         time.sleep(1.0)
         params_related = {
             "engine": "google_trends",
@@ -1090,13 +1096,27 @@ def _get_google_trends(topic):
         related_search = GoogleSearch(params_related)
         related_data = related_search.get_dict()
 
-        rising_queries = [
-            r.get("query", "")
-            for r in related_data.get("related_queries", {}).get("rising", [])[:15]
+        raw_rising = related_data.get("related_queries", {}).get("rising", [])[:15]
+        raw_top    = related_data.get("related_queries", {}).get("top", [])[:10]
+
+        rising_queries = [r.get("query", "") for r in raw_rising]
+        top_queries    = [r.get("query", "") for r in raw_top]
+
+        rising_queries_detail = [
+            {
+                "query": r.get("query", ""),
+                "value": r.get("value", "Breakout"),
+                "extracted_value": r.get("extracted_value", 0),
+            }
+            for r in raw_rising
         ]
-        top_queries = [
-            r.get("query", "")
-            for r in related_data.get("related_queries", {}).get("top", [])[:10]
+        top_queries_detail = [
+            {
+                "query": r.get("query", ""),
+                "value": r.get("value", ""),
+                "extracted_value": r.get("extracted_value", 0),
+            }
+            for r in raw_top
         ]
 
         result = {
@@ -1106,8 +1126,11 @@ def _get_google_trends(topic):
             "peak_interest": peak,
             "direction": direction,
             "is_seasonal": is_seasonal,
+            "timeline": timeline_points,
             "rising_queries": rising_queries,
             "top_queries": top_queries,
+            "rising_queries_detail": rising_queries_detail,
+            "top_queries_detail": top_queries_detail,
         }
 
         cache_set(cache_key, result, ttl_days=1)
@@ -1115,7 +1138,7 @@ def _get_google_trends(topic):
         return result
 
     except Exception as e:
-        print(f"⚠️  SerpAPI Trends error: {e}")
+        print(f"[!]  SerpAPI Trends error: {e}")
         return {
             "trend_available": False,
             "error": str(e),
@@ -1188,9 +1211,9 @@ def _extract_trend_proxies_from_serp(all_serp_results):
     }
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # AEO OPPORTUNITY SCORING
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 def _score_aeo_opportunity(serp_result):
     """
@@ -1230,9 +1253,9 @@ def _score_aeo_opportunity(serp_result):
     return min(score, 100)
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # LLM ANALYSIS PROMPT
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 ANALYSIS_SYSTEM_PROMPT = """You are a search trend analyst for AllDoors, a Bangalore real estate platform competing with MagicBricks and NoBroker.
 
@@ -1304,9 +1327,9 @@ Respond with ONLY this JSON structure:
 }"""
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # MAIN AGENT
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomplete_calls=5,
                     tenant_id="alldoors"):
@@ -1328,11 +1351,11 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
     )
 
     try:
-        print(f"\n{'─'*60}")
+        print(f"\n{'-'*60}")
         print(f"[Trend Scout v2] Analyzing: {seed_topic}")
-        print(f"{'─'*60}")
+        print(f"{'-'*60}")
 
-        # ── Step 1: Classify the topic ──
+        # -- Step 1: Classify the topic --
         print("  [1/6] Classifying topic...")
         if _content_domain == "legal_services":
             classification = classify_topic_vault(seed_topic)
@@ -1343,7 +1366,7 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
         if classification.get("detected_localities"):
             print(f"    Localities: {classification['detected_localities']}")
 
-        # ── Step 2: Generate context-aware queries ──
+        # -- Step 2: Generate context-aware queries --
         print(f"  [2/6] Generating queries (budget: {max_serp_calls} SERP calls)...")
         if _content_domain == "legal_services":
             if "govt_scheme" in classification["categories"]:
@@ -1359,7 +1382,7 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
             queries = generate_all_queries(seed_topic, classification, max_serp_calls)
         print(f"    Generated {len(queries)} unique queries across {len(set(q['group'] for q in queries))} groups")
 
-        # ── Step 3: Google Trends (free, but rate-limited) ──
+        # -- Step 3: Google Trends (free, but rate-limited) --
         print("  [3/6] Fetching Google Trends...")
         trends = _get_google_trends(seed_topic)
         if trends.get("trend_available"):
@@ -1368,7 +1391,7 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
         else:
             print(f"    Trends unavailable: {trends.get('error', trends.get('reason', 'unknown'))}")
 
-        # ── Step 4: Run SERP searches ──
+        # -- Step 4: Run SERP searches --
         print(f"  [4/6] Running {len(queries)} SERP searches...")
         all_serp_results = []
         all_paa = []
@@ -1409,12 +1432,12 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
         print(f"    Total PAA questions: {len(all_paa)}")
         print(f"    Total related searches: {len(all_related)}")
 
-        # ── After step 4: enrich trends with SERP proxy if trends unavailable ──
+        # -- After step 4: enrich trends with SERP proxy if trends unavailable --
         if not trends.get("trend_available"):
             print("    Enriching trend data with SERP proxy signals...")
             trends = _extract_trend_proxies_from_serp(all_serp_results)
 
-        # ── Step 5: Autocomplete ──
+        # -- Step 5: Autocomplete --
         print(f"  [5/6] Fetching autocomplete ({max_autocomplete_calls} calls)...")
         autocomplete_seeds = [seed_topic]
         if classification["is_locality"] and classification["detected_localities"]:
@@ -1439,7 +1462,7 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
                     all_autocomplete.append(s)
         print(f"    Found {len(all_autocomplete)} autocomplete suggestions")
 
-        # ── Step 6: LLM analysis ──
+        # -- Step 6: LLM analysis --
         print("  [6/6] Running LLM analysis...")
 
         aeo_scores.sort(key=lambda x: x["score"], reverse=True)
@@ -1504,7 +1527,7 @@ Provide a comprehensive analysis. Focus on AEO opportunities and content gaps.
         )
         analysis = result.get("parsed", {})
 
-        # ── Package output ──
+        # -- Package output --
         total_queries_found = len(all_paa) + len(all_related) + len(all_autocomplete)
         if trends.get("rising_queries"):
             total_queries_found += len(trends["rising_queries"])
@@ -1535,7 +1558,7 @@ Provide a comprehensive analysis. Focus on AEO opportunities and content gaps.
             "cost_usd": result.get("cost_usd", 0),
         }
 
-        # ── Save and report ──
+        # -- Save and report --
         complete_agent_run(
             run_id,
             output_summary=(
@@ -1550,8 +1573,8 @@ Provide a comprehensive analysis. Focus on AEO opportunities and content gaps.
             cost_usd=result.get("cost_usd", 0),
         )
 
-        print(f"\n  {'─'*50}")
-        print(f"  ✅ Trend Scout v2 complete")
+        print(f"\n  {'-'*50}")
+        print(f"  [ok] Trend Scout v2 complete")
         print(f"     Topic type: {classification['primary_category']}")
         print(f"     PAA questions: {len(all_paa)}")
         print(f"     Related searches: {len(all_related)}")
@@ -1560,19 +1583,19 @@ Provide a comprehensive analysis. Focus on AEO opportunities and content gaps.
         print(f"     Competitor coverage: {json.dumps(competitor_tracker)}")
         print(f"     SERP calls used: {len(queries)}/{max_serp_calls}")
         print(f"     Cost: ${result.get('cost_usd', 0):.4f}")
-        print(f"  {'─'*50}")
+        print(f"  {'-'*50}")
 
         return output
 
     except Exception as e:
         fail_agent_run(run_id, str(e))
-        print(f"  ❌ Trend Scout failed: {e}")
+        print(f"  [x] Trend Scout failed: {e}")
         raise
 
 
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 # CLI INTERFACE
-# ─────────────────────────────────────────────────────────
+# ---------------------------------------------------------
 
 if __name__ == "__main__":
     import sys

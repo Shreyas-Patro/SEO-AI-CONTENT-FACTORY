@@ -845,6 +845,128 @@ async def resume_run(run_id: str, user: dict = Depends(require_user)):
     return JSONResponse({"ok": True, "paused": False})
 
 
+@app.post("/runs/{run_id}/refresh-volumes")
+async def refresh_keyword_volumes(run_id: str, user: dict = Depends(require_user)):
+    """
+    Re-fetch keyword volumes for the run via Google Ads Keyword Planner (or SerpAPI
+    fallback), then re-patch article SEO briefs with correct per-article volumes.
+    Only fetches keywords that are missing from the volume dict or have 0 volume.
+    """
+    from db.artifacts import save_artifact
+    from agents.seo_intelligence_engine import (
+        _call_keyword_planner_historical, _get_volumes_via_serpapi, _get_serpapi_key,
+        fill_missing_with_placeholders,
+    )
+    from agents.research_prompt_generator import (
+        _match_articles_to_signals, _build_article_seo_brief,
+    )
+
+    seo_data = load_agent_output(run_id, "seo_intelligence_engine") or {}
+    if not seo_data:
+        return JSONResponse({"ok": False, "error": "No SEO intelligence output found for this run"}, status_code=404)
+
+    existing_volumes: dict = seo_data.get("keyword_volumes") or {}
+
+    from agents.research_prompt_generator import _extract_head_term
+
+    # Collect keywords to fetch: anything with 0/missing volume
+    to_fetch = [kw for kw, d in existing_volumes.items()
+                if not d.get("avg_monthly_searches")]
+
+    # Also add primary keywords, head terms, and secondary keywords not yet in the dict
+    rpg_data = load_agent_output(run_id, "research_prompt_generator") or {}
+    existing_lower = {k.lower() for k in existing_volumes}
+    for b in rpg_data.get("article_seo_briefs") or []:
+        pk = b.get("primary_keyword", "")
+        if pk and pk.lower() not in existing_lower:
+            to_fetch.append(pk)
+        # Head terms (e.g. "what is sale deed?" → "sale deed")
+        ht = _extract_head_term(pk) if pk else None
+        if ht and ht.lower() not in existing_lower:
+            to_fetch.append(ht)
+        # Secondary keywords with no volume data
+        for skw in (b.get("keyword_density_plan") or {}).get("secondary_keywords") or []:
+            kw_name = skw.get("keyword", "") if isinstance(skw, dict) else str(skw)
+            if kw_name and kw_name.lower() not in existing_lower:
+                to_fetch.append(kw_name)
+
+    if not to_fetch:
+        return JSONResponse({"ok": True, "message": "All keywords already have volume data", "fetched": 0})
+
+    # Try Google Ads Keyword Planner (direct historical lookup), then SerpAPI fallback
+    new_volumes: dict = {}
+    source_used = "none"
+    gkp_error = None
+
+    gkp_result, gkp_error = _call_keyword_planner_historical(to_fetch)
+    if gkp_result:
+        new_volumes = gkp_result
+        source_used = "Google Keyword Planner"
+        _with_vol = sum(1 for v in gkp_result.values() if v.get("avg_monthly_searches", 0) > 0)
+        print(f"  [refresh] GKP returned {len(gkp_result)} keywords, {_with_vol} with non-zero volume")
+
+    # Always try SerpAPI for keywords GKP didn't return (normalize trailing ? when comparing)
+    _norm_ref = lambda s: re.sub(r'[?!.,;:]+$', '', (s or '').strip()).lower()
+    gkp_keys_norm = {_norm_ref(k) for k in new_volumes}
+    missing_after_gkp = [k for k in to_fetch if _norm_ref(k) not in gkp_keys_norm]
+    if missing_after_gkp or (not new_volumes and gkp_error):
+        serpapi_key = _get_serpapi_key()
+        if serpapi_key:
+            try:
+                serp_vols = _get_volumes_via_serpapi(missing_after_gkp or to_fetch, serpapi_key)
+                if serp_vols:
+                    new_volumes.update(serp_vols)
+                    source_used = "Google Keyword Planner + SerpAPI" if new_volumes else "SerpAPI"
+            except Exception as se:
+                pass
+
+    if not new_volumes and gkp_error:
+        return JSONResponse({"ok": False, "error": f"GKP error: {gkp_error}. SerpAPI also returned nothing."})
+
+    # Placeholders for individual keywords GKP didn't return (it's an ideas
+    # generator — niche seeds simply don't appear in the response)
+    fill_missing_with_placeholders(to_fetch, new_volumes)
+
+    # Merge new volumes into existing (normalize trailing ? so GKP and PAA keys unify)
+    _norm_merge = lambda s: re.sub(r'[?!.,;:]+$', '', (s or '').strip()).lower()
+    existing_norms = {_norm_merge(k): k for k in existing_volumes}
+    for kw, vol_data in new_volumes.items():
+        if vol_data.get("source") != "not_in_gkp":
+            vol_data["source"] = source_used
+        matched_key = existing_norms.get(_norm_merge(kw), kw)
+        existing_volumes[matched_key] = vol_data
+
+    seo_data["keyword_volumes"] = existing_volumes
+    save_artifact(run_id, "seo_intelligence_engine", "output", seo_data)
+
+    # Re-patch article SEO briefs with updated volumes
+    ca_data = load_agent_output(run_id, "content_architect") or {}
+    faq_data = load_agent_output(run_id, "faq_architect") or {}
+    articles = (ca_data.get("cluster_plan") or {}).get("articles") or []
+    faqs_by_article = (faq_data or {}).get("faqs_by_article") or {}
+    signals = seo_data.get("content_brief_signals") or []
+
+    if articles and rpg_data:
+        signal_matches = _match_articles_to_signals(articles, signals)
+        new_briefs = []
+        for article, signal in zip(articles, signal_matches):
+            article_faqs = faqs_by_article.get(article.get("db_id"), []) or []
+            brief = _build_article_seo_brief(article, signal, article_faqs, None, existing_volumes)
+            new_briefs.append(brief)
+        rpg_data["article_seo_briefs"] = new_briefs
+        rpg_data["keyword_volumes"] = existing_volumes   # persist so brief endpoint can read it
+        save_artifact(run_id, "research_prompt_generator", "output", rpg_data)
+
+    updated = sum(1 for d in new_volumes.values() if d.get("avg_monthly_searches", 0) > 0)
+    return JSONResponse({
+        "ok": True,
+        "source": source_used,
+        "keywords_fetched": len(new_volumes),
+        "keywords_with_volume": updated,
+        "still_zero": len(new_volumes) - updated,
+    })
+
+
 @app.post("/runs/{run_id}/reset_l3")
 async def reset_l3(run_id: str, user: dict = Depends(require_user)):
     update_pipeline_run(run_id, status="running", current_stage="layer2_done")
@@ -1178,6 +1300,7 @@ async def journey_api(run_id: str, user: dict = Depends(require_user)):
     competitor  = load_agent_output(run_id, "competitor_spy") or {}
     seo_intel   = load_agent_output(run_id, "seo_intelligence_engine") or {}
     ca          = load_agent_output(run_id, "content_architect") or {}
+    rpg         = load_agent_output(run_id, "research_prompt_generator") or {}
 
     brief_signals = seo_intel.get("content_brief_signals", [])
     brief_by_kw   = {b.get("primary_keyword", "").lower(): b for b in brief_signals}
@@ -1233,13 +1356,16 @@ async def journey_api(run_id: str, user: dict = Depends(require_user)):
             "serp_features_table": seo_intel.get("serp_ownership_map", []),
             "raw_results":         competitor.get("raw_results", []),
         },
-        "brief_signals":   brief_signals,
-        "keyword_volumes": seo_intel.get("keyword_volumes", {}),
-        "seo_summary":     seo_intel.get("summary", ""),
-        "analysis":        trend.get("analysis", {}),
-        "aeo_scores":      raw_data.get("aeo_scores", []),
-        "aeo_quick_wins":  seo_intel.get("aeo_quick_wins", []),
-        "volume_source":   seo_intel.get("volume_source", ""),
+        "brief_signals":      brief_signals,
+        "article_seo_briefs": rpg.get("article_seo_briefs", []),
+        "snippet_snipers":    seo_intel.get("snippet_sniper", []),
+        "schema_vacuums":     seo_intel.get("schema_vacuums", []),
+        "keyword_volumes":    seo_intel.get("keyword_volumes", {}),
+        "seo_summary":        seo_intel.get("summary", ""),
+        "analysis":           trend.get("analysis", {}),
+        "aeo_scores":         raw_data.get("aeo_scores", []),
+        "aeo_quick_wins":     seo_intel.get("aeo_quick_wins", []),
+        "volume_source":      seo_intel.get("volume_source", ""),
     })
 
 
@@ -1276,9 +1402,11 @@ async def journey_article_brief(
         None
     )
 
-    all_volumes  = seo_intel.get("keyword_volumes", {})
-    relevant_kws = {k.lower() for k in ([primary_kw] + secondary_kws) if k}
-    volumes      = {k: v for k, v in all_volumes.items() if k.lower() in relevant_kws}
+    # Merge volumes: SEO intel (signal keywords) + RPG output (secondary/head/PAA fetched later)
+    seo_volumes = seo_intel.get("keyword_volumes", {})
+    rpg_output  = load_agent_output(run_id, "research_prompt_generator") or {}
+    rpg_volumes = rpg_output.get("keyword_volumes", {})
+    all_volumes  = {**seo_volumes, **rpg_volumes}   # RPG wins on conflict (fresher)
 
     # Competitor articles for this keyword cluster
     comp_spy     = load_agent_output(run_id, "competitor_spy") or {}
@@ -1303,10 +1431,27 @@ async def journey_article_brief(
                 })
         competitor_articles = competitor_articles[:5]
 
-    # All supporting keywords with volumes (primary + secondary + brief supporting)
+    # Collect ALL keyword types for the volume table
     brief_sup = (matched_brief or {}).get("supporting_keywords", [])
-    all_target_kws = list({k.lower() for k in ([primary_kw] + secondary_kws + brief_sup) if k})
-    all_volumes = {k: v for k, v in all_volumes.items() if k.lower() in set(all_target_kws)}
+    rpg_briefs = rpg_output.get("article_seo_briefs") or []
+    rpg_brief  = next((b for b in rpg_briefs if b.get("article_id") == article_id), None)
+    kdp = (rpg_brief or {}).get("keyword_density_plan") or {}
+    lt_kws   = [lt.get("keyword", "") if isinstance(lt, dict) else str(lt)
+                for lt in kdp.get("long_tail_keywords") or []]
+    paa_kws  = (rpg_brief or {}).get("paa_questions_to_answer") or []
+    sec_kws  = [s.get("keyword", "") if isinstance(s, dict) else str(s)
+                for s in kdp.get("secondary_keywords") or []]
+    ht = kdp.get("head_term")
+
+    all_target_kws = list({k.lower() for k in (
+        [primary_kw] + secondary_kws + brief_sup + sec_kws + lt_kws + paa_kws + ([ht] if ht else [])
+    ) if k})
+    # Normalize by stripping trailing punctuation (PAA questions end in "?" but GKP strips it)
+    _norm_kw = lambda s: re.sub(r'[?!.,;:]+$', '', (s or '').strip()).lower()
+    all_target_norms = {_norm_kw(k) for k in all_target_kws}
+    all_volumes = {k: v for k, v in all_volumes.items() if _norm_kw(k) in all_target_norms}
+
+    keyword_density_plan = kdp or None
 
     return JSONResponse({
         "article": {
@@ -1325,8 +1470,9 @@ async def journey_article_brief(
         "primary_keyword":    primary_kw,
         "secondary_keywords": secondary_kws,
         "supporting_keywords": brief_sup,
-        "brief":              matched_brief,
-        "keyword_volumes":    all_volumes,
+        "brief":               matched_brief,
+        "keyword_volumes":     all_volumes,
+        "keyword_density_plan": keyword_density_plan,
         "competitor_articles": competitor_articles,
         "seo_summary":        seo_intel.get("summary", ""),
     })

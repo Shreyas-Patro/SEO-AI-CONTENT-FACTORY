@@ -22,7 +22,7 @@ from db.sqlite_ops import get_article, update_article, add_article_history
 from llm import call_llm_json
 
 
-# ─── Deterministic scoring ──────────────────────────────────────────
+# --- Deterministic scoring ------------------------------------------
 
 def _compute_readability(text):
     try:
