@@ -284,6 +284,99 @@ def _post_layer3_hook(run_id):
     print(f"[post-L3] Cluster {cluster_id} ready for interlink review.")
 
 
+# -- Focused single-article mode -----------------------------------------
+def start_focused_article_run(title, brief="", submitted_by="", tenant_id="alldoors"):
+    """
+    Start a focused single-article run. Uses the full article title as the topic
+    so L1 SERP calls are focused on the specific keyword.
+    """
+    try:
+        run_id = create_pipeline_run(title, notes=brief, submitted_by=submitted_by)
+    except TypeError:
+        run_id = create_pipeline_run(title, notes=brief)
+
+    save_artifact(run_id, "_pipeline", "input", {
+        "topic": title,
+        "title": title,
+        "brief": brief,
+        "mode": "focused",
+        "submitted_by": submitted_by,
+        "tenant_id": tenant_id,
+    })
+
+    state = PipelineState.load(run_id)
+    state.topic = title
+    state.save()
+    return run_id
+
+
+def run_focused_l1(run_id):
+    """
+    Focused L1: reuses build_layer1_graph() — the graph is identical.
+    Injects focused_title and focused_brief into initial state so downstream
+    nodes have access to them in L2.
+    """
+    from graph.pipeline import build_layer1_graph
+
+    try:
+        _input = load_artifact(run_id, "_pipeline", "input") or {}
+    except Exception:
+        _input = {}
+
+    graph = build_layer1_graph()
+    init_state = _build_initial_state(run_id)
+    init_state["focused_title"] = _input.get("title", init_state["topic"])
+    init_state["focused_brief"] = _input.get("brief", "")
+
+    config = {"configurable": {"thread_id": f"{run_id}-fl1"}}
+    print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L1 (LangGraph)\n{'='*60}")
+
+    final_state = None
+    for event in graph.stream(init_state, config=config):
+        for node_name, node_output in event.items():
+            print(f"  [ok] {node_name}")
+            final_state = node_output
+            check_pause(run_id)
+
+    update_pipeline_run(run_id, current_stage="gate_pending", gate_status="pending")
+    return final_state
+
+
+def run_focused_l2(run_id):
+    """
+    Focused L2: runs outline_generator → faq_architect → research_prompt.
+    Gate must be approved before calling this.
+    """
+    from graph.single_article_pipeline import build_focused_l2_graph
+
+    run = get_pipeline_run(run_id)
+    if run.get("gate_status") != "approved":
+        raise RuntimeError(f"Gate not approved. Status: {run.get('gate_status')}")
+
+    try:
+        _input = load_artifact(run_id, "_pipeline", "input") or {}
+    except Exception:
+        _input = {}
+
+    graph = build_focused_l2_graph()
+    init_state = _build_initial_state(run_id)
+    init_state["focused_title"] = _input.get("title", run["topic"])
+    init_state["focused_brief"] = _input.get("brief", "")
+
+    config = {"configurable": {"thread_id": f"{run_id}-fl2"}}
+    print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L2 (LangGraph)\n{'='*60}")
+
+    final_state = None
+    for event in graph.stream(init_state, config=config):
+        for node_name, node_output in event.items():
+            print(f"  [ok] {node_name}")
+            final_state = node_output
+            check_pause(run_id)
+
+    update_pipeline_run(run_id, current_stage="awaiting_research_doc")
+    return final_state
+
+
 # -- Single-agent reruns (kept for dashboard) ----------------------------
 def rerun_agent(run_id, agent_name, extra_input=None):
     AGENT_MAP = {
