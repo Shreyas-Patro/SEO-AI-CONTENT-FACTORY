@@ -360,7 +360,7 @@ def run_focused_l2(run_id):
 
     graph = build_focused_l2_graph()
     init_state = _build_initial_state(run_id)
-    init_state["focused_title"] = _input.get("title", run["topic"])
+    init_state["focused_title"] = _input.get("title", run.get("topic", ""))
     init_state["focused_brief"] = _input.get("brief", "")
 
     config = {"configurable": {"thread_id": f"{run_id}-fl2"}}
