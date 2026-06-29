@@ -60,3 +60,7 @@ class PipelineGraphState(TypedDict, total=False):
 
     # Errors
     errors: Annotated[List[Dict[str, str]], _extend_list]
+
+    # Focused article mode — set when run was created via /focused/new
+    focused_title: Optional[str]   # the full article title provided by the operator
+    focused_brief: Optional[str]   # the editorial brief provided by the operator
