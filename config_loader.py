@@ -149,3 +149,8 @@ def get_competitors(tenant_id: str) -> list:
         return list(get_tenant_config(tenant_id).get("competitors", []))
     except (KeyError, TypeError):
         return list(cfg.get("competitors", []))
+
+
+def is_feature_enabled(name: str) -> bool:
+    """Return True if the named feature flag is set to true in config.yaml."""
+    return bool(cfg.get("features", {}).get(name, False))
