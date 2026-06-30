@@ -290,10 +290,7 @@ def start_focused_article_run(title, brief="", submitted_by="", tenant_id="alldo
     Start a focused single-article run. Uses the full article title as the topic
     so L1 SERP calls are focused on the specific keyword.
     """
-    try:
-        run_id = create_pipeline_run(title, notes=brief, submitted_by=submitted_by)
-    except TypeError:
-        run_id = create_pipeline_run(title, notes=brief)
+    run_id = create_pipeline_run(title, notes=brief, submitted_by=submitted_by)
 
     save_artifact(run_id, "_pipeline", "input", {
         "topic": title,
@@ -316,30 +313,41 @@ def run_focused_l1(run_id):
     Injects focused_title and focused_brief into initial state so downstream
     nodes have access to them in L2.
     """
-    from graph.pipeline import build_layer1_graph
-
     try:
-        _input = load_artifact(run_id, "_pipeline", "input") or {}
-    except Exception:
-        _input = {}
+        from graph.pipeline import build_layer1_graph
 
-    graph = build_layer1_graph()
-    init_state = _build_initial_state(run_id)
-    init_state["focused_title"] = _input.get("title", init_state["topic"])
-    init_state["focused_brief"] = _input.get("brief", "")
+        try:
+            _input = load_artifact(run_id, "_pipeline", "input") or {}
+        except Exception:
+            _input = {}
 
-    config = {"configurable": {"thread_id": f"{run_id}-fl1"}}
-    print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L1 (LangGraph)\n{'='*60}")
+        graph = build_layer1_graph()
+        init_state = _build_initial_state(run_id)
+        init_state["focused_title"] = _input.get("title", init_state["topic"])
+        init_state["focused_brief"] = _input.get("brief", "")
 
-    final_state = None
-    for event in graph.stream(init_state, config=config):
-        for node_name, node_output in event.items():
-            print(f"  [ok] {node_name}")
-            final_state = node_output
-            check_pause(run_id)
+        config = {"configurable": {"thread_id": f"{run_id}-fl1"}}
+        print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L1 (LangGraph)\n{'='*60}")
 
-    update_pipeline_run(run_id, current_stage="gate_pending", gate_status="pending")
-    return final_state
+        final_state = None
+        try:
+            for event in graph.stream(init_state, config=config):
+                for node_name, node_output in event.items():
+                    print(f"  [ok] {node_name}")
+                    final_state = node_output
+                    check_pause(run_id)
+        except Exception as e:
+            print(f"[focused_l1] Graph stream failed: {e}")
+            traceback.print_exc()
+            update_pipeline_run(run_id, status="failed", current_stage="focused_l1_failed")
+            raise
+
+        update_pipeline_run(run_id, current_stage="gate_pending", gate_status="pending")
+        return final_state
+    except Exception as e:
+        traceback.print_exc()
+        update_pipeline_run(run_id, status="failed", current_stage="focused_l1_failed")
+        raise
 
 
 def run_focused_l2(run_id):
@@ -347,34 +355,45 @@ def run_focused_l2(run_id):
     Focused L2: runs outline_generator → faq_architect → research_prompt.
     Gate must be approved before calling this.
     """
-    from graph.single_article_pipeline import build_focused_l2_graph
-
-    run = get_pipeline_run(run_id)
-    if run.get("gate_status") != "approved":
-        raise RuntimeError(f"Gate not approved. Status: {run.get('gate_status')}")
-
     try:
-        _input = load_artifact(run_id, "_pipeline", "input") or {}
-    except Exception:
-        _input = {}
+        from graph.single_article_pipeline import build_focused_l2_graph
 
-    graph = build_focused_l2_graph()
-    init_state = _build_initial_state(run_id)
-    init_state["focused_title"] = _input.get("title", run.get("topic", ""))
-    init_state["focused_brief"] = _input.get("brief", "")
+        run = get_pipeline_run(run_id)
+        if run.get("gate_status") != "approved":
+            raise RuntimeError(f"Gate not approved. Status: {run.get('gate_status')}")
 
-    config = {"configurable": {"thread_id": f"{run_id}-fl2"}}
-    print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L2 (LangGraph)\n{'='*60}")
+        try:
+            _input = load_artifact(run_id, "_pipeline", "input") or {}
+        except Exception:
+            _input = {}
 
-    final_state = None
-    for event in graph.stream(init_state, config=config):
-        for node_name, node_output in event.items():
-            print(f"  [ok] {node_name}")
-            final_state = node_output
-            check_pause(run_id)
+        graph = build_focused_l2_graph()
+        init_state = _build_initial_state(run_id)
+        init_state["focused_title"] = _input.get("title", run.get("topic", ""))
+        init_state["focused_brief"] = _input.get("brief", "")
 
-    update_pipeline_run(run_id, current_stage="awaiting_research_doc")
-    return final_state
+        config = {"configurable": {"thread_id": f"{run_id}-fl2"}}
+        print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L2 (LangGraph)\n{'='*60}")
+
+        final_state = None
+        try:
+            for event in graph.stream(init_state, config=config):
+                for node_name, node_output in event.items():
+                    print(f"  [ok] {node_name}")
+                    final_state = node_output
+                    check_pause(run_id)
+        except Exception as e:
+            print(f"[focused_l2] Graph stream failed: {e}")
+            traceback.print_exc()
+            update_pipeline_run(run_id, status="failed", current_stage="focused_l2_failed")
+            raise
+
+        update_pipeline_run(run_id, current_stage="awaiting_research_doc")
+        return final_state
+    except Exception as e:
+        traceback.print_exc()
+        update_pipeline_run(run_id, status="failed", current_stage="focused_l2_failed")
+        raise
 
 
 # -- Single-agent reruns (kept for dashboard) ----------------------------

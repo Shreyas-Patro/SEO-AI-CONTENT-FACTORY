@@ -871,10 +871,10 @@ async def run_focused_layer1(run_id: str, user: dict = Depends(require_user)):
 @app.post("/runs/{run_id}/layer/focused-l2")
 async def run_focused_layer2(run_id: str, user: dict = Depends(require_user)):
     import orchestrator as _orch
-    import db.artifacts as _artifacts
+    import db.artifacts as _art
     if not config_loader.is_feature_enabled("focused_article_mode"):
         raise HTTPException(404)
-    run = _artifacts.get_pipeline_run(run_id)
+    run = _art.get_pipeline_run(run_id)
     if not run or run.get("gate_status") != "approved":
         raise HTTPException(400, "Gate not approved — approve L1 intel before running L2")
     job_manager.submit(f"{run_id}:fl2", _orch.run_focused_l2, run_id)

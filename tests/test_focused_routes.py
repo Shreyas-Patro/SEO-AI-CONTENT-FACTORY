@@ -8,16 +8,22 @@ import pytest
 # An unauthenticated request gets 401, not 404. Use admin_client so the
 # request reaches the flag guard.
 
-def test_focused_new_404_when_flag_off(admin_client):
+def test_focused_new_404_when_flag_off(monkeypatch, admin_client):
     """POST /focused/new must 404 when feature flag is off."""
+    import config_loader
+    monkeypatch.setattr(config_loader, "is_feature_enabled", lambda name: False)
     resp = admin_client.post("/focused/new", data={"title": "Test Title", "brief": "Test brief"})
     assert resp.status_code == 404
 
-def test_focused_l1_404_when_flag_off(admin_client):
+def test_focused_l1_404_when_flag_off(monkeypatch, admin_client):
+    import config_loader
+    monkeypatch.setattr(config_loader, "is_feature_enabled", lambda name: False)
     resp = admin_client.post("/runs/run-abc/layer/focused-l1")
     assert resp.status_code == 404
 
-def test_focused_l2_404_when_flag_off(admin_client):
+def test_focused_l2_404_when_flag_off(monkeypatch, admin_client):
+    import config_loader
+    monkeypatch.setattr(config_loader, "is_feature_enabled", lambda name: False)
     resp = admin_client.post("/runs/run-abc/layer/focused-l2")
     assert resp.status_code == 404
 

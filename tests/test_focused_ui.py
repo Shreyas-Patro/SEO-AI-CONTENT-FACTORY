@@ -2,8 +2,10 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
-def test_focused_form_hidden_when_flag_off(admin_client):
+def test_focused_form_hidden_when_flag_off(monkeypatch, admin_client):
     """Sidebar must NOT contain focused form when flag is off (default)."""
+    import config_loader
+    monkeypatch.setattr(config_loader, "is_feature_enabled", lambda name: False)
     resp = admin_client.get("/")
     assert resp.status_code == 200
     assert b"/focused/new" not in resp.content
