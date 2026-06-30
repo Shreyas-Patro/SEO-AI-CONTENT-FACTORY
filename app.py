@@ -773,7 +773,7 @@ async def home(
     if not user:
         return RedirectResponse("/landing", status_code=303)
     import db.artifacts as _art
-    runs = _art.list_pipeline_runs(limit=20)
+    runs = _art.list_pipeline_runs(limit=500)
     if run_id is None and runs:
         run_id = runs[0]["id"]
     run = _art.get_pipeline_run(run_id) if run_id else None
@@ -1106,7 +1106,7 @@ async def run_layer(run_id: str, layer: str, user: dict = Depends(require_user))
 
 @app.get("/runs/list", response_class=HTMLResponse)
 async def runs_list_partial(request: Request, user: dict = Depends(require_user)):
-    runs = list_pipeline_runs(limit=20)
+    runs = list_pipeline_runs(limit=500)
     return templates.TemplateResponse(request, "_runs_list.html", _ctx(user, request=request, runs=runs))
 
 

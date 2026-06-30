@@ -1,16 +1,14 @@
 {% if runs %}
-<ul class="run-list">
+<ul class="run-list" style="list-style:none;padding:0;margin:0;">
   {% for r in runs %}
-  <li style="display:flex;align-items:center;gap:8px;">
-    <a href="/?run_id={{ r.id }}" style="flex:1">
-      <code>{{ r.id[-8:] }}</code>
-      <span class="topic">{{ (r.topic or '')[:20] }}</span>
-      <span class="status status-{{ r.status or 'unknown' }}">{{ r.status or '?' }}</span>
-    </a>
-    <a href="/runs/{{ r.id }}/journey"
-       style="font-size:11px;padding:3px 9px;border-radius:8px;background:#1e3a5f;color:#93c5fd;border:1px solid #1d4ed8;text-decoration:none;white-space:nowrap;flex-shrink:0;"
-       title="View pipeline journey for this run">
-      Journey
+  <li style="border-bottom:1px solid var(--border,#e5e7eb);">
+    <a href="/?run_id={{ r.id }}" style="display:block;padding:8px 4px;text-decoration:none;color:inherit;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="status status-{{ r.status or 'unknown' }}" style="flex-shrink:0;font-size:11px;">{{ r.status or '?' }}</span>
+        <span style="font-size:11px;color:var(--muted,#888);flex-shrink:0;font-family:monospace;">{{ r.id[-8:] }}</span>
+      </div>
+      <div style="font-size:13px;font-weight:500;margin-top:3px;line-height:1.35;word-break:break-word;">{{ r.topic or '(no topic)' }}</div>
+      <div style="font-size:11px;color:var(--muted,#888);margin-top:2px;">{{ (r.created_at or '')[:10] }}{% if r.submitted_by and r.submitted_by != 'admin' %} · {{ r.submitted_by }}{% endif %}</div>
     </a>
   </li>
   {% endfor %}
