@@ -22,6 +22,26 @@
       <button type="submit" class="btn btn-primary btn-block">▶ Start new run</button>
     </form>
 
+    {% if focused_article_mode_enabled %}
+    <hr style="margin: var(--s-6) 0; border-color: var(--border);">
+    <div class="eyebrow mb-4">Single article</div>
+    <form method="post" action="/focused/new" class="stack-2">
+      <input type="text"
+             name="title"
+             class="input"
+             placeholder="Full article title"
+             required>
+      <textarea name="brief"
+                class="input"
+                rows="3"
+                placeholder="Brief: angles, keywords, comparisons to cover"
+                style="resize: vertical;"></textarea>
+      <button type="submit" class="btn btn-secondary btn-block">
+        ✍ Write single article
+      </button>
+    </form>
+    {% endif %}
+
     <h3>Past runs</h3>
     <div hx-get="/runs/list" hx-trigger="load, every 30s" hx-swap="innerHTML">
       {% include "_runs_list.html" %}

@@ -44,12 +44,21 @@
       <button type="submit" class="btn-bad" {% if not gate_pending_now %}disabled{% endif %}>✗ Reject</button>
     </form>
 
+    {% if run_mode == "focused" %}
+    <form method="post" action="/runs/{{ run.id }}/layer/focused-l2" style="display:inline">
+      <button type="submit" class="btn-primary"
+              {% if l2_running or gate != 'approved' or l2_done or status == 'cancelled' %}disabled{% endif %}>
+        {% if l2_running %}⏳ L2 running…{% elif l2_done %}✓ L2 Done{% else %}▶ L2 (outline + FAQ){% endif %}
+      </button>
+    </form>
+    {% else %}
     <form method="post" action="/runs/{{ run.id }}/layer/l2" style="display:inline">
       <button type="submit" class="btn-primary"
               {% if l2_running or gate != 'approved' or l2_done or status == 'cancelled' %}disabled{% endif %}>
         {% if l2_running %}⏳ L2 running…{% elif l2_done %}✓ L2 Done{% else %}▶ Layer 2{% endif %}
       </button>
     </form>
+    {% endif %}
 
     {% if l2_done and not l2_running %}
     <form method="post" action="/runs/{{ run.id }}/layer/l2/rerun" style="display:inline"
@@ -75,6 +84,12 @@
     <a href="/runs/{{ run.id }}/cluster-report" class="btn btn-sm btn-ghost" style="display:inline-block;">
       📊 Cluster Report
     </a>
+    <button id="btn-refresh-vol"
+            onclick="refreshVolumes('{{ run.id }}')"
+            class="btn btn-sm btn-ghost"
+            title="Re-fetch keyword search volumes via Google Ads Keyword Planner">
+      🔄 Refresh Volumes
+    </button>
     {% endif %}
 
     {% set any_running = l1_running or l2_running or l3_running %}
@@ -92,6 +107,34 @@
   </div>
 
   <script>
+  function refreshVolumes(runId) {
+    var btn = document.getElementById('btn-refresh-vol');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Fetching…'; }
+    fetch('/runs/' + runId + '/refresh-volumes', {method: 'POST'})
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.ok) {
+          var fetched = data.keywords_fetched || 0;
+          var withVol = data.keywords_with_volume || 0;
+          var zeroVol = fetched - withVol;
+          var msg = data.message || (
+            '✓ ' + fetched + ' keywords fetched via ' + data.source + '\n' +
+            (withVol > 0 ? '• ' + withVol + ' have measurable monthly volume\n' : '') +
+            (zeroVol > 0 ? '• ' + zeroVol + ' are < 100 searches/mo (GKP reporting threshold)\n' : '') +
+            '\nRefresh the page to see updated volumes.'
+          );
+          if (btn) { btn.disabled = false; btn.textContent = '✓ Done — refresh page'; }
+          alert(msg);
+        } else {
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh Volumes'; }
+          alert('Error: ' + (data.error || 'Unknown error'));
+        }
+      })
+      .catch(function(e) {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh Volumes'; }
+        alert('Request failed: ' + e.message);
+      });
+  }
   function pauseRun(runId) {
     var btn = document.getElementById('btn-pause');
     if (btn) { btn.disabled = true; btn.textContent = 'Pausing…'; }

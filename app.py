@@ -772,21 +772,22 @@ async def home(
       # Anonymous users go to the marketing page, not the dashboard
     if not user:
         return RedirectResponse("/landing", status_code=303)
-    runs = list_pipeline_runs(limit=20)
+    import db.artifacts as _art
+    runs = _art.list_pipeline_runs(limit=20)
     if run_id is None and runs:
         run_id = runs[0]["id"]
-    run = get_pipeline_run(run_id) if run_id else None
+    run = _art.get_pipeline_run(run_id) if run_id else None
     ingestion_summary = None
     gap_analysis_result = None
     cluster_size = 0
     run_paused = False
     if run_id and run:
         try:
-            ingestion_summary = load_artifact(run_id, "ingestion_doc", "summary")
+            ingestion_summary = _art.load_artifact(run_id, "ingestion_doc", "summary")
         except Exception:
             pass
         try:
-            gap_analysis_result = load_artifact(run_id, "gap_analysis", "output")
+            gap_analysis_result = _art.load_artifact(run_id, "gap_analysis", "output")
         except Exception:
             pass
         if run.get("cluster_id"):
@@ -801,6 +802,7 @@ async def home(
                 pass
         from orchestrator import _pause_flag
         run_paused = _pause_flag(run_id).exists()
+    run_mode = (_art.load_artifact(run_id, "_pipeline", "input") or {}).get("mode", "cluster") if run_id else "cluster"
     return templates.TemplateResponse(request, "index.html", _ctx(user, request=request,
         runs=runs,
         run=run,
@@ -814,6 +816,8 @@ async def home(
         gap_analysis_result=gap_analysis_result,
         cluster_size=cluster_size,
         run_paused=run_paused,
+        focused_article_mode_enabled=config_loader.is_feature_enabled("focused_article_mode"),
+        run_mode=run_mode,
         active_ingest_job_id=_run_ingest_active.get(run_id) if run_id else None,
         active_ingest_job=ingestion_jobs.get(_run_ingest_active.get(run_id, "")) if run_id else None,
     ))
@@ -1149,6 +1153,8 @@ async def header_partial(
             pass
     from orchestrator import _pause_flag
     run_paused = _pause_flag(run_id).exists() if run_id else False
+    import db.artifacts as _art
+    run_mode = (_art.load_artifact(run_id, "_pipeline", "input") or {}).get("mode", "cluster")
     return templates.TemplateResponse(request, "_header.html", _ctx(user, request=request,
         run=run,
         run_id=run_id,
@@ -1157,6 +1163,7 @@ async def header_partial(
         gap_analysis_result=gap_analysis_result,
         cluster_size=cluster_size,
         run_paused=run_paused,
+        run_mode=run_mode,
     ))
 
 
