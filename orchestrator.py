@@ -310,21 +310,36 @@ def start_focused_article_run(title, brief="", submitted_by="", tenant_id="alldo
 def run_focused_l1(run_id):
     """
     Focused L1: reuses build_layer1_graph() — the graph is identical.
-    Injects focused_title and focused_brief into initial state so downstream
-    nodes have access to them in L2.
+    Runs FocusedIntelPlanner first to extract core_topic + curated queries
+    from the editorial title + brief, then injects them into initial state
+    so trend_scout and competitor_spy skip template query generation.
     """
     try:
         from graph.pipeline import build_layer1_graph
+        from agents.focused_intel_planner import plan_focused_intel
+        from db.artifacts import save_artifact as _save_artifact
 
         try:
             _input = load_artifact(run_id, "_pipeline", "input") or {}
         except Exception:
             _input = {}
 
+        title = _input.get("title", "") or _input.get("topic", "")
+        brief = _input.get("brief", "")
+
+        # Run the intel planner before the graph — one LLM call that extracts
+        # the real search topic and a curated SERP query portfolio from the brief.
+        intel_plan = plan_focused_intel(title, brief)
+        _save_artifact(run_id, "focused_intel_plan", "output", intel_plan)
+
         graph = build_layer1_graph()
         init_state = _build_initial_state(run_id)
-        init_state["focused_title"] = _input.get("title", init_state["topic"])
-        init_state["focused_brief"] = _input.get("brief", "")
+        # Use the real searchable topic, not the editorial title
+        init_state["topic"] = intel_plan.get("core_topic") or title
+        init_state["focused_title"] = title
+        init_state["focused_brief"] = brief
+        # Pre-planned queries — trend_scout + competitor_spy use these instead of templates
+        init_state["override_queries"] = intel_plan.get("curated_queries") or []
 
         config = {"configurable": {"thread_id": f"{run_id}-fl1"}}
         print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L1 (LangGraph)\n{'='*60}")

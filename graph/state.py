@@ -64,3 +64,5 @@ class PipelineGraphState(TypedDict, total=False):
     # Focused article mode — set when run was created via /focused/new
     focused_title: Optional[str]   # the full article title provided by the operator
     focused_brief: Optional[str]   # the editorial brief provided by the operator
+    # Pre-planned SERP queries from FocusedIntelPlanner (focused mode only; None in cluster runs)
+    override_queries: Optional[List[Dict[str, Any]]]

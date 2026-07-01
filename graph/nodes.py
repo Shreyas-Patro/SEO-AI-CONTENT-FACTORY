@@ -24,7 +24,12 @@ def node_trend_scout(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     update_pipeline_run(run_id, current_stage="layer1_trend_scout")
     save_artifact(run_id, "trend_scout", "input", {"topic": topic, "tenant_id": tenant_id})
 
-    result = run_trend_scout(topic, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
+    result = run_trend_scout(
+        topic,
+        override_queries=graph_state.get("override_queries"),
+        cluster_id=graph_state.get("cluster_id"),
+        tenant_id=tenant_id,
+    )
 
     save_artifact(run_id, "trend_scout", "output", result)
     save_artifact(run_id, "trend_scout", "metadata", {
@@ -55,7 +60,7 @@ def node_competitor_spy(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 
     update_pipeline_run(run_id, current_stage="layer1_competitor_spy")
     agent = CompetitorSpyAgent(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
-    agent.run({"topic": topic})
+    agent.run({"topic": topic, "override_queries": graph_state.get("override_queries")})
     increment_run_counters(run_id, cost=agent.cost_usd, serp_calls=agent.serp_calls, llm_calls=agent.llm_calls)
 
     return {

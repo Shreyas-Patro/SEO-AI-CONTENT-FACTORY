@@ -1331,8 +1331,8 @@ Respond with ONLY this JSON structure:
 # MAIN AGENT
 # ---------------------------------------------------------
 
-def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomplete_calls=5,
-                    tenant_id="alldoors"):
+def run_trend_scout(seed_topic, override_queries=None, cluster_id=None, max_serp_calls=15,
+                    max_autocomplete_calls=5, tenant_id="alldoors"):
     """
     Full Trend Scout analysis. Routes to legal-services query generators for Vault Proptech.
     """
@@ -1368,7 +1368,14 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
 
         # -- Step 2: Generate context-aware queries --
         print(f"  [2/6] Generating queries (budget: {max_serp_calls} SERP calls)...")
-        if _content_domain == "legal_services":
+        if override_queries:
+            # Focused mode: use pre-planned queries from FocusedIntelPlanner
+            queries = [
+                q if isinstance(q, dict) else {"query": q, "group": "core", "priority": 1}
+                for q in override_queries
+            ][:max_serp_calls]
+            print(f"    Using {len(queries)} pre-planned queries (focused mode)")
+        elif _content_domain == "legal_services":
             if "govt_scheme" in classification["categories"]:
                 raw_groups = _generate_queries_vault_scheme(seed_topic)
             else:
@@ -1380,7 +1387,8 @@ def run_trend_scout(seed_topic, cluster_id=None, max_serp_calls=15, max_autocomp
             ][:max_serp_calls]
         else:
             queries = generate_all_queries(seed_topic, classification, max_serp_calls)
-        print(f"    Generated {len(queries)} unique queries across {len(set(q['group'] for q in queries))} groups")
+        if not override_queries:
+            print(f"    Generated {len(queries)} unique queries across {len(set(q['group'] for q in queries))} groups")
 
         # -- Step 3: Google Trends (free, but rate-limited) --
         print("  [3/6] Fetching Google Trends...")

@@ -226,7 +226,7 @@ class CompetitorSpyAgent(AgentBase):
         seen_urls = set()
 
         if api_key:
-            queries = self._build_queries(topic, trend_data)
+            queries = self._build_queries(topic, trend_data, agent_input=agent_input)
             print(f"  Built {len(queries)} probe queries")
 
             for i, q_obj in enumerate(queries, 1):
@@ -421,7 +421,13 @@ Produce the full intelligence brief."""
             "summary": summary,
         }
 
-    def _build_queries(self, topic, trend_data):
+    def _build_queries(self, topic, trend_data, agent_input=None):
+        # Focused mode: planner already produced the right queries — use them directly
+        if agent_input and agent_input.get("override_queries"):
+            queries = agent_input["override_queries"]
+            print(f"  Using {len(queries)} pre-planned queries (focused mode)")
+            return queries
+
         classification = trend_data.get("classification", {}) or {}
         is_builder = classification.get("is_builder", False)
         is_locality = classification.get("is_locality", False)
