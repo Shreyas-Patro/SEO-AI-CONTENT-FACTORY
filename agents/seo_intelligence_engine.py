@@ -503,13 +503,22 @@ def _fetch_keyword_volumes(keyword_groups: list, topic: str) -> tuple[dict, str]
     volumes_dict: {primary_keyword: {avg_monthly_searches, volume_range, competition}}
     Caches real API results for _KP_CACHE_DAYS days.
     """
-    cache_key = f"kp_volumes:{topic.lower().replace(' ', '_')}"
+    # v2 suffix: bust caches built before head-term seeding was added
+    cache_key = f"kp_volumes_v2:{topic.lower().replace(' ', '_')}"
     cached = cache_get(cache_key)
     if cached:
         print("  [seo_intel] Keyword volumes: cache hit")
         return cached, "Google Keyword Planner (cached)"
 
-    keywords = [g.get("primary_keyword", "") for g in keyword_groups if g.get("primary_keyword")]
+    # Always seed with the head term and its year variant first so Keyword Planner
+    # returns the base volume. keyword_groups only contain question-format primaries
+    # ("how to calculate...") and miss the plain head term entirely.
+    from config_loader import current_year
+    _year = current_year()
+    _head_terms = [topic, f"{topic} {_year}"]
+    _group_keywords = [g.get("primary_keyword", "") for g in keyword_groups if g.get("primary_keyword")]
+    _head_lc = {t.lower() for t in _head_terms}
+    keywords = _head_terms + [kw for kw in _group_keywords if kw.lower() not in _head_lc]
 
     if _kp_configured():
         print("  [seo_intel] Calling Google Keyword Planner...")
