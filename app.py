@@ -1044,6 +1044,16 @@ async def layer1_rerun(run_id: str, user: dict = Depends(require_user)):
     return RedirectResponse(f"/?run_id={run_id}", status_code=303)
 
 
+@app.post("/runs/{run_id}/layer/focused-l1/rerun")
+async def focused_layer1_rerun(run_id: str, user: dict = Depends(require_user)):
+    import orchestrator as _orch
+    if not config_loader.is_feature_enabled("focused_article_mode"):
+        raise HTTPException(404)
+    update_pipeline_run(run_id, status="running", gate_status="pending", current_stage="init")
+    job_manager.submit(f"{run_id}:fl1", _orch.run_focused_l1, run_id)
+    return RedirectResponse(f"/?run_id={run_id}", status_code=303)
+
+
 @app.post("/runs/{run_id}/layer/l2/rerun")
 async def layer2_rerun(run_id: str, user: dict = Depends(require_user)):
     """
