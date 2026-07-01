@@ -66,3 +66,5 @@ class PipelineGraphState(TypedDict, total=False):
     focused_brief: Optional[str]   # the editorial brief provided by the operator
     # Pre-planned SERP queries from FocusedIntelPlanner (focused mode only; None in cluster runs)
     override_queries: Optional[List[Dict[str, Any]]]
+    # Topic-appropriate competitor domains from FocusedIntelPlanner (focused mode only)
+    override_competitors: Optional[List[str]]

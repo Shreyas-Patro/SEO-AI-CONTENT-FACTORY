@@ -216,7 +216,13 @@ class CompetitorSpyAgent(AgentBase):
         print(f"[competitor_spy] Analyzing: {topic}")
 
         api_key = _get_serpapi_key()
-        _competitors = getattr(self, "competitors", None) or COMPETITOR_DOMAINS
+        _competitors = (
+            agent_input.get("override_competitors")
+            or getattr(self, "competitors", None)
+            or COMPETITOR_DOMAINS
+        )
+        if agent_input.get("override_competitors"):
+            print(f"  Using {len(_competitors)} topic-specific competitor domains (focused mode)")
 
         # -- Phase 1: SERP collection -----------------------------------------
         domain_hits = {d: 0 for d in _competitors}

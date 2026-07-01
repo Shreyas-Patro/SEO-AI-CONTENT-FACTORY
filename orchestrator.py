@@ -340,6 +340,10 @@ def run_focused_l1(run_id):
         init_state["focused_brief"] = brief
         # Pre-planned queries — trend_scout + competitor_spy use these instead of templates
         init_state["override_queries"] = intel_plan.get("curated_queries") or []
+        # Topic-appropriate competitors — competitor_spy uses these instead of hardcoded portal list
+        override_competitors = intel_plan.get("competitor_domains") or []
+        if override_competitors:
+            init_state["override_competitors"] = override_competitors
 
         config = {"configurable": {"thread_id": f"{run_id}-fl1"}}
         print(f"\n{'='*60}\n[Pipeline {run_id}] Focused L1 (LangGraph)\n{'='*60}")

@@ -8,6 +8,8 @@ Takes an editorial title + brief and produces:
   - topic_type: category for downstream classification
   - section_intent_map: per-section search intent + candidate queries
   - curated_queries: 8-12 SERP queries, ready for trend_scout + competitor_spy
+  - competitor_domains: topic-appropriate competitor domains for competitor_spy
+    (replaces the hardcoded real-estate portal list for non-listing topics)
 
 This is NOT an AgentBase subclass — it runs outside the graph as a plain function
 called by orchestrator.run_focused_l1 before build_layer1_graph().
@@ -36,11 +38,23 @@ Do the following:
 3. TOPIC TYPE — Classify as one of:
    property_tax | govt_process | real_estate | property_document | finance | lifestyle | other
 
-4. SECTION INTENT MAP — For each section in the brief, identify its search intent and 1-2 queries
+4. COMPETITOR DOMAINS — Identify 4-6 domains that actually rank for this topic in Google India.
+   Think about what KIND of sites answer this query, not what sites list properties.
+   Rules:
+   - For property_tax / govt_process / property_document: think financial advice sites, legal sites,
+     official portals, news sites (e.g. cleartax.in, bankbazaar.com, legaldesk.com, ndtv.com)
+   - For real_estate (buying/renting): listing portals are correct (magicbricks.com, housing.com)
+   - For finance: financial comparison/advice sites (policybazaar.com, bankbazaar.com, investopedia.in)
+   - Always include 1-2 large general content sites likely to have covered this topic
+   - Do NOT default to real estate portals (magicbricks, nobroker, 99acres) unless the topic is
+     genuinely about buying/renting property
+   - Use exact domain names without https:// (e.g. "cleartax.in" not "https://cleartax.in")
+
+5. SECTION INTENT MAP — For each section in the brief, identify its search intent and 1-2 queries
    people actually type. SKIP sections with no independent search intent:
    "Intro", "Introduction", "Overview", "Conclusion", "FAQ" are covered by head queries — omit them.
 
-5. CURATED QUERY PORTFOLIO — Build exactly 8-12 queries following these rules:
+6. CURATED QUERY PORTFOLIO — Build exactly 8-12 queries following these rules:
    - 2 head queries: broadest intent, shows the full competitive landscape
    - 1 freshness query: "[core_topic] {year}"
    - 2-3 PAA-harvest queries: question format (how/what/why) to surface People Also Ask boxes
@@ -55,6 +69,7 @@ Return this exact JSON structure:
   "core_topic": "string",
   "geo_context": "string or null",
   "topic_type": "string",
+  "competitor_domains": ["domain1.com", "domain2.com"],
   "section_intent_map": [
     {{
       "section": "string",
@@ -95,7 +110,8 @@ def plan_focused_intel(title: str, brief: str) -> dict:
 
     core_topic = plan.get("core_topic") or title
     n_queries = len(plan.get("curated_queries") or [])
-    print(f"  core_topic: {core_topic!r} | {n_queries} queries planned")
+    n_competitors = len(plan.get("competitor_domains") or [])
+    print(f"  core_topic: {core_topic!r} | {n_queries} queries planned | {n_competitors} competitor domains")
 
     return plan
 
@@ -143,6 +159,7 @@ def _fallback_plan(title: str, brief: str, year: int) -> dict:
         "core_topic": core,
         "geo_context": None,
         "topic_type": "other",
+        "competitor_domains": [],
         "section_intent_map": [],
         "curated_queries": queries,
     }

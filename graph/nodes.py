@@ -60,7 +60,11 @@ def node_competitor_spy(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 
     update_pipeline_run(run_id, current_stage="layer1_competitor_spy")
     agent = CompetitorSpyAgent(run_id, cluster_id=graph_state.get("cluster_id"), tenant_id=tenant_id)
-    agent.run({"topic": topic, "override_queries": graph_state.get("override_queries")})
+    agent.run({
+        "topic": topic,
+        "override_queries": graph_state.get("override_queries"),
+        "override_competitors": graph_state.get("override_competitors"),
+    })
     increment_run_counters(run_id, cost=agent.cost_usd, serp_calls=agent.serp_calls, llm_calls=agent.llm_calls)
 
     return {
