@@ -1446,6 +1446,7 @@ def run_trend_scout(seed_topic, override_queries=None, cluster_id=None, max_serp
             trends = _extract_trend_proxies_from_serp(all_serp_results)
 
         # -- Step 5: Autocomplete --
+        autocomplete_seeds = []
         if override_queries:
             # Focused mode: article brief already defines the research scope.
             # Autocomplete discovers new topic ideas — not useful when we already
