@@ -45,9 +45,13 @@ class FAQArchitectAgent(AgentBase):
         problems = super()._validate_output(output)
         if isinstance(output, dict):
             fba = output.get("faqs_by_article", {})
-            if isinstance(fba, dict) and len(fba) < 3:
+            expected = output.get("expected_articles", 6)
+            # In focused (single-article) runs expected == 1, so min_required == 1.
+            # In cluster runs (expected >= 6) min_required stays at 3.
+            min_required = max(1, min(3, expected))
+            if isinstance(fba, dict) and len(fba) < min_required:
                 problems.append(
-                    f"Only {len(fba)} articles have FAQs — expected at least 6. "
+                    f"Only {len(fba)} articles have FAQs — expected at least {min_required}. "
                     f"LLM likely truncated. Will retry with stronger prompt."
                 )
         return problems
