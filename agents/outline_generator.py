@@ -131,9 +131,17 @@ class OutlineGeneratorAgent(AgentBase):
 
         print(f"  Outline: {len(outline)} sections, target: {word_count_target} words")
 
-        # Derive target_keywords from keyword_map for the article record
+        # Derive target_keywords for the article.
+        # Prefer the intelligence brief's top recommended keyword (volume-calibrated
+        # by seo_intel). Fallback: first keyword group's primary. Last resort: title.
         groups = keyword_map.get("keyword_groups", []) or []
-        primary_kw = groups[0].get("primary_keyword", title) if groups else title
+        intel_kp = (intel_brief.get("keyword_plan") or {})
+        intel_groups = intel_kp.get("groups") or []
+        top_intel_kw = (
+            intel_groups[0].get("recommended_primary")
+            or intel_groups[0].get("original_primary")
+        ) if intel_groups else ""
+        primary_kw = top_intel_kw or (groups[0].get("primary_keyword", title) if groups else title)
         secondary = [g.get("primary_keyword", "") for g in groups[1:4] if g.get("primary_keyword")]
         target_keywords = {"primary": primary_kw, "secondary": secondary, "lsi": []}
 
@@ -158,7 +166,10 @@ class OutlineGeneratorAgent(AgentBase):
 
         print(f"  Created cluster {cluster_id}, article {article_id}")
 
-        # Write minimal CLUSTER_PLAN — same schema as content_architect output
+        # Write minimal CLUSTER_PLAN — same schema as content_architect output.
+        # target_keywords must be included here so research_prompt_generator and
+        # lead_writer can find them via cluster_plan.articles[i].target_keywords
+        # (they read from state, not the DB).
         cluster_plan = {
             "cluster_id": cluster_id,
             "total_articles": 1,
@@ -170,6 +181,7 @@ class OutlineGeneratorAgent(AgentBase):
                 "word_count_target": word_count_target,
                 "outline": outline,
                 "internal_links": [],
+                "target_keywords": target_keywords,
             }],
         }
         state.set(StateKeys.CLUSTER_PLAN, cluster_plan)
