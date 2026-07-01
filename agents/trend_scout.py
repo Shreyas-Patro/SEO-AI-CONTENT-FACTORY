@@ -1446,29 +1446,36 @@ def run_trend_scout(seed_topic, override_queries=None, cluster_id=None, max_serp
             trends = _extract_trend_proxies_from_serp(all_serp_results)
 
         # -- Step 5: Autocomplete --
-        print(f"  [5/6] Fetching autocomplete ({max_autocomplete_calls} calls)...")
-        autocomplete_seeds = [seed_topic]
-        if classification["is_locality"] and classification["detected_localities"]:
-            loc = classification["detected_localities"][0]
-            autocomplete_seeds.extend([
-                f"{loc} Bangalore",
-                f"rent in {loc}",
-                f"{loc} property",
-            ])
+        if override_queries:
+            # Focused mode: article brief already defines the research scope.
+            # Autocomplete discovers new topic ideas — not useful when we already
+            # know exactly what the article covers.
+            print("  [5/6] Skipping autocomplete (focused mode — article brief defines scope)")
+            all_autocomplete = []
         else:
-            autocomplete_seeds.extend([
-                f"{seed_topic} Bangalore",
-                f"{seed_topic} 2026",
-                f"best {seed_topic}",
-            ])
+            print(f"  [5/6] Fetching autocomplete ({max_autocomplete_calls} calls)...")
+            autocomplete_seeds = [seed_topic]
+            if classification["is_locality"] and classification["detected_localities"]:
+                loc = classification["detected_localities"][0]
+                autocomplete_seeds.extend([
+                    f"{loc} Bangalore",
+                    f"rent in {loc}",
+                    f"{loc} property",
+                ])
+            else:
+                autocomplete_seeds.extend([
+                    f"{seed_topic} Bangalore",
+                    f"{seed_topic} 2026",
+                    f"best {seed_topic}",
+                ])
 
-        all_autocomplete = []
-        for seed in autocomplete_seeds[:max_autocomplete_calls]:
-            suggestions = _get_autocomplete_enhanced(seed)
-            for s in suggestions:
-                if s not in all_autocomplete:
-                    all_autocomplete.append(s)
-        print(f"    Found {len(all_autocomplete)} autocomplete suggestions")
+            all_autocomplete = []
+            for seed in autocomplete_seeds[:max_autocomplete_calls]:
+                suggestions = _get_autocomplete_enhanced(seed)
+                for s in suggestions:
+                    if s not in all_autocomplete:
+                        all_autocomplete.append(s)
+            print(f"    Found {len(all_autocomplete)} autocomplete suggestions")
 
         # -- Step 6: LLM analysis --
         print("  [6/6] Running LLM analysis...")
@@ -1557,6 +1564,25 @@ Provide a comprehensive analysis. Focus on AEO opportunities and content gaps.
                     }
                     for r in all_serp_results
                 ],
+                # Full organic results (up to 10 per query) — only populated in focused
+                # mode so competitor_spy can reuse them without re-fetching from SerpAPI.
+                "serp_results_full": (
+                    [
+                        {
+                            "query": r["query"],
+                            "group": next(
+                                (
+                                    q.get("group", "core") for q in queries
+                                    if (q["query"] if isinstance(q, dict) else q) == r["query"]
+                                ),
+                                "core",
+                            ),
+                            "organic_results": r.get("organic_results", []),
+                        }
+                        for r in all_serp_results
+                    ]
+                    if override_queries else []
+                ),
                 "aeo_scores": aeo_scores,
             },
             "analysis": analysis,

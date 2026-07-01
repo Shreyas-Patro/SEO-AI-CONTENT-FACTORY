@@ -231,7 +231,68 @@ class CompetitorSpyAgent(AgentBase):
         uncovered = []
         seen_urls = set()
 
-        if api_key:
+        # Focused mode: trend_scout already ran the same queries — reuse those
+        # SERP results instead of making a duplicate set of API calls.
+        _serp_full = (
+            trend_data.get("raw_data", {}).get("serp_results_full") or []
+        ) if agent_input.get("override_queries") else []
+
+        def _process_organic(organic, query, group):
+            """Shared helper: extract URL inventory entries from one query's organic results."""
+            result_entry = {
+                "query": query,
+                "group": group,
+                "results": [
+                    {
+                        "position": r.get("position"),
+                        "title": r.get("title", ""),
+                        "link": r.get("link", ""),
+                        "snippet": r.get("snippet", ""),
+                    }
+                    for r in organic[:10]
+                ],
+            }
+            raw_results.append(result_entry)
+
+            competitor_found = False
+            for r in organic[:10]:
+                link = r.get("link", "")
+                pos = r.get("position", 10)
+                title = r.get("title", "")
+                snippet = r.get("snippet", "")
+                for domain in _competitors:
+                    if domain in link:
+                        domain_hits[domain] += 1
+                        competitor_found = True
+                        if link not in seen_urls:
+                            seen_urls.add(link)
+                            url_inventory.append({
+                                "url": link,
+                                "title": title,
+                                "domain": domain,
+                                "position": pos,
+                                "query": query,
+                                "group": group,
+                                "snippet": snippet[:200],
+                                "content_type": _classify_content_type(link, title, snippet),
+                                "estimated_monthly_impressions": _estimate_impressions(pos, group),
+                            })
+                        break
+
+            if not competitor_found:
+                uncovered.append(query)
+
+        if _serp_full:
+            # Focused mode: zero additional SERP calls — consume trend_scout's data
+            print(f"  Reusing {len(_serp_full)} SERP result sets from trend_scout (focused mode, 0 additional calls)")
+            for serp_entry in _serp_full:
+                _process_organic(
+                    serp_entry.get("organic_results", []),
+                    serp_entry.get("query", ""),
+                    serp_entry.get("group", "core"),
+                )
+
+        elif api_key:
             queries = self._build_queries(topic, trend_data, agent_input=agent_input)
             print(f"  Built {len(queries)} probe queries")
 
@@ -242,49 +303,7 @@ class CompetitorSpyAgent(AgentBase):
                 try:
                     organic = self._search(query, api_key)
                     self.track_serp(cache_hit=False)
-
-                    result_entry = {
-                        "query": query,
-                        "group": group,
-                        "results": [
-                            {
-                                "position": r.get("position"),
-                                "title": r.get("title", ""),
-                                "link": r.get("link", ""),
-                                "snippet": r.get("snippet", ""),
-                            }
-                            for r in organic[:10]
-                        ],
-                    }
-                    raw_results.append(result_entry)
-
-                    competitor_found = False
-                    for r in organic[:10]:
-                        link = r.get("link", "")
-                        pos = r.get("position", 10)
-                        title = r.get("title", "")
-                        snippet = r.get("snippet", "")
-                        for domain in _competitors:
-                            if domain in link:
-                                domain_hits[domain] += 1
-                                competitor_found = True
-                                if link not in seen_urls:
-                                    seen_urls.add(link)
-                                    url_inventory.append({
-                                        "url": link,
-                                        "title": title,
-                                        "domain": domain,
-                                        "position": pos,
-                                        "query": query,
-                                        "group": group,
-                                        "snippet": snippet[:200],
-                                        "content_type": _classify_content_type(link, title, snippet),
-                                        "estimated_monthly_impressions": _estimate_impressions(pos, group),
-                                    })
-                                break
-
-                    if not competitor_found:
-                        uncovered.append(query)
+                    _process_organic(organic, query, group)
 
                 except Exception as e:
                     print(f"    SERP error: {e}")
@@ -298,7 +317,7 @@ class CompetitorSpyAgent(AgentBase):
         # -- Fetch content depth for top competitor URLs ---------------------
         # Pick top-ranked URL per query (position ≤ 3), up to _MAX_CONTENT_FETCHES total
         fetched_urls: set = set()
-        if api_key and url_inventory:
+        if url_inventory:
             # Sort by position ascending — fetch best-ranked URLs first
             ranked = sorted(url_inventory, key=lambda u: u.get("position") or 99)
             for u in ranked:
