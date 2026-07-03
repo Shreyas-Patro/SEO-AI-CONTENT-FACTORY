@@ -270,8 +270,8 @@ class ContentArchitectAgent(AgentBase):
         expected_articles = max(len(kw_groups), 8)
 
         _wc_table = {
-            "high":   {"hub": "2000-2500", "spoke": "1500-2000", "sub_spoke": "1000-1500", "faq": "1500-2000"},
-            "medium": {"hub": "1800-2200", "spoke": "1200-1800", "sub_spoke": "800-1200",  "faq": "1200-1800"},
+            "high":   {"hub": "1500-2000", "spoke": "1200-1500", "sub_spoke": "1000-1500", "faq": "1500-2000"},
+            "medium": {"hub": "1500-2000", "spoke": "1200-1500", "sub_spoke": "800-1200",  "faq": "1200-1800"},
             "low":    {"hub": "1500-2000", "spoke": "1000-1500", "sub_spoke": "700-1000",  "faq": "1000-1500"},
         }
 
@@ -287,8 +287,8 @@ class ContentArchitectAgent(AgentBase):
         word_count_guidance = _wc_table[dominant_competition]
 
         # Competitor depth floor: if a competitor's fetched page exceeds our table target,
-        # beat it by 20% — capped at 2500 per user requirement
-        _MAX_WC = 2500
+        # beat it by 20% — capped at 2000 per user requirement (hub max)
+        _MAX_WC = 2000
         comp_max = max(
             (sig.get("competitor_max_word_count", 0)
              for sig in intel_brief.get("content_brief_signals", [])),
@@ -344,6 +344,30 @@ Return the full cluster plan as JSON."""
 
         cluster_plan = result.get("parsed", {})
         articles = cluster_plan.get("articles", [])
+
+        # Hard ceiling (and hub floor) per article type — LLM sometimes exceeds the
+        # guidance range. These match the upper bounds of _wc_table and the _MAX_WC
+        # competitor depth cap. Hub also gets a floor so it stays in the 1500-2000 band.
+        _WC_CEILING = {"hub": 2000, "spoke": 1500, "sub_spoke": 1500, "faq": 2000}
+        _WC_FLOOR = {"hub": 1500}
+        _SECTION_CEILING = {"hub": 14, "spoke": 10, "sub_spoke": 10, "faq": 14}
+        for art in articles:
+            art_type = art.get("type", "spoke")
+            wc_cap = _WC_CEILING.get(art_type, 1500)
+            wc_floor = _WC_FLOOR.get(art_type)
+            sec_cap = _SECTION_CEILING.get(art_type, 10)
+            wc = art.get("word_count_target")
+            if isinstance(wc, (int, float)):
+                if wc > wc_cap:
+                    print(f"  Capping '{art.get('title','?')}' word_count_target {wc} → {wc_cap}")
+                    art["word_count_target"] = wc_cap
+                elif wc_floor and wc < wc_floor:
+                    print(f"  Raising '{art.get('title','?')}' word_count_target {wc} → {wc_floor}")
+                    art["word_count_target"] = wc_floor
+            outline = art.get("outline") or []
+            if len(outline) > sec_cap:
+                print(f"  Trimming '{art.get('title','?')}' outline {len(outline)} → {sec_cap} sections")
+                art["outline"] = outline[:sec_cap]
 
         cluster_id = self.cluster_id or create_cluster(topic, topic)
         self.cluster_id = cluster_id

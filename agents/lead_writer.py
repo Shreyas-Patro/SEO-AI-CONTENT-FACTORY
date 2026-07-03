@@ -134,7 +134,7 @@ class LeadWriterAgent(AgentBase):
         # -- Article spec from cluster plan --
         cluster_plan = state.get(StateKeys.CLUSTER_PLAN, {}) or {}
         article_spec = self._find_spec(cluster_plan, article)
-        word_target = article_spec.get("word_count_target", 2500) if article_spec else 2500
+        word_target = article_spec.get("word_count_target", 1500) if article_spec else 1500
 
         keywords = json.loads(article.get("target_keywords", "{}") or "{}")
         primary_kw = (
@@ -215,7 +215,7 @@ ARTICLE SPEC:
 - Title: {article['title']}
 - Slug: /{article['slug']}
 - Type: {article['article_type']}
-- MINIMUM Word Count: {word_target}
+- Word Count: {word_target} words target — HARD MAXIMUM {word_target} words. Stop at this limit.
 - Primary Keyword: {primary_kw}
 - Secondary Keywords: {json.dumps(keywords.get('secondary', []) if isinstance(keywords, dict) else [])}
 - Current Year: {current_year()}
@@ -238,7 +238,7 @@ REWRITE FEEDBACK (if present, address these specifically):
 {rewrite_feedback or "None"}
 
 CRITICAL RULES:
-1. Target {word_target} words. Stop when every section is fully covered — do NOT pad, repeat, or add filler content to reach the target.
+1. Target {word_target} words. HARD MAXIMUM: {word_target} words — stop immediately when you reach this limit. Do NOT pad, repeat, or add filler.
 2. Every section has specific numbers, dates, prices, or named sources.
 3. Paragraphs: 2-3 sentences ideal, max 4.
 4. AT LEAST 3 internal links in [text](/slug) format.
@@ -270,9 +270,9 @@ Write the complete article now."""
 
         word_count = len(content.split())
 
-        # -- Auto-extend only for genuinely incomplete articles --
-        # Threshold is 55% of target — fires only when major outline sections are
-        # clearly missing, not when the writer finished the topic concisely.
+        # -- Auto-extend: fires only when article is genuinely truncated --
+        # 55% threshold means a 1500-word target needs <825 words to trigger.
+        # The extension prompt only adds missing outline sections, not filler.
         if word_count < int(word_target * 0.55):
             print(f"  Auto-extending: {word_count} < {int(word_target * 0.55)} (genuinely short)")
             extension = call_llm(
@@ -300,30 +300,12 @@ Write the complete article now."""
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"({clean_word_count} clean words vs {word_count} raw)")
 
-        # -- Semantic gap fill --
+        # -- Semantic coverage (logging only — no forced gap fill) --
         semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
         sem_coverage = semantic["coverage_pct"]
         missing_terms = semantic["missing_terms"]
         print(f"  Semantic coverage: {sem_coverage}% ({semantic['total_expected']} terms, "
-              f"{len(missing_terms)} missing)")
-        if missing_terms and sem_coverage < self._SEMANTIC_COVERAGE_THRESHOLD:
-            top_missing = missing_terms[:8]
-            print(f"  Semantic gap fill: inserting {len(top_missing)} missing terms")
-            gap_fill = call_llm(
-                f"The article is missing these semantically important terms: {', '.join(top_missing)}.\n"
-                f"Add 1-2 SHORT paragraphs (50-80 words each) that naturally incorporate these terms. "
-                f"Keep British Indian English. NO em-dashes. Return ONLY the new paragraphs in markdown:\n\n"
-                f"{content_clean[:4000]}",
-                system=system, model_role="writer",
-                max_tokens=600, temperature=0.3, use_cache=False,
-            )
-            self._track_llm(gap_fill)
-            gap_text = _strip_em_dashes(gap_fill["text"])
-            gap_text = _enforce_british_indian_english(gap_text)
-            content_clean = content_clean.rstrip() + "\n\n" + gap_text
-            clean_word_count = len(content_clean.split())
-            semantic_after = self._check_semantic_coverage(content_clean, keywords, seo_brief)
-            print(f"  Semantic coverage after fill: {semantic_after['coverage_pct']}%")
+              f"{len(missing_terms)} missing: {missing_terms[:5]})")
 
         # -- Persist BOTH versions --
         update_article(
@@ -468,77 +450,68 @@ Write the complete article now."""
 
     def _build_keyword_frequency_block(self, target_keywords: dict, seo_brief: dict, word_target: int) -> str:
         """
-        Emit a keyword usage directive.
+        Emit keyword placement guidance — position-based, not count-based.
 
-        Primary path: uses keyword_density_plan from the SEO brief (data-backed,
-        real volumes from SerpAPI via seo_intelligence_engine).
-
-        Fallback: infers counts from est_monthly_searches (proxy volumes).
+        Volume informs which positions the primary keyword should occupy.
+        Secondary and LSI keywords are listed for awareness only; the writer
+        uses them when they fit naturally, never to hit a quota.
         """
-        # -- Primary path: use pre-computed keyword density plan --------------
         kdp = (seo_brief or {}).get("keyword_density_plan") if seo_brief else None
-        if kdp and kdp.get("primary_keyword") and kdp.get("primary_target_count"):
-            primary_kw    = kdp["primary_keyword"]
-            vol           = kdp.get("primary_volume", 0)
-            primary_freq  = kdp["primary_target_count"]
-            dt            = kdp.get("density_targets") or {}
-            secondary_freq = (dt.get("secondary") or {}).get("target_count", max(2, primary_freq // 2))
-            lsi_freq       = (dt.get("lsi") or {}).get("target_count", max(1, primary_freq // 4))
-            justification  = kdp.get("primary_justification", "")
-            vol_str        = f"{vol:,}/mo" if vol else "unknown volume"
 
-            lines = [
-                f"KEYWORD USAGE TARGETS (data-backed from SerpAPI: {vol_str}, "
-                f"{word_target}-word article):"
-            ]
-            if justification:
-                lines.append(f"Rationale: {justification}")
-            lines.append(f'- Primary "{primary_kw}": use exactly {primary_freq} times')
-            lines.append("  Place in: H1, first paragraph, 2-3 H2 headings, conclusion.")
+        if kdp and kdp.get("primary_keyword"):
+            primary_kw = kdp["primary_keyword"]
+            vol = kdp.get("primary_volume", 0)
+            vol_str = f"{vol:,}/mo" if vol else ""
+
+            # Volume determines how prominent the primary keyword placement is,
+            # not how many times it repeats.
+            if vol > 10_000:
+                h2_guidance = "the title (implied), opening paragraph, 2 H2 headings, and conclusion"
+            elif vol > 2_000:
+                h2_guidance = "the title (implied), opening paragraph, 1 H2 heading, and conclusion"
+            else:
+                h2_guidance = "the title (implied), opening paragraph, and conclusion"
+
+            lines = ["KEYWORD PLACEMENT GUIDANCE:"]
+            lines.append(
+                f'Primary keyword: "{primary_kw}"{f" ({vol_str})" if vol_str else ""}'
+            )
+            lines.append(f"  → Place naturally in: {h2_guidance}")
+            lines.append(
+                "  → Everywhere else: only use it if the sentence genuinely calls for it. "
+                "Never repeat it just to increase density."
+            )
 
             secondary_kws = kdp.get("secondary_keywords") or []
             if secondary_kws:
-                lines.append(f"- Secondary keywords — use each {secondary_freq} times:")
+                lines.append(
+                    "Secondary keywords — include each at least once where it fits the content:"
+                )
                 for kw_obj in secondary_kws[:5]:
-                    kw  = kw_obj["keyword"] if isinstance(kw_obj, dict) else str(kw_obj)
-                    v   = kw_obj.get("volume", 0) if isinstance(kw_obj, dict) else 0
-                    tag = f" ({v:,}/mo)" if v else ""
-                    lines.append(f'    "{kw}"{tag}')
+                    kw = kw_obj["keyword"] if isinstance(kw_obj, dict) else str(kw_obj)
+                    v  = kw_obj.get("volume", 0) if isinstance(kw_obj, dict) else 0
+                    lines.append(f'  "{kw}"{f" ({v:,}/mo)" if v else ""}')
 
             long_tail_kws = kdp.get("long_tail_keywords") or []
             if long_tail_kws:
                 lines.append(
-                    f"- Long-tail / LSI keywords — use each {lsi_freq}-{lsi_freq + 1} times "
-                    f"(natural placement only):"
+                    "Supporting / LSI terms — weave in naturally when the topic comes up. "
+                    "No minimum. Skip any that would feel forced:"
                 )
                 for kw_obj in long_tail_kws[:5]:
-                    kw  = kw_obj["keyword"] if isinstance(kw_obj, dict) else str(kw_obj)
-                    v   = kw_obj.get("volume", 0) if isinstance(kw_obj, dict) else 0
-                    tag = f" ({v:,}/mo)" if v else ""
-                    lines.append(f'    "{kw}"{tag}')
+                    kw = kw_obj["keyword"] if isinstance(kw_obj, dict) else str(kw_obj)
+                    lines.append(f'  "{kw}"')
 
-            lines.append("Do NOT stuff keywords — every use must read naturally in context.")
+            lines.append(
+                "IMPORTANT: Do not add sentences, extend sections, or change the article "
+                "structure to fit a keyword. If a keyword does not appear naturally in a "
+                "section, leave it out. Reader clarity always comes first."
+            )
             return "\n".join(lines)
 
-        # -- Fallback: infer from est_monthly_searches (proxy volumes) --------
+        # -- Fallback: no SEO brief / kdp available ---------------------------
         if not target_keywords or not isinstance(target_keywords, dict):
             return ""
-
-        vol = int(seo_brief.get("est_monthly_searches", 0) if seo_brief else 0)
-
-        if vol > 10_000:
-            base_per_1000 = 3.0
-        elif vol > 2_000:
-            base_per_1000 = 2.5
-        elif vol > 500:
-            base_per_1000 = 2.0
-        else:
-            base_per_1000 = 1.5
-
-        DENSITY_BASIS  = 1_200
-        primary_freq   = max(2, min(6, round(base_per_1000 * DENSITY_BASIS / 1000)))
-        secondary_freq = max(1, min(4, primary_freq - 1))
-        lsi_freq       = max(1, primary_freq // 3)
 
         primary_kw    = target_keywords.get("primary", "")
         secondary_kws = target_keywords.get("secondary", []) or []
@@ -547,19 +520,22 @@ Write the complete article now."""
         if not primary_kw:
             return ""
 
-        vol_str = f"{vol:,}/mo" if vol else "unknown volume"
-        lines = [f"KEYWORD USAGE TARGETS ({vol_str} — {word_target} word article):"]
-        lines.append(f'- Primary "{primary_kw}": use exactly {primary_freq} times')
-        lines.append("  Place in: H1, first paragraph, 2-3 H2 headings, conclusion.")
+        lines = ["KEYWORD PLACEMENT GUIDANCE:"]
+        lines.append(f'Primary keyword: "{primary_kw}"')
+        lines.append("  → Place in: opening paragraph, 1 H2 heading, conclusion")
+        lines.append("  → Elsewhere: only when the sentence genuinely calls for it")
         if secondary_kws:
-            lines.append(f"- Secondary keywords: use each {secondary_freq} times")
-            for kw in secondary_kws[:5]:
-                lines.append(f'    "{kw}"')
+            lines.append("Secondary keywords — include each at least once where it fits naturally:")
+            for kw in secondary_kws[:4]:
+                lines.append(f'  "{kw}"')
         if lsi_kws:
-            lines.append(f"- LSI/supporting keywords: use each {lsi_freq}-{lsi_freq + 1} times (natural placement only)")
-            for kw in lsi_kws[:5]:
-                lines.append(f'    "{kw}"')
-        lines.append("Do NOT stuff keywords — every use must read naturally in context.")
+            lines.append("Supporting terms — use only where contextually relevant:")
+            for kw in lsi_kws[:4]:
+                lines.append(f'  "{kw}"')
+        lines.append(
+            "IMPORTANT: Do not add or extend content to fit a keyword. "
+            "Reader clarity always comes first."
+        )
         return "\n".join(lines)
 
     _SEMANTIC_COVERAGE_THRESHOLD = 60  # % of LSI terms that must appear; below this triggers gap fill

@@ -22,17 +22,17 @@ generate a complete H2/H3 outline for a single SEO-optimised article.
 Return STRICT JSON only:
 {
   "outline": ["H2: Section heading", "H3: Subsection", "H2: Another section", ...],
-  "word_count_target": 2500,
+  "word_count_target": 1400,
   "article_type": "guide"
 }
 
 Rules:
-- outline must contain 6-14 items total (H2 and H3 headings)
+- outline must contain 6-10 items total (H2 and H3 headings)
 - Every item is prefixed with "H2: " or "H3: " exactly
 - The first H2 must directly answer the primary question in the article title
 - Include at least 2 PAA questions from the intel as dedicated H2 headings
 - The final H2 must be "H2: Frequently Asked Questions"
-- word_count_target: integer between 1500 and 3500
+- word_count_target: integer between 1000 and 1500 — 1500 is a hard maximum, never exceed it
 - article_type: one of "guide", "listicle", "faq", "comparison", "local"
 - Use British Indian English in heading text (e.g. "flat" not "apartment", "locality" not "neighborhood")
 - NO em-dashes in headings"""
@@ -47,12 +47,12 @@ def _slugify(text: str) -> str:
 
 def _derive_word_count_target(max_volume: int) -> int:
     if max_volume > 10_000:
-        return 3000
+        return 1500
     if max_volume > 2_000:
-        return 2500
+        return 1400
     if max_volume > 500:
-        return 2000
-    return 1800
+        return 1200
+    return 1000
 
 
 def _build_prompt(title: str, brief: str, keyword_map: dict, intel_brief: dict) -> str:
@@ -126,8 +126,19 @@ class OutlineGeneratorAgent(AgentBase):
 
         parsed = result.get("parsed", {}) or {}
         outline = parsed.get("outline") or []
-        word_count_target = int(parsed.get("word_count_target") or 2000)
+        word_count_target = int(parsed.get("word_count_target") or 1500)
         article_type = parsed.get("article_type") or "guide"
+
+        # Focused articles must not exceed 1500 words — cap target and trim sections
+        # so the writer doesn't over-generate to fill an over-ambitious outline.
+        _MAX_WORDS = 1500
+        _MAX_SECTIONS = 10  # H2+H3 combined: ~150 words/section at 1500 words
+        if word_count_target > _MAX_WORDS:
+            print(f"  Capping word_count_target {word_count_target} → {_MAX_WORDS} (focused mode max)")
+            word_count_target = _MAX_WORDS
+        if len(outline) > _MAX_SECTIONS:
+            print(f"  Trimming outline {len(outline)} → {_MAX_SECTIONS} sections (focused mode max)")
+            outline = outline[:_MAX_SECTIONS]
 
         print(f"  Outline: {len(outline)} sections, target: {word_count_target} words")
 
