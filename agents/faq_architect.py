@@ -9,9 +9,36 @@ from llm import call_llm_json
 from agents.base import AgentBase
 
 
+def _relevant_paa_for_article(paa_questions: list, title: str, primary_kw: str) -> list:
+    """
+    Filter the raw PAA question list (real SERP data from trend_scout) down to
+    the ones relevant to this article, via word overlap on title + primary
+    keyword -- same matching approach lead_writer already uses for its own
+    PAA context block, so results stay consistent between FAQ generation and
+    the article body's "questions people search for" section.
+    """
+    title_words = set(title.lower().split())
+    kw_words = set(primary_kw.lower().split()) if primary_kw else set()
+    relevant = []
+    for q in paa_questions:
+        q_text = q if isinstance(q, str) else q.get("question", "")
+        if not q_text:
+            continue
+        q_words = set(q_text.lower().split())
+        if len(title_words & q_words) >= 2 or (kw_words and len(kw_words & q_words) >= 2):
+            relevant.append(q_text)
+    return relevant[:8]
+
+
 FAQ_SYSTEM = """You are an AEO specialist for {company_name}.
 
 You MUST generate 5-8 FAQs for EVERY article listed below. Do NOT skip any article.
+
+Some articles below list "Real PAA" questions — actual "People Also Ask" queries pulled from
+live Google SERPs for this topic, meaning proven search demand. When Real PAA questions are
+listed for an article, you MUST use them as-is (light rephrasing for grammar/flow only, never
+discard or replace them) and only invent additional questions if fewer than 5 real ones are
+listed. Invented questions must be genuinely distinct from the real ones, not near-duplicates.
 
 Each FAQ must:
 - Be a real question people search for (start with who/what/where/when/why/how)
@@ -82,15 +109,24 @@ class FAQArchitectAgent(AgentBase):
         if not articles:
             return {"faqs_by_article": {}, "total_faqs": 0, "total_articles": 0, "summary": "No articles found"}
 
+        # Real PAA questions from live SERPs (trend_scout, Layer 1) — proven search
+        # demand, not LLM guesses. Matched per article the same way lead_writer
+        # matches PAA to article titles for its own SERP-context block.
+        trend_data = state.get(StateKeys.TREND_DATA, {}) or {}
+        raw_paa = (trend_data.get("raw_data", {}) or {}).get("paa_questions", [])
+
         # Build article list with IDs prominently displayed
         article_lines = []
         for art in articles:
             outline = json.loads(art.get("outline", "[]") or "[]")
             keywords = json.loads(art.get("target_keywords", "{}") or "{}")
             pk = keywords.get("primary", art["title"]) if isinstance(keywords, dict) else art["title"]
-            article_lines.append(
-                f'  - ID: "{art["id"]}" | Title: "{art["title"]}" | Type: {art["article_type"]} | Primary KW: "{pk}"'
-            )
+            line = f'  - ID: "{art["id"]}" | Title: "{art["title"]}" | Type: {art["article_type"]} | Primary KW: "{pk}"'
+            if raw_paa:
+                relevant_paa = _relevant_paa_for_article(raw_paa, art["title"], pk)
+                if relevant_paa:
+                    line += f" | Real PAA: {json.dumps(relevant_paa)}"
+            article_lines.append(line)
 
         articles_block = "\n".join(article_lines)
 
