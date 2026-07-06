@@ -250,7 +250,9 @@ class LeadWriterAgent(AgentBase):
             f"All H2s as questions. ≥10 FAQs with ≤50-word direct answers. "
             f"Google AI Overview clips the most direct paragraph — make every answer clip-worthy."
             if aeo_score >= AEO_SCORE_THRESHOLD
-            else "11. AEO-friendly: include question H2s, answer the title question in the opening paragraph."
+            else "11. AEO-friendly: include question H2s. The opening paragraph (2-4 sentences) must be a "
+                 "complete, standalone answer to the title's question, written so it could be lifted "
+                 "directly into a search snippet — this applies regardless of AEO score."
         )
 
         prompt = f"""Write a complete article for {getattr(self, 'company_name', 'AllDoors')} in British Indian English.

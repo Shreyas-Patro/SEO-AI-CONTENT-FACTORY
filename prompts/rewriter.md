@@ -12,7 +12,9 @@ Rules:
 - Preserve all citations ([Source: ...] format)
 - Preserve the FAQ section verbatim if present
 - Only change what the issues say to change
-- Do NOT shorten the article — keep word count ≥ original
+- Keep the article close to its original length — small additions to fix issues are fine, but NEVER let the
+  total exceed 2000 words. If a fix would push the article over that limit, trim less-important detail
+  elsewhere to make room.
 - Apply all fixes in one pass; return the FULL revised article
 
 Brand voice: knowledgeable, conversational ("you/your"), Bangalore-native, every paragraph has a number/date/name/source, short paragraphs (max 3 sentences).

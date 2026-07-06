@@ -36,7 +36,7 @@ Respond with ONLY JSON:
         "primary": "main keyword",
         "secondary": ["kw1", "kw2"]
       },
-      "word_count_target": 4000,
+      "word_count_target": 1200,
       "outline": [
         "H2: Section Title",
         "  H3: Subsection",
