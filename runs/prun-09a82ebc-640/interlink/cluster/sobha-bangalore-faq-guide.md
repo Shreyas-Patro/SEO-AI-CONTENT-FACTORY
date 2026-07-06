@@ -9,16 +9,15 @@ cluster_id: cl-1eb08a87-5d5
 # Sobha Bangalore FAQ: Complete Answers to Common Questions About Projects & Builder
 
 **TL; DR:**
--  Sobha Limited is a Bengaluru-headquartered premium developer with 30 years of experience and strong financial position
--  Bangalore accounts for majority of Sobha's sales with 123 active residential projects as of June 2026
+- Sobha Limited is a Bengaluru-headquartered premium developer with 30 years of experience and strong financial position
+- Bangalore accounts for majority of Sobha's sales with 123 active residential projects as of June 2026
 - Average pricing ranges from ₹12,300 per sq ft (Sarjapur Road) to ₹15,150 per sq ft (Panathur Road)
--  Company maintains strong cash flows with ₹6,184 crore collections in FY25 
--  All projects are RERA-registered with typical delivery timeline of 36-48 months
+- Company maintains strong cash flows with ₹6,184 crore collections in FY25 
+- All projects are RERA-registered with typical delivery timeline of 36-48 months
 
 If you're considering a Sobha flat in Bangalore, you likely have dozens of questions about this premium builder. From project quality and pricing to delivery timelines and customer service, potential buyers want clear answers before making such a significant investment. This [comprehensive Sobha guide](https://alldoors.in//sobha-bangalore-complete-guide) addresses the most frequently asked questions about Sobha Limited and their Bangalore operations.
 
 ## Frequently Asked Questions About Sobha Builder
-
 
 **Is Sobha a good builder in Bangalore?** 
 
@@ -140,4 +139,4 @@ Sobha partners with 15+ leading banks offering home loans at competitive rates s
 ### How can I verify Sobha project approvals and legal clearances?
 All Sobha projects have RERA registration, BBMP approvals, and clear land titles. Buyers can verify approvals through Karnataka RERA website using project registration numbers. Sobha provides complete documentation transparency with legal verification support.
 
-Browse All Verified Active  [Sobha Property](https://alldoors.in/buy/bangalore/properties-by-sobha-in-bangalore) listings in Bengaluru 
+Browse All Verified Active [Sobha Property](https://alldoors.in/buy/bangalore/properties-by-sobha-in-bangalore) listings in Bengaluru 

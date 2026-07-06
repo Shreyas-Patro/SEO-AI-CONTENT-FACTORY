@@ -284,11 +284,11 @@
 {% endblock %}
 
 {% block scripts_extra %}
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="/static/vendor/marked.min.js"></script>
 <script type="module">
-import { EditorView, basicSetup } from 'https://esm.sh/codemirror@6.0.1';
-import { markdown }               from 'https://esm.sh/@codemirror/lang-markdown@6.3.2';
-import { oneDark }                from 'https://esm.sh/@codemirror/theme-one-dark@6.1.2';
+import { EditorView, basicSetup } from '/static/vendor/codemirror-bundle.js';
+import { markdown }               from '/static/vendor/lang-markdown-bundle.js';
+import { oneDark }                from '/static/vendor/theme-one-dark-bundle.js';
 
 // ── State ──────────────────────────────────────────────────────────────────
 const { initialRun, initialArticle, domain } = window._VW;

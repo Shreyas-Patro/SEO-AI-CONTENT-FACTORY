@@ -1,0 +1,34 @@
+{
+  "article_id": "87e8b452-c11b-4e9e-8349-0c0f5e908ef7",
+  "fact_check_score": 0.0,
+  "verification": {
+    "total_claims": 2,
+    "sourced": 0,
+    "unsourced": 1,
+    "conflicting": 1,
+    "overall_score": 0.0,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000\u2013\u20b935,000 monthly; furnished units reach \u20b930,000\u2013\u20b935,000.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts provided cover 1 BHK and 3 BHK flats in HSR Layout, but contain no specific information about 2 BHK rental rates in HSR Layout or furnished unit pricing.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000\u2013\u20b935,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000\u2013\u20b922,000 monthly; studios average \u20b910,000\u2013\u20b913,000.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000/month, which conflicts with the claim's lower range of \u20b914,000\u2013\u20b922,000; the KB fact's minimum (\u20b918,000) exceeds the claim's minimum (\u20b914,000).",
+        "category": "rental",
+        "numeric_value": "\u20b914,000\u2013\u20b922,000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

@@ -1,0 +1,24 @@
+{
+  "source_name": "bangalore-property-tax.md",
+  "total_facts": 180,
+  "stages": {
+    "extract": {
+      "char_count": 22703,
+      "word_count": 3030
+    },
+    "chunk": {
+      "chunk_count": 39,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 180,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.1469
+    },
+    "plausibility": {
+      "checked": 180,
+      "flagged": 32,
+      "cost_usd": 0.0579
+    }
+  }
+}

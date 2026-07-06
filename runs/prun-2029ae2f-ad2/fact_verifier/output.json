@@ -1,0 +1,363 @@
+{
+  "article_id": "d6075b5a-fcd6-4cf7-842f-ddbdec3074f7",
+  "fact_check_score": 0.11764705882352941,
+  "verification": {
+    "total_claims": 34,
+    "sourced": 4,
+    "unsourced": 10,
+    "conflicting": 20,
+    "overall_score": 0.11764705882352941,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000-35,000 monthly; furnished units reach \u20b930,000-35,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9636a262-214",
+        "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+        "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000, which conflicts with the claim's lower range of \u20b922,000-35,000; the upper end aligns but the lower bound differs significantly.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000-22,000 monthly; studios rent for \u20b910,000-13,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-524e8299-dce",
+        "kb_fact_text": "1 BHK flats in Bangalore rent between \u20b96,000 and \u20b911,599 per month as of 2026",
+        "reason": "The KB fact shows 1 BHK rents in Bangalore are \u20b96,000\u2013\u20b911,599, which conflicts with the claim's range of \u20b914,000-22,000; no KB facts cover studio rents.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000-22,000 and \u20b910,000-13,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "3 BHK flats command \u20b935,000-55,000 monthly in central sectors; premium units reach \u20b948,000-55,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-264ae720-820",
+        "kb_fact_text": "3 BHK flats in Bangalore rent between \u20b912,000 and \u20b937,000 per month as of 2026",
+        "reason": "The KB fact for general Bangalore 3 BHK rents shows \u20b912,000\u2013\u20b937,000, which conflicts with the claim's \u20b935,000-55,000 range; however, a specific fact for MS Ramaiah/Nataraja shows \u20b930,000\u2013\u20b950,000, partially overlapping but still conflicting with the lower bound.",
+        "category": "rental",
+        "numeric_value": "\u20b935,000-55,000 and \u20b948,000-55,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Independent houses and villas rent for \u20b960,000-1,20,000 monthly depending on size and sector",
+        "status": "sourced",
+        "kb_fact_id": "fact-4f9988a2-0eb",
+        "kb_fact_text": "Sectors 2, 3 and 6, with their concentration of gated communities and villas, frequently see 3 BHK rents of \u20b960,000\u2013\u20b91.2 lakh per month or more, especially when fully furnished or configured as 'found",
+        "reason": "The KB fact directly supports the claim with the exact range of \u20b960,000\u2013\u20b91.2 lakh (\u20b91,20,000) for villas and gated communities.",
+        "category": "rental",
+        "numeric_value": "\u20b960,000-1,20,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "PG accommodation ranges from \u20b96,000-15,000 monthly with shared rooms starting lower",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f56070d5-74a",
+        "kb_fact_text": "Stanza Living's page summarising average PG rents in HSR notes single\u2011sharing ranges of \u20b913,000\u2013\u20b920,000 per month, depending on AC, room size and sector.",
+        "reason": "The KB facts show single-sharing PG rents starting at \u20b913,000\u2013\u20b920,000 and \u20b914,999\u2013\u20b924,999, which conflicts with the claim's lower range of \u20b96,000-15,000; only one fact mentions \u20b98,000\u2013\u20b920,000 in Indiranagar, which partially overlaps but does not fully support the claim.",
+        "category": "rental",
+        "numeric_value": "\u20b96,000-15,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "HSR Layout offers 10-15% lower rents in peripheral sectors (1-2) compared to premium Sector 7",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_016",
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a specific percentage comparison between peripheral sectors (1-2) and Sector 7, nor does any fact mention Sector 7 at all.",
+        "category": "rental",
+        "numeric_value": "10-15%",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "A 2 BHK flat in central sectors averages \u20b922,000-28,000 monthly unfurnished, while furnished units reach \u20b930,000-35,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-707660b0-0fa",
+        "kb_fact_text": "2 BHK flat rent \u20b930,000\u2013\u20b940,000/month (mid\u2011segment) or higher for premium gated communities.",
+        "reason": "The KB fact states 2 BHK rents are \u20b930,000\u2013\u20b940,000/month for mid-segment properties, which conflicts with the claim's unfurnished range of \u20b922,000-28,000; the furnished range of \u20b930,000-35,000 overlaps but the unfurnished figure is significantly lower than KB data.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-28,000 and \u20b930,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Studio flats start at \u20b910,000-13,000, and 3 BHK flats range from \u20b935,000-55,000 depending on location and amenities",
+        "status": "conflicting",
+        "kb_fact_id": "fact-264ae720-820",
+        "kb_fact_text": "3 BHK flats in Bangalore rent between \u20b912,000 and \u20b937,000 per month as of 2026",
+        "reason": "The KB fact shows 3 BHK rents max out at \u20b937,000, which conflicts with the claim's range of \u20b935,000-55,000; the upper bound in the claim significantly exceeds the KB data.",
+        "category": "rental",
+        "numeric_value": "\u20b910,000-13,000 and \u20b935,000-55,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Rents in peripheral sectors (1-2) are 10-15% lower than premium Sector 7",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_016",
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a specific percentage comparison between peripheral sectors and Sector 7, and Sector 7 is not mentioned in any KB fact.",
+        "category": "rental",
+        "numeric_value": "10-15%",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "A 1 BHK flat rents for approximately \u20b914,000-18,000 monthly unfurnished, with furnished options reaching \u20b919,000-22,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat: \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact states 1 BHK rents are \u20b918,000\u2013\u20b925,000/month for basic to mid-segment units, which conflicts with the claim's unfurnished range of \u20b914,000-18,000; the claim's lower bound is significantly below KB data.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000-18,000 and \u20b919,000-22,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Studio flats in newer developments rent for \u20b910,000-13,000 monthly",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_012",
+        "kb_fact_text": null,
+        "reason": "No KB facts provide information about studio flat rental rates; available facts cover 1 BHK, 2 BHK, and 3 BHK units only.",
+        "category": "rental",
+        "numeric_value": "\u20b910,000-13,000",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "2 BHK flats command \u20b922,000-28,000 monthly unfurnished and \u20b930,000-35,000 furnished",
+        "status": "conflicting",
+        "kb_fact_id": "fact-831db909-00d",
+        "kb_fact_text": "2 BHK flats in Bangalore rent between \u20b97,375 and \u20b920,250 per month as of 2026",
+        "reason": "KB fact shows 2 BHK rents in Bangalore range \u20b97,375-\u20b920,250, which is significantly lower than the claimed \u20b922,000-28,000 unfurnished range.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-28,000 and \u20b930,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Three-bedroom flats in central sectors rent for \u20b935,000-45,000 monthly, with premium units in Sector 7 commanding \u20b948,000-55,000",
+        "status": "sourced",
+        "kb_fact_id": "fact-447a8188-2f2",
+        "kb_fact_text": "3BHK flats rent in the \u20b928,000\u2013\u20b965,000 per month band",
+        "reason": "The claimed ranges of \u20b935,000-45,000 and \u20b948,000-55,000 both fall within the KB fact's broader \u20b928,000-\u20b965,000 band for 3 BHK flats.",
+        "category": "rental",
+        "numeric_value": "\u20b935,000-45,000 and \u20b948,000-55,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "A 2 BHK in these sectors averages \u20b920,000-24,000 monthly, approximately 10-15% lower than Sector 7",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f5da0e96-bfd",
+        "kb_fact_text": "2 BHK rents in Sector 2 commonly sit in the \u20b940,000\u2013\u20b955,000+ range",
+        "reason": "KB fact shows 2 BHK rents in Sector 2 are \u20b940,000-55,000+, which is significantly higher than the claimed \u20b920,000-24,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b920,000-24,000 and 10-15%",
+        "location": "Sector 1 and Sector 2, HSR Layout"
+      },
+      {
+        "claim_text": "2 BHK flats rent for \u20b924,000-28,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-831db909-00d",
+        "kb_fact_text": "2 BHK flats in Bangalore rent between \u20b97,375 and \u20b920,250 per month as of 2026",
+        "reason": "KB fact shows 2 BHK rents in Bangalore range \u20b97,375-\u20b920,250, which is significantly lower than the claimed \u20b924,000-28,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b924,000-28,000",
+        "location": "Sectors 5 and 6, HSR Layout"
+      },
+      {
+        "claim_text": "A 2 BHK here costs \u20b928,000-35,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8b687e3d-3ca",
+        "kb_fact_text": "Typical 2 BHK flat costs in Sector 2 are around \u20b92.02 crore.",
+        "reason": "The KB fact states 2 BHK costs are \u20b92.02 crore (purchase price), not \u20b928,000-35,000 monthly rent; these are fundamentally different metrics (purchase vs. rental).",
+        "category": "rental",
+        "numeric_value": "\u20b928,000-35,000",
+        "location": "Sector 7, HSR Layout"
+      },
+      {
+        "claim_text": "Single-occupancy rooms with meals and Wi-Fi average \u20b910,000-12,000 monthly, while shared double-occupancy rooms start from \u20b96,000-8,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-a222680b-c96",
+        "kb_fact_text": "Single-occupancy or branded co-living options in Indiranagar commonly range between \u20b915,000\u2013\u20b920,000 per month, inclusive of meals, Wi-Fi and housekeeping.",
+        "reason": "The KB fact shows single-occupancy rooms with meals and Wi-Fi range \u20b915,000-20,000, which is significantly higher than the claimed \u20b910,000-12,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b910,000-12,000 and \u20b96,000-8,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Premium gents PGs with AC, housekeeping, and gym access cost \u20b912,000-15,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-94895479-274",
+        "kb_fact_text": "Single-sharing PG costs \u20b915,000\u2013\u20b920,000/month inclusive.",
+        "reason": "The KB fact indicates single-sharing PGs (which typically include premium amenities) cost \u20b915,000-20,000, with the lower bound at \u20b915,000, not \u20b912,000-15,000 as claimed.",
+        "category": "rental",
+        "numeric_value": "\u20b912,000-15,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Proximity to Sarjapur Road Metro Station (Purple Line), approximately 2.5 km from central sectors with an estimated 8-minute auto-auto commute",
+        "status": "conflicting",
+        "kb_fact_id": "fact-19d00227-94b",
+        "kb_fact_text": "Sarjapur Road has existing or imminent Blue-Line metro connectivity.",
+        "reason": "The KB fact states Sarjapur Road has Blue-Line metro connectivity, not Purple Line as claimed in the article.",
+        "category": "infrastructure",
+        "numeric_value": "2.5 km and 8-minute",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Single-occupancy rooms rent for \u20b911,000-14,000 monthly, while shared rooms cost \u20b97,000-10,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-655d831e-bc6",
+        "kb_fact_text": "Stanza Living's single-sharing PG near HSR Layout quotes typical rents of \u20b914,999\u2013\u20b924,999 per month for a fully furnished private room, with meals, Wi-Fi, housekeeping, maintenance and security included.",
+        "reason": "The KB fact shows single-occupancy rooms rent for \u20b914,999-24,999, which is significantly higher than the claimed \u20b911,000-14,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b911,000-14,000 and \u20b97,000-10,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Premium ladies PGs with housekeeping, meals, and fitness facilities reach \u20b915,000-18,000 monthly",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifically addresses premium ladies PGs with housekeeping, meals, and fitness facilities at the \u20b915,000-18,000 price point.",
+        "category": "rental",
+        "numeric_value": "\u20b915,000-18,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Finding a PG in HSR Layout under \u20b95,000 is challenging in 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-3cf243c5-f52",
+        "kb_fact_text": "Genuine sub-\u20b95,000 per month PG options in HSR Layout itself are rare.",
+        "reason": "KB fact directly supports that sub-\u20b95,000 PG options in HSR Layout are rare, confirming the claim that finding one is challenging.",
+        "category": "rental",
+        "numeric_value": "\u20b95,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "The locality's infrastructure, connectivity, and demand have pushed even basic shared accommodation to \u20b96,000-8,000 monthly",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_016",
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific pricing for basic shared accommodation in the \u20b96,000-8,000 range or discusses infrastructure/connectivity as drivers of PG pricing.",
+        "category": "rental",
+        "numeric_value": "\u20b96,000-8,000",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "Shared flat arrangements with 3-4 flatmates can bring your monthly housing cost closer to \u20b95,000-7,000 per person",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_013",
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about shared flat arrangements with 3-4 flatmates or per-person costs in the \u20b95,000-7,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b95,000-7,000",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "A 2 BHK flat shared among three people costs approximately \u20b97,500-10,000 per person monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-832a7515-d4a",
+        "kb_fact_text": "2 BHK flat rent ranges from \u20b930,000\u2013\u20b940,000/month for mid-segment properties, with higher rates for premium gated communities.",
+        "reason": "KB fact states 2 BHK rent is \u20b930,000-40,000/month; divided by 3 people yields \u20b910,000-13,333 per person, which exceeds the claim's \u20b97,500-10,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b97,500-10,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "A solo 1 BHK at \u20b914,000-18,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat: \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact states 1 BHK rents start at \u20b918,000/month minimum, but the claim includes \u20b914,000-18,000, with the lower bound being significantly below the KB fact's minimum.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000-18,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "A 2 BHK flat in HSR Layout rents for \u20b922,000-28,000 monthly unfurnished and \u20b930,000-35,000 furnished as of Q1 2025",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9636a262-214",
+        "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+        "reason": "The KB fact reports 2 BHK rents in HSR Layout at \u20b928,000\u2013\u20b948,000 in 2026, which conflicts with the claim's lower range of \u20b922,000-28,000 for Q1 2025; the minimum stated in KB is \u20b928,000, not \u20b922,000.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-28,000 and \u20b930,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Ready-to-move flats in gated communities command a 5-7% premium over older standalone buildings",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4f00fada-8d8",
+        "kb_fact_text": "Fully gated communities with 24x7 security, CCTV and clubhouse amenities can achieve rent premiums of 20\u201330% over older standalone buildings, especially for 3 BHKs targeted at senior professionals.",
+        "reason": "The KB fact states gated communities command 20\u201330% premiums, which is significantly higher than the claim's 5-7% premium range.",
+        "category": "rental",
+        "numeric_value": "5-7%",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Most 2 BHK flats in HSR Layout average 1,050 sq ft",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_012",
+        "kb_fact_text": null,
+        "reason": "The KB facts provide a range (450\u20132,300 sq ft) and an average for 3 BHK flats (1,845 sq ft), but no specific average size for 2 BHK flats in HSR Layout is stated.",
+        "category": "property",
+        "numeric_value": "1,050 sq ft",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "Per-square-foot rental rates ranging from \u20b920-35 depending on location",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_005",
+        "kb_fact_text": null,
+        "reason": "The KB facts provide specific per-sq-ft rates for Attibele (\u20b99/sq ft) and rental ranges for specific areas, but no KB fact supports a general \u20b920-35 per-sq-ft range across locations.",
+        "category": "rental",
+        "numeric_value": "\u20b920-35",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "Furnished 2 BHK flats cost 15-25% more than unfurnished units in HSR Layout",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_012",
+        "kb_fact_text": null,
+        "reason": "No KB facts provide specific pricing data for furnished vs. unfurnished 2 BHK flats in HSR Layout or the percentage premium between them.",
+        "category": "rental",
+        "numeric_value": "15-25%",
+        "location": "HSR Layout",
+        "prelinked": true
+      },
+      {
+        "claim_text": "An unfurnished 2 BHK averages \u20b922,000-28,000 monthly, while a furnished version reaches \u20b930,000-35,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-707660b0-0fa",
+        "kb_fact_text": "2 BHK flat rent ranges from \u20b930,000\u2013\u20b940,000/month for mid-segment properties, with higher rates for premium gated communities.",
+        "reason": "KB fact shows 2 BHK rents at \u20b930,000\u2013\u20b940,000/month for mid-segment properties, which conflicts with the claim's unfurnished range of \u20b922,000-28,000; the furnished range of \u20b930,000-35,000 overlaps but the unfurnished baseline is significantly lower than KB data.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-28,000 and \u20b930,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Semi-furnished options (kitchen and bedroom furniture only) split the difference at \u20b926,000-32,000 monthly",
+        "status": "sourced",
+        "kb_fact_id": "fact-9a49ed9d-87d",
+        "kb_fact_text": "2 BHK semi-furnished units of 1,000\u20131,200 sq ft in mainstream gated communities typically rent for \u20b930,000\u201338,000 per month.",
+        "reason": "KB fact for 2 BHK semi-furnished units shows \u20b930,000\u201338,000/month, which overlaps substantially with the claim's range of \u20b926,000-32,000 (the lower end is within reasonable approximation).",
+        "category": "rental",
+        "numeric_value": "\u20b926,000-32,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Sectors 1, 2, and 3 offer the best value for 2 BHK flats, with rents averaging \u20b920,000-24,000",
+        "status": "unsourced",
+        "kb_fact_id": "frozen_014",
+        "kb_fact_text": null,
+        "reason": "No KB facts provide rental data for 2 BHK flats in Sectors 1, 2, or 3 of HSR Layout; available facts only cover 3 BHK sale prices in Sector 1.",
+        "category": "rental",
+        "numeric_value": "\u20b920,000-24,000",
+        "location": "Sectors 1, 2, and 3, HSR Layout",
+        "prelinked": true
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

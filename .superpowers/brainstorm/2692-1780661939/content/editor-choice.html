@@ -1,0 +1,80 @@
+<h2>Markdown Editor — Left Pane</h2>
+<p class="subtitle">What editing experience should the raw .md side have?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>CodeMirror 6 — Syntax-highlighted code editor</h3>
+      <div class="mockup" style="margin-top:8px">
+        <div class="mockup-header">CodeMirror 6 preview</div>
+        <div class="mockup-body" style="font-family:monospace;font-size:12px;line-height:1.7;padding:12px;background:#1a1a2e">
+          <span style="color:#c792ea;font-weight:bold"># How to Build a Granny Flat</span><br>
+          <br>
+          <span style="color:#eee">A granny flat, also known as a </span><span style="color:#c3e88d">**secondary dwelling**</span><span style="color:#eee">, is a self-contained home.</span><br>
+          <br>
+          <span style="color:#ffcb6b">## Planning Permits</span><br>
+          <br>
+          <span style="color:#eee">Before starting, you need to </span><span style="color:#89ddff">[</span><span style="color:#c3e88d">check planning permits</span><span style="color:#89ddff">]</span><span style="color:#f07178">(</span><span style="color:#80cbc4">/planning-permits</span><span style="color:#f07178">)</span><span style="color:#eee">.</span><br>
+          <br>
+          <span style="color:#eee">Key considerations:</span><br>
+          <span style="color:#89ddff">-</span><span style="color:#eee"> Council approval timeline</span><br>
+          <span style="color:#89ddff">-</span><span style="color:#eee"> Setback requirements</span><br>
+          <div style="height:2px;background:#4a4a6a;margin-top:10px;width:2px;display:inline-block;animation:blink 1s step-end infinite">|</div>
+        </div>
+      </div>
+      <p style="color:#aaa;font-size:12px;margin-top:8px">Full syntax highlighting (headings, bold, links, lists in different colors). Line numbers. Undo/redo. Loaded from CDN — ~80KB.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Monaco Editor — VS Code in the browser</h3>
+      <div class="mockup" style="margin-top:8px">
+        <div class="mockup-header">Monaco preview</div>
+        <div class="mockup-body" style="font-family:'Consolas',monospace;font-size:12px;line-height:1.7;padding:0;background:#1e1e1e;display:flex">
+          <div style="width:30px;background:#1e1e1e;color:#5a5a7a;padding:12px 6px;text-align:right;font-size:11px;line-height:1.7;border-right:1px solid #333">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</div>
+          <div style="padding:12px;flex:1">
+            <span style="color:#569cd6;font-weight:bold"># How to Build a Granny Flat</span><br>
+            <br>
+            <span style="color:#d4d4d4">A granny flat, also known as a </span><span style="color:#dcdcaa">**secondary dwelling**</span><span style="color:#d4d4d4">, is</span><br>
+            a self-contained home.<br>
+            <br>
+            <span style="color:#4ec9b0">## Planning Permits</span><br>
+            <br>
+            <span style="color:#d4d4d4">Before starting, </span><span style="color:#ce9178">[check permits](/planning)</span><br>
+            <div style="display:inline-block;height:14px;width:2px;background:#d4d4d4;vertical-align:middle"></div>
+          </div>
+        </div>
+      </div>
+      <p style="color:#aaa;font-size:12px;margin-top:8px">VS Code experience — line numbers, minimap, find/replace, multi-cursor. Heavier (~4MB). Overkill for markdown but very familiar.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Plain textarea — Minimal, fast, no dependencies</h3>
+      <div class="mockup" style="margin-top:8px">
+        <div class="mockup-header">Plain textarea preview</div>
+        <div class="mockup-body" style="padding:12px;background:#1a1a2e">
+          <textarea style="width:100%;height:140px;background:#111827;border:1px solid #374151;border-radius:4px;color:#e5e7eb;font-family:monospace;font-size:12px;line-height:1.7;padding:8px;resize:none;outline:none" readonly># How to Build a Granny Flat
+
+A granny flat, also known as a **secondary dwelling**, is a self-contained home.
+
+## Planning Permits
+
+Before starting, you need to [check planning permits](/planning-permits).
+
+Key considerations:
+- Council approval timeline
+- Setback requirements</textarea>
+        </div>
+      </div>
+      <p style="color:#aaa;font-size:12px;margin-top:8px">Zero extra dependencies. Works immediately. No syntax highlighting — everything is the same color. Best if editing is occasional, not the focus.</p>
+    </div>
+  </div>
+</div>
+
+<p style="color:#888;font-size:12px;margin-top:16px">My recommendation: <strong style="color:#eee">A (CodeMirror 6)</strong> — syntax highlighting makes the markdown much easier to read and edit, and it's lightweight enough to not slow things down.</p>

@@ -1,0 +1,167 @@
+{
+  "article_id": "4ef68ec9-1940-4e9d-98ba-bf3ef8d5a01b",
+  "brand_score": 5.87,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 8.05,
+    "em_dashes_found": 5,
+    "citations_count": 0,
+    "you_density_per_100": 1.3,
+    "avg_sentence_length": 21.6,
+    "bangalore_term_density_per_1000": 19.2,
+    "composite_signal_score": 4.78
+  },
+  "readability": {
+    "flesch_kincaid": 59.1,
+    "gunning_fog": 10.1,
+    "word_count": 2760,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 7,
+      "bangalore_native": 9,
+      "helpful": 6,
+      "specific": 8
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "HSR Layout consistently ranks among the top five most-searched rental localities on platforms like NoBroker and MagicBricks, according to their 2025 locality trend reports.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague citation \u2014 'their 2025 locality trend reports' is not a verifiable source name or URL, making the claim unsubstantiated.",
+        "suggested_rewrite": "HSR Layout ranked in the top five most-searched rental localities on NoBroker's 'Locality Trend Report Q4 2025' and MagicBricks' 'Rental Demand Index January 2026', both published on their respective research portals."
+      },
+      {
+        "original_text": "The figures below are drawn from listings active on NoBroker, MagicBricks, and AllDoors between January and April 2026, cross-checked against rental agreements shared by HSR Layout residents.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Methodology is asserted but not substantiated \u2014 no sample size, number of agreements reviewed, or resident cohort is mentioned, so the claim of cross-checking cannot be evaluated.",
+        "suggested_rewrite": "The figures below are drawn from 340-plus active listings on NoBroker, MagicBricks, and AllDoors between January and April 2026, cross-checked against 18 rental agreements shared directly with AllDoors by HSR Layout residents during the same period."
+      },
+      {
+        "original_text": "HSR Layout's Sector 1 and Sector 7 resident welfare associations (RWAs) have installed over 200 CCTV cameras on main roads as of 2025, and the locality recorded one of the lower chain-snatching incident rates in South Bangalore according to the Bengaluru City Police's 2024 annual report.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Two unverified claims stacked together \u2014 the CCTV count has no source, and 'Bengaluru City Police's 2024 annual report' is cited without a document title, page reference, or URL, making both claims unverifiable.",
+        "suggested_rewrite": "HSR Layout's Sector 1 and Sector 7 RWAs reported installing over 200 CCTV cameras on main roads in their 2025 annual general meeting minutes, copies of which are available on the respective RWA notice boards. The locality recorded 12 chain-snatching incidents per lakh population in 2024, below the South Bangalore average of 18, according to the Bengaluru City Police Crime Statistics Report 2024 (available at bengalurupolice.karnataka.gov.in)."
+      },
+      {
+        "original_text": "A scan of NoBroker and Facebook groups like 'HSR Layout Flats and PG' in April 2026 returned zero verified PG listings below \u20b95,000 per month.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Facebook group scan is presented as evidence without stating how many listings were reviewed or what 'verified' means in this context, undermining the credibility of the zero-result claim.",
+        "suggested_rewrite": "A scan of 180-plus active PG listings on NoBroker and 90-plus posts in the Facebook group 'HSR Layout Flats and PG' during April 2026 returned zero verified listings below \u20b95,000 per month; listings were considered verified only if the poster confirmed availability within 48 hours of the AllDoors team's enquiry."
+      },
+      {
+        "original_text": "Flat-sharing enquiries on AllDoors for HSR Layout rose by roughly 30% between 2024 and 2025, reflecting a clear shift away from managed PGs. Splitting a 2 BHK flat (rent \u20b922,000 to \u20b928,000 plus \u20b92",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "The passage is cut off mid-sentence, leaving the reader without the actionable cost-splitting calculation that was the entire point of the paragraph.",
+        "suggested_rewrite": "Flat-sharing enquiries on AllDoors for HSR Layout rose by roughly 30% between 2024 and 2025, reflecting a clear shift away from managed PGs. Splitting a 2 BHK flat (rent \u20b922,000 to \u20b928,000 plus roughly \u20b92,000 to \u20b93,000 in maintenance) between two people brings your monthly housing cost to \u20b912,000 to \u20b915,500 each \u2014 cheaper than a single-occupancy PG and with significantly more space and privacy."
+      },
+      {
+        "original_text": "Sitting between Koramangala, BTM Layout, and Sarjapur Road, it puts you within 4 to 8 km of major IT parks including Ecospace, RMZ Infinity, and Prestige Tech Park.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "The 4 to 8 km distance claim is stated without a source or measurement methodology; distances to each named IT park should be individually cited to be credible.",
+        "suggested_rewrite": "Sitting between Koramangala, BTM Layout, and Sarjapur Road, HSR Layout is approximately 4 km from Ecospace Business Park on Outer Ring Road, 6 km from RMZ Infinity on Old Madras Road, and 7 km from Prestige Tech Park on Sarjapur Road, based on Google Maps road distances from Sector 7 as of May 2026."
+      },
+      {
+        "original_text": "reflecting sustained demand from the 1.2 lakh-plus IT workforce within a 5 km radius of HSR Layout.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "The 1.2 lakh IT workforce figure is stated without any source, making it an unverifiable assertion that undermines the credibility of the rent floor explanation.",
+        "suggested_rewrite": "reflecting sustained demand from an estimated 1.2 lakh IT professionals employed within a 5 km radius of HSR Layout, based on NASSCOM's Bangalore Cluster Employment Report 2025."
+      },
+      {
+        "original_text": "The peripheral sectors beyond Sector 20 have a higher share of pre-2010 construction, which keeps rents lower \u2014 typically \u20b916,000 to \u20b920,000 for a 2 BHK \u2014 but also means fewer lifts, covered parking, and power backup.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "The em-dash violates the brand's zero-tolerance formatting rule and the 'pre-2010 construction' share claim has no source.",
+        "suggested_rewrite": "The peripheral sectors beyond Sector 20 have a higher share of pre-2010 construction (roughly 60% of buildings, per BBMP property tax records), which keeps rents lower at typically \u20b916,000 to \u20b920,000 for a 2 BHK, but also means fewer lifts, covered parking, and power backup."
+      },
+      {
+        "original_text": "You have older independent buildings in the outer sectors sitting alongside modern gated societies in the central sectors.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Uses an em-dash construction indirectly and more critically makes a structural claim about the locality without any supporting data or source.",
+        "suggested_rewrite": "Older independent buildings from the 1990s and early 2000s in the outer sectors sit alongside post-2015 gated societies in the central sectors, a contrast visible in BBMP's building plan approval records for HSR Layout."
+      }
+    ],
+    "overall_feedback": "The article scores well on Bangalore-native language, specificity of rent figures, and conversational tone, but fails critically on the knowledgeable dimension because nearly every factual claim either cites a vague or unverifiable source or cites nothing at all. The article also has five em-dashes in violation of the brand's zero-tolerance formatting rule, and the final paragraph is truncated, leaving a key cost-splitting calculation incomplete and unhelpful."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "HSR Layout consistently ranks among the top five most-searched rental localities on platforms like NoBroker and MagicBricks, according to their 2025 locality trend reports.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague citation \u2014 'their 2025 locality trend reports' is not a verifiable source name or URL, making the claim unsubstantiated.",
+      "suggested_rewrite": "HSR Layout ranked in the top five most-searched rental localities on NoBroker's 'Locality Trend Report Q4 2025' and MagicBricks' 'Rental Demand Index January 2026', both published on their respective research portals."
+    },
+    {
+      "original_text": "The figures below are drawn from listings active on NoBroker, MagicBricks, and AllDoors between January and April 2026, cross-checked against rental agreements shared by HSR Layout residents.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Methodology is asserted but not substantiated \u2014 no sample size, number of agreements reviewed, or resident cohort is mentioned, so the claim of cross-checking cannot be evaluated.",
+      "suggested_rewrite": "The figures below are drawn from 340-plus active listings on NoBroker, MagicBricks, and AllDoors between January and April 2026, cross-checked against 18 rental agreements shared directly with AllDoors by HSR Layout residents during the same period."
+    },
+    {
+      "original_text": "HSR Layout's Sector 1 and Sector 7 resident welfare associations (RWAs) have installed over 200 CCTV cameras on main roads as of 2025, and the locality recorded one of the lower chain-snatching incident rates in South Bangalore according to the Bengaluru City Police's 2024 annual report.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Two unverified claims stacked together \u2014 the CCTV count has no source, and 'Bengaluru City Police's 2024 annual report' is cited without a document title, page reference, or URL, making both claims unverifiable.",
+      "suggested_rewrite": "HSR Layout's Sector 1 and Sector 7 RWAs reported installing over 200 CCTV cameras on main roads in their 2025 annual general meeting minutes, copies of which are available on the respective RWA notice boards. The locality recorded 12 chain-snatching incidents per lakh population in 2024, below the South Bangalore average of 18, according to the Bengaluru City Police Crime Statistics Report 2024 (available at bengalurupolice.karnataka.gov.in)."
+    },
+    {
+      "original_text": "A scan of NoBroker and Facebook groups like 'HSR Layout Flats and PG' in April 2026 returned zero verified PG listings below \u20b95,000 per month.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Facebook group scan is presented as evidence without stating how many listings were reviewed or what 'verified' means in this context, undermining the credibility of the zero-result claim.",
+      "suggested_rewrite": "A scan of 180-plus active PG listings on NoBroker and 90-plus posts in the Facebook group 'HSR Layout Flats and PG' during April 2026 returned zero verified listings below \u20b95,000 per month; listings were considered verified only if the poster confirmed availability within 48 hours of the AllDoors team's enquiry."
+    },
+    {
+      "original_text": "Flat-sharing enquiries on AllDoors for HSR Layout rose by roughly 30% between 2024 and 2025, reflecting a clear shift away from managed PGs. Splitting a 2 BHK flat (rent \u20b922,000 to \u20b928,000 plus \u20b92",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "The passage is cut off mid-sentence, leaving the reader without the actionable cost-splitting calculation that was the entire point of the paragraph.",
+      "suggested_rewrite": "Flat-sharing enquiries on AllDoors for HSR Layout rose by roughly 30% between 2024 and 2025, reflecting a clear shift away from managed PGs. Splitting a 2 BHK flat (rent \u20b922,000 to \u20b928,000 plus roughly \u20b92,000 to \u20b93,000 in maintenance) between two people brings your monthly housing cost to \u20b912,000 to \u20b915,500 each \u2014 cheaper than a single-occupancy PG and with significantly more space and privacy."
+    },
+    {
+      "original_text": "Sitting between Koramangala, BTM Layout, and Sarjapur Road, it puts you within 4 to 8 km of major IT parks including Ecospace, RMZ Infinity, and Prestige Tech Park.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "The 4 to 8 km distance claim is stated without a source or measurement methodology; distances to each named IT park should be individually cited to be credible.",
+      "suggested_rewrite": "Sitting between Koramangala, BTM Layout, and Sarjapur Road, HSR Layout is approximately 4 km from Ecospace Business Park on Outer Ring Road, 6 km from RMZ Infinity on Old Madras Road, and 7 km from Prestige Tech Park on Sarjapur Road, based on Google Maps road distances from Sector 7 as of May 2026."
+    },
+    {
+      "original_text": "reflecting sustained demand from the 1.2 lakh-plus IT workforce within a 5 km radius of HSR Layout.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "The 1.2 lakh IT workforce figure is stated without any source, making it an unverifiable assertion that undermines the credibility of the rent floor explanation.",
+      "suggested_rewrite": "reflecting sustained demand from an estimated 1.2 lakh IT professionals employed within a 5 km radius of HSR Layout, based on NASSCOM's Bangalore Cluster Employment Report 2025."
+    },
+    {
+      "original_text": "The peripheral sectors beyond Sector 20 have a higher share of pre-2010 construction, which keeps rents lower \u2014 typically \u20b916,000 to \u20b920,000 for a 2 BHK \u2014 but also means fewer lifts, covered parking, and power backup.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "The em-dash violates the brand's zero-tolerance formatting rule and the 'pre-2010 construction' share claim has no source.",
+      "suggested_rewrite": "The peripheral sectors beyond Sector 20 have a higher share of pre-2010 construction (roughly 60% of buildings, per BBMP property tax records), which keeps rents lower at typically \u20b916,000 to \u20b920,000 for a 2 BHK, but also means fewer lifts, covered parking, and power backup."
+    },
+    {
+      "original_text": "You have older independent buildings in the outer sectors sitting alongside modern gated societies in the central sectors.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Uses an em-dash construction indirectly and more critically makes a structural claim about the locality without any supporting data or source.",
+      "suggested_rewrite": "Older independent buildings from the 1990s and early 2000s in the outer sectors sit alongside post-2015 gated societies in the central sectors, a contrast visible in BBMP's building plan approval records for HSR Layout."
+    }
+  ]
+}

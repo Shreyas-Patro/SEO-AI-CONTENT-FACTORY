@@ -1,0 +1,44 @@
+{
+  "article_id": "41e6e862-3127-4cd0-a29e-a5947c967277",
+  "fact_check_score": 0.3333333333333333,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 1,
+    "unsourced": 0,
+    "conflicting": 2,
+    "overall_score": 0.3333333333333333,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000 to \u20b935,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9636a262-214",
+        "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+        "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000, which conflicts with the claim's range of \u20b922,000\u2013\u20b935,000; the lower bound is significantly different.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000 to \u20b935,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "furnished units reach \u20b930,000 to \u20b935,000",
+        "status": "sourced",
+        "kb_fact_id": "fact-9a49ed9d-87d",
+        "kb_fact_text": "2 BHK semi-furnished units of 1,000\u20131,200 sq ft in mainstream gated communities typically rent for \u20b930,000\u201338,000 per month.",
+        "reason": "The KB fact supports furnished units in the \u20b930,000\u2013\u20b935,000 range, which falls within the stated \u20b930,000\u2013\u20b938,000 range for semi-furnished 2 BHK units.",
+        "category": "rental",
+        "numeric_value": "\u20b930,000 to \u20b935,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000 to \u20b922,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000, which conflicts with the claim's lower bound of \u20b914,000; the claim's range is partially outside the documented range.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000 to \u20b922,000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

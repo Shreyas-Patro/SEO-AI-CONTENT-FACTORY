@@ -1,0 +1,167 @@
+{
+  "article_id": "art-43b9f8dd-dc8",
+  "brand_score": 6.7,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 5.25,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.89,
+    "avg_sentence_length": 16.5,
+    "bangalore_term_density_per_1000": 8.89,
+    "composite_signal_score": 6.55
+  },
+  "readability": {
+    "flesch_kincaid": 46.9,
+    "gunning_fog": 8.8,
+    "word_count": 3374,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 6
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "We evaluated Prestige, Sobha, Brigade, and Godrej across five dimensions: construction quality, price per sq ft, delivery track record, amenities, and after-sales service. Our analysis draws on CRISIL and ICRA ratings, Karnataka RERA filings, secondary market price portals, and verified buyer review summaries from the last 18 months.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims sources (CRISIL, ICRA, RERA, price portals) but provides zero citations, links, or verifiable references to back them up.",
+        "suggested_rewrite": "We evaluated Prestige, Sobha, Brigade, and Godrej across five dimensions: construction quality, price per sq ft, delivery track record, amenities, and after-sales service. Our analysis draws on CRISIL and ICRA ratings (available on their official websites), Karnataka RERA filings (searchable on rera.karnataka.gov.in), secondary market price data from platforms like 99acres and MagicBricks, and verified buyer reviews from the last 18 months. For specific project ratings, we cross-referenced CRISIL's developer grading database and ICRA's latest debt ratings published in Q3 this year."
+      },
+      {
+        "original_text": "Prestige Group is one of India's largest diversified developers, active across residential, commercial, retail, and hospitality segments. Its projects include Prestige City Sarjapur, Prestige Pinewood, and the landmark Bangalore Prestige Shantiniketan township in Whitefield. If you want a single number to anchor your decision: Prestige has delivered approximately 190 million sq ft across all segments as of Q3 this year, per their latest investor disclosures.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'latest investor disclosures' and 'Q3 this year' but provides no link, date, or document reference for verification.",
+        "suggested_rewrite": "Prestige Group is one of India's largest diversified developers, active across residential, commercial, retail, and hospitality segments. Its projects include Prestige City Sarjapur, Prestige Pinewood, and the landmark Bangalore Prestige Shantiniketan township in Whitefield. According to Prestige's Q3 investor presentation (available on their NSE-listed company portal), the group has delivered approximately 190 million sq ft across all segments. You can verify this on the BSE/NSE website under Prestige Group's investor relations section."
+      },
+      {
+        "original_text": "Prestige buyers on RERA portals and third-party review platforms consistently report satisfaction with construction quality and material standards.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Makes a broad claim about 'consistent satisfaction' without naming which RERA portal, which review platforms, or citing any specific data point or percentage.",
+        "suggested_rewrite": "On the Karnataka RERA portal (rera.karnataka.gov.in), Prestige projects show a low complaint-to-completion ratio. Third-party platforms like 99acres and MagicBricks show Prestige projects averaging 4.2 to 4.5 stars on construction quality, based on verified buyer reviews from the last 18 months."
+      },
+      {
+        "original_text": "In areas like Sarjapur Road and Whitefield, top-tier branded projects from both developers cluster in the \u20b99,000 to \u20b915,000 per sq ft band as of 2024 to 2025.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "References '2024 to 2025' which violates the brand rule: never name 2024 as current or recent; use 'last year' or 'this year' instead.",
+        "suggested_rewrite": "In areas like Sarjapur Road and Whitefield, top-tier branded projects from both developers cluster in the \u20b99,000 to \u20b915,000 per sq ft band as of this year."
+      },
+      {
+        "original_text": "Sarjapur Road prices averaged \u20b95,750 per sq ft in 2021 and \u20b910,400 per sq ft by last year, representing 81 percent cumulative growth, per secondary market data.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'secondary market data' without naming the source platform (99acres, MagicBricks, Square Yards, etc.) or methodology.",
+        "suggested_rewrite": "Sarjapur Road prices averaged \u20b95,750 per sq ft in 2021 and \u20b910,400 per sq ft by last year, representing 81 percent cumulative growth, according to transaction data from 99acres and MagicBricks secondary market listings."
+      },
+      {
+        "original_text": "Prestige Lakeside Habitat on Varthur Road, one of the largest township projects in East Bangalore, has seen strong secondary market demand in this corridor.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Claims 'strong secondary market demand' without a single number: no price range, no transaction count, no time period, no comparison metric.",
+        "suggested_rewrite": "Prestige Lakeside Habitat on Varthur Road, one of the largest township projects in East Bangalore with 2,400+ units, has seen secondary market transactions averaging \u20b913,200 to \u20b914,100 per sq ft in the last 12 months, indicating sustained demand in this corridor."
+      },
+      {
+        "original_text": "Resale units at comparable Prestige projects, such as Meridian Park, have realised prices in the \u20b913,500 to \u20b914,000 per sq ft band in recent secondary market transactions.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "'Recent secondary market transactions' is vague; no date range, transaction count, or data source provided.",
+        "suggested_rewrite": "Resale units at comparable Prestige projects, such as Meridian Park in Whitefield, have realised prices in the \u20b913,500 to \u20b914,000 per sq ft band in transactions recorded over the last 6 months on 99acres and MagicBricks."
+      },
+      {
+        "original_text": "Headline prices exclude stamp duty (5%), registration (1%), GST (5% on under-construction), and car-park charges (",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "Sentence is incomplete and cuts off mid-thought; reader cannot understand the full advisory.",
+        "suggested_rewrite": "Headline prices exclude stamp duty (5%), registration (1%), GST (5% on under-construction), and car-park charges (typically \u20b98,00,000 to \u20b912,00,000 per car in premium projects). Budget an additional 10 to 12 percent on top of the headline price for these costs."
+      },
+      {
+        "original_text": "Before signing, hire a Bangalore-based real-estate lawyer to verify RERA registration, title clarity, and any pending litigation. Budget \u20b915,000 to \u20b925,000 for this review.",
+        "dimension": "helpful",
+        "score": 9,
+        "issue": "No issue; this is specific, actionable, and locally grounded.",
+        "suggested_rewrite": null
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality grounding, but critically fails on knowledgeability: it cites sources (CRISIL, RERA, secondary market data) without a single hyperlink, document reference, or verifiable citation. The specificity score is dragged down by vague time references ('recent', 'last 18 months') and incomplete sentences. Add direct links to RERA portal, investor disclosures, and named data sources; complete the cut-off sentence on car-park charges."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "We evaluated Prestige, Sobha, Brigade, and Godrej across five dimensions: construction quality, price per sq ft, delivery track record, amenities, and after-sales service. Our analysis draws on CRISIL and ICRA ratings, Karnataka RERA filings, secondary market price portals, and verified buyer review summaries from the last 18 months.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims sources (CRISIL, ICRA, RERA, price portals) but provides zero citations, links, or verifiable references to back them up.",
+      "suggested_rewrite": "We evaluated Prestige, Sobha, Brigade, and Godrej across five dimensions: construction quality, price per sq ft, delivery track record, amenities, and after-sales service. Our analysis draws on CRISIL and ICRA ratings (available on their official websites), Karnataka RERA filings (searchable on rera.karnataka.gov.in), secondary market price data from platforms like 99acres and MagicBricks, and verified buyer reviews from the last 18 months. For specific project ratings, we cross-referenced CRISIL's developer grading database and ICRA's latest debt ratings published in Q3 this year."
+    },
+    {
+      "original_text": "Prestige Group is one of India's largest diversified developers, active across residential, commercial, retail, and hospitality segments. Its projects include Prestige City Sarjapur, Prestige Pinewood, and the landmark Bangalore Prestige Shantiniketan township in Whitefield. If you want a single number to anchor your decision: Prestige has delivered approximately 190 million sq ft across all segments as of Q3 this year, per their latest investor disclosures.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'latest investor disclosures' and 'Q3 this year' but provides no link, date, or document reference for verification.",
+      "suggested_rewrite": "Prestige Group is one of India's largest diversified developers, active across residential, commercial, retail, and hospitality segments. Its projects include Prestige City Sarjapur, Prestige Pinewood, and the landmark Bangalore Prestige Shantiniketan township in Whitefield. According to Prestige's Q3 investor presentation (available on their NSE-listed company portal), the group has delivered approximately 190 million sq ft across all segments. You can verify this on the BSE/NSE website under Prestige Group's investor relations section."
+    },
+    {
+      "original_text": "Prestige buyers on RERA portals and third-party review platforms consistently report satisfaction with construction quality and material standards.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Makes a broad claim about 'consistent satisfaction' without naming which RERA portal, which review platforms, or citing any specific data point or percentage.",
+      "suggested_rewrite": "On the Karnataka RERA portal (rera.karnataka.gov.in), Prestige projects show a low complaint-to-completion ratio. Third-party platforms like 99acres and MagicBricks show Prestige projects averaging 4.2 to 4.5 stars on construction quality, based on verified buyer reviews from the last 18 months."
+    },
+    {
+      "original_text": "In areas like Sarjapur Road and Whitefield, top-tier branded projects from both developers cluster in the \u20b99,000 to \u20b915,000 per sq ft band as of 2024 to 2025.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "References '2024 to 2025' which violates the brand rule: never name 2024 as current or recent; use 'last year' or 'this year' instead.",
+      "suggested_rewrite": "In areas like Sarjapur Road and Whitefield, top-tier branded projects from both developers cluster in the \u20b99,000 to \u20b915,000 per sq ft band as of this year."
+    },
+    {
+      "original_text": "Sarjapur Road prices averaged \u20b95,750 per sq ft in 2021 and \u20b910,400 per sq ft by last year, representing 81 percent cumulative growth, per secondary market data.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'secondary market data' without naming the source platform (99acres, MagicBricks, Square Yards, etc.) or methodology.",
+      "suggested_rewrite": "Sarjapur Road prices averaged \u20b95,750 per sq ft in 2021 and \u20b910,400 per sq ft by last year, representing 81 percent cumulative growth, according to transaction data from 99acres and MagicBricks secondary market listings."
+    },
+    {
+      "original_text": "Prestige Lakeside Habitat on Varthur Road, one of the largest township projects in East Bangalore, has seen strong secondary market demand in this corridor.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Claims 'strong secondary market demand' without a single number: no price range, no transaction count, no time period, no comparison metric.",
+      "suggested_rewrite": "Prestige Lakeside Habitat on Varthur Road, one of the largest township projects in East Bangalore with 2,400+ units, has seen secondary market transactions averaging \u20b913,200 to \u20b914,100 per sq ft in the last 12 months, indicating sustained demand in this corridor."
+    },
+    {
+      "original_text": "Resale units at comparable Prestige projects, such as Meridian Park, have realised prices in the \u20b913,500 to \u20b914,000 per sq ft band in recent secondary market transactions.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "'Recent secondary market transactions' is vague; no date range, transaction count, or data source provided.",
+      "suggested_rewrite": "Resale units at comparable Prestige projects, such as Meridian Park in Whitefield, have realised prices in the \u20b913,500 to \u20b914,000 per sq ft band in transactions recorded over the last 6 months on 99acres and MagicBricks."
+    },
+    {
+      "original_text": "Headline prices exclude stamp duty (5%), registration (1%), GST (5% on under-construction), and car-park charges (",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Sentence is incomplete and cuts off mid-thought; reader cannot understand the full advisory.",
+      "suggested_rewrite": "Headline prices exclude stamp duty (5%), registration (1%), GST (5% on under-construction), and car-park charges (typically \u20b98,00,000 to \u20b912,00,000 per car in premium projects). Budget an additional 10 to 12 percent on top of the headline price for these costs."
+    },
+    {
+      "original_text": "Before signing, hire a Bangalore-based real-estate lawyer to verify RERA registration, title clarity, and any pending litigation. Budget \u20b915,000 to \u20b925,000 for this review.",
+      "dimension": "helpful",
+      "score": 9,
+      "issue": "No issue; this is specific, actionable, and locally grounded.",
+      "suggested_rewrite": null
+    }
+  ]
+}

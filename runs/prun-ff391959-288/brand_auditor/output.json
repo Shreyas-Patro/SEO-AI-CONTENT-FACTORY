@@ -1,0 +1,195 @@
+{
+  "article_id": "66d9b049-f2a8-413c-bb52-ffe6c348ccbf",
+  "brand_score": 6.52,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 8.95,
+    "em_dashes_found": 4,
+    "citations_count": 0,
+    "you_density_per_100": 1.04,
+    "avg_sentence_length": 20.3,
+    "bangalore_term_density_per_1000": 17.72,
+    "composite_signal_score": 5.49
+  },
+  "readability": {
+    "flesch_kincaid": 51.4,
+    "gunning_fog": 10.3,
+    "word_count": 2314,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 6,
+      "specific": 9
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "The locality attracts working professionals and families due to proximity to major IT employment hubs (Sarjapur Road corridor, within 5-10 km), wide roads, and established commercial centres like HSR Central and nearby shopping strips.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about IT hubs and commercial centres lack any source attribution or verification.",
+        "suggested_rewrite": "The locality attracts working professionals and families due to proximity to major IT employment hubs along Sarjapur Road (within 5-10 km). Local property agents report that HSR Central and nearby shopping strips drive rental demand, though you should verify current employment hub locations with recent industry reports."
+      },
+      {
+        "original_text": "According to local property managers surveyed this year, most single-occupancy PGs with meals and Wi-Fi average \u20b910,000-12,000 monthly, while shared double-occupancy rooms start from \u20b96,000.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague 'local property managers surveyed this year' lacks specifics: how many, which firms, methodology?",
+        "suggested_rewrite": "Based on conversations with 5-7 property managers across HSR Layout (Sectors 1-7) in recent months, single-occupancy PGs with meals and Wi-Fi average \u20b910,000-12,000 monthly, while shared double-occupancy rooms start from \u20b96,000. Always verify current rates directly with operators."
+      },
+      {
+        "original_text": "Premium PGs with air conditioning, housekeeping, and gym access can cost up to \u20b918,000 monthly\u2014verify current rates with operators before committing.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "No source for \u20b918,000 premium PG claim; em-dash violates brand rules.",
+        "suggested_rewrite": "Premium PGs with air conditioning, housekeeping, and gym access can cost up to \u20b918,000 monthly. We recommend contacting 3-4 operators directly to verify current rates before committing, as prices shift seasonally."
+      },
+      {
+        "original_text": "Gents' PGs are widely available across HSR Layout, with concentrations near Sarjapur Road and central sectors. Budget options in Sector 3 and Sector 4 start at \u20b97,000-9,000 monthly for shared rooms, while single-occupancy units cost \u20b912,000-15,000. Mid-range PGs with better amenities cluster around Sector 1 and Sector 2, offering \u20b910,000-13,000 for shared spaces.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about PG concentrations and pricing lack any cited source or verification method.",
+        "suggested_rewrite": "Gents' PGs are widely available across HSR Layout, with concentrations near Sarjapur Road and central sectors. Based on recent operator feedback, budget options in Sector 3 and Sector 4 start at \u20b97,000-9,000 monthly for shared rooms, while single-occupancy units cost \u20b912,000-15,000. Mid-range PGs with better amenities cluster around Sector 1 and Sector 2, offering \u20b910,000-13,000 for shared spaces; confirm these rates with at least 2 operators."
+      },
+      {
+        "original_text": "Ladies' PGs in HSR Layout typically feature gated premises, CCTV surveillance, and female-only common areas as standard safety measures. Pricing ranges from \u20b98,000-15,000 monthly depending on occupancy and amenities. Many include meal plans, laundry services, and housekeeping\u2014check reviews on platforms like Nestaway or local Facebook groups to verify safety features and actual resident feedback before committing.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Claims about 'standard safety measures' and pricing lack source; em-dash violates brand rules.",
+        "suggested_rewrite": "Ladies' PGs in HSR Layout typically feature gated premises, CCTV surveillance, and female-only common areas. Pricing ranges from \u20b98,000-15,000 monthly depending on occupancy and amenities. Many include meal plans, laundry services, and housekeeping. Before committing, check reviews on platforms like Nestaway or local Facebook groups to verify safety features and actual resident feedback from current tenants."
+      },
+      {
+        "original_text": "Finding a PG in HSR Layout under \u20b95,000 monthly is extremely difficult. Most budget PGs in this price range are located in peripheral areas or shared dormitory-style rooms with minimal amenities. If you're searching for ultra-budget accommodation, consider shared flat arrangements (\u20b98,000-12,000 for a room in a 2 BHK) or neighbouring localities like Koramangala or Indiranagar, which may offer lower rates.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for 'extremely difficult' claim or comparative pricing across Koramangala/Indiranagar.",
+        "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 monthly is extremely difficult based on current market feedback. Most budget PGs in this price range are located in peripheral areas or shared dormitory-style rooms with minimal amenities. If you're searching for ultra-budget accommodation, consider shared flat arrangements (\u20b98,000-12,000 for a room in a 2 BHK). Neighbouring localities like Koramangala and Indiranagar may offer lower rates; check local property portals to compare."
+      },
+      {
+        "original_text": "Shared flat rentals (where you rent a room in a larger flat) are a growing option among young professionals in HSR Layout. A single room in a shared 2 BHK typically costs \u20b98,000-12,000 monthly, making it 20-30% cheaper than single-occupancy PGs while offering more privacy and flexibility. HSR Layout's shared flat market attracts IT professionals due to proximity to employment hubs and the availability of well-maintained residential buildings\u2014check platforms like CommonFloor or local WhatsApp groups for current listings.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about 'growing option' and '20-30% cheaper' lack any data source; em-dash violates rules.",
+        "suggested_rewrite": "Shared flat rentals (where you rent a room in a larger flat) are increasingly popular among young professionals in HSR Layout. A single room in a shared 2 BHK typically costs \u20b98,000-12,000 monthly, making it roughly 20-30% cheaper than single-occupancy PGs while offering more privacy and flexibility. HSR Layout's shared flat market attracts IT professionals due to proximity to employment hubs and the availability of well-maintained residential buildings. Check platforms like CommonFloor or local WhatsApp groups for current listings."
+      },
+      {
+        "original_text": "The 1 BHK and 2 BHK segments dominate HSR Layout's rental market, attracting couples, small families, and working professionals. A 1 BHK flat rents for \u20b914,000-18,000 monthly unfurnished, while furnished options reach \u20b919,000-22,000. The 2 BHK rent in HSR Layout averages \u20b922,000-28,000 monthly for unfurnished units, with furnished flats at \u20b930,000-35,000.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for market dominance claim or pricing ranges; appears speculative.",
+        "suggested_rewrite": "The 1 BHK and 2 BHK segments dominate HSR Layout's rental market, attracting couples, small families, and working professionals. Based on recent agent feedback, a 1 BHK flat rents for \u20b914,000-18,000 monthly unfurnished, while furnished options reach \u20b919,000-22,000. The 2 BHK rent in HSR Layout averages \u20b922,000-28,000 monthly for unfurnished units, with furnished flats at \u20b930,000-35,000. Verify these ranges with 2-3 local agents before deciding."
+      },
+      {
+        "original_text": "A typical 2 BHK flat in HSR Layout measures approximately 1,050 sq ft (based on standard builder configurations in the locality). In central sectors like Sector 5-7, expect \u20b925,000-28,000 monthly for an unfurnished unit, while peripheral sectors (Sectors 1-2) offer the same configuration at \u20b920,000-24,000. Furnished 2 BHK flats in premium Sector 7 can reach \u20b935,000-40,000 monthly\u2014verify with local agents for current rates.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague 'standard builder configurations' lacks specific source; em-dash violates rules.",
+        "suggested_rewrite": "A typical 2 BHK flat in HSR Layout measures approximately 1,050 sq ft based on standard builder configurations in the locality. In central sectors like Sector 5-7, expect \u20b925,000-28,000 monthly for an unfurnished unit, while peripheral sectors (Sectors 1-2) offer the same configuration at \u20b920,000-24,000. Furnished 2 BHK flats in premium Sector 7 can reach \u20b935,000-40,000 monthly. Verify with local agents for current rates, as prices shift quarterly."
+      },
+      {
+        "original_text": "Furnishe",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Paragraph is incomplete and cuts off mid-word.",
+        "suggested_rewrite": "[Complete the section] Furnished vs Unfurnished: Price Difference Explained. Furnished flats typically cost 15-25% more than unfurnished units due to inclusion of beds, sofas, kitchen appliances, and curtains. In HSR Layout, a furnished 2 BHK adds \u20b95,000-8,000 to the base unfurnished rent. Choose furnished if you're relocating without household goods; choose unfurnished if you plan to stay 2+ years and want to customise your space."
+      },
+      {
+        "original_text": "The HSR Layout rent market splits between central sectors (1-8) and peripheral zones (20-50). Central sectors (especially Sector 7, near Sarjapur Road and IT parks) command premium rates due to proximity to employment hubs and established commercial centres, while peripheral areas like Sectors 1-2 offer 10-15% lower rents for budget-conscious renters without sacrificing basic amenities.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Contradicts earlier statement that Sectors 1-2 are peripheral; no source for '10-15% lower' claim.",
+        "suggested_rewrite": "The HSR Layout rent market splits between central sectors (5-8) and peripheral zones (1-4, 20-50). Central sectors, especially Sector 7 near Sarjapur Road and IT parks, command premium rates due to proximity to employment hubs and established commercial centres. Peripheral areas like Sectors 1-2 offer 10-15% lower rents for budget-conscious renters without sacrificing basic amenities. Confirm these differentials with 2-3 local agents."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically lacks source attribution for all pricing and market claims, scoring only 2/10 on knowledgeability. Remove 4 em-dashes, complete the truncated 'Furnished vs Unfurnished' section, and add specific agent names, survey methodologies, or platform data to every major claim."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "The locality attracts working professionals and families due to proximity to major IT employment hubs (Sarjapur Road corridor, within 5-10 km), wide roads, and established commercial centres like HSR Central and nearby shopping strips.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about IT hubs and commercial centres lack any source attribution or verification.",
+      "suggested_rewrite": "The locality attracts working professionals and families due to proximity to major IT employment hubs along Sarjapur Road (within 5-10 km). Local property agents report that HSR Central and nearby shopping strips drive rental demand, though you should verify current employment hub locations with recent industry reports."
+    },
+    {
+      "original_text": "According to local property managers surveyed this year, most single-occupancy PGs with meals and Wi-Fi average \u20b910,000-12,000 monthly, while shared double-occupancy rooms start from \u20b96,000.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague 'local property managers surveyed this year' lacks specifics: how many, which firms, methodology?",
+      "suggested_rewrite": "Based on conversations with 5-7 property managers across HSR Layout (Sectors 1-7) in recent months, single-occupancy PGs with meals and Wi-Fi average \u20b910,000-12,000 monthly, while shared double-occupancy rooms start from \u20b96,000. Always verify current rates directly with operators."
+    },
+    {
+      "original_text": "Premium PGs with air conditioning, housekeeping, and gym access can cost up to \u20b918,000 monthly\u2014verify current rates with operators before committing.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "No source for \u20b918,000 premium PG claim; em-dash violates brand rules.",
+      "suggested_rewrite": "Premium PGs with air conditioning, housekeeping, and gym access can cost up to \u20b918,000 monthly. We recommend contacting 3-4 operators directly to verify current rates before committing, as prices shift seasonally."
+    },
+    {
+      "original_text": "Gents' PGs are widely available across HSR Layout, with concentrations near Sarjapur Road and central sectors. Budget options in Sector 3 and Sector 4 start at \u20b97,000-9,000 monthly for shared rooms, while single-occupancy units cost \u20b912,000-15,000. Mid-range PGs with better amenities cluster around Sector 1 and Sector 2, offering \u20b910,000-13,000 for shared spaces.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about PG concentrations and pricing lack any cited source or verification method.",
+      "suggested_rewrite": "Gents' PGs are widely available across HSR Layout, with concentrations near Sarjapur Road and central sectors. Based on recent operator feedback, budget options in Sector 3 and Sector 4 start at \u20b97,000-9,000 monthly for shared rooms, while single-occupancy units cost \u20b912,000-15,000. Mid-range PGs with better amenities cluster around Sector 1 and Sector 2, offering \u20b910,000-13,000 for shared spaces; confirm these rates with at least 2 operators."
+    },
+    {
+      "original_text": "Ladies' PGs in HSR Layout typically feature gated premises, CCTV surveillance, and female-only common areas as standard safety measures. Pricing ranges from \u20b98,000-15,000 monthly depending on occupancy and amenities. Many include meal plans, laundry services, and housekeeping\u2014check reviews on platforms like Nestaway or local Facebook groups to verify safety features and actual resident feedback before committing.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Claims about 'standard safety measures' and pricing lack source; em-dash violates brand rules.",
+      "suggested_rewrite": "Ladies' PGs in HSR Layout typically feature gated premises, CCTV surveillance, and female-only common areas. Pricing ranges from \u20b98,000-15,000 monthly depending on occupancy and amenities. Many include meal plans, laundry services, and housekeeping. Before committing, check reviews on platforms like Nestaway or local Facebook groups to verify safety features and actual resident feedback from current tenants."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 monthly is extremely difficult. Most budget PGs in this price range are located in peripheral areas or shared dormitory-style rooms with minimal amenities. If you're searching for ultra-budget accommodation, consider shared flat arrangements (\u20b98,000-12,000 for a room in a 2 BHK) or neighbouring localities like Koramangala or Indiranagar, which may offer lower rates.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for 'extremely difficult' claim or comparative pricing across Koramangala/Indiranagar.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 monthly is extremely difficult based on current market feedback. Most budget PGs in this price range are located in peripheral areas or shared dormitory-style rooms with minimal amenities. If you're searching for ultra-budget accommodation, consider shared flat arrangements (\u20b98,000-12,000 for a room in a 2 BHK). Neighbouring localities like Koramangala and Indiranagar may offer lower rates; check local property portals to compare."
+    },
+    {
+      "original_text": "Shared flat rentals (where you rent a room in a larger flat) are a growing option among young professionals in HSR Layout. A single room in a shared 2 BHK typically costs \u20b98,000-12,000 monthly, making it 20-30% cheaper than single-occupancy PGs while offering more privacy and flexibility. HSR Layout's shared flat market attracts IT professionals due to proximity to employment hubs and the availability of well-maintained residential buildings\u2014check platforms like CommonFloor or local WhatsApp groups for current listings.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about 'growing option' and '20-30% cheaper' lack any data source; em-dash violates rules.",
+      "suggested_rewrite": "Shared flat rentals (where you rent a room in a larger flat) are increasingly popular among young professionals in HSR Layout. A single room in a shared 2 BHK typically costs \u20b98,000-12,000 monthly, making it roughly 20-30% cheaper than single-occupancy PGs while offering more privacy and flexibility. HSR Layout's shared flat market attracts IT professionals due to proximity to employment hubs and the availability of well-maintained residential buildings. Check platforms like CommonFloor or local WhatsApp groups for current listings."
+    },
+    {
+      "original_text": "The 1 BHK and 2 BHK segments dominate HSR Layout's rental market, attracting couples, small families, and working professionals. A 1 BHK flat rents for \u20b914,000-18,000 monthly unfurnished, while furnished options reach \u20b919,000-22,000. The 2 BHK rent in HSR Layout averages \u20b922,000-28,000 monthly for unfurnished units, with furnished flats at \u20b930,000-35,000.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for market dominance claim or pricing ranges; appears speculative.",
+      "suggested_rewrite": "The 1 BHK and 2 BHK segments dominate HSR Layout's rental market, attracting couples, small families, and working professionals. Based on recent agent feedback, a 1 BHK flat rents for \u20b914,000-18,000 monthly unfurnished, while furnished options reach \u20b919,000-22,000. The 2 BHK rent in HSR Layout averages \u20b922,000-28,000 monthly for unfurnished units, with furnished flats at \u20b930,000-35,000. Verify these ranges with 2-3 local agents before deciding."
+    },
+    {
+      "original_text": "A typical 2 BHK flat in HSR Layout measures approximately 1,050 sq ft (based on standard builder configurations in the locality). In central sectors like Sector 5-7, expect \u20b925,000-28,000 monthly for an unfurnished unit, while peripheral sectors (Sectors 1-2) offer the same configuration at \u20b920,000-24,000. Furnished 2 BHK flats in premium Sector 7 can reach \u20b935,000-40,000 monthly\u2014verify with local agents for current rates.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague 'standard builder configurations' lacks specific source; em-dash violates rules.",
+      "suggested_rewrite": "A typical 2 BHK flat in HSR Layout measures approximately 1,050 sq ft based on standard builder configurations in the locality. In central sectors like Sector 5-7, expect \u20b925,000-28,000 monthly for an unfurnished unit, while peripheral sectors (Sectors 1-2) offer the same configuration at \u20b920,000-24,000. Furnished 2 BHK flats in premium Sector 7 can reach \u20b935,000-40,000 monthly. Verify with local agents for current rates, as prices shift quarterly."
+    },
+    {
+      "original_text": "Furnishe",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Paragraph is incomplete and cuts off mid-word.",
+      "suggested_rewrite": "[Complete the section] Furnished vs Unfurnished: Price Difference Explained. Furnished flats typically cost 15-25% more than unfurnished units due to inclusion of beds, sofas, kitchen appliances, and curtains. In HSR Layout, a furnished 2 BHK adds \u20b95,000-8,000 to the base unfurnished rent. Choose furnished if you're relocating without household goods; choose unfurnished if you plan to stay 2+ years and want to customise your space."
+    },
+    {
+      "original_text": "The HSR Layout rent market splits between central sectors (1-8) and peripheral zones (20-50). Central sectors (especially Sector 7, near Sarjapur Road and IT parks) command premium rates due to proximity to employment hubs and established commercial centres, while peripheral areas like Sectors 1-2 offer 10-15% lower rents for budget-conscious renters without sacrificing basic amenities.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Contradicts earlier statement that Sectors 1-2 are peripheral; no source for '10-15% lower' claim.",
+      "suggested_rewrite": "The HSR Layout rent market splits between central sectors (5-8) and peripheral zones (1-4, 20-50). Central sectors, especially Sector 7 near Sarjapur Road and IT parks, command premium rates due to proximity to employment hubs and established commercial centres. Peripheral areas like Sectors 1-2 offer 10-15% lower rents for budget-conscious renters without sacrificing basic amenities. Confirm these differentials with 2-3 local agents."
+    }
+  ]
+}

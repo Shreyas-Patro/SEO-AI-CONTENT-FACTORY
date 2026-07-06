@@ -1,0 +1,46 @@
+<h2>Final Output Viewer — Where does it live?</h2>
+<p class="subtitle">How should this viewer be delivered? Pick the approach that best fits your workflow.</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>New page in the existing FastAPI dashboard</h3>
+      <p>A new route (e.g. <code>/output-viewer</code>) added to <strong>app.py</strong> using Jinja2 + HTMX. Consistent with how the rest of the dashboard works. Accessible from the main nav. Articles loaded via API call. Editor/preview powered by JS libraries embedded in a new template.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Fits existing stack perfectly</li><li>Single app to run</li><li>Can reuse existing article DB queries</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>HTMX adds some complexity for live-editor sync</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Standalone self-contained HTML file</h3>
+      <p>A single <strong>output-viewer.html</strong> file with all JS/CSS inlined (or CDN). Opens directly in any browser — no server needed. Reads articles from the filesystem via a small companion Python script that generates the data. Ideal for sharing/archiving the viewer separately.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>No server dependency</li><li>Portable — share as one file</li><li>Full freedom with editor libraries</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Need a separate script to export article data</li><li>Download writes to local disk only</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>New Streamlit page in the existing dashboard</h3>
+      <p>A new page added to <strong>dashboard/app.py</strong> using Streamlit's multi-page app. Uses <code>st.columns()</code> for the split view. Streamlit has a markdown renderer built in. Editor would use a text area + live re-render.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Fastest to build</li><li>Built-in markdown rendering</li><li>Fits existing Streamlit patterns</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Full re-render on every keystroke (not truly live)</li><li>Limited editor styling (plain textarea)</li><li>Streamlit UX limitations</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+code { background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 0.85em; }
+.option h3 { margin-bottom: 6px; }
+.option p { margin-bottom: 12px; }
+</style>

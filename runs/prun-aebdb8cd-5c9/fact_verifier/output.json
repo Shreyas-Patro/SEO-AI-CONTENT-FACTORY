@@ -1,0 +1,44 @@
+{
+  "article_id": "a034ef8d-76cf-4c98-9960-9f821827e869",
+  "fact_check_score": 0.3333333333333333,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 1,
+    "unsourced": 0,
+    "conflicting": 2,
+    "overall_score": 0.3333333333333333,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000-35,000 monthly; furnished units reach \u20b930,000-35,000.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9636a262-214",
+        "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+        "reason": "The KB fact states 2 BHK rents are \u20b928,000\u2013\u20b948,000, which conflicts with the claim's lower range of \u20b922,000-35,000; the minimum rent differs significantly (\u20b928,000 vs \u20b922,000).",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000-22,000 monthly; studios start at \u20b910,000-13,000.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact states 1 BHK rents are \u20b918,000\u2013\u20b925,000, which conflicts with the claim's range of \u20b914,000-22,000; the lower bound differs significantly (\u20b918,000 vs \u20b914,000).",
+        "category": "rental",
+        "numeric_value": "\u20b914,000-22,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "PG accommodations available in HSR Layout",
+        "status": "sourced",
+        "kb_fact_id": "fact-11375840-896",
+        "kb_fact_text": "Single sharing PG accommodation is available in HSR Layout, Bengaluru through Stanza Living",
+        "reason": "The KB fact directly confirms that PG accommodations are available in HSR Layout, specifically mentioning single sharing PG options.",
+        "category": "rental",
+        "numeric_value": null,
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

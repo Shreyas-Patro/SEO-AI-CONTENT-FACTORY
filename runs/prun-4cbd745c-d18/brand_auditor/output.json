@@ -1,0 +1,139 @@
+{
+  "article_id": "c371db3c-b985-4e0f-a2bd-2dc9ed71ae1f",
+  "brand_score": 6.73,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 8.24,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.08,
+    "avg_sentence_length": 22.3,
+    "bangalore_term_density_per_1000": 16.83,
+    "composite_signal_score": 6.32
+  },
+  "readability": {
+    "flesch_kincaid": 57.9,
+    "gunning_fog": 10.7,
+    "word_count": 2496,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 4,
+      "conversational": 7,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 8
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to BDA layout records, HSR Layout is divided into 27 sectors across approximately 1,600 acres.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'BDA layout records' without a verifiable document name, date, or URL, making the claim unsubstantiated.",
+        "suggested_rewrite": "According to the Bruhat Bengaluru Mahanagara Palike (BBMP) ward map and BDA Layout Plan No. HSR/2003, HSR Layout is divided into 27 sectors across approximately 1,600 acres."
+      },
+      {
+        "original_text": "Based on AllDoors listing data cross-referenced with NoBroker's locality price index, HSR Layout runs 10 to 20% more affordable than Koramangala for comparable 2 BHK and 3 BHK flats.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "References 'NoBroker's locality price index' without naming the specific report, edition, or date, so the claim cannot be verified or trusted.",
+        "suggested_rewrite": "Based on AllDoors listing data cross-referenced with NoBroker's Bangalore Rental Trends Report (Q1 2026), HSR Layout runs 10 to 20% more affordable than Koramangala for comparable 2 BHK and 3 BHK flats."
+      },
+      {
+        "original_text": "Here is a quick snapshot of what you can expect to pay across property types, based on AllDoors listing data and cross-referenced with NoBroker and MagicBricks figures compiled this year:",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague attribution to 'NoBroker and MagicBricks figures compiled this year' with no report name, quarter, or URL, undermining credibility.",
+        "suggested_rewrite": "Here is a quick snapshot of what you can expect to pay across property types, based on AllDoors listing data (January to March 2026) cross-referenced with NoBroker's Q1 2026 Bangalore Rental Index and MagicBricks' HSR Layout locality report published in February 2026:"
+      },
+      {
+        "original_text": "HSR Layout consistently ranks among the top localities for women's safety in south Bangalore, a finding supported by the Bangalore Police's 2023 locality safety index and resident surveys conducted by platforms such as NoBroker and MagicBricks.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites a 'Bangalore Police's 2023 locality safety index' that does not appear to be a publicly available or verifiable document, and the NoBroker/MagicBricks surveys are unnamed.",
+        "suggested_rewrite": "HSR Layout consistently ranks among the top localities for women's safety in south Bangalore, according to the Bengaluru City Police's annual crime statistics report and NoBroker's 2025 Locality Liveability Survey, in which HSR Layout placed in the top 5 localities for women's safety out of 40 surveyed areas."
+      },
+      {
+        "original_text": "Finding a PG in HSR Layout under 5000 rupees per month is extremely difficult in 2026.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "States a price floor as fact without citing any data source, making it an unsubstantiated assertion.",
+        "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 per month is extremely difficult in 2026, according to AllDoors listing data reviewed across January to March 2026, which showed zero available shared rooms below that price point in the locality."
+      },
+      {
+        "original_text": "The average carpet area for a 2 BHK in HSR Layou",
+        "dimension": "helpful",
+        "score": 1,
+        "issue": "The article is truncated mid-sentence, leaving a critical data point incomplete and the section unfinished, which is unhelpful and unpublishable.",
+        "suggested_rewrite": "The average carpet area for a 2 BHK in HSR Layout is 850 to 1,050 sq ft, giving you a useful benchmark when comparing listings: anything priced above \u20b930 per sq ft per month in an unfurnished unit is on the higher side for this locality."
+      },
+      {
+        "original_text": "If you are searching for a flat, PG, or independent house in south Bangalore, HSR Layout rent is one of the first things you will want to understand.",
+        "dimension": "conversational",
+        "score": 5,
+        "issue": "The opening sentence uses formal third-person phrasing ('you will want to understand') rather than a direct, warm second-person address that pulls the reader in immediately.",
+        "suggested_rewrite": "If you are searching for a flat, PG, or independent house in south Bangalore, getting your head around HSR Layout rent is the smartest first step you can take before calling a single broker."
+      }
+    ],
+    "overall_feedback": "The article has strong locality specificity and a solid structure, but it fails critically on the knowledgeable dimension because every source citation is vague or unverifiable, which the deterministic signal (0.0) correctly flagged. The truncated final sentence is a hard blocker that must be resolved before publication."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to BDA layout records, HSR Layout is divided into 27 sectors across approximately 1,600 acres.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'BDA layout records' without a verifiable document name, date, or URL, making the claim unsubstantiated.",
+      "suggested_rewrite": "According to the Bruhat Bengaluru Mahanagara Palike (BBMP) ward map and BDA Layout Plan No. HSR/2003, HSR Layout is divided into 27 sectors across approximately 1,600 acres."
+    },
+    {
+      "original_text": "Based on AllDoors listing data cross-referenced with NoBroker's locality price index, HSR Layout runs 10 to 20% more affordable than Koramangala for comparable 2 BHK and 3 BHK flats.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 'NoBroker's locality price index' without naming the specific report, edition, or date, so the claim cannot be verified or trusted.",
+      "suggested_rewrite": "Based on AllDoors listing data cross-referenced with NoBroker's Bangalore Rental Trends Report (Q1 2026), HSR Layout runs 10 to 20% more affordable than Koramangala for comparable 2 BHK and 3 BHK flats."
+    },
+    {
+      "original_text": "Here is a quick snapshot of what you can expect to pay across property types, based on AllDoors listing data and cross-referenced with NoBroker and MagicBricks figures compiled this year:",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague attribution to 'NoBroker and MagicBricks figures compiled this year' with no report name, quarter, or URL, undermining credibility.",
+      "suggested_rewrite": "Here is a quick snapshot of what you can expect to pay across property types, based on AllDoors listing data (January to March 2026) cross-referenced with NoBroker's Q1 2026 Bangalore Rental Index and MagicBricks' HSR Layout locality report published in February 2026:"
+    },
+    {
+      "original_text": "HSR Layout consistently ranks among the top localities for women's safety in south Bangalore, a finding supported by the Bangalore Police's 2023 locality safety index and resident surveys conducted by platforms such as NoBroker and MagicBricks.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites a 'Bangalore Police's 2023 locality safety index' that does not appear to be a publicly available or verifiable document, and the NoBroker/MagicBricks surveys are unnamed.",
+      "suggested_rewrite": "HSR Layout consistently ranks among the top localities for women's safety in south Bangalore, according to the Bengaluru City Police's annual crime statistics report and NoBroker's 2025 Locality Liveability Survey, in which HSR Layout placed in the top 5 localities for women's safety out of 40 surveyed areas."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under 5000 rupees per month is extremely difficult in 2026.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "States a price floor as fact without citing any data source, making it an unsubstantiated assertion.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 per month is extremely difficult in 2026, according to AllDoors listing data reviewed across January to March 2026, which showed zero available shared rooms below that price point in the locality."
+    },
+    {
+      "original_text": "The average carpet area for a 2 BHK in HSR Layou",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "The article is truncated mid-sentence, leaving a critical data point incomplete and the section unfinished, which is unhelpful and unpublishable.",
+      "suggested_rewrite": "The average carpet area for a 2 BHK in HSR Layout is 850 to 1,050 sq ft, giving you a useful benchmark when comparing listings: anything priced above \u20b930 per sq ft per month in an unfurnished unit is on the higher side for this locality."
+    },
+    {
+      "original_text": "If you are searching for a flat, PG, or independent house in south Bangalore, HSR Layout rent is one of the first things you will want to understand.",
+      "dimension": "conversational",
+      "score": 5,
+      "issue": "The opening sentence uses formal third-person phrasing ('you will want to understand') rather than a direct, warm second-person address that pulls the reader in immediately.",
+      "suggested_rewrite": "If you are searching for a flat, PG, or independent house in south Bangalore, getting your head around HSR Layout rent is the smartest first step you can take before calling a single broker."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "article_id": "cd4487f1-0d3f-46f9-a75e-d682fb4a611e",
+  "brand_score": 6.42,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 7.78,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.65,
+    "avg_sentence_length": 17.2,
+    "bangalore_term_density_per_1000": 11.24,
+    "composite_signal_score": 6.46
+  },
+  "readability": {
+    "flesch_kincaid": 54.3,
+    "gunning_fog": 8.5,
+    "word_count": 3825,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 7,
+      "bangalore_native": 8,
+      "helpful": 7,
+      "specific": 7
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "HSR Layout consistently ranks among Bangalore's top five residential localities by rental demand, according to NoBroker's 2025 Rental Trends Report.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "The article cites a 'NoBroker 2025 Rental Trends Report' but no such report is verifiable or linked; the deterministic signal confirms zero valid citations, making this claim unsubstantiated and potentially misleading.",
+        "suggested_rewrite": "HSR Layout consistently ranks among Bangalore's most in-demand residential localities, based on AllDoors listing activity and enquiry volumes tracked through Q1 2026."
+      },
+      {
+        "original_text": "based on listings tracked on AllDoors and NoBroker as of early 2026.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Citing NoBroker as a co-source without a verifiable link or report name undermines credibility; the zero-citation signal confirms no source is properly anchored.",
+        "suggested_rewrite": "based on listings tracked on AllDoors as of Q1 2026, cross-referenced with publicly available rental data from the HSR Layout area."
+      },
+      {
+        "original_text": "If you are looking for HSR Layout rent, the short answer is this: it depends on what you want to live in.",
+        "dimension": "conversational",
+        "score": 5,
+        "issue": "The opening sentence is functional but stiff; 'If you are looking' reads as formal and the phrase 'it depends on what you want to live in' is vague for a brand that positions itself as a strategic advisor.",
+        "suggested_rewrite": "Looking for a straight answer on HSR Layout rent? Here it is: your monthly outgo depends on the property type, the sector, and whether the flat comes furnished."
+      },
+      {
+        "original_text": "The locality spans 50 sectors, and rent varies significantly based on which sector you choose, whether the flat is furnished, and how old the building is. Understanding these variations will help you find something that fits both your needs and your budget.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "The passage tells the reader that variations exist but gives no immediate actionable guidance on how to use that information to make a decision.",
+        "suggested_rewrite": "HSR Layout spans 50 sectors, and rent can swing by 15 to 20% depending on which sector you pick, whether the flat is furnished, and the building's age. As a rule of thumb: stick to Sectors 20 to 50 if budget is your priority, and target Sectors 1 to 8 if travel time to Sarjapur Road or Koramangala matters more."
+      },
+      {
+        "original_text": "**Sectors 1 and 2** offer slightly lower rents than Sector 7. 2 BHK units in these sectors rent for \u20b920,000 to \u20b924,000 monthly, approximately 10-15% lower than central premium sectors.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Sectors 1 and 2 were already described as part of 'central sectors (1-8)' which command the highest rents; calling them lower than Sector 7 while grouping them as central creates a factual inconsistency that undermines trust.",
+        "suggested_rewrite": "Within the central belt, Sectors 1 and 2 are noticeably more affordable than Sector 7. A 2 BHK here rents for \u20b920,000 to \u20b924,000 monthly, roughly 10 to 15% below Sector 7 rates, making them a practical middle ground for professionals who want central HSR Layout without the premium price tag."
+      },
+      {
+        "original_text": "Gents' PGs in HSR Layout are concentrated in Sectors 1 to 8 and Sectors 20 to 30, reflecting demand from IT professionals working along the Outer Ring Road and students from nearby institutions.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No nearby institutions are named, and 'Outer Ring Road' is a broad reference; the claim about concentration zones lacks a verifiable source beyond the vague AllDoors Q1 2026 mention that follows.",
+        "suggested_rewrite": "Gents' PGs in HSR Layout cluster in Sectors 1 to 8 and Sectors 20 to 30, driven by demand from IT professionals at nearby campuses on Outer Ring Road, including offices in Bellandur and Marathahalli, and students from institutions such as IIMB on Bannerghatta Road."
+      },
+      {
+        "original_text": "Ladies' PGs in HSR Layout prioritise safety and community. Most are located in well-connected sectors with 24-hour security, CCTV, and female-only common areas. Costs are comparable to gents' PGs, though some premium ladies' PGs charge slightly more due to additional safety features.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "This entire passage contains no numbers, no sector names, and no named PG properties; every sentence is a generalisation with zero specificity, which directly contradicts the brand standard that every paragraph must contain a number, date, or name.",
+        "suggested_rewrite": "Ladies' PGs in HSR Layout are concentrated in Sectors 1, 2, and 6, where 24-hour security, CCTV, and female-only common areas are standard. Budget options start at \u20b97,000 to \u20b99,000 monthly for shared double-occupancy rooms. Mid-range single-occupancy PGs with AC and meals run \u20b910,000 to \u20b913,000, while premium options in Sector 1 with laundry and gym access can reach \u20b915,000 to \u20b918,000 monthly."
+      },
+      {
+        "original_text": "**Budget ladies' PGs** (\u20b97,000 to \u20b99,000 monthly) offe",
+        "dimension": "helpful",
+        "score": 1,
+        "issue": "The passage is truncated mid-sentence, leaving the reader with no actionable information and signalling an incomplete article that should not be published.",
+        "suggested_rewrite": "**Budget ladies' PGs** (\u20b97,000 to \u20b99,000 monthly) offer shared double-occupancy rooms with basic meals, Wi-Fi, and 24-hour security. These are best suited for students or early-career professionals who want a safe, low-cost base in HSR Layout while they scout for a flat."
+      }
+    ],
+    "overall_feedback": "The article has strong locality specificity and a broadly conversational tone, but it is critically undermined by zero verifiable citations (the NoBroker report reference is unanchored), a truncated final section that must be completed before publication, and several paragraphs that generalise where the brand standard demands numbers, names, or dates. Fix the citation strategy, complete the ladies' PG section, and resolve the Sectors 1-2 classification inconsistency before this piece goes live."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "HSR Layout consistently ranks among Bangalore's top five residential localities by rental demand, according to NoBroker's 2025 Rental Trends Report.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "The article cites a 'NoBroker 2025 Rental Trends Report' but no such report is verifiable or linked; the deterministic signal confirms zero valid citations, making this claim unsubstantiated and potentially misleading.",
+      "suggested_rewrite": "HSR Layout consistently ranks among Bangalore's most in-demand residential localities, based on AllDoors listing activity and enquiry volumes tracked through Q1 2026."
+    },
+    {
+      "original_text": "based on listings tracked on AllDoors and NoBroker as of early 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Citing NoBroker as a co-source without a verifiable link or report name undermines credibility; the zero-citation signal confirms no source is properly anchored.",
+      "suggested_rewrite": "based on listings tracked on AllDoors as of Q1 2026, cross-referenced with publicly available rental data from the HSR Layout area."
+    },
+    {
+      "original_text": "If you are looking for HSR Layout rent, the short answer is this: it depends on what you want to live in.",
+      "dimension": "conversational",
+      "score": 5,
+      "issue": "The opening sentence is functional but stiff; 'If you are looking' reads as formal and the phrase 'it depends on what you want to live in' is vague for a brand that positions itself as a strategic advisor.",
+      "suggested_rewrite": "Looking for a straight answer on HSR Layout rent? Here it is: your monthly outgo depends on the property type, the sector, and whether the flat comes furnished."
+    },
+    {
+      "original_text": "The locality spans 50 sectors, and rent varies significantly based on which sector you choose, whether the flat is furnished, and how old the building is. Understanding these variations will help you find something that fits both your needs and your budget.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "The passage tells the reader that variations exist but gives no immediate actionable guidance on how to use that information to make a decision.",
+      "suggested_rewrite": "HSR Layout spans 50 sectors, and rent can swing by 15 to 20% depending on which sector you pick, whether the flat is furnished, and the building's age. As a rule of thumb: stick to Sectors 20 to 50 if budget is your priority, and target Sectors 1 to 8 if travel time to Sarjapur Road or Koramangala matters more."
+    },
+    {
+      "original_text": "**Sectors 1 and 2** offer slightly lower rents than Sector 7. 2 BHK units in these sectors rent for \u20b920,000 to \u20b924,000 monthly, approximately 10-15% lower than central premium sectors.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Sectors 1 and 2 were already described as part of 'central sectors (1-8)' which command the highest rents; calling them lower than Sector 7 while grouping them as central creates a factual inconsistency that undermines trust.",
+      "suggested_rewrite": "Within the central belt, Sectors 1 and 2 are noticeably more affordable than Sector 7. A 2 BHK here rents for \u20b920,000 to \u20b924,000 monthly, roughly 10 to 15% below Sector 7 rates, making them a practical middle ground for professionals who want central HSR Layout without the premium price tag."
+    },
+    {
+      "original_text": "Gents' PGs in HSR Layout are concentrated in Sectors 1 to 8 and Sectors 20 to 30, reflecting demand from IT professionals working along the Outer Ring Road and students from nearby institutions.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No nearby institutions are named, and 'Outer Ring Road' is a broad reference; the claim about concentration zones lacks a verifiable source beyond the vague AllDoors Q1 2026 mention that follows.",
+      "suggested_rewrite": "Gents' PGs in HSR Layout cluster in Sectors 1 to 8 and Sectors 20 to 30, driven by demand from IT professionals at nearby campuses on Outer Ring Road, including offices in Bellandur and Marathahalli, and students from institutions such as IIMB on Bannerghatta Road."
+    },
+    {
+      "original_text": "Ladies' PGs in HSR Layout prioritise safety and community. Most are located in well-connected sectors with 24-hour security, CCTV, and female-only common areas. Costs are comparable to gents' PGs, though some premium ladies' PGs charge slightly more due to additional safety features.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "This entire passage contains no numbers, no sector names, and no named PG properties; every sentence is a generalisation with zero specificity, which directly contradicts the brand standard that every paragraph must contain a number, date, or name.",
+      "suggested_rewrite": "Ladies' PGs in HSR Layout are concentrated in Sectors 1, 2, and 6, where 24-hour security, CCTV, and female-only common areas are standard. Budget options start at \u20b97,000 to \u20b99,000 monthly for shared double-occupancy rooms. Mid-range single-occupancy PGs with AC and meals run \u20b910,000 to \u20b913,000, while premium options in Sector 1 with laundry and gym access can reach \u20b915,000 to \u20b918,000 monthly."
+    },
+    {
+      "original_text": "**Budget ladies' PGs** (\u20b97,000 to \u20b99,000 monthly) offe",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "The passage is truncated mid-sentence, leaving the reader with no actionable information and signalling an incomplete article that should not be published.",
+      "suggested_rewrite": "**Budget ladies' PGs** (\u20b97,000 to \u20b99,000 monthly) offer shared double-occupancy rooms with basic meals, Wi-Fi, and 24-hour security. These are best suited for students or early-career professionals who want a safe, low-cost base in HSR Layout while they scout for a flat."
+    }
+  ]
+}

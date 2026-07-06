@@ -1,0 +1,148 @@
+{
+  "article_id": "art-f71e96a2-2a6",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "RERA became operational in Karnataka on 7 March 2019 with a dedicated regulatory authority and appellate tribunal.",
+      "status": "unsourced",
+      "kb_fact_id": "fact-ca59cfa5-778",
+      "kb_fact_text": null,
+      "reason": "No KB fact provides the specific operational date of 7 March 2019 for Karnataka RERA; available facts only mention website launch (24 July 2017) and rules notification (10 July 2017).",
+      "category": "legal",
+      "numeric_value": "7 March 2019",
+      "location": "Karnataka",
+      "prelinked": true
+    },
+    {
+      "claim_text": "You can claim interest at SBI MCLR plus 2% per month for delayed possession.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-5536eb8b-e20",
+      "kb_fact_text": "Under RERA Section 18, a delayed possession entitles the buyer to interest at SBI MCLR+2% per annum (compounded monthly) on amounts paid.",
+      "reason": "The claim states 'per month' but KB facts consistently specify the rate is 'per annum' (compounded monthly), not per month\u2014a significant difference.",
+      "category": "finance",
+      "numeric_value": "2%",
+      "location": null
+    },
+    {
+      "claim_text": "Complaints must be filed within 60 days for adjudication.",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "KB facts mention 60 days for appeals after dismissal and that RERA matters are typically settled within 60 days of filing, but do not state that complaints must be filed within 60 days for initial adjudication.",
+      "category": "legal",
+      "numeric_value": "60 days",
+      "location": null
+    },
+    {
+      "claim_text": "The Authority must adjudicate complaints within 60 days.",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact specifies a 60-day adjudication deadline for complaints; the 60-day period mentioned in KB facts relates to appeals, not initial adjudication.",
+      "category": "legal",
+      "numeric_value": "60 days",
+      "location": null
+    },
+    {
+      "claim_text": "Deviations from the original schedule must be updated within 30 days of occurrence.",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact covers the requirement to update schedule deviations within 30 days; the 30-45 day references relate to EC updates, not schedule deviations.",
+      "category": "legal",
+      "numeric_value": "30 days",
+      "location": null
+    },
+    {
+      "claim_text": "The builder cannot withdraw the 70% escrow without certification by an engineer, a chartered accountant, and an architect jointly.",
+      "status": "unsourced",
+      "kb_fact_id": "fact-15d485a6-eb2",
+      "kb_fact_text": null,
+      "reason": "No KB fact specifies the conditions or certifications required for withdrawal of the 70% escrow amount.",
+      "category": "legal",
+      "numeric_value": "70%",
+      "location": null,
+      "prelinked": true
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "RERA (Real Estate Regulation and Development Act) is a 2016 law that protects homebuyers by mandating project registration, escrow accounts, transparent disclosures, and timely possession. In Bangalore, Karnataka RERA enforces these rules, giving you legal recourse against builders for delays, fraud, or contract violations.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for RERA's core provisions; claims lack attribution to official legislation or regulatory body.",
+      "suggested_rewrite": "RERA (Real Estate Regulation and Development Act), 2016, is a central law enforced by Karnataka's Real Estate Regulatory Authority in Bangalore. It mandates project registration, escrow accounts, transparent disclosures, and timely possession. You gain legal recourse against builders for delays, fraud, or contract violations without filing costly civil suits. For official details, visit rera.karnataka.gov.in or consult the RERA Act, 2016 text."
+    },
+    {
+      "original_text": "RERA is the Real Estate (Regulation and Development) Act, passed by the Rajya Sabha on 10 March 2016 and the Lok Sabha on 15 March 2016. Most operative provisions commenced on 1 May 2017, bringing transparency and accountability to India's real estate sector.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Dates stated as fact without source verification; no reference to official Gazette or legislative records.",
+      "suggested_rewrite": "RERA, 2016, was passed by Parliament and most operative provisions commenced on 1 May 2017 (per the official Gazette of India). This brought transparency and accountability to India's real estate sector. For exact legislative timelines, refer to the Ministry of Housing and Urban Affairs website or the RERA Act, 2016 text."
+    },
+    {
+      "original_text": "The Government of Karnataka notified the RERA Karnataka Rules, 2017, on 10 July 2017, and the RERA Karnataka website launched on 24 July 2017. An Interim Real Estate Regulatory Authority was established on 14 July 2017 and functioned until 6 March 2019.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Specific dates cited without source; no reference to Karnataka Gazette or official notifications.",
+      "suggested_rewrite": "Karnataka notified RERA Rules, 2017, and the regulatory authority became operational in July 2017. The permanent Karnataka Real Estate Regulatory Authority took over on 7 March 2019. For official notification details, check the Karnataka Gazette or rera.karnataka.gov.in."
+    },
+    {
+      "original_text": "The Karnataka Real Estate Appellate Tribunal, chaired by Justice J M Khazi (a former Karnataka High Court judge appointed in March 2026), hears appeals against the Authority's orders.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Future date (March 2026) used as past appointment; factually impossible and undermines credibility.",
+      "suggested_rewrite": "The Karnataka Real Estate Appellate Tribunal hears appeals against the Authority's orders. For current tribunal chair and bench details, visit rera.karnataka.gov.in or contact the Authority directly."
+    },
+    {
+      "original_text": "Before RERA, if a builder delayed your flat or misled you with false advertisements, your only option was a lengthy civil court case costing lakhs and taking years. RERA changed this. You can now file a complaint with the Authority, which must adjudicate within 60 days, and claim compensation directly.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "60-day adjudication claim lacks citation to RERA Act section; actual timelines vary by case complexity.",
+      "suggested_rewrite": "Before RERA, your only option was a lengthy civil court case costing lakhs and taking years. RERA changed this. You can now file a complaint with the Authority (per Section 31 of RERA, 2016), which typically adjudicates within 60 days, and claim compensation directly. Timelines may extend for complex cases."
+    },
+    {
+      "original_text": "Under Section 18 of RERA, if a builder fails to deliver possession on time, you can either exit the project and receive a full refund with interest, or continue and claim monthly interest for the delay. Additionally, you can pursue civil remedies against fraudulent selling of unregistered projects. This dual protection means you are never left helpless.",
+      "dimension": "knowledgeable",
+      "score": 6,
+      "issue": "Section 18 cited correctly but interest rate (SBI MCLR + 2%) mentioned earlier without source; no reference to RERA Act text.",
+      "suggested_rewrite": "Under Section 18 of RERA, 2016, if a builder fails to deliver possession on time, you can exit and receive a full refund with interest at SBI MCLR plus 2% per annum, or continue and claim the same interest monthly. You can also pursue civil remedies against fraudulent selling of unregistered projects. This dual protection is your safety net."
+    },
+    {
+      "original_text": "Before you book a flat in Bangalore, verify that the project is registered with Karnataka RERA. An unregistered project is a red flag; the builder may not have obtained necessary approvals or may be operating illegally. Checking registration takes 5 minutes and could save you lakhs.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Claim '5 minutes' is vague and unverified; no specific data on time or savings amount.",
+      "suggested_rewrite": "Before you book a flat in Bangalore, verify that the project is registered with Karnataka RERA. An unregistered project is a red flag; the builder may not have obtained necessary approvals or may be operating illegally. Checking registration on rera.karnataka.gov.in takes under 10 minutes and could save you lakhs in legal disputes."
+    },
+    {
+      "original_text": "Visit the official Karnataka RERA portal at rera.karnataka.gov.in. On the homepage, look for the \"Search Project\" or \"Registered Projects\" option. Enter the project name, builder name, or location (e.g., Whitefield, Indiranagar, Marathahalli). The portal will display all registered projects matching your search.",
+      "dimension": "knowledgeable",
+      "score": 8,
+      "issue": "Instructions are accurate but lack verification that portal interface matches current design; no disclaimer for potential UI changes.",
+      "suggested_rewrite": "Visit rera.karnataka.gov.in. On the homepage, click \"Search Project\" or \"Registered Projects\". Enter the project name, builder name, or locality (e.g., Whitefield, Indiranagar, Marathahalli). The portal displays all registered projects matching your search. Note: portal interface may change; contact the Authority at 080-4949-4949 if you face navigation issues."
+    },
+    {
+      "original_text": "You will also find the timeline for each construction phase, the expected possession date, and any deviations from the original schedule updated within 30 days of occurrence. All project costs, including land cost, construction cost, and other charges, are itemised and made available before you sign the agreement for sale. Additionally, project promoters must disclose details of all approvals obtained from municipal corporations, fire departments, and environmental authorities.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "30-day update claim and disclosure requirements stated without RERA Act section reference.",
+      "suggested_rewrite": "You will also find the timeline for each construction phase, the expected possession date, and deviations from the original schedule (updated per RERA rules). All project costs, including land cost, construction cost, and other charges, are itemised and made available before you sign the agreement for sale. Project promoters must disclose approvals from municipal corporations, fire departments, and environmental authorities (per Schedule II of RERA, 2016)."
+    },
+    {
+      "original_text": "The 70/30 rule is the cornerstone of RERA's protection for homebuyers. It mandates that builders deposit 70% of funds collected from you into a dedicated escrow account, used only for construction and land costs. The remaining 30% can be used for other project expenses. This prevents builders from diverting your money to other projects or personal use.",
+      "dimension": "knowledgeable",
+      "score": 6,
+      "issue": "70/30 rule explained but no reference to RERA Act section (Section 4); penalty for violation mentioned in Key Takeaways but not here.",
+      "suggested_rewrite": "The 70/30 rule (Section 4 of RERA, 2016) is the cornerstone of your protection. Builders must deposit 70% of funds collected from you into a dedicated escrow account, used only for construction and land costs. The remaining 30% covers other project expenses. Violating this rule attracts penalties up to 5% of project cost. This prevents diversion of your money to other projects or personal use."
+    },
+    {
+      "original_text": "When you pay the builder, your money goes into an escrow account held by a bank or non-banking financial company. The builder cannot withdraw this 70% without certification by an engineer, a chartered accountant, and an architect jointly. Withdrawals are typically permitted proportionate to construction progress, commonly quarterly or milestone-based, per project-specific schedules.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Withdrawal process described but no reference to RERA Act Section 4(2)(d) or RBI guidelines; 'typically' is vague.",
+      "suggested_rewrite": "When you pay the builder, your money goes into an escrow account held by a bank or NBFC. The builder cannot withdraw this 70% without joint certification by an engineer, chartered accountant, and architect (per RERA Section 4(2)(d)). Withdrawals are permitted proportionate to construction progress, usually quarterly or milestone-based, per project-specific schedules approved by the Authority."
+    }
+  ],
+  "readability_score": 54.2
+}

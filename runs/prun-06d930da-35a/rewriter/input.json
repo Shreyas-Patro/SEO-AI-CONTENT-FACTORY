@@ -1,0 +1,92 @@
+{
+  "article_id": "ef1e76eb-4025-4578-8b71-edb9d493ee19",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000-35,000 monthly; furnished units reach \u20b930,000-35,000.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-9636a262-214",
+      "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+      "reason": "The KB fact states 2 BHK rents are \u20b928,000\u2013\u20b948,000, which conflicts with the claim's lower range of \u20b922,000-35,000; the minimum rent differs significantly (\u20b928,000 vs \u20b922,000).",
+      "category": "rental",
+      "numeric_value": "\u20b922,000-35,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "1 BHK flats cost \u20b914,000-22,000 monthly; studios start at \u20b910,000-13,000.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB fact states 1 BHK rents are \u20b918,000\u2013\u20b925,000, which conflicts with the claim's range of \u20b914,000-22,000; the lower bound differs significantly (\u20b918,000 vs \u20b914,000).",
+      "category": "rental",
+      "numeric_value": "\u20b914,000-22,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging in 2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "References 2026 as current year when brand guidelines forbid naming future years; violates temporal accuracy rule.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging this year."
+    },
+    {
+      "original_text": "Rental yields in HSR Layout average 3.2-3.8% annually, meaning a 2 BHK flat generating \u20b93.2-3.6 lakhs yearly rental income.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for yield figures; calculation appears unsupported (\u20b925,000 rent \u00d7 12 months = \u20b93 lakhs, not \u20b93.2-3.6 lakhs).",
+      "suggested_rewrite": "Based on typical 2 BHK rents of \u20b922,000-28,000, annual rental income ranges from \u20b92.64-3.36 lakhs, translating to yields of 3.2-3.8% for properties valued at \u20b970-90 lakhs."
+    },
+    {
+      "original_text": "Sector 7, near Sarjapur Road, commands premium prices due to proximity to IT parks and metro connectivity.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims metro connectivity without verification; Bangalore Metro Phase 2 to Sarjapur is not yet operational (as of current year).",
+      "suggested_rewrite": "Sector 7, near Sarjapur Road, commands premium prices due to proximity to major IT parks and planned metro expansion."
+    },
+    {
+      "original_text": "Most gents PGs offer flexible lease terms, ranging from 3 months to 12 months, making them ideal for professionals on short-term assignments.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Lacks actionable guidance on how to negotiate or verify lease terms; doesn't empower decision-making.",
+      "suggested_rewrite": "Most gents PGs offer flexible lease terms from 3 to 12 months. When signing, ask for a written agreement specifying notice period, deposit refund terms, and any hidden charges to avoid disputes."
+    },
+    {
+      "original_text": "If you find options below \u20b95,000, verify the location carefully, as they are likely in peripheral sectors far from main roads or public transport.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Vague warning without specific verification steps or red flags to watch for.",
+      "suggested_rewrite": "If you find options below \u20b95,000, verify the location on Google Maps (check distance to nearest bus stop or auto stand), visit in person, and ask current residents about travel time to your workplace."
+    },
+    {
+      "original_text": "Shared flat rentals (flatmate arrangements) in HSR Layout typically cost \u20b98,000-12,000 per person for a room in a 2 BHK or 3 BHK flat. This is often cheaper than a standalone 1 BHK and offers the flexibility of shared living.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Doesn't explain how to find flatmates, vet them, or manage shared living agreements; lacks actionable next steps.",
+      "suggested_rewrite": "Shared flat rentals cost \u20b98,000-12,000 per person for a room in a 2 BHK or 3 BHK, often cheaper than a standalone 1 BHK. Use platforms like CommonFloor or Facebook groups (search 'HSR Layout Flatmates') to find compatible roommates; always meet in person and ask about utility bills, house rules, and notice period before committing."
+    },
+    {
+      "original_text": "The average flat size is around 1,050 sq ft, offering comfortable living space for small families or working couples.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "No source for '1,050 sq ft' figure; lacks context on whether this is carpet area or built-up area.",
+      "suggested_rewrite": "The average 2 BHK flat is around 1,050 sq ft (carpet area), offering comfortable living space for small families or working couples."
+    },
+    {
+      "original_text": "HSR Layout's popularity among young professionals makes it easier to find compatible flatmates compared to older localities.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague comparison ('older localities') without naming specific alternatives or providing data.",
+      "suggested_rewrite": "HSR Layout's popularity among young professionals (especially in IT and finance sectors) makes it easier to find compatible flatmates compared to Jayanagar or Basavanagudi, where the demographic skews older."
+    },
+    {
+      "original_text": "Semi-furnished options, where the landlord provides only essential items like beds and wardrobes, fall in between at \u20b926,000-30,000 monthly. Your choice depends on whether you want to invest in furniture or prefer a ready-to-move solution.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Doesn't explain what to check before signing (condition of furniture, replacement costs, maintenance responsibility).",
+      "suggested_rewrite": "Semi-furnished options at \u20b926,000-30,000 typically include beds and wardrobes. Before signing, ask the landlord: who replaces worn furniture, are appliances covered under warranty, and what's the condition of existing items (get photos)?"
+    }
+  ],
+  "readability_score": 53.8
+}

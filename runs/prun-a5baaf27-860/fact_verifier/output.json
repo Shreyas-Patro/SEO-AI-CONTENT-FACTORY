@@ -1,0 +1,194 @@
+{
+  "article_id": "art-5bc0a8d5-846",
+  "fact_check_score": 0.5,
+  "verification": {
+    "total_claims": 18,
+    "sourced": 9,
+    "unsourced": 4,
+    "conflicting": 5,
+    "overall_score": 0.5,
+    "claims": [
+      {
+        "claim_text": "The deadline for 2025-26 is 30 April 2026",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact directly states that 30 April 2026 is the deadline for 2025-26; facts mention typical timelines and interest dates but not a specific deadline.",
+        "category": "legal",
+        "numeric_value": "30 April 2026",
+        "location": null
+      },
+      {
+        "claim_text": "5% rebate for early payment",
+        "status": "sourced",
+        "kb_fact_id": "fact-8e1f4dac-add",
+        "kb_fact_text": "For FY 2025\u201326, guides report a 5% rebate for full payment made by 31 May 2026.",
+        "reason": "KB fact directly confirms a 5% rebate is available for early payment in FY 2025\u201326.",
+        "category": "finance",
+        "numeric_value": "5%",
+        "location": null
+      },
+      {
+        "claim_text": "2% monthly penalty for late payment",
+        "status": "sourced",
+        "kb_fact_id": "fact-3a5dbeff-9d5",
+        "kb_fact_text": "the operative penalty interest rate is 2% per month on overdue tax",
+        "reason": "KB fact directly confirms that 2% per month is the operative penalty interest rate on overdue tax.",
+        "category": "finance",
+        "numeric_value": "2%",
+        "location": null
+      },
+      {
+        "claim_text": "rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about property tax rates ranging from \u20b92.50 to \u20b925 per sq ft across zones A-F; KB facts discuss real estate prices, not tax rates.",
+        "category": "finance",
+        "numeric_value": "\u20b92.50 to \u20b925 per sq ft",
+        "location": null
+      },
+      {
+        "claim_text": "Early payment by 30 April 2026 earns a 5% rebate",
+        "status": "sourced",
+        "kb_fact_id": "fact-619367fd-ddc",
+        "kb_fact_text": "In DD/MM/YYYY format, the effective \"early\u2011payment due date\" to get the rebate is **30/04/2026**.",
+        "reason": "KB fact directly confirms that 30 April 2026 (30/04/2026) is the effective early-payment due date to earn the 5% rebate.",
+        "category": "finance",
+        "numeric_value": "5%",
+        "location": null
+      },
+      {
+        "claim_text": "late payments incur 2% monthly interest",
+        "status": "sourced",
+        "kb_fact_id": "fact-62734db1-a84",
+        "kb_fact_text": "Interest of 2% per month is charged on overdue property-tax amounts after the interest start date for each half-year, in addition to other penalties on long-term arrears.",
+        "reason": "Multiple KB facts consistently confirm that 2% per month interest is charged on overdue amounts after specified deadlines.",
+        "category": "finance",
+        "numeric_value": "2%",
+        "location": null
+      },
+      {
+        "claim_text": "Zone A (MG Road, Brigade Road) has highest UAV",
+        "status": "sourced",
+        "kb_fact_id": "fact-ae631c26-266",
+        "kb_fact_text": "Premium central zones such as MG Road and Brigade Road have higher Unit Area Values (UAV) compared to peripheral zones.",
+        "reason": "KB facts confirm that MG Road and Brigade Road are in Zone A and have higher UAV compared to peripheral zones, supporting the claim of highest UAV.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "MG Road, Brigade Road"
+      },
+      {
+        "claim_text": "Zone F (outer areas) has lowest",
+        "status": "sourced",
+        "kb_fact_id": "fact-08174ae2-7ee",
+        "kb_fact_text": "Zone F commercial properties have UAV bands of 1.5\u20133.",
+        "reason": "KB facts establish Zone F as outer, low-value areas with UAV bands of 1.5\u20133, which is the lowest among all zones mentioned.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "outer areas"
+      },
+      {
+        "claim_text": "currently 2025-26",
+        "status": "sourced",
+        "kb_fact_id": "fact-86dda25b-19d",
+        "kb_fact_text": "Typical timelines in 2025\u20132026, assuming documents are in order.",
+        "reason": "KB facts reference 2025\u20132026 as the current assessment year being discussed in the knowledge base.",
+        "category": "legal",
+        "numeric_value": "2025-26",
+        "location": null
+      },
+      {
+        "claim_text": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, with UAV rates up to \u20b925 per sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8de28a86-9fb",
+        "kb_fact_text": "Zone A self-occupied residential UAV rate for 2025\u201326 is \u20b92.5 per square foot per month.",
+        "reason": "KB facts confirm the localities but show Zone A UAV is \u20b92.5 per sq ft per month (not \u20b925 per sq ft), representing a significant discrepancy in the rate claimed.",
+        "category": "property",
+        "numeric_value": "\u20b925 per sq ft",
+        "location": "MG Road, Brigade Road, Commercial Street, Lavelle Road"
+      },
+      {
+        "claim_text": "Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, with UAV rates typically between \u20b915\u2013\u20b920 per sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ed60e95e-6a9",
+        "kb_fact_text": "Zone B \u2013 upscale inner residential/commercial: Indiranagar, Koramangala, core Jayanagar, Basavanagudi.",
+        "reason": "The KB fact confirms the zone composition and areas, but provides no UAV rate information for Zone B to verify the \u20b915\u2013\u20b920 per sq ft claim; the areas are sourced but the rate is unsourced.",
+        "category": "property",
+        "numeric_value": "\u20b915\u2013\u20b920 per sq ft",
+        "location": "Indiranagar, Koramangala, Jayanagar, Basavanagudi"
+      },
+      {
+        "claim_text": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar, with UAV rates typically \u20b910\u2013\u20b915 per sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-751d4977-d72",
+        "kb_fact_text": "Zone C commercial properties have UAV bands of 5\u201310.",
+        "reason": "The KB fact confirms the zone areas but states Zone C commercial UAV is 5\u201310 per sq ft, conflicting with the claim of \u20b910\u2013\u20b915 per sq ft.",
+        "category": "property",
+        "numeric_value": "\u20b910\u2013\u20b915 per sq ft",
+        "location": "Whitefield, Marathahalli, HSR Layout, BTM Layout, JP Nagar"
+      },
+      {
+        "claim_text": "Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts, with UAV rates ranging from \u20b92.50\u2013\u20b98 per sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-6696b8a2-6bf",
+        "kb_fact_text": "Lower zones (D\u2013F): older residential and outer areas like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, Mahadevapura outskirts etc.",
+        "reason": "The KB fact confirms the zone composition and areas, but provides no UAV rate information for lower zones D\u2013F to verify the \u20b92.50\u2013\u20b98 range; the areas are sourced but the rate is unsourced.",
+        "category": "property",
+        "numeric_value": "\u20b92.50\u2013\u20b98 per sq ft",
+        "location": "Yeshwanthpur, RR Nagar, Banashankari, Kengeri, Mahadevapura"
+      },
+      {
+        "claim_text": "a residential property in Zone A has a UAV of \u20b925 per sq ft, while the same property type in Zone F has a UAV of \u20b92.50 per sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8de28a86-9fb",
+        "kb_fact_text": "Zone A self-occupied residential UAV rate for 2025\u201326 is \u20b92.5 per square foot per month.",
+        "reason": "The KB fact states Zone A self-occupied residential UAV is \u20b92.5 per sq ft per month, not \u20b925 per sq ft as claimed; this is a significant conflict in the Zone A figure.",
+        "category": "property",
+        "numeric_value": "\u20b925 per sq ft; \u20b92.50 per sq ft",
+        "location": null
+      },
+      {
+        "claim_text": "5% reduction per year for buildings over 30 years old",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses depreciation or reduction rates for buildings over 30 years old; this claim is entirely unsourced.",
+        "category": "property",
+        "numeric_value": "5%",
+        "location": null
+      },
+      {
+        "claim_text": "a 1,000 sq ft flat in Zone B with UAV \u20b918 per sq ft would have a base taxable value of \u20b91,80,000 before depreciation",
+        "status": "sourced",
+        "kb_fact_id": "fact-78a61ec9-a4b",
+        "kb_fact_text": "Taxable annual value = UAV \u00d7 built\u2011up area \u00d7 10 months, then reduced by depreciation based on building age.",
+        "reason": "The calculation \u20b918 \u00d7 1,000 sq ft \u00d7 10 months = \u20b91,80,000 directly applies the KB formula for taxable annual value before depreciation adjustment.",
+        "category": "finance",
+        "numeric_value": "1,000 sq ft; \u20b918 per sq ft; \u20b91,80,000",
+        "location": null
+      },
+      {
+        "claim_text": "10 months factor represents the standard assessment period used by BBMP for annual tax calculation",
+        "status": "sourced",
+        "kb_fact_id": "fact-0141f217-3f4",
+        "kb_fact_text": "BBMP's Property Tax Rules define Taxable Annual Value as: Taxable Annual Value = Unit Area Value (UAV) \u00d7 Total built\u2011up area \u00d7 10 months",
+        "reason": "KB fact explicitly confirms that BBMP's Property Tax Rules use the 10 months factor as part of the standard taxable annual value calculation.",
+        "category": "legal",
+        "numeric_value": "10 months",
+        "location": null
+      },
+      {
+        "claim_text": "A building that is 30 years or older typically receives a 5% annual reduction in taxable value",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm depreciation is applied based on building age but provide no specific percentage (such as 5%) or age threshold (such as 30 years) for the depreciation calculation.",
+        "category": "property",
+        "numeric_value": "30 years; 5%",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

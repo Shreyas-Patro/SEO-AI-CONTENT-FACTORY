@@ -223,6 +223,92 @@
           </div>
 
         </div>
+
+        {# Keyword Density Plan — full width #}
+        {% set kdp = brief.keyword_density_plan %}
+        {% if kdp %}
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid #222;">
+          <div style="color:#666; font-size:10px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px;">Keyword Targets</div>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
+
+            {# Primary #}
+            {% set dt = kdp.density_targets or {} %}
+            {% set pri_count = kdp.primary_target_count or (dt.get('primary') or {}).get('target_count') %}
+            {% set sec_count = (dt.get('secondary') or {}).get('target_count', 1) %}
+            {% set lsi_count = (dt.get('lsi') or {}).get('target_count', 1) %}
+            <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+              <span style="color:#4b5563; font-size:10px; min-width:68px;">Primary</span>
+              <code style="color:#6ee7b7; background:#052e16; padding:1px 7px; border-radius:3px; font-size:11px;">{{ kdp.primary_keyword or '—' }}</code>
+              {% if pri_count %}
+              <span style="background:#1a2a1a; border:1px solid #1a4a1a; color:#4ade80; padding:1px 6px; border-radius:3px; font-size:10px; font-family:monospace; white-space:nowrap;">
+                use {{ pri_count }}×
+              </span>
+              {% endif %}
+              {% if kdp.primary_volume %}
+              <span style="color:#374151; font-family:monospace; font-size:10px;">{{ "{:,}".format(kdp.primary_volume) }}/mo</span>
+              {% endif %}
+            </div>
+            {# Head-term indicator — shown when primary is a question keyword #}
+            {% if kdp.head_term %}
+            <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <span style="color:#4b5563; font-size:10px; min-width:68px;">↳ head term</span>
+              <code style="color:#fcd34d; background:#1c1400; padding:1px 7px; border-radius:3px; font-size:11px;">{{ kdp.head_term }}</code>
+              {% if kdp.head_term_volume %}
+              <span style="color:#92400e; font-family:monospace; font-size:10px;">{{ "{:,}".format(kdp.head_term_volume) }}/mo</span>
+              {% endif %}
+              <span style="color:#555; font-size:10px; font-style:italic;">also ranks for this</span>
+            </div>
+            {% endif %}
+
+            {# Secondary #}
+            {% set sec_kws = kdp.secondary_keywords or [] %}
+            {% if sec_kws %}
+            <div style="display:flex; align-items:start; gap:8px; flex-wrap:wrap;">
+              <span style="color:#4b5563; font-size:10px; min-width:68px; padding-top:2px;">Secondary</span>
+              <div style="display:flex; flex-direction:column; gap:3px;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="background:#0a1a2a; border:1px solid #1e3a5f; color:#60a5fa; padding:1px 6px; border-radius:3px; font-size:10px; font-family:monospace; white-space:nowrap;">use {{ sec_count }}× each</span>
+                </div>
+                {% for kw in sec_kws[:5] %}
+                  {% set kwname = kw.keyword if kw is mapping else kw %}
+                  {% set kwvol  = kw.volume  if kw is mapping else 0 %}
+                  <div style="color:#6b7280; font-family:monospace; font-size:11px;">
+                    • {{ kwname }}{% if kwvol %} <span style="color:#374151;">{{ "{:,}".format(kwvol) }}/mo</span>{% endif %}
+                  </div>
+                {% endfor %}
+                {% if sec_kws|length > 5 %}
+                  <div style="color:#374151; font-size:10px;">+{{ sec_kws|length - 5 }} more</div>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+
+            {# Long-tail / LSI #}
+            {% set lt_kws = kdp.long_tail_keywords or [] %}
+            {% if lt_kws %}
+            <div style="display:flex; align-items:start; gap:8px; flex-wrap:wrap;">
+              <span style="color:#4b5563; font-size:10px; min-width:68px; padding-top:2px;">Long-tail</span>
+              <div style="display:flex; flex-direction:column; gap:3px;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="background:#1a1a0a; border:1px solid #3a3a00; color:#a3a300; padding:1px 6px; border-radius:3px; font-size:10px; font-family:monospace; white-space:nowrap;">use {{ lsi_count }}-{{ lsi_count + 1 }}× each</span>
+                </div>
+                {% for kw in lt_kws[:5] %}
+                  {% set kwname = kw.keyword if kw is mapping else kw %}
+                  {% set kwvol  = kw.volume  if kw is mapping else 0 %}
+                  <div style="color:#6b7280; font-family:monospace; font-size:11px;">
+                    • {{ kwname }}{% if kwvol %} <span style="color:#374151;">{{ "{:,}".format(kwvol) }}/mo</span>{% endif %}
+                  </div>
+                {% endfor %}
+                {% if lt_kws|length > 5 %}
+                  <div style="color:#374151; font-size:10px;">+{{ lt_kws|length - 5 }} more</div>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+
+          </div>
+        </div>
+        {% endif %}
       {% else %}
         <div style="color:#555; font-size:12px; font-style:italic;">
           No SEO brief for this article. Rerun Layer 2 with the Intelligence Engine active to enrich.

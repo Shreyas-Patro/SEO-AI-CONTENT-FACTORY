@@ -1,0 +1,254 @@
+{
+  "article_id": "art-90533a08-fa9",
+  "fact_check_score": 0.4583333333333333,
+  "verification": {
+    "total_claims": 24,
+    "sourced": 11,
+    "unsourced": 6,
+    "conflicting": 7,
+    "overall_score": 0.4583333333333333,
+    "claims": [
+      {
+        "claim_text": "In Bengaluru, builders price flats using super built-up area, which is typically 25\u201345% larger than carpet area.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-d1c2f7f9-eaf",
+        "kb_fact_text": "Super built-up area typically runs 25\u201335% larger than carpet area, including shared common areas, walls, and lobbies.",
+        "reason": "The KB fact states super built-up area is typically 25\u201335% larger than carpet area, but the claim states 25\u201345%, which exceeds the documented range.",
+        "category": "property",
+        "numeric_value": "25\u201345%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Super built-up area can be 40% larger than carpet area.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-d1c2f7f9-eaf",
+        "kb_fact_text": "Super built-up area typically runs 25\u201335% larger than carpet area, including shared common areas, walls, and lobbies.",
+        "reason": "The KB fact states super built-up area typically runs 25\u201335% larger, not 40%, which is outside the documented typical range.",
+        "category": "property",
+        "numeric_value": "40%",
+        "location": null
+      },
+      {
+        "claim_text": "Bengaluru's average loading factor has climbed to approximately 41% in recent projects, up from roughly 30% in 2019.",
+        "status": "sourced",
+        "kb_fact_id": "fact-0fabce0e-fbd",
+        "kb_fact_text": "Bengaluru's average loading factor climbed from roughly 30% in 2019 to about 41% by Q1 2025.",
+        "reason": "The KB fact directly supports the claim with matching figures for both the 2019 baseline (30%) and recent level (41%).",
+        "category": "property",
+        "numeric_value": "41%, 30%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Builders in Bengaluru charge 40\u201345% loading.",
+        "status": "sourced",
+        "kb_fact_id": "fact-af5d00b1-67d",
+        "kb_fact_text": "Bengaluru builders charge 40\u201345% loading.",
+        "reason": "The KB fact directly matches the claim with identical wording and figures.",
+        "category": "property",
+        "numeric_value": "40\u201345%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Loading factors vary from 22% to 50%+ between projects, even in the same locality.",
+        "status": "sourced",
+        "kb_fact_id": "fact-f4a2c126-8a2",
+        "kb_fact_text": "Loading factors vary widely between 22% to 50%+ between projects even in the same locality.",
+        "reason": "The KB fact directly supports the claim with matching range (22% to 50%+) and the same assertion about variation within the same locality.",
+        "category": "property",
+        "numeric_value": "22%, 50%+",
+        "location": null
+      },
+      {
+        "claim_text": "In a typical 1,000 sq ft carpet area flat in Bengaluru, built-up area ranges from 1,100 to 1,150 sq ft.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-56433c56-260",
+        "kb_fact_text": "a 1,000 sq ft carpet area flat with a 30% loading factor has a super built-up area of 1,000 \u00d7 1.30 = 1,300 sq ft.",
+        "reason": "The KB fact shows that a 1,000 sq ft carpet area flat with 30% loading yields 1,300 sq ft super built-up area, not 1,100\u20131,150 sq ft as claimed.",
+        "category": "property",
+        "numeric_value": "1,000 sq ft, 1,100\u20131,150 sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Built-up area is typically carpet area plus roughly 10\u201320%.",
+        "status": "sourced",
+        "kb_fact_id": "fact-385e9467-6c9",
+        "kb_fact_text": "Typically built-up area is carpet area plus roughly 10\u201320%.",
+        "reason": "The KB fact directly matches the claim with identical wording and numbers.",
+        "category": "property",
+        "numeric_value": "10\u201320%",
+        "location": null
+      },
+      {
+        "claim_text": "A 2 BHK in HSR Layout with 850 sq ft carpet area typically has 950\u20131,000 sq ft built-up area.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts provide only a general range for 2 BHK flats in HSR Layout (450\u20132,300 sq ft) but do not specify the carpet-to-built-up conversion for an 850 sq ft carpet area unit.",
+        "category": "property",
+        "numeric_value": "850 sq ft, 950\u20131,000 sq ft",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "If a builder advertises a flat at \u20b91 crore for 1,200 sq ft, that 1,200 sq ft is super built-up area.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses whether builders advertise prices using carpet area or super built-up area as the standard measurement.",
+        "category": "finance",
+        "numeric_value": "\u20b91 crore, 1,200 sq ft",
+        "location": null
+      },
+      {
+        "claim_text": "If a flat has 800 sq ft carpet area and 1,200 sq ft super built-up area, the loading factor is 50%.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-56433c56-260",
+        "kb_fact_text": "a 1,000 sq ft carpet area flat with a 30% loading factor has a super built-up area of 1,000 \u00d7 1.30 = 1,300 sq ft.",
+        "reason": "Using the formula super built-up = carpet \u00d7 (1 + loading), 800 \u00d7 (1 + 0.50) = 1,200 is mathematically correct, but the KB facts show loading factors typically range 20\u201341%, making 50% inconsistent with Bengaluru standards.",
+        "category": "property",
+        "numeric_value": "800 sq ft, 1,200 sq ft, 50%",
+        "location": null
+      },
+      {
+        "claim_text": "A luxury project in Whitefield might show a 50% loading ratio.",
+        "status": "sourced",
+        "kb_fact_id": "fact-11a5d372-c78",
+        "kb_fact_text": "Premium and luxury projects with extensive clubhouses, gyms, and landscaped amenities routinely push loading well past 35%, and some go as high as 50\u201360%.",
+        "reason": "KB fact directly confirms that luxury projects can reach 50% loading, and fact-3f70ab44-b7d notes that premium gated projects in Whitefield run higher than the typical 28\u201338% range.",
+        "category": "property",
+        "numeric_value": "50%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "A mid-segment project in Electronic City would typically load at 22\u201330%.",
+        "status": "sourced",
+        "kb_fact_id": "fact-26136b8d-55c",
+        "kb_fact_text": "In Electronic City: Typical loading factor is 22\u201330% (mid-segment).",
+        "reason": "KB fact directly matches the claim with identical range for mid-segment projects in Electronic City.",
+        "category": "property",
+        "numeric_value": "22\u201330%",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Bengaluru's average loading factor has climbed from roughly 30% in 2019 to about 41% in recent projects.",
+        "status": "sourced",
+        "kb_fact_id": "fact-0fabce0e-fbd",
+        "kb_fact_text": "Bengaluru's average loading factor climbed from roughly 30% in 2019 to about 41% by Q1 2025.",
+        "reason": "KB fact directly confirms the exact claim with matching figures for 2019 (30%) and recent period (41%).",
+        "category": "property",
+        "numeric_value": "30%, 41%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Buyers in Bengaluru today typically get only about 59% of what they pay for as actual living space.",
+        "status": "sourced",
+        "kb_fact_id": "fact-139946a3-73d",
+        "kb_fact_text": "Buyers in Bengaluru today typically get only about 59% of what they pay for as actual living space.",
+        "reason": "KB fact is a verbatim match to the claim.",
+        "category": "property",
+        "numeric_value": "59%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "If you buy a 1,200 sq ft flat, roughly 710 sq ft is carpet area and 490 sq ft is your share of corridors, lifts, and amenities.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9fc56189-124",
+        "kb_fact_text": "At Bengaluru's current average loading of roughly 35\u201341%, a 1,200 sq ft super built-up flat typically works out to 850\u2013890 sq ft of carpet area.",
+        "reason": "KB fact states that a 1,200 sq ft flat yields 850\u2013890 sq ft of carpet area (not 710 sq ft), which means loading is 110\u2013150 sq ft (not 490 sq ft); the claim's figures are significantly inconsistent with the KB data.",
+        "category": "property",
+        "numeric_value": "1,200 sq ft, 710 sq ft, 490 sq ft",
+        "location": null
+      },
+      {
+        "claim_text": "In HSR Layout, typical loading factor is 28\u201335% for mid-segment projects.",
+        "status": "sourced",
+        "kb_fact_id": "fact-a75ea03c-df2",
+        "kb_fact_text": "In HSR Layout: Typical loading factor is 28\u201335%.",
+        "reason": "KB fact directly states the loading factor range for HSR Layout matches the claim exactly.",
+        "category": "property",
+        "numeric_value": "28\u201335%",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Premium developments near Koramangala run 35\u201340% loading.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a specific loading factor percentage range for Koramangala; available facts cover rental demand, rental prices, and property prices but not loading factors.",
+        "category": "property",
+        "numeric_value": "35\u201340%",
+        "location": "Koramangala"
+      },
+      {
+        "claim_text": "In Whitefield, ranges span 28\u201338%, with gated luxury projects near ITPL pushing 38\u201342%.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3f70ab44-b7d",
+        "kb_fact_text": "In Whitefield: Typical loading factor is 28\u201338% (premium gated projects run higher).",
+        "reason": "KB fact confirms 28\u201338% range but states only that premium gated projects 'run higher' without specifying the 38\u201342% range claimed; the specific upper range for ITPL luxury projects is not sourced.",
+        "category": "property",
+        "numeric_value": "28\u201338%, 38\u201342%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Sarjapur Road typically sees 25\u201335% loading for mid-segment 2\u20133 BHK projects.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a loading factor percentage for Sarjapur Road; the 25\u201335% figure mentioned in KB facts refers to expected appreciation by 2030, not loading factors.",
+        "category": "property",
+        "numeric_value": "25\u201335%",
+        "location": "Sarjapur Road"
+      },
+      {
+        "claim_text": "Hebbal's premium and luxury projects run 30\u201338% loading.",
+        "status": "sourced",
+        "kb_fact_id": "fact-8c88dc47-a20",
+        "kb_fact_text": "In Hebbal: Typical loading factor is 30\u201338% (premium/luxury projects).",
+        "reason": "KB fact directly matches the claim with identical loading factor range for premium and luxury projects in Hebbal.",
+        "category": "property",
+        "numeric_value": "30\u201338%",
+        "location": "Hebbal"
+      },
+      {
+        "claim_text": "Electronic City, a mid-segment hub, averages 22\u201330% loading.",
+        "status": "sourced",
+        "kb_fact_id": "fact-26136b8d-55c",
+        "kb_fact_text": "In Electronic City: Typical loading factor is 22\u201330% (mid-segment).",
+        "reason": "KB fact directly confirms the exact loading range of 22\u201330% for mid-segment projects in Electronic City.",
+        "category": "property",
+        "numeric_value": "22\u201330%",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Premium and luxury projects with extensive clubhouses, gyms, landscaped gardens, and co-working spaces routinely push loading to 40\u201350%.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-11a5d372-c78",
+        "kb_fact_text": "Premium and luxury projects with extensive clubhouses, gyms, and landscaped amenities routinely push loading well past 35%, and some go as high as 50\u201360%.",
+        "reason": "KB fact states loading goes 'well past 35%' and 'as high as 50\u201360%', not the claimed 40\u201350% range; the upper bound is significantly higher at 50\u201360%.",
+        "category": "property",
+        "numeric_value": "40\u201350%",
+        "location": null
+      },
+      {
+        "claim_text": "Gated communities in Indiranagar and Koramangala often load at 42\u201348%.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides loading factor data for gated communities in Indiranagar and Koramangala; available facts only cover pricing and location characteristics.",
+        "category": "property",
+        "numeric_value": "42\u201348%",
+        "location": "Indiranagar, Koramangala"
+      },
+      {
+        "claim_text": "The builder tells you the super built-up area is 1,200 sq ft and the loading factor is 30%.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "This is a hypothetical scenario statement, not a factual claim about a specific property or market condition; KB facts provide calculation examples but not this specific scenario.",
+        "category": "property",
+        "numeric_value": "1,200 sq ft, 30%",
+        "location": "Sarjapur Road"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

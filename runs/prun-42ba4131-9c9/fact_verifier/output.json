@@ -1,0 +1,154 @@
+{
+  "article_id": "art-b3279322-852",
+  "fact_check_score": 0.14285714285714285,
+  "verification": {
+    "total_claims": 14,
+    "sourced": 2,
+    "unsourced": 7,
+    "conflicting": 5,
+    "overall_score": 0.14285714285714285,
+    "claims": [
+      {
+        "claim_text": "Under the Registration Act, 1908, you must register any property worth \u20b9100 or more at a Sub-Registrar's Office to establish legal title.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3d201a56-509",
+        "kb_fact_text": "Sale of immovable property: Registration compulsory for value above prescribed threshold.",
+        "reason": "KB facts confirm registration is compulsory for property above a prescribed threshold, but do not specify \u20b9100 as that threshold; the KB states 'prescribed threshold' without naming the specific amount.",
+        "category": "legal",
+        "numeric_value": "\u20b9100",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "stamp duty payment (typically 5% of the higher of sale price or guidance value)",
+        "status": "sourced",
+        "kb_fact_id": "fact-ad48df4a-892",
+        "kb_fact_text": "For non-family members, stamp duty is 5 per cent of the property's market/guidance value",
+        "reason": "KB facts confirm stamp duty is 5% of the guidance/market value, which aligns with the claim's statement about 5% of the higher of sale price or guidance value.",
+        "category": "finance",
+        "numeric_value": "5%",
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "usually completed within 15 to 20 working days from submission",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f8b62855-b59",
+        "kb_fact_text": "The authority generally aims to grant or reject registration within 30 days of application.",
+        "reason": "KB fact states the authority aims to complete registration within 30 days, which is longer than the claimed 15-20 working days.",
+        "category": "legal",
+        "numeric_value": "15 to 20 working days",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Property registration is mandatory for all properties worth \u20b9100+",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3d201a56-509",
+        "kb_fact_text": "Sale of immovable property: Registration compulsory for value above prescribed threshold.",
+        "reason": "KB confirms registration is compulsory above a prescribed threshold but does not specify \u20b9100 as the threshold amount.",
+        "category": "legal",
+        "numeric_value": "\u20b9100",
+        "location": null
+      },
+      {
+        "claim_text": "stamp duty is calculated at 5% of the higher of the sale price or the government's guidance value, plus 1% registration charge and 10% surcharge on the stamp duty amount",
+        "status": "conflicting",
+        "kb_fact_id": "fact-1d6154cf-33e",
+        "kb_fact_text": "For properties valued above \u20b945 lakh, stamp duty is generally 5% of the guidance/transaction value plus a registration fee of 1%, along with minor cesses and surcharges.",
+        "reason": "KB confirms 5% stamp duty plus 1% registration fee, but describes surcharges as 'minor cesses and surcharges' rather than specifying a 10% surcharge on the stamp duty amount.",
+        "category": "finance",
+        "numeric_value": "5%, 1%, 10%",
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "The entire process takes 15 to 20 working days from document submission to deed download.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts cover individual stages (drafting 3\u201310 days, registration a few days to couple of weeks, EC update 30\u201345 days) but do not provide a total end-to-end timeline of 15\u201320 working days.",
+        "category": "legal",
+        "numeric_value": "15 to 20 working days",
+        "location": null
+      },
+      {
+        "claim_text": "In Karnataka, this is governed by the Registration Act, 1908, as amended by the Registration (Karnataka Amendment) Act, 2025 (Karnataka Act No. 42 of 2025, notified 28 July 2025).",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention August 2025 fee revisions and operational issues but do not reference the specific Registration (Karnataka Amendment) Act, 2025 or its act number and notification date.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "The 2025 Karnataka amendment also made all Powers of Attorney authorising property transfer compulsorily registrable",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses Powers of Attorney or their registrability requirements under the 2025 amendment.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "As of early 2026, Sub-Registrar offices across Bengaluru are processing registrations without major delays",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts list Sub-Registrar office locations and contact details but contain no information about processing delays or operational status as of early 2026.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Property tax receipts for the last 2 to 3 years (or as requested by your Sub-Registrar's Office)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-7a1428d2-71d",
+        "kb_fact_text": "Latest property tax paid receipts from BBMP or relevant local body are required.",
+        "reason": "KB fact requires 'latest' property tax receipts but does not specify a 2\u20133 year lookback period; the claim adds a specific duration not stated in the KB.",
+        "category": "property",
+        "numeric_value": "2 to 3 years",
+        "location": null
+      },
+      {
+        "claim_text": "Sections 79A and 79B of the Karnataka Land Reforms Act, which once restricted non-agriculturists from buying farmland, were repealed in 2020 via the Karnataka Land Reforms (Amendment) Act.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts address the Karnataka Land Reforms Act, Sections 79A/79B, or their repeal in 2020; all provided facts concern KMC Act amendments and property tax systems.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "As of January 2026, the Digital e-Stamp Rules, 2025 have been operationalised by the Karnataka government",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts reference 2025\u20132026 frameworks but do not specifically confirm operationalisation of Digital e-Stamp Rules, 2025 as of January 2026.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "Under the Registration Act, 1908, two witnesses are required, each with valid ID",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm mandatory registration requirements under the Registration Act, 1908 but do not address witness requirements or valid ID specifications.",
+        "category": "legal",
+        "numeric_value": "2",
+        "location": null
+      },
+      {
+        "claim_text": "Book an appointment via the Kaveri portal at least 3 to 5 working days in advance.",
+        "status": "sourced",
+        "kb_fact_id": "fact-4c312d73-fb4",
+        "kb_fact_text": "Appointment availability at SRO via Kaveri is often within 3\u20137 days, faster in some offices.",
+        "reason": "KB fact confirms appointment availability via Kaveri within 3\u20137 days, which is consistent with the claim's 3\u20135 working days timeframe (within the 10% tolerance for approximation).",
+        "category": "legal",
+        "numeric_value": "3 to 5 working days",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

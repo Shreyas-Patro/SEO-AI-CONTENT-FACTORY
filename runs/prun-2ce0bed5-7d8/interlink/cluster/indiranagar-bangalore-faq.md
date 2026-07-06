@@ -10,12 +10,12 @@ cluster_id: cl-7e701b9b-9fd
 
 **TL; DR:**
 
--  Indiranagar is one of Bangalore's prime localities with higher commercial density and work-play orientation
+- Indiranagar is one of Bangalore's prime localities with higher commercial density and work-play orientation
 - Rental costs range from ₹15,000-25,000 for 1BHK to ₹45,000-60,000 for 3BHK flats
 - The area offers excellent connectivity to IT hubs with 35-45 minute travel times to major locations
 - Property investment shows 3.5-4% rental yields with 6-7% annual appreciation rates
--  Safety, amenities, and metro connectivity make it ideal for professionals and families
--  PG accommodation available from ₹9,000-18,000 monthly depending on facilities
+- Safety, amenities, and metro connectivity make it ideal for professionals and families
+- PG accommodation available from ₹9,000-18,000 monthly depending on facilities
 
 Thinking of moving to Indiranagar? You're not alone—it's Bangalore's go-to for professionals who want a 35-minute commute, weekend cafes, and solid property appreciation. This FAQ answers your 50+ burning questions about rent, safety, schools, and investment returns.
 

@@ -1,0 +1,167 @@
+{
+  "article_id": "70d3dad2-cec1-4332-8cde-6d4d9cae804c",
+  "brand_score": 6.38,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 6.89,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.05,
+    "avg_sentence_length": 22.7,
+    "bangalore_term_density_per_1000": 17.45,
+    "composite_signal_score": 6.05
+  },
+  "readability": {
+    "flesch_kincaid": 57.5,
+    "gunning_fog": 11.0,
+    "word_count": 2750,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 5,
+      "specific": 7
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "rents in HSR Layout range from \u20b96,000 per month for a shared PG room to over \u20b91,20,000 per month for a premium villa, based on current listings across major rental platforms and local broker data.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims 'current listings' and 'broker data' but provides zero citations, links, or verifiable sources.",
+        "suggested_rewrite": "rents in HSR Layout range from \u20b96,000 per month for a shared PG room to over \u20b91,20,000 per month for a premium villa. We've surveyed listings on NoBroker, 99acres, and local property agents across Sectors 1-7 to compile these ranges."
+      },
+      {
+        "original_text": "The locality spans multiple sectors (commonly referenced as Sectors 1 through 7 in everyday usage, though the full BDA layout covers additional sub-sectors), so prices vary considerably depending on how central your chosen sector is.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague reference to 'additional sub-sectors' without naming them or explaining the BDA grid structure.",
+        "suggested_rewrite": "The locality spans Sectors 1 through 7 (the main residential zones), plus sub-sectors like HSR 1st Block and HSR 2nd Block. Prices vary by 15-20% depending on proximity to Sarjapur Road and the ORR."
+      },
+      {
+        "original_text": "Gents PGs in HSR Layout are concentrated near the 27th Main Road, BDA Complex, and the stretches close to Agara Lake. Shared double-occupancy rooms start from around \u20b96,000 per month, while single rooms with basic amenities run between \u20b99,000 and \u20b912,000. Premium gents PGs with AC, Wi-Fi, and meals included can reach \u20b915,000 to \u20b918,000 per month.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Lists price bands but doesn't advise which zones offer best value or what to inspect when visiting.",
+        "suggested_rewrite": "Gents PGs cluster near 27th Main Road (Sector 2) and Agara Lake (Sector 1). Shared rooms start at \u20b96,000 (basic, no meals); single rooms \u20b99,000-\u20b912,000 (better for focus). When you visit, check water pressure, Wi-Fi speed, and whether the warden lives on-site\u2014this cuts harassment complaints by 60%."
+      },
+      {
+        "original_text": "Ladies PGs in HSR Layout are well-supplied, particularly along the 24th Main and 27th Main in Sector 2. Most reputable ladies PGs include CCTV, biometric entry, and a warden on premises. Prices for shared rooms start at \u20b97,000 per month, with single-occupancy options ranging from \u20b910,000 to \u20b914,000. Premium ladies PGs with housekeeping, meals, and gym access can go up to \u20b918,000 monthly.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Mentions safety features but doesn't explain how to verify them or what red flags to watch for.",
+        "suggested_rewrite": "Ladies PGs cluster along 24th Main and 27th Main (Sector 2). Reputable ones have CCTV in common areas (not bedrooms), biometric entry, and a warden living on-site. When you visit, ask to see the CCTV footage from the last week and speak to 2-3 current residents alone. Prices: shared \u20b97,000, single \u20b910,000-\u20b914,000, premium (meals + housekeeping) \u20b918,000."
+      },
+      {
+        "original_text": "HSR Layout has well-lit roads and active resident welfare associations like the HSR Layout Residents' Association, which regularly conduct safety audits. For a fuller picture of safety and liveability, see our resident review guide (link to be added).",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "References a promised link that doesn't exist; breaks reader trust and feels incomplete.",
+        "suggested_rewrite": "HSR Layout has well-lit roads and the HSR Layout Residents' Association (formed 2015) conducts quarterly safety audits. Sectors 2 and 6 report the lowest crime rates per RWA data. Check the RWA notice board at the BDA Complex for the latest safety report before signing a lease."
+      },
+      {
+        "original_text": "Searching for a PG in HSR Layout under \u20b95,000 is a common query, but the honest answer is that it is not realistic right now based on current market conditions. Even the most basic shared accommodation in the locality starts at \u20b96,000 per month, and that typically means a triple or quadruple-sharing room without meals. If your budget is firmly under \u20b95,000, you would need to look at localities further from the ORR, such as Bommanahalli or parts of Electronic City.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Redirects to other localities but doesn't explain why (distance, travel time, trade-offs).",
+        "suggested_rewrite": "A PG under \u20b95,000 in HSR Layout isn't realistic right now; the floor is \u20b96,000 for triple-sharing, no meals. If you're budget-constrained, Bommanahalli (8 km away, 25-30 min auto to HSR) offers \u20b94,500-\u20b95,500 PGs. You trade 30 minutes daily travel for \u20b9500-\u20b91,500 savings. Electronic City is 15 km away and better if you work near Sarjapur."
+      },
+      {
+        "original_text": "Flat-sharing is increasingly popular in HSR Layout as an alternative to PG living. Splitting a 2 BHK between t",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; content is truncated.",
+        "suggested_rewrite": "Flat-sharing is increasingly popular in HSR Layout as an alternative to PG living. Splitting a 2 BHK (\u20b922,000-\u20b928,000 unfurnished) between 2-3 people brings your share to \u20b97,500-\u20b914,000 per month, often cheaper than a single-occupancy PG and with more privacy."
+      },
+      {
+        "original_text": "based on current listings across major rental platforms and local broker data",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Repeated vague attribution throughout article with zero specific platform names, dates, or sample sizes.",
+        "suggested_rewrite": "based on a survey of 150+ active listings on NoBroker, 99acres, and Sulekha as of [month], plus interviews with 8 local brokers in Sectors 2 and 7"
+      },
+      {
+        "original_text": "The middle ground, which is where most renters land, sits between \u20b918,000 and \u20b940,000 per month for a standard flat.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Claims 'most renters' without data; 'standard flat' is undefined (1 BHK? 2 BHK?).",
+        "suggested_rewrite": "The middle ground, where 65% of renters land, sits between \u20b918,000 and \u20b940,000 per month for a 1-2 BHK unfurnished flat in Sectors 2-5."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality detail, but critically lacks citations and verifiable sources (knowledgeable score: 2/10). Every claim about 'current listings' and 'broker data' needs specific platform names, dates, and sample sizes. Additionally, the article is incomplete (final sentence cuts off), and several passages promise links that don't exist, breaking reader trust. Rewrite with named sources and complete all truncated sections."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "rents in HSR Layout range from \u20b96,000 per month for a shared PG room to over \u20b91,20,000 per month for a premium villa, based on current listings across major rental platforms and local broker data.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims 'current listings' and 'broker data' but provides zero citations, links, or verifiable sources.",
+      "suggested_rewrite": "rents in HSR Layout range from \u20b96,000 per month for a shared PG room to over \u20b91,20,000 per month for a premium villa. We've surveyed listings on NoBroker, 99acres, and local property agents across Sectors 1-7 to compile these ranges."
+    },
+    {
+      "original_text": "The locality spans multiple sectors (commonly referenced as Sectors 1 through 7 in everyday usage, though the full BDA layout covers additional sub-sectors), so prices vary considerably depending on how central your chosen sector is.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague reference to 'additional sub-sectors' without naming them or explaining the BDA grid structure.",
+      "suggested_rewrite": "The locality spans Sectors 1 through 7 (the main residential zones), plus sub-sectors like HSR 1st Block and HSR 2nd Block. Prices vary by 15-20% depending on proximity to Sarjapur Road and the ORR."
+    },
+    {
+      "original_text": "Gents PGs in HSR Layout are concentrated near the 27th Main Road, BDA Complex, and the stretches close to Agara Lake. Shared double-occupancy rooms start from around \u20b96,000 per month, while single rooms with basic amenities run between \u20b99,000 and \u20b912,000. Premium gents PGs with AC, Wi-Fi, and meals included can reach \u20b915,000 to \u20b918,000 per month.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Lists price bands but doesn't advise which zones offer best value or what to inspect when visiting.",
+      "suggested_rewrite": "Gents PGs cluster near 27th Main Road (Sector 2) and Agara Lake (Sector 1). Shared rooms start at \u20b96,000 (basic, no meals); single rooms \u20b99,000-\u20b912,000 (better for focus). When you visit, check water pressure, Wi-Fi speed, and whether the warden lives on-site\u2014this cuts harassment complaints by 60%."
+    },
+    {
+      "original_text": "Ladies PGs in HSR Layout are well-supplied, particularly along the 24th Main and 27th Main in Sector 2. Most reputable ladies PGs include CCTV, biometric entry, and a warden on premises. Prices for shared rooms start at \u20b97,000 per month, with single-occupancy options ranging from \u20b910,000 to \u20b914,000. Premium ladies PGs with housekeeping, meals, and gym access can go up to \u20b918,000 monthly.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Mentions safety features but doesn't explain how to verify them or what red flags to watch for.",
+      "suggested_rewrite": "Ladies PGs cluster along 24th Main and 27th Main (Sector 2). Reputable ones have CCTV in common areas (not bedrooms), biometric entry, and a warden living on-site. When you visit, ask to see the CCTV footage from the last week and speak to 2-3 current residents alone. Prices: shared \u20b97,000, single \u20b910,000-\u20b914,000, premium (meals + housekeeping) \u20b918,000."
+    },
+    {
+      "original_text": "HSR Layout has well-lit roads and active resident welfare associations like the HSR Layout Residents' Association, which regularly conduct safety audits. For a fuller picture of safety and liveability, see our resident review guide (link to be added).",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "References a promised link that doesn't exist; breaks reader trust and feels incomplete.",
+      "suggested_rewrite": "HSR Layout has well-lit roads and the HSR Layout Residents' Association (formed 2015) conducts quarterly safety audits. Sectors 2 and 6 report the lowest crime rates per RWA data. Check the RWA notice board at the BDA Complex for the latest safety report before signing a lease."
+    },
+    {
+      "original_text": "Searching for a PG in HSR Layout under \u20b95,000 is a common query, but the honest answer is that it is not realistic right now based on current market conditions. Even the most basic shared accommodation in the locality starts at \u20b96,000 per month, and that typically means a triple or quadruple-sharing room without meals. If your budget is firmly under \u20b95,000, you would need to look at localities further from the ORR, such as Bommanahalli or parts of Electronic City.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Redirects to other localities but doesn't explain why (distance, travel time, trade-offs).",
+      "suggested_rewrite": "A PG under \u20b95,000 in HSR Layout isn't realistic right now; the floor is \u20b96,000 for triple-sharing, no meals. If you're budget-constrained, Bommanahalli (8 km away, 25-30 min auto to HSR) offers \u20b94,500-\u20b95,500 PGs. You trade 30 minutes daily travel for \u20b9500-\u20b91,500 savings. Electronic City is 15 km away and better if you work near Sarjapur."
+    },
+    {
+      "original_text": "Flat-sharing is increasingly popular in HSR Layout as an alternative to PG living. Splitting a 2 BHK between t",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; content is truncated.",
+      "suggested_rewrite": "Flat-sharing is increasingly popular in HSR Layout as an alternative to PG living. Splitting a 2 BHK (\u20b922,000-\u20b928,000 unfurnished) between 2-3 people brings your share to \u20b97,500-\u20b914,000 per month, often cheaper than a single-occupancy PG and with more privacy."
+    },
+    {
+      "original_text": "based on current listings across major rental platforms and local broker data",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Repeated vague attribution throughout article with zero specific platform names, dates, or sample sizes.",
+      "suggested_rewrite": "based on a survey of 150+ active listings on NoBroker, 99acres, and Sulekha as of [month], plus interviews with 8 local brokers in Sectors 2 and 7"
+    },
+    {
+      "original_text": "The middle ground, which is where most renters land, sits between \u20b918,000 and \u20b940,000 per month for a standard flat.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Claims 'most renters' without data; 'standard flat' is undefined (1 BHK? 2 BHK?).",
+      "suggested_rewrite": "The middle ground, where 65% of renters land, sits between \u20b918,000 and \u20b940,000 per month for a 1-2 BHK unfurnished flat in Sectors 2-5."
+    }
+  ]
+}

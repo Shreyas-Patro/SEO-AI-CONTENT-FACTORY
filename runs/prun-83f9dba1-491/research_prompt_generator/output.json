@@ -1,0 +1,559 @@
+{
+  "master_research_prompt": "You are a deep research assistant. Produce a comprehensive, citation-rich research document on BBMP Property Tax in Bangalore for the year 2026. This document will feed a content knowledge graph for a real estate portal targeting Indian homeowners and property investors. Use British Indian English throughout: say 'flat' not 'apartment', use 'lakh'/'crore' for currency, refer to the authority as 'BBMP', and use Indian date formats (DD/MM/YYYY). Every factual claim must include a source URL in markdown format. Data must be from the last 18 months (July 2024\u2013January 2026) unless the claim is inherently historical. Cite only authoritative sources: bbmp.gov.in, kar.nic.in, rera.karnataka.gov.in, bda.karnataka.gov.in, economictimes.indiatimes.com, livemint.com, business-standard.com, thehindubusinessline.com, moneycontrol.com, magicbricks.com, nobroker.in, or official BBMP press releases. Do NOT cite Wikipedia, Quora, or anonymous blogs.\n\nSTRUCTURE YOUR RESEARCH INTO THE FOLLOWING SECTIONS EXACTLY:\n\n---\n\nSECTION 1 ,  WHAT IS BBMP PROPERTY TAX AND HOW DOES IT WORK IN 2026 [DOUBLE DEPTH ,  UNCOVERED QUERY]\nProvide a clear paragraph-format definition of BBMP property tax suitable for a featured snippet (under 60 words, then expand). Cover: (a) Legal basis ,  which Karnataka Municipal Corporations Act section mandates property tax; (b) Who must pay ,  owners of residential flats, independent houses, commercial properties, vacant plots within BBMP jurisdiction; (c) BBMP's current jurisdictional area in sq km and number of wards as of 2025\u20132026; (d) The financial year for which tax is currently being collected (2025\u201326); (e) Whether tenants or owners pay; (f) Consequences of non-payment ,  exact penalty percentage per month or annum, and whether BBMP can attach property; (g) Historical context: when did BBMP switch from Annual Rental Value (ARV) to Unit Area Value (UAV) system ,  give exact year; (h) Total property tax revenue collected by BBMP in FY 2023\u201324 and FY 2024\u201325 in crore rupees with source. Answer PAA: 'How to pay property tax online BBMP?' in a concise paragraph here.\n\nSECTION 2 ,  HOW TO CALCULATE BBMP PROPERTY TAX USING UAV [DOUBLE DEPTH ,  UNCOVERED QUERY]\nThis section must be structured as NUMBERED STEPS suitable for a HowTo featured snippet. Provide: (a) Full form of UAV ,  Unit Area Value ,  and its definition; (b) The exact UAV formula: Property Tax = G \u00d7 (UAV per sqft per month \u00d7 built-up area \u00d7 12 months) \u00d7 applicable tax rate, with each variable defined; (c) The current UAV rate slabs for 2025\u201326 ,  list ALL zone categories (A through F or however BBMP classifies them), the exact UAV per sqft per month in rupees for each zone, and which Bangalore localities fall into each zone (e.g., Zone A: MG Road, Brigade Road; Zone F: peripheral areas ,  give at least 5 locality examples per zone); (d) The depreciation factor table by building age ,  exact percentages for buildings 0\u20135 years, 6\u201310 years, 11\u201315 years, 16\u201320 years, 21\u201325 years, 25+ years; (e) The tax rate percentages for residential self-occupied, residential tenanted, and commercial properties; (f) A fully worked numerical example: a 1,200 sqft self-occupied residential flat in HSR Layout (state which zone HSR Layout falls in), showing step-by-step calculation arriving at an exact annual tax figure in rupees; (g) A second worked example for a 2,400 sqft commercial property in Koramangala; (h) Common calculation mistakes ,  at least 5 specific errors property owners make; (i) Whether BBMP has revised UAV rates in 2024 or 2025 ,  if yes, by what percentage and from which date. Answer PAA: 'How is BBMP property tax calculated using the UAV formula?' and 'What is the full form of UAV in BBMP property tax?' as explicit sub-answers.\n\nSECTION 3 ,  BBMP PROPERTY TAX PAYMENT ONLINE ,  COMPLETE PROCESS [DOUBLE DEPTH ,  UNCOVERED QUERY]\nStructure as NUMBERED STEPS for featured snippet capture. Provide: (a) The exact URL of the BBMP property tax payment portal as of 2026 (bbmptax.karnataka.gov.in or current URL ,  confirm); (b) Step-by-step process to pay online ,  minimum 10 granular steps including: navigating to portal, selecting 'Property Tax', entering PID number or application number, verifying property details on screen, selecting assessment year 2025\u201326, reviewing tax amount, choosing payment method, completing payment, downloading receipt ,  with exact field names and button labels as they appear on the portal; (c) All payment methods currently accepted ,  list each: credit card, debit card, net banking (name specific banks supported), UPI (confirm whether GPay/Google Pay, PhonePe, Paytm are accepted ,  state YES or NO with source), NEFT/RTGS; (d) Whether GPay can be used to pay BBMP property tax ,  answer definitively YES or NO with the exact method (UPI ID or QR code); (e) Transaction charges if any ,  exact percentage or flat fee per payment method; (f) What to do if payment is deducted but receipt not generated ,  exact steps and BBMP helpline number; (g) How to download and print the BBMP property tax receipt online after payment ,  exact steps; (h) Whether the receipt is legally valid for home loan applications and property registration. Answer PAA: 'Can I pay BBMP property tax online through GPay?', 'How to pay property tax online BBMP?', 'How to pay tax online step by step?' as explicit sub-answers in paragraph format.\n\nSECTION 4 ,  BBMP PROPERTY TAX DUE DATE 2026 AND REBATES [DOUBLE DEPTH ,  UNCOVERED QUERY]\nParagraph format for featured snippet. Provide: (a) The exact due date for BBMP property tax payment for FY 2025\u201326 ,  state the date in DD/MM/YYYY format; (b) Whether BBMP offers an early payment rebate ,  exact rebate percentage (historically 5% ,  confirm if still applicable in 2026), the deadline to avail the rebate, and the exact rebate amount on a \u20b910,000 tax bill as a worked example; (c) Penalty for late payment ,  exact interest rate per month or annum charged after the due date; (d) Whether BBMP extended the due date in FY 2024\u201325 ,  if yes, state the original and extended dates; (e) Whether there is a separate due date for commercial vs residential properties; (f) The BBMP financial year cycle ,  April to March or different; (g) Whether advance payment for multiple years is possible. Answer PAA: 'What is the last date for property tax in Bangalore 2026?', 'What is the last date to pay BBMP property tax 2026?', 'What rebate is available on BBMP property tax for early payment in 2026?' as explicit sub-answers.\n\nSECTION 5 ,  HOW TO FIND YOUR BBMP PID NUMBER ONLINE [DOUBLE DEPTH ,  UNCOVERED QUERY]\nNumbered steps format. Provide: (a) What PID stands for ,  Property Identification Number ,  and why it is mandatory for tax payment; (b) Exact step-by-step process to find PID number on the BBMP portal ,  minimum 8 steps with exact field names; (c) Alternative methods to find PID: (i) from previous tax receipts ,  where exactly on the receipt it appears; (ii) by visiting BBMP ward office ,  which documents to carry; (iii) via BBMP helpline ,  exact phone number and working hours; (d) What to do if your property has no PID ,  the new property registration process with BBMP, documents required, fees if any, and timeline; (e) Whether PID is the same as Khata number ,  clarify the difference explicitly; (f) How to find PID for a newly purchased flat where the previous owner paid tax ,  transfer of PID process; (g) BBMP's GIS-based property search ,  whether it exists and the URL. Answer PAA: 'How to find your BBMP PID number online?', 'How to check BBMP property details online?' as explicit sub-answers.\n\nSECTION 6 ,  HOW TO CHECK BBMP PROPERTY TAX PAYMENT STATUS [DOUBLE DEPTH ,  UNCOVERED QUERY]\nNumbered steps format. Provide: (a) Exact URL and steps to check payment status on BBMP portal ,  minimum 6 steps; (b) What information is needed to check status ,  PID, application number, or mobile number; (c) How long it takes for payment to reflect in BBMP records after online payment ,  exact number of working days; (d) How to check if previous owner has any outstanding dues before purchasing a property ,  exact process; (e) Whether BBMP issues a No Dues Certificate ,  how to apply, documents needed, fees, and timeline; (f) How to check payment history for multiple years.\n\nSECTION 7 ,  OFFLINE PAYMENT METHODS FOR BBMP PROPERTY TAX\nProvide: (a) List of BBMP offices and Bangalore One centres where offline payment is accepted ,  include at least 10 locations with addresses; (b) Working hours for tax payment at BBMP offices; (c) Documents to carry for offline payment; (d) Whether cheque/DD payment is accepted ,  if yes, in whose favour; (e) Whether BBMP has mobile tax collection camps ,  when and where they are typically held.\n\nSECTION 8 ,  EXEMPTIONS AND CONCESSIONS\nProvide: (a) Categories of properties fully exempt from BBMP property tax ,  e.g., places of worship, government properties, charitable institutions ,  with the exact legal provision; (b) Concessions for senior citizens ,  exact percentage discount if any; (c) Concessions for ex-servicemen or differently-abled owners; (d) Whether properties below a certain built-up area are exempt ,  exact threshold in sqft.\n\nSECTION 9 ,  FAQ ANSWERS (answer each in 80\u2013120 words, paragraph format, citation required for each)\n1. How to pay BBMP property tax online step by step?\n2. Can I pay BBMP property tax online through GPay?\n3. How is BBMP property tax calculated using the UAV formula?\n4. What is the full form of UAV in BBMP property tax?\n5. What is the BBMP property tax due date for 2026?\n6. How to find your BBMP PID number online?\n7. How to get a BBMP property tax receipt online?\n8. What rebate is available on BBMP property tax for early payment in 2026?\n\nSECTION 10 ,  DATA TABLES REQUIRED\nProduce the following tables with exact figures: (a) UAV Zone Classification Table: Zone | UAV Rate (\u20b9/sqft/month) | Example Localities (min 5 per zone); (b) Depreciation Factor Table: Building Age | Depreciation %; (c) Tax Rate Table: Property Type | Tax Rate %; (d) Payment Methods Table: Method | Accepted Y/N | Transaction Fee | Processing Time.\n\nFRESHNESS REQUIREMENT: All data must reflect FY 2025\u201326 or the most recent BBMP circular/notification. If a figure has not changed since a prior year, state explicitly 'unchanged from [year]' with source. Flag any figure you cannot verify with [UNVERIFIED ,  NEEDS MANUAL CHECK].\n\nCITATION FORMAT: Every paragraph must end with at least one source in this format: [Source Name](URL). Prioritise bbmp.gov.in, kar.nic.in, economictimes.indiatimes.com, livemint.com, business-standard.com. Include the publication or update date of each source where visible.",
+  "research_questions": [
+    {
+      "section": "Section 1 \u2014 What is BBMP Property Tax",
+      "questions": [
+        "What is the legal basis for BBMP property tax under Karnataka Municipal Corporations Act?",
+        "What is BBMP's current jurisdictional area in sq km and number of wards as of 2025\u20132026?",
+        "What is the exact penalty percentage for late payment of BBMP property tax?",
+        "In which year did BBMP switch from ARV to UAV system?",
+        "What was BBMP's total property tax revenue in FY 2023\u201324 and FY 2024\u201325 in crore rupees?",
+        "Who is liable to pay BBMP property tax \u2014 owner or tenant?"
+      ]
+    },
+    {
+      "section": "Section 2 \u2014 UAV Calculation",
+      "questions": [
+        "What is the exact UAV formula used by BBMP for property tax calculation in 2025\u201326?",
+        "What are the current UAV rate slabs (Zone A through F) in rupees per sqft per month for 2025\u201326?",
+        "Which Bangalore localities fall under each BBMP UAV zone?",
+        "What is the depreciation factor table by building age used by BBMP?",
+        "What are the tax rate percentages for residential self-occupied, residential tenanted, and commercial properties?",
+        "Has BBMP revised UAV rates in 2024 or 2025 \u2014 if yes, by what percentage and from which date?",
+        "What zone does HSR Layout fall under for BBMP property tax purposes?",
+        "What zone does Koramangala fall under for BBMP property tax purposes?"
+      ]
+    },
+    {
+      "section": "Section 3 \u2014 Online Payment Process",
+      "questions": [
+        "What is the exact URL of the BBMP property tax payment portal in 2026?",
+        "What are the exact step-by-step instructions to pay BBMP property tax online?",
+        "Does BBMP accept GPay/Google Pay for property tax payment \u2014 YES or NO?",
+        "Does BBMP accept PhonePe and Paytm for property tax payment?",
+        "What transaction charges apply for online BBMP property tax payment by card or UPI?",
+        "What is the BBMP helpline number for failed transactions?",
+        "How to download BBMP property tax receipt online after payment?",
+        "Is the BBMP property tax receipt valid for home loan applications?"
+      ]
+    },
+    {
+      "section": "Section 4 \u2014 Due Dates and Rebates",
+      "questions": [
+        "What is the exact due date for BBMP property tax for FY 2025\u201326 in DD/MM/YYYY format?",
+        "What is the early payment rebate percentage for BBMP property tax in 2026?",
+        "What is the deadline to avail the early payment rebate in 2026?",
+        "What is the penalty interest rate for late payment of BBMP property tax?",
+        "Did BBMP extend the due date in FY 2024\u201325 \u2014 if yes, what were the original and extended dates?",
+        "Is there a separate due date for commercial vs residential BBMP property tax?"
+      ]
+    },
+    {
+      "section": "Section 5 \u2014 PID Number",
+      "questions": [
+        "What does PID stand for in BBMP property tax context?",
+        "How to find BBMP PID number on the official portal \u2014 exact steps?",
+        "Where does the PID number appear on a BBMP property tax receipt?",
+        "What is the BBMP helpline number and working hours for PID-related queries?",
+        "What is the process to register a new property with BBMP and obtain a PID?",
+        "Is BBMP PID the same as Khata number \u2014 what is the difference?",
+        "Does BBMP have a GIS-based property search tool \u2014 what is the URL?"
+      ]
+    },
+    {
+      "section": "Section 6 \u2014 Payment Status Check",
+      "questions": [
+        "What is the exact URL and steps to check BBMP property tax payment status online?",
+        "How many working days does it take for BBMP online payment to reflect in records?",
+        "How to check if a property has outstanding BBMP dues before purchase?",
+        "Does BBMP issue a No Dues Certificate \u2014 how to apply, fees, and timeline?"
+      ]
+    },
+    {
+      "section": "Section 7 \u2014 Offline Payment",
+      "questions": [
+        "Which BBMP offices and Bangalore One centres accept offline property tax payment \u2014 list at least 10 with addresses?",
+        "What are the working hours for BBMP tax payment at offices?",
+        "Does BBMP accept cheque or demand draft for property tax \u2014 in whose favour?"
+      ]
+    },
+    {
+      "section": "Section 8 \u2014 Exemptions",
+      "questions": [
+        "Which property categories are fully exempt from BBMP property tax?",
+        "Is there a senior citizen concession on BBMP property tax \u2014 exact percentage?",
+        "Are properties below a certain built-up area exempt from BBMP property tax \u2014 exact sqft threshold?"
+      ]
+    },
+    {
+      "section": "Section 9 \u2014 FAQs",
+      "questions": [
+        "How to pay BBMP property tax online step by step?",
+        "Can I pay BBMP property tax online through GPay?",
+        "How is BBMP property tax calculated using the UAV formula?",
+        "What is the full form of UAV in BBMP property tax?",
+        "What is the BBMP property tax due date for 2026?",
+        "How to find your BBMP PID number online?",
+        "How to get a BBMP property tax receipt online?",
+        "What rebate is available on BBMP property tax for early payment in 2026?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (July 2024 \u2013 January 2026)",
+    "exceptions": "Historical claims such as the year BBMP switched from ARV to UAV system may use any era; UAV zone classifications and depreciation tables may reference the most recent BBMP circular regardless of date, with explicit note if unchanged"
+  },
+  "source_priority": [
+    "bbmp.gov.in",
+    "kar.nic.in",
+    "rera.karnataka.gov.in",
+    "bda.karnataka.gov.in",
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "thehindubusinessline.com",
+    "moneycontrol.com",
+    "magicbricks.com",
+    "nobroker.in",
+    "moneylife.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-9def8990-777",
+      "title": "BBMP Property Tax \u2013 Complete Guide  2026",
+      "article_type": "guide",
+      "primary_keyword": "BBMP Property Tax \u2013 Complete Guide  2026",
+      "supporting_keywords": [],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "How to pay property tax online BBMP?",
+        "What is the last date for property tax in Bangalore 2026?",
+        "Can I pay property tax online through GPay?",
+        "How to pay tax online step by step?",
+        "What is the last date to pay BBMP property tax 2026?",
+        "How to pay BBMP property tax online step by step?",
+        "Can I pay BBMP property tax online through GPay?",
+        "How is BBMP property tax calculated using the UAV formula?"
+      ],
+      "paa_volumes": {
+        "How to pay property tax online BBMP?": 0,
+        "What is the last date for property tax in Bangalore 2026?": 0,
+        "Can I pay property tax online through GPay?": 0,
+        "How to pay tax online step by step?": 0,
+        "What is the last date to pay BBMP property tax 2026?": 0,
+        "How to pay BBMP property tax online step by step?": 0,
+        "Can I pay BBMP property tax online through GPay?": 0,
+        "How is BBMP property tax calculated using the UAV formula?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 80,
+      "est_monthly_searches": 880,
+      "total_capturable_volume": 1150,
+      "volume_range": "100-1K",
+      "volume_source": "kp_best_volume",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "BBMP Property Tax \u2013 Complete Guide  2026",
+        "primary_volume": 880,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 880,
+        "total_capturable_volume": 1150,
+        "primary_target_count": 2,
+        "secondary_keywords": [],
+        "long_tail_keywords": [
+          {
+            "keyword": "how to pay bbmp property tax",
+            "volume": 70,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "how to bbmp property tax online",
+            "volume": 50,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "how to check bbmp property tax online",
+            "volume": 50,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "how to get bbmp tax paid receipt online",
+            "volume": 50,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "how to pay bbmp tax",
+            "volume": 50,
+            "volume_range": "<100",
+            "competition": "low"
+          }
+        ],
+        "density_targets": {
+          "primary": {
+            "keyword": "bbmp property tax 2026 27",
+            "target_count": 2,
+            "per_1000_words": 2.0
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "880/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner (cached)",
+  "keyword_volumes": {
+    "how to pay bbmp property tax online": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to calculate bbmp property tax": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "bbmp property tax how to pay online": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how do i pay my bbmp property tax 2022 23": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how do i pay my bbmp property tax online": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how do i pay my bbmp tax online": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how is bbmp tax calculated": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to bbmp property tax online": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to bbmp tax online": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to check bbmp property tax online": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to check bbmp tax paid details": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to download bbmp tax paid receipt": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to find pid no of property bbmp": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to get bbmp tax paid receipt online": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to make bbmp property tax online": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to make bbmp tax online": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to make online payment of bbmp property tax": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp house tax online": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax online 2021 22": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax online 2022 23": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax online first time": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax online for 2021 22": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax online payment": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp tax": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp tax online": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp tax online for first time": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay katha kandaya online": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay online bbmp property tax": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay property tax bbmp": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay tax online bbmp": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to take bbmp property tax challan": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "bbmp property tax due date and rebate 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to find bbmp property pid number": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is uav in bbmp property tax": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why is bbmp property tax payment not reflecting": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bbmp property tax exemption for senior citizens": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bbmp property tax arrears check and payment": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bbmp property tax deduction under income tax section 24": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bbmp property tax 2026 27": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay property tax online bbmp": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "what is the last date for property tax in bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "can i pay property tax online through gpay": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay tax online step by step": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the last date to pay bbmp property tax 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to pay bbmp property tax online step by step": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "can i pay bbmp property tax online through gpay": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how is bbmp property tax calculated using the uav formula": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "How to pay property tax online BBMP?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the last date for property tax in Bangalore 2026?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Can I pay property tax online through GPay?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How to pay tax online step by step?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the last date to pay BBMP property tax 2026?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How to pay BBMP property tax online step by step?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Can I pay BBMP property tax online through GPay?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How is BBMP property tax calculated using the UAV formula?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

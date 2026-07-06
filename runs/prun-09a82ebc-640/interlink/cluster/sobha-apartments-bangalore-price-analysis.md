@@ -8,12 +8,12 @@ cluster_id: cl-1eb08a87-5d5
 
 # Sobha flats Bangalore Price Analysis: Cost Breakdown & Value Assessment
 
-**TL;DR:**
-• Sobha flats in Bangalore average ₹14,675 per sq ft as of 2026, commanding a 5-15% premium over local market rates
-• Prices range from ₹7,200 per sq ft in Electronic City to ₹16,250 per sq ft in Koramangala
-• The developer achieved 30% year-on-year sales growth in FY25-26, reflecting strong market demand
-• Premium pricing justified by backward integration, quality construction, and prime location selection
-• Best value opportunities exist in emerging corridors like Panathur and Hoskote with metro connectivity
+**TL; DR:**
+- Sobha flats in Bangalore average ₹14,675 per sq ft as of 2026, commanding a 5-15% premium over local market rates
+- Prices range from ₹7,200 per sq ft in Electronic City to ₹16,250 per sq ft in Koramangala
+- The developer achieved 30% year-on-year sales growth in FY25-26, reflecting strong market demand
+- Premium pricing justified by backward integration, quality construction, and prime location selection
+- Best value opportunities exist in emerging corridors like Panathur and Hoskote with metro connectivity
 
 Sobha flats in Bangalore command a 5-15% premium over local market rates, according to FY26 sales data. Understanding this pricing structure helps you make informed investment decisions in the luxury segment.
 

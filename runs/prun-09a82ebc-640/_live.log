@@ -1,12 +1,76 @@
-[bg] starting app._run_cluster_pass args=('cl-1eb08a87-5d5', 'prun-09a82ebc-640')
-[interlink] starting cluster pass for cl-1eb08a87-5d5
-[link_bridge] Exported 11 cluster articles → runs\prun-09a82ebc-640\interlink\cluster
-[link_bridge] Running: C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Scripts\python.exe -m link_engine.cli run runs\prun-09a82ebc-640\interlink\cluster
-[link_bridge] API key forwarded: sk-ant-api03…HAAA
-[link_bridge] Read back: 0 articles updated, 11 unchanged, 0 errors
-[interlink] cluster pass done: 0 candidates
-[bg] completed app._run_cluster_pass
-Process SpawnProcess-2:1:
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_layer3 args=('prun-09a82ebc-640',)
+
+============================================================
+[Pipeline prun-09a82ebc-640] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] re-run mode: processing all 11 articles
+  ✓ Node done: layer3_init
+[lead_writer] article=art-df2dd4fd-a1a iter=0
+
+┌─ [lead_writer] starting (run=prun-09a82ebc-640)
+[lead_writer] Writing: Sobha Bangalore FAQ: Complete Answers to Common Questions About Projects & Builder
+  SEO brief: schema=Article | format=paragraph | PAA questions=7
+  FAQs to embed: 6
+  AEO article (score 85) has only 6 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 311 facts -- 307 from doc, 4 supplementary
+  KB facts retrieved: 311
+  API error: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-20250514'}, 'request_id': 'req_011Cc8Kpd2pyKvbZPmzobMwJ'}. Retrying in 2s...
+  API error: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-20250514'}, 'request_id': 'req_011Cc8KpoKhW4AeCzH1Xm91X'}. Retrying in 4s...
+   [lead_writer] EXECUTION ERROR: NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-20250514'}, 'request_id': 'req_011Cc8Kq7ycc4DRxafWt9oK7'}
+
+[CRASH] NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-20250514'}, 'request_id': 'req_011Cc8Kq7ycc4DRxafWt9oK7'}
+Traceback (most recent call last):
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\jobs.py", line 51, in _bootstrap_and_run
+    result = fn(*args)
+             ^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\orchestrator.py", line 146, in run_layer3
+    for event in graph.stream(init_state, config=config):
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1656, in stream
+    for _ in runner.tick(
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\pregel\runner.py", line 167, in tick
+    run_with_retry(
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\pregel\retry.py", line 40, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\utils\runnable.py", line 408, in invoke
+    input = step.invoke(input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\utils\runnable.py", line 184, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\graph\nodes.py", line 229, in node_lead_writer
+    agent.run(agent_input)
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\agents\base.py", line 266, in run
+    output = self._call_execute(state, merged_input)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\agents\base.py", line 205, in _call_execute
+    return self._execute(state, agent_input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\agents\lead_writer.py", line 259, in _execute
+    result = call_llm(
+             ^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\llm.py", line 78, in call_llm
+    response = client.messages.create(**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\anthropic\_utils\_utils.py", line 275, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\anthropic\resources\messages\messages.py", line 904, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\anthropic\_base_client.py", line 1282, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\anthropic\_base_client.py", line 959, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\anthropic\_base_client.py", line 1063, in _request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-20250514'}, 'request_id': 'req_011Cc8Kq7ycc4DRxafWt9oK7'}
+During task with name 'lead_writer' and id 'b21416b0-e75a-470e-f064-56a4426bad12'
+
+Process SpawnProcess-1:1:
 Traceback (most recent call last):
   File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
     self.run()

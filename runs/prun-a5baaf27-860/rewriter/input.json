@@ -1,0 +1,166 @@
+{
+  "article_id": "art-5bc0a8d5-846",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "the deadline for 2025-26 is typically 30 April 2026",
+      "status": "conflicting",
+      "kb_fact_id": "fact-21d1241f-31c",
+      "kb_fact_text": "Extended rebate deadline / effective \"full payment due date\" to get 5% rebate: 31/05/2025.",
+      "reason": "KB facts indicate the extended rebate deadline for FY 2025\u201326 is 31 May 2025 (or 31 May 2026 in one source), not 30 April 2026.",
+      "category": "legal",
+      "numeric_value": "30 April 2026",
+      "location": null
+    },
+    {
+      "claim_text": "rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact provides information about property tax rates ranging from \u20b92.50 to \u20b925 per sq ft across zones A-F; the KB facts discuss property prices, not tax rates.",
+      "category": "finance",
+      "numeric_value": "\u20b92.50 to \u20b925 per sq ft",
+      "location": null
+    },
+    {
+      "claim_text": "takes about 5 minutes from your home or office",
+      "status": "conflicting",
+      "kb_fact_id": "fact-d94b1192-5d7",
+      "kb_fact_text": "Commute time from the area to Electronic City is typically 20-30 minutes under normal traffic conditions.",
+      "reason": "KB facts show commute times of 20-30 minutes under normal conditions and 35-60 minutes in peak hours, which directly conflicts with the claim of about 5 minutes.",
+      "category": "other",
+      "numeric_value": "5 minutes",
+      "location": null
+    },
+    {
+      "claim_text": "assessment year (currently 2025-26)",
+      "status": "conflicting",
+      "kb_fact_id": "fact-c00ba271-511",
+      "kb_fact_text": "For FY 2026\u201327, BBMP offers a rebate for Assessment Year 2026\u201327 from 01-04-2026 to 30-04-2026.",
+      "reason": "KB facts reference Assessment Year 2026\u201327 with dates starting 01-04-2026, not 2025-26 as claimed.",
+      "category": "legal",
+      "numeric_value": "2025-26",
+      "location": null
+    },
+    {
+      "claim_text": "BBMP portal accepts net banking from all major Indian banks, including HDFC, ICICI, Axis, SBI, and Kotak",
+      "status": "unsourced",
+      "kb_fact_id": "fact-edf805a4-40f",
+      "kb_fact_text": null,
+      "reason": "KB fact-91b6325e-9a3 states net banking is supported via 'many banks' but does not specifically list HDFC, ICICI, Axis, SBI, and Kotak as accepted for BBMP tax payments.",
+      "category": "infrastructure",
+      "numeric_value": null,
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II",
+      "status": "unsourced",
+      "kb_fact_id": "fact-8ac66985-58e",
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses the specific reference to Annexure II, Table II or confirms that non-residential properties use rates from this particular table.",
+      "category": "legal",
+      "numeric_value": null,
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "a property in Zone A might have a UAV of \u20b925 per sq ft, while the same property type in Zone F might have a UAV of only \u20b92.50 per sq ft",
+      "status": "conflicting",
+      "kb_fact_id": "fact-ea8d9537-a8a, fact-08174ae2-7ee",
+      "kb_fact_text": "Zone A commercial properties have UAV bands of 10\u201320. Zone F commercial properties have UAV bands of 1.5\u20133.",
+      "reason": "The claim states Zone A UAV of \u20b925 per sq ft, but KB fact shows Zone A commercial UAV band is 10\u201320, which does not support a \u20b925 figure.",
+      "category": "finance",
+      "numeric_value": "\u20b925 per sq ft vs \u20b92.50 per sq ft",
+      "location": "Zone A, Zone F"
+    },
+    {
+      "claim_text": "A 5% annual depreciation is applied to the taxable value",
+      "status": "unsourced",
+      "kb_fact_id": "fact-9970a287-478",
+      "kb_fact_text": null,
+      "reason": "KB facts show depreciation rates vary by building age (3% for \u22643 years, 6% for >3\u20136 years, etc.), but no fact supports a flat 5% annual depreciation rate.",
+      "category": "finance",
+      "numeric_value": "5%",
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "a 10-year-old building pays less tax than a 5-year-old building of the same size and location",
+      "status": "unsourced",
+      "kb_fact_id": "fact-ab27415e-19c",
+      "kb_fact_text": null,
+      "reason": "While KB facts confirm depreciation increases with building age, no fact explicitly states that a 10-year-old building pays less tax than a 5-year-old building of identical specifications.",
+      "category": "finance",
+      "numeric_value": "10-year-old vs 5-year-old",
+      "location": null,
+      "prelinked": true
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "BBMP property tax is calculated using the Unit Area Value (UAV) system based on your property's location zone, built-up area, and age. You can pay online via the official BBMP portal using net banking, UPI, or card; the deadline for 2025-26 is typically 30 April 2026, with a 5% rebate for early payment and 2% monthly penalty for late payment.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for UAV rates, rebate percentages, or penalty structure; claims presented as fact without official BBMP documentation reference.",
+      "suggested_rewrite": "BBMP property tax is calculated using the Unit Area Value (UAV) system based on your property's location zone, built-up area, and age. According to the official BBMP Taxation Rules, you can pay online via bbmptax.karnataka.gov.in using net banking, UPI, or card. The deadline for 2025-26 is 30 April 2026, with a 5% rebate for early payment (as per BBMP notification) and 2% monthly penalty for late payment."
+    },
+    {
+      "original_text": "BBMP property tax uses the UAV system; rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Range stated without source; no reference to which BBMP notification or year these rates apply.",
+      "suggested_rewrite": "BBMP property tax uses the UAV system; as per the current BBMP Taxation Rules, rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F (rates updated annually by BBMP)."
+    },
+    {
+      "original_text": "The official BBMP portal accepts multiple payment methods, and you receive an instant e-receipt that serves as legal proof for property transactions, loans, and registrations.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Claim that e-receipt serves as 'legal proof' for loans and registrations is not sourced; needs verification from BBMP or legal authority.",
+      "suggested_rewrite": "The official BBMP portal accepts multiple payment methods, and you receive an instant e-receipt. This receipt is recognised by BBMP for property tax compliance and is typically required for property registrations and municipal clearances."
+    },
+    {
+      "original_text": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, where UAV rates are highest. Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Lists localities but no actual UAV rates provided for these zones; reader cannot verify or compare.",
+      "suggested_rewrite": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, with UAV rates up to \u20b925 per sq ft. Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, with UAV rates typically between \u20b915\u2013\u20b920 per sq ft."
+    },
+    {
+      "original_text": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar. Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No UAV rates provided for Zones C, D, E, F; reader left without concrete numbers to understand tax impact.",
+      "suggested_rewrite": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar, with UAV rates typically \u20b910\u2013\u20b915 per sq ft. Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts, with UAV rates ranging from \u20b92.50\u2013\u20b98 per sq ft."
+    },
+    {
+      "original_text": "Residential properties use UAV rates from Annexure I, Table I of the BBMP Taxation Rules. Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References specific annexures but does not cite which year's BBMP Taxation Rules or provide a link to access them.",
+      "suggested_rewrite": "Residential properties use UAV rates from Annexure I, Table I of the BBMP Taxation Rules (latest version available at bbmptax.karnataka.gov.in). Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II. These rates are updated annually by BBMP."
+    },
+    {
+      "original_text": "For example, a property in Zone A might have a UAV of \u20b925 per sq ft, while the same property type in Zone F might have a UAV of only \u20b92.50 per sq ft.",
+      "dimension": "specific",
+      "score": 8,
+      "issue": "Uses 'might have' instead of definitive rates; weakens credibility when specific numbers are available.",
+      "suggested_rewrite": "For example, a residential property in Zone A has a UAV of \u20b925 per sq ft, while the same property type in Zone F has a UAV of \u20b92.50 per sq ft (as per current BBMP Taxation Rules)."
+    },
+    {
+      "original_text": "The formula is straightforward: multiply your built-up area by the UAV rate, then multiply by 10 months to get the annual taxable value. A depreciation factor based on building age is then applied to arrive at your final tax amount.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "States '10 months' without explaining why or citing source; depreciation factor mentioned but not quantified or explained.",
+      "suggested_rewrite": "The formula is straightforward: multiply your built-up area by the UAV rate, then multiply by 10 months (standard BBMP calculation period) to get the annual taxable value. A depreciation factor based on building age is then applied (e.g., 5% reduction per year for buildings over 30 years old) to arrive at your final tax amount."
+    },
+    {
+      "original_text": "BBMP property tax calculation follows a standardised formula that ensures fairness and transparency across all property types and locations. Understanding this formula helps you verify your tax bill and plan your finances accordingly.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Paragraph is generic and lacks any specific numbers, dates, or concrete details; reads as filler.",
+      "suggested_rewrite": "BBMP property tax calculation follows a standardised formula: (Built-up Area in sq ft \u00d7 UAV Rate \u00d7 10 months) \u00d7 Depreciation Factor = Annual Tax. Understanding this formula helps you verify your tax bill and plan your finances accordingly. For example, a 1,000 sq ft flat in Zone B with UAV \u20b918 per sq ft would have a base taxable value of \u20b91,80,000 before depreciation."
+    }
+  ],
+  "readability_score": 53.2
+}

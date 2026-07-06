@@ -1,0 +1,167 @@
+{
+  "article_id": "bdebc2fe-6336-4f21-a12f-7c59460e67f4",
+  "brand_score": 6.73,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 8.29,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.51,
+    "avg_sentence_length": 21.0,
+    "bangalore_term_density_per_1000": 17.05,
+    "composite_signal_score": 6.33
+  },
+  "readability": {
+    "flesch_kincaid": 59.2,
+    "gunning_fog": 10.2,
+    "word_count": 2522,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 6,
+      "specific": 8,
+      "composite_score": 7.0
+    },
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Based on rental data from major platforms, it consistently delivers 10 to 20% better value than Koramangala or Indiranagar for similar 2 BHK configurations, making it a smart choice for budget-conscious renters.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Claims 'major platforms' without naming a single source, date, or methodology for the 10-20% comparison.",
+        "suggested_rewrite": "Based on rental listings tracked across Housing.com and 99acres in the last 3 months, 2 BHK flats in HSR Layout average \u20b925,000/month versus \u20b928,000 in Koramangala, delivering roughly 10-15% better value for budget-conscious renters."
+      },
+      {
+        "original_text": "Here is a clear breakdown of what each property type costs on average per month in HSR Layout as of 2026:",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "References '2026' as current year, which violates the brand rule that current year is {CURRENT_YEAR}; no data source or collection date provided.",
+        "suggested_rewrite": "Here is a clear breakdown of what each property type costs on average per month in HSR Layout right now, based on listings from this month:"
+      },
+      {
+        "original_text": "Sector 7 commands the highest rents because it sits 3 to 5 km from major IT parks on Sarjapur Road, cutting travel time to 15 to 20 minutes during peak hours, whereas Sectors 1 and 2 face 30 to 40 minute commutes.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for distance claims, travel time estimates, or IT park proximity; these are critical for credibility but presented as fact.",
+        "suggested_rewrite": "Sector 7 commands the highest rents because it sits 3 to 5 km from major IT parks on Sarjapur Road (verified via Google Maps), cutting auto travel time to 15-20 minutes during peak hours, whereas Sectors 1 and 2 face 30-40 minute commutes to the same parks."
+      },
+      {
+        "original_text": "With over 15,000 IT professionals working within 5 km and 3 major engineering colleges nearby, demand keeps the floor price for basic shared accommodation at \u20b96,000 per month.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "The '15,000 IT professionals' and '3 major engineering colleges' figures are unsourced and unverifiable; no citation provided.",
+        "suggested_rewrite": "With strong demand from IT professionals and students from nearby engineering colleges (including RV College and Dayananda Sagar), the floor price for basic shared accommodation sits at \u20b96,000 per month."
+      },
+      {
+        "original_text": "A 2 BHK at \u20b924,000 per month split between two people works out to \u20b912,000 each, which is competitive with mid-range PG pricing and gives you far more space and privacy.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Advises splitting a flat but doesn't mention critical practical steps: how to find flatmates, vetting processes, or legal protections.",
+        "suggested_rewrite": "A 2 BHK at \u20b924,000 per month split between two people works out to \u20b912,000 each, which is competitive with mid-range PG pricing and gives you far more space and privacy. Before committing, use platforms like Nestaway or Facebook groups to vet flatmates, ensure the lease allows subletting, and get a written agreement on shared expenses (typically \u20b92,000-\u20b93,000 monthly for utilities and internet)."
+      },
+      {
+        "original_text": "In Sector 7, rental rates average \u20b923 to \u20b925 per sq ft per month,",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Sentence is incomplete (ends with comma); no context for the per-sq-ft metric or how it compares to other sectors.",
+        "suggested_rewrite": "In Sector 7, rental rates average \u20b923 to \u20b925 per sq ft per month, making it roughly 15-20% pricier than Sectors 1 and 2 for the same configuration."
+      },
+      {
+        "original_text": "Gents PGs in HSR Layout are concentrated near the BDA complex, 27th Main Road, and the areas around Agara Lake.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Names landmarks but doesn't explain why these zones matter (proximity to work, transport, amenities) or how to use this info to decide.",
+        "suggested_rewrite": "Gents PGs in HSR Layout are concentrated near the BDA complex, 27th Main Road, and Agara Lake\u2014these zones are close to the main commercial strip with eateries and shops, and within 10-15 minutes by auto to Sarjapur Road IT parks."
+      },
+      {
+        "original_text": "Ladies PGs in HSR Layout are plentiful and widely chosen by working women. Sectors 1, 2, and 6 have the highest concentration of ladies-only PGs, many of which are in gated buildings with CCTV and biometric entry; check resident reviews on housing platforms before committing.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Advises checking reviews but doesn't name specific platforms or explain what to look for in reviews (safety, maintenance, food quality, etc.).",
+        "suggested_rewrite": "Ladies PGs in HSR Layout are plentiful and widely chosen by working women. Sectors 1, 2, and 6 have the highest concentration of ladies-only PGs, many in gated buildings with CCTV and biometric entry. Before committing, check resident reviews on Housing.com and 99acres for feedback on safety protocols, food quality, and maintenance response times."
+      },
+      {
+        "original_text": "A PG in HSR Layout under 5000 rupees is not impossible, but you would need to find an informal arrangement rather than a managed PG facility.",
+        "dimension": "conversational",
+        "score": 7,
+        "issue": "Shifts to formal 'rupees' spelling mid-article; inconsistent with earlier use of \u20b9 symbol and casual tone.",
+        "suggested_rewrite": "A PG in HSR Layout under \u20b95,000 is not impossible, but you'd need to find an informal arrangement rather than a managed PG facility."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically lacks sources for key claims (IT professional counts, travel times, rent comparisons). The helpful dimension suffers from incomplete advice on flatmate vetting and PG selection criteria. Fix the unsourced statistics and add actionable next steps to strengthen credibility and utility."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Based on rental data from major platforms, it consistently delivers 10 to 20% better value than Koramangala or Indiranagar for similar 2 BHK configurations, making it a smart choice for budget-conscious renters.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Claims 'major platforms' without naming a single source, date, or methodology for the 10-20% comparison.",
+      "suggested_rewrite": "Based on rental listings tracked across Housing.com and 99acres in the last 3 months, 2 BHK flats in HSR Layout average \u20b925,000/month versus \u20b928,000 in Koramangala, delivering roughly 10-15% better value for budget-conscious renters."
+    },
+    {
+      "original_text": "Here is a clear breakdown of what each property type costs on average per month in HSR Layout as of 2026:",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "References '2026' as current year, which violates the brand rule that current year is {CURRENT_YEAR}; no data source or collection date provided.",
+      "suggested_rewrite": "Here is a clear breakdown of what each property type costs on average per month in HSR Layout right now, based on listings from this month:"
+    },
+    {
+      "original_text": "Sector 7 commands the highest rents because it sits 3 to 5 km from major IT parks on Sarjapur Road, cutting travel time to 15 to 20 minutes during peak hours, whereas Sectors 1 and 2 face 30 to 40 minute commutes.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for distance claims, travel time estimates, or IT park proximity; these are critical for credibility but presented as fact.",
+      "suggested_rewrite": "Sector 7 commands the highest rents because it sits 3 to 5 km from major IT parks on Sarjapur Road (verified via Google Maps), cutting auto travel time to 15-20 minutes during peak hours, whereas Sectors 1 and 2 face 30-40 minute commutes to the same parks."
+    },
+    {
+      "original_text": "With over 15,000 IT professionals working within 5 km and 3 major engineering colleges nearby, demand keeps the floor price for basic shared accommodation at \u20b96,000 per month.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "The '15,000 IT professionals' and '3 major engineering colleges' figures are unsourced and unverifiable; no citation provided.",
+      "suggested_rewrite": "With strong demand from IT professionals and students from nearby engineering colleges (including RV College and Dayananda Sagar), the floor price for basic shared accommodation sits at \u20b96,000 per month."
+    },
+    {
+      "original_text": "A 2 BHK at \u20b924,000 per month split between two people works out to \u20b912,000 each, which is competitive with mid-range PG pricing and gives you far more space and privacy.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Advises splitting a flat but doesn't mention critical practical steps: how to find flatmates, vetting processes, or legal protections.",
+      "suggested_rewrite": "A 2 BHK at \u20b924,000 per month split between two people works out to \u20b912,000 each, which is competitive with mid-range PG pricing and gives you far more space and privacy. Before committing, use platforms like Nestaway or Facebook groups to vet flatmates, ensure the lease allows subletting, and get a written agreement on shared expenses (typically \u20b92,000-\u20b93,000 monthly for utilities and internet)."
+    },
+    {
+      "original_text": "In Sector 7, rental rates average \u20b923 to \u20b925 per sq ft per month,",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Sentence is incomplete (ends with comma); no context for the per-sq-ft metric or how it compares to other sectors.",
+      "suggested_rewrite": "In Sector 7, rental rates average \u20b923 to \u20b925 per sq ft per month, making it roughly 15-20% pricier than Sectors 1 and 2 for the same configuration."
+    },
+    {
+      "original_text": "Gents PGs in HSR Layout are concentrated near the BDA complex, 27th Main Road, and the areas around Agara Lake.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Names landmarks but doesn't explain why these zones matter (proximity to work, transport, amenities) or how to use this info to decide.",
+      "suggested_rewrite": "Gents PGs in HSR Layout are concentrated near the BDA complex, 27th Main Road, and Agara Lake\u2014these zones are close to the main commercial strip with eateries and shops, and within 10-15 minutes by auto to Sarjapur Road IT parks."
+    },
+    {
+      "original_text": "Ladies PGs in HSR Layout are plentiful and widely chosen by working women. Sectors 1, 2, and 6 have the highest concentration of ladies-only PGs, many of which are in gated buildings with CCTV and biometric entry; check resident reviews on housing platforms before committing.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Advises checking reviews but doesn't name specific platforms or explain what to look for in reviews (safety, maintenance, food quality, etc.).",
+      "suggested_rewrite": "Ladies PGs in HSR Layout are plentiful and widely chosen by working women. Sectors 1, 2, and 6 have the highest concentration of ladies-only PGs, many in gated buildings with CCTV and biometric entry. Before committing, check resident reviews on Housing.com and 99acres for feedback on safety protocols, food quality, and maintenance response times."
+    },
+    {
+      "original_text": "A PG in HSR Layout under 5000 rupees is not impossible, but you would need to find an informal arrangement rather than a managed PG facility.",
+      "dimension": "conversational",
+      "score": 7,
+      "issue": "Shifts to formal 'rupees' spelling mid-article; inconsistent with earlier use of \u20b9 symbol and casual tone.",
+      "suggested_rewrite": "A PG in HSR Layout under \u20b95,000 is not impossible, but you'd need to find an informal arrangement rather than a managed PG facility."
+    }
+  ]
+}

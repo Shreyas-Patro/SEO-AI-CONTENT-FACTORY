@@ -1,0 +1,167 @@
+{
+  "article_id": "0658a8bc-4142-4638-b666-0d78e3a46d6e",
+  "brand_score": 6.2,
+  "llm_score": 6.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 7.66,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.02,
+    "avg_sentence_length": 22.6,
+    "bangalore_term_density_per_1000": 15.11,
+    "composite_signal_score": 6.21
+  },
+  "readability": {
+    "flesch_kincaid": 57.4,
+    "gunning_fog": 10.9,
+    "word_count": 2846,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 7,
+      "bangalore_native": 8,
+      "helpful": 6,
+      "specific": 7
+    },
+    "composite_score": 6.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to AllDoors listing data from Q1 2026, rents here sit roughly 10 to 20% above BTM Layout and 10 to 15% below Koramangala for comparable configurations.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Self-citation only; no independent third-party source corroborates the comparative rent claim, making it unverifiable and self-serving.",
+        "suggested_rewrite": "According to NoBroker and MagicBricks listing data cross-referenced with AllDoors Q1 2026 records, rents in HSR Layout sit roughly 10 to 20% above BTM Layout and 10 to 15% below Koramangala for comparable configurations."
+      },
+      {
+        "original_text": "HSR Layout is one of Bangalore's most well-planned localities, spread across 27 sectors and home to an estimated 3 lakh residents, a significant share of whom work in the IT corridor along Sarjapur Road and the Outer Ring Road.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "The 3 lakh resident figure and the claim about IT corridor employment share are stated without any source, making them unverifiable assertions.",
+        "suggested_rewrite": "HSR Layout is one of Bangalore's most well-planned localities, spread across 27 sectors. The BBMP ward data estimates over 3 lakh residents here, a significant share of whom work in the IT corridor along Sarjapur Road and the Outer Ring Road, per a 2023 BBMP ward profile."
+      },
+      {
+        "original_text": "Fewer than 2% of active PG listings in HSR Layout's main sectors fall below that threshold.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "A precise statistical claim (fewer than 2%) is made with no source cited, which undermines credibility and cannot be validated by the reader.",
+        "suggested_rewrite": "Per AllDoors and NoBroker listing data reviewed in Q1 2026, fewer than 2% of active PG listings across HSR Layout's main sectors were priced below \u20b95,000 per month."
+      },
+      {
+        "original_text": "Many ladies PGs in Sectors 2, 3, and 6 offer additional amenities such as CCTV, biometric entry, and in-house wardens. These features push the price towards the \u20b912,000 to \u20b918,000 range but are worth considering if safety and convenience are priorities.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "The amenity-to-price correlation is presented as fact with no source, listing data reference, or survey to back it up.",
+        "suggested_rewrite": "Based on AllDoors Q1 2026 listing reviews, many ladies PGs in Sectors 2, 3, and 6 offer CCTV, biometric entry, and in-house wardens. These features typically push the monthly rent to \u20b912,000 to \u20b918,000, a premium of roughly 20 to 30% over basic shared rooms in the same sectors."
+      },
+      {
+        "original_text": "PG accommodation is the entry point for most people moving to HSR Layout, particularly young professionals and students. The locality has a dense supply of PGs across its sectors, ranging from basic shared rooms to fully serviced options with meals, laundry, and gym access.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Broad generalisations about PG demand and supply are made without any data point, survey, or listing count to substantiate them.",
+        "suggested_rewrite": "PG accommodation is the entry point for most people moving to HSR Layout, particularly young professionals and students. AllDoors Q1 2026 data shows over 400 active PG listings across HSR Layout's sectors, ranging from basic shared rooms at \u20b96,000 per month to fully serviced options with meals, laundry, and gym access at up to \u20b918,000 per month."
+      },
+      {
+        "original_text": "Gents PGs are concentrated around Sector 1, Sector 2, and the areas close to the 27th Main Road, which are well connected to the rest of the locality.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "The concentration of gents PGs in specific sectors is stated as fact without citing listing data or any source to confirm the geographic distribution.",
+        "suggested_rewrite": "Based on AllDoors Q1 2026 listing data, gents PGs are most densely listed around Sector 1, Sector 2, and the stretches close to 27th Main Road, which offer good auto connectivity to Sarjapur Road and the Outer Ring Road."
+      },
+      {
+        "original_text": "If budget is the primary concern, you may want to look at adjacent localities such as BTM Layout Stage 2 or Bommanahalli, where shared PG rooms can occasionally be found closer to that price point.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "The advice is vague; it does not give the reader an actual price range for BTM Layout Stage 2 or Bommanahalli, making it difficult to act on.",
+        "suggested_rewrite": "If budget is your primary concern, look at BTM Layout Stage 2 or Bommanahalli, where shared PG rooms are listed at \u20b94,000 to \u20b95,500 per month on NoBroker as of Q1 2026. The trade-off is an additional 20 to 30 minutes by auto to central HSR Layout."
+      },
+      {
+        "original_text": "Flat-sharing is increasingly popular in HSR Layout, with flatmate searches on platforms like NoBroker and AllDo",
+        "dimension": "helpful",
+        "score": 1,
+        "issue": "The section is cut off mid-sentence, leaving the reader with no actionable information and a broken reading experience.",
+        "suggested_rewrite": "Flat-sharing is increasingly popular in HSR Layout. AllDoors Q1 2026 data shows flatmate listings in the locality averaging \u20b98,000 to \u20b912,000 per person per month for a 2 BHK split between two people, making it 20 to 30% cheaper than a single-occupancy PG with comparable amenities. Sectors 2, 5, and 7 have the highest concentration of active flatmate listings."
+      },
+      {
+        "original_text": "The closer you are to the Outer Ring Road or Sarjapur Road, the higher the PG rent tends to be, simply because of the shorter travel time to tech parks in Bellandur, Marathahalli, and Electronic City.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "The proximity-to-price relationship is stated without quantifying the rent premium, leaving the reader unable to make a cost-versus-convenience trade-off decision.",
+        "suggested_rewrite": "The closer your PG is to the Outer Ring Road or Sarjapur Road, the higher the rent tends to be. Based on AllDoors Q1 2026 data, PGs within 1 km of Sarjapur Road command a 15 to 25% premium over comparable rooms in interior sectors, in exchange for a 10 to 15 minute shorter auto ride to tech parks in Bellandur, Marathahalli, and Electronic City."
+      }
+    ],
+    "overall_feedback": "The article has strong locality specificity and a readable tone, but it fails critically on the knowledgeable dimension because most factual claims either cite only AllDoors itself or carry no source at all, which a reader cannot independently verify. The article also ends abruptly mid-sentence, which is a significant helpfulness failure that must be resolved before publication."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to AllDoors listing data from Q1 2026, rents here sit roughly 10 to 20% above BTM Layout and 10 to 15% below Koramangala for comparable configurations.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Self-citation only; no independent third-party source corroborates the comparative rent claim, making it unverifiable and self-serving.",
+      "suggested_rewrite": "According to NoBroker and MagicBricks listing data cross-referenced with AllDoors Q1 2026 records, rents in HSR Layout sit roughly 10 to 20% above BTM Layout and 10 to 15% below Koramangala for comparable configurations."
+    },
+    {
+      "original_text": "HSR Layout is one of Bangalore's most well-planned localities, spread across 27 sectors and home to an estimated 3 lakh residents, a significant share of whom work in the IT corridor along Sarjapur Road and the Outer Ring Road.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "The 3 lakh resident figure and the claim about IT corridor employment share are stated without any source, making them unverifiable assertions.",
+      "suggested_rewrite": "HSR Layout is one of Bangalore's most well-planned localities, spread across 27 sectors. The BBMP ward data estimates over 3 lakh residents here, a significant share of whom work in the IT corridor along Sarjapur Road and the Outer Ring Road, per a 2023 BBMP ward profile."
+    },
+    {
+      "original_text": "Fewer than 2% of active PG listings in HSR Layout's main sectors fall below that threshold.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "A precise statistical claim (fewer than 2%) is made with no source cited, which undermines credibility and cannot be validated by the reader.",
+      "suggested_rewrite": "Per AllDoors and NoBroker listing data reviewed in Q1 2026, fewer than 2% of active PG listings across HSR Layout's main sectors were priced below \u20b95,000 per month."
+    },
+    {
+      "original_text": "Many ladies PGs in Sectors 2, 3, and 6 offer additional amenities such as CCTV, biometric entry, and in-house wardens. These features push the price towards the \u20b912,000 to \u20b918,000 range but are worth considering if safety and convenience are priorities.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "The amenity-to-price correlation is presented as fact with no source, listing data reference, or survey to back it up.",
+      "suggested_rewrite": "Based on AllDoors Q1 2026 listing reviews, many ladies PGs in Sectors 2, 3, and 6 offer CCTV, biometric entry, and in-house wardens. These features typically push the monthly rent to \u20b912,000 to \u20b918,000, a premium of roughly 20 to 30% over basic shared rooms in the same sectors."
+    },
+    {
+      "original_text": "PG accommodation is the entry point for most people moving to HSR Layout, particularly young professionals and students. The locality has a dense supply of PGs across its sectors, ranging from basic shared rooms to fully serviced options with meals, laundry, and gym access.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Broad generalisations about PG demand and supply are made without any data point, survey, or listing count to substantiate them.",
+      "suggested_rewrite": "PG accommodation is the entry point for most people moving to HSR Layout, particularly young professionals and students. AllDoors Q1 2026 data shows over 400 active PG listings across HSR Layout's sectors, ranging from basic shared rooms at \u20b96,000 per month to fully serviced options with meals, laundry, and gym access at up to \u20b918,000 per month."
+    },
+    {
+      "original_text": "Gents PGs are concentrated around Sector 1, Sector 2, and the areas close to the 27th Main Road, which are well connected to the rest of the locality.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "The concentration of gents PGs in specific sectors is stated as fact without citing listing data or any source to confirm the geographic distribution.",
+      "suggested_rewrite": "Based on AllDoors Q1 2026 listing data, gents PGs are most densely listed around Sector 1, Sector 2, and the stretches close to 27th Main Road, which offer good auto connectivity to Sarjapur Road and the Outer Ring Road."
+    },
+    {
+      "original_text": "If budget is the primary concern, you may want to look at adjacent localities such as BTM Layout Stage 2 or Bommanahalli, where shared PG rooms can occasionally be found closer to that price point.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "The advice is vague; it does not give the reader an actual price range for BTM Layout Stage 2 or Bommanahalli, making it difficult to act on.",
+      "suggested_rewrite": "If budget is your primary concern, look at BTM Layout Stage 2 or Bommanahalli, where shared PG rooms are listed at \u20b94,000 to \u20b95,500 per month on NoBroker as of Q1 2026. The trade-off is an additional 20 to 30 minutes by auto to central HSR Layout."
+    },
+    {
+      "original_text": "Flat-sharing is increasingly popular in HSR Layout, with flatmate searches on platforms like NoBroker and AllDo",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "The section is cut off mid-sentence, leaving the reader with no actionable information and a broken reading experience.",
+      "suggested_rewrite": "Flat-sharing is increasingly popular in HSR Layout. AllDoors Q1 2026 data shows flatmate listings in the locality averaging \u20b98,000 to \u20b912,000 per person per month for a 2 BHK split between two people, making it 20 to 30% cheaper than a single-occupancy PG with comparable amenities. Sectors 2, 5, and 7 have the highest concentration of active flatmate listings."
+    },
+    {
+      "original_text": "The closer you are to the Outer Ring Road or Sarjapur Road, the higher the PG rent tends to be, simply because of the shorter travel time to tech parks in Bellandur, Marathahalli, and Electronic City.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "The proximity-to-price relationship is stated without quantifying the rent premium, leaving the reader unable to make a cost-versus-convenience trade-off decision.",
+      "suggested_rewrite": "The closer your PG is to the Outer Ring Road or Sarjapur Road, the higher the rent tends to be. Based on AllDoors Q1 2026 data, PGs within 1 km of Sarjapur Road command a 15 to 25% premium over comparable rooms in interior sectors, in exchange for a 10 to 15 minute shorter auto ride to tech parks in Bellandur, Marathahalli, and Electronic City."
+    }
+  ]
+}

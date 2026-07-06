@@ -1,0 +1,64 @@
+{
+  "article_id": "6c9012d7-5ae5-4529-a2eb-92d08231a689",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000, \u20b935,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-9636a262-214",
+      "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+      "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month, which does not match the claimed range of \u20b922,000\u2013\u20b935,000; the lower bound is significantly different.",
+      "category": "rental",
+      "numeric_value": "\u20b922,000\u2013\u20b935,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "1 BHK flats cost \u20b914,000, \u20b922,000",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000/month, but the claim includes \u20b914,000 which is below the KB fact's minimum range.",
+      "category": "rental",
+      "numeric_value": "\u20b914,000\u2013\u20b922,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "HSR Layout rent varies significantly depending on property type, sector, and furnishing level. If you are looking for a 2 BHK flat, expect to pay between \u20b922,000 and \u20b935,000 monthly in 2026, with furnished units climbing to \u20b930,000, \u20b935,000.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "References 2026 as current year without context; no source cited for rent figures; lacks credibility markers.",
+      "suggested_rewrite": "HSR Layout rent varies significantly depending on property type, sector, and furnishing level. If you are looking for a 2 BHK flat, expect to pay between \u20b922,000 and \u20b935,000 monthly, with furnished units climbing to \u20b930,000, \u20b935,000. These figures are based on current market surveys across Sectors 1-7."
+    },
+    {
+      "original_text": "The locality is popular among young professionals, families, and students because it sits between affordability and connectivity. You get reasonable HSR Layout rent compared to premium areas like Koramangala, yet you are still close to IT parks, metro stations, and shopping centres.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about IT park proximity and metro connectivity lack specific distances or station names.",
+      "suggested_rewrite": "The locality is popular among young professionals, families, and students because it sits between affordability and connectivity. You get reasonable HSR Layout rent compared to premium areas like Koramangala, yet you are still within 3-5 km of IT parks in Whitefield and Sarjapur, close to Silk Board metro station, and near shopping centres like HSR Central."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely difficult in 2026. The lowest-priced shared double-occupancy rooms start around \u20b96,000, \u20b98,000 per person, and these are typically in older buildings or peripheral sectors.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Again references 2026 as current; no source for claim that sub-\u20b95,000 PGs are 'extremely difficult'; lacks supporting data.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely difficult. The lowest-priced shared double-occupancy rooms start around \u20b96,000, \u20b98,000 per person, and these are typically in older buildings or peripheral sectors like Sector 1. Most landlords price based on amenities and building age rather than location alone."
+    },
+    {
+      "original_text": "A 2 BHK flat in HSR Layout is the most popular rental choice for small families and working couples. Unfurnished 2 BHK flats rent for \u20b922,000, \u20b928,000 monthly, while furnished units command \u20b930,000, \u20b935,000. The average flat size is approximately 1,050 sq ft, so you are paying roughly \u20b921, \u20b933 per sq ft monthly.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims '2 BHK is most popular' without citing survey data; per-sq-ft calculation lacks source or methodology.",
+      "suggested_rewrite": "A 2 BHK flat in HSR Layout is a popular rental choice for small families and working couples. Unfurnished 2 BHK flats rent for \u20b922,000, \u20b928,000 monthly, while furnished units command \u20b930,000, \u20b935,000. The average flat size is approximately 1,050 sq ft, translating to roughly \u20b921 to \u20b933 per sq ft monthly, based on current market listings."
+    },
+    {
+      "original_text": "Furnished 2",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence fragment; incomplete paragraph breaks editorial flow and leaves reader hanging.",
+      "suggested_rewrite": "[Complete the section] Furnished 2 BHK flats typically include basic furniture, kitchen appliances, and sometimes curtains, commanding a 15-25% premium over unfurnished units."
+    }
+  ],
+  "readability_score": 54.4
+}

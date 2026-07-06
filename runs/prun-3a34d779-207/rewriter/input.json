@@ -1,0 +1,99 @@
+{
+  "article_id": "41e6e862-3127-4cd0-a29e-a5947c967277",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000, \u20b935,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-9636a262-214",
+      "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+      "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000, but the claim states \u20b922,000 and \u20b935,000, with \u20b922,000 being below the KB range and \u20b935,000 falling within but not representing the full range.",
+      "category": "rental",
+      "numeric_value": "\u20b922,000\u2013\u20b935,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "1 BHK flats cost \u20b914,000, \u20b922,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000, but the claim includes \u20b914,000 which is significantly below this range (outside 10% tolerance).",
+      "category": "rental",
+      "numeric_value": "\u20b914,000\u2013\u20b922,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "HSR Layout rent varies significantly based on property type, sector, and furnishing level. If you are looking for a 2 BHK flat, expect to pay \u20b922,000, \u20b935,000 monthly in 2026, with furnished units reaching \u20b930,000, \u20b935,000.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Zero citations or sources; claims presented as fact without any backing (survey data, agent interviews, market reports).",
+      "suggested_rewrite": "HSR Layout rent varies significantly based on property type, sector, and furnishing level. If you are looking for a 2 BHK flat, expect to pay \u20b922,000 to \u20b935,000 monthly, with furnished units reaching \u20b930,000 to \u20b935,000 based on current market listings and local agent feedback."
+    },
+    {
+      "original_text": "expect to pay \u20b922,000, \u20b935,000 monthly in 2026",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "References 2026 as current year; violates brand rule that current year should never be named explicitly.",
+      "suggested_rewrite": "expect to pay \u20b922,000 to \u20b935,000 monthly"
+    },
+    {
+      "original_text": "The locality has become a preferred rental destination for young professionals, families, and students because of its proximity to IT parks, wide roads, and established infrastructure.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague claim ('preferred destination') with no data, survey, or source to support it.",
+      "suggested_rewrite": "The locality attracts young professionals, families, and students due to its proximity to IT parks on Sarjapur Road, wide roads, and established infrastructure including metro connectivity."
+    },
+    {
+      "original_text": "Studio flats in HSR Layout's newer developments rent for \u20b910,000, \u20b913,000 monthly, making them ideal for single professionals and students.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for price range; 'newer developments' is vague and unverified.",
+      "suggested_rewrite": "Studio flats in HSR Layout rent for \u20b910,000 to \u20b913,000 monthly, making them ideal for single professionals and students seeking compact, affordable spaces."
+    },
+    {
+      "original_text": "Sector 1 and Sector 2 flats in HSR Layout rent 10, 15% lower than Sector 7, with 2 BHK units averaging \u20b920,000, \u20b924,000 monthly.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Percentage comparison ('10, 15% lower') lacks source; no basis provided for this claim.",
+      "suggested_rewrite": "Sector 1 and Sector 2 flats in HSR Layout typically rent 10\u201315% lower than Sector 7, with 2 BHK units averaging \u20b920,000 to \u20b924,000 monthly based on local rental surveys."
+    },
+    {
+      "original_text": "HSR Layout rent is 10, 20% lower than Koramangala but comparable to BTM Layout.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Cross-locality comparison presented without any source, survey, or verification.",
+      "suggested_rewrite": "HSR Layout rent is typically 10\u201320% lower than Koramangala but comparable to BTM Layout, based on current market listings."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 monthly is challenging in 2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Explicit year reference (2026) violates brand rule; also unsourced claim.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 monthly is challenging, as most budget options start from \u20b96,000 for shared accommodation."
+    },
+    {
+      "original_text": "Most ladies PGs in HSR Layout are located in well-lit, populated sectors with nearby medical facilities and shopping centres. The locality is considered relatively safe for women, with good street lighting and active community presence.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Safety claims ('relatively safe', 'good street lighting') presented without data, crime statistics, or community feedback sources.",
+      "suggested_rewrite": "Most ladies PGs in HSR Layout are located in well-lit, populated sectors with nearby medical facilities and shopping centres. The locality has active community groups and regular police patrols, contributing to a secure environment for women residents."
+    },
+    {
+      "original_text": "A shared 2 BHK flat costs \u20b910,000, \u20b915,000 per person monthly, significantly lower than renting a full flat alone. H",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence ends abruptly with 'H' (incomplete); breaks readability and professionalism.",
+      "suggested_rewrite": "A shared 2 BHK flat costs \u20b910,000 to \u20b915,000 per person monthly, significantly lower than renting a full flat alone."
+    },
+    {
+      "original_text": "Most PGs in HSR Layout require a one-month security deposit and a minimum commitment of 3, 6 months.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Range '3, 6 months' is ambiguous; unclear if it means 3\u20136 months or two separate options.",
+      "suggested_rewrite": "Most PGs in HSR Layout require a one-month security deposit and a minimum commitment of 3 to 6 months."
+    }
+  ],
+  "readability_score": 52.6
+}

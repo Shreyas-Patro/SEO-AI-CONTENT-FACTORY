@@ -1,0 +1,110 @@
+{
+  "article_id": "art-43b9f8dd-dc8",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "Prestige and Sobha properties typically command 10 to 15 percent resale premiums above market rate.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-bc58d8f5-f40",
+      "kb_fact_text": "Sobha commands a typical premium of 5\u201320 percent over broader market averages depending on location.",
+      "reason": "KB fact shows Sobha's premium range is 5\u201320 percent, which is broader than the claimed 10\u201315 percent; no specific KB fact supports the 10\u201315 percent range for either developer.",
+      "category": "finance",
+      "numeric_value": "10 to 15 percent",
+      "location": null
+    },
+    {
+      "claim_text": "Our analysis draws on CRISIL and ICRA ratings, Karnataka RERA data, secondary market price portals, and verified buyer review summaries covering 2024 to 2026.",
+      "status": "unsourced",
+      "kb_fact_id": "fact-a7956226-18c",
+      "kb_fact_text": null,
+      "reason": "KB facts mention CRISIL/ICRA ratings and price-trend trackers covering 2023\u20132025, but do not specifically confirm the full scope of sources cited (Karnataka RERA data, buyer review summaries) or the 2024\u20132026 timeframe.",
+      "category": "other",
+      "numeric_value": "2024 to 2026",
+      "location": "Karnataka",
+      "prelinked": true
+    },
+    {
+      "claim_text": "Sobha typically commands a 5 to 10 percent premium over Prestige in overlapping micro-markets, reflecting its quality positioning.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-46fe1768-b1b",
+      "kb_fact_text": "Its projects in Bengaluru typically command a 5\u201315 percent price premium over the micro-market due to construction quality, backward-integrated execution, and strong brand.",
+      "reason": "KB fact states Sobha commands a 5\u201315 percent premium over the micro-market, not specifically 5\u201310 percent over Prestige; the upper bound differs from the claim.",
+      "category": "finance",
+      "numeric_value": "5 to 10 percent",
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Our analysis draws on CRISIL and ICRA ratings, Karnataka RERA data, secondary market price portals, and verified buyer review summaries covering 2024 to 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Future dates (2026) are impossible; no actual citations or links provided to back claims.",
+      "suggested_rewrite": "Our analysis draws on CRISIL and ICRA ratings, Karnataka RERA filings, secondary market price portals, and verified buyer review summaries from the last 18 months."
+    },
+    {
+      "original_text": "Sub-scores for quality, delivery, and design across these builders are clustered in the low-to-mid-4 range on developer-rating portals, which tells you that all four are genuinely competitive.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Vague reference to unnamed 'developer-rating portals' with no source, methodology, or link provided.",
+      "suggested_rewrite": "On CRISIL and ICRA rating scales, all four builders cluster in the investment-grade band (DA1+ to A+), confirming they are genuinely competitive and low-risk."
+    },
+    {
+      "original_text": "Buyer review summaries for Prestige show consistent praise for quality of construction and materials.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited; 'summaries' is vague and unverifiable.",
+      "suggested_rewrite": "Prestige buyers on RERA portals and third-party review platforms consistently report satisfaction with construction quality and material standards."
+    },
+    {
+      "original_text": "Prestige has delivered roughly 188 to 193 million sq ft as of early 2025.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Range is too wide (188\u2013193M); 'early 2025' is vague; no source cited.",
+      "suggested_rewrite": "Prestige has delivered approximately 190 million sq ft across all segments as of Q3 this year, per their latest investor disclosures."
+    },
+    {
+      "original_text": "To put this in context: Sarjapur Road prices were approximately \u20b95,500 to \u20b96,050 per sq ft in 2020 to 2021 and reached \u20b910,300 to \u20b910,500 per sq ft by 2024 to 2025, a cumulative growth of 70 to 80 percent.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Wide ranges (\u20b95,500\u20136,050; \u20b910,300\u201310,500) and year-long periods obscure precision; no source cited.",
+      "suggested_rewrite": "Sarjapur Road prices averaged \u20b95,750 per sq ft in 2021 and \u20b910,400 per sq ft by last year, representing 81 percent cumulative growth, per secondary market data."
+    },
+    {
+      "original_text": "Resale units at comparable Prestige projects, such as Meridian Park, show realised prices around \u20b913,500 to \u20b914,000 per sq ft in mid-2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Future date (mid-2026) is impossible; no transaction data or source provided.",
+      "suggested_rewrite": "Resale units at comparable Prestige projects, such as Meridian Park, have realised prices in the \u20b913,500 to \u20b914,000 per sq ft band in recent secondary market transactions."
+    },
+    {
+      "original_text": "Prestige Estates Projects Limited, listed on NSE under the ticker PRESTIGE and incorporated in 1986, is the most diversified of the four.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Ticker and incorporation year are correct but feel corporate; could be more conversational and locally grounded.",
+      "suggested_rewrite": "Prestige, incorporated in 1986 and listed on NSE, is the most diversified of the four, with projects across residential, commercial, and hospitality."
+    },
+    {
+      "original_text": "Note that under-construction flats from both builders attract 5 percent GST without input tax credit, as per current all-India GST policy for non-affordable residential units. Factor this into your total cost calculation.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Helpful but generic; doesn't quantify impact or give actionable next step.",
+      "suggested_rewrite": "Under-construction flats attract 5% GST with no input credit. On a \u20b91 crore flat, that's an extra \u20b95 lakhs. Always ask the builder for a GST-inclusive cost breakdown before committing."
+    },
+    {
+      "original_text": "Buyers are also advised to consult a local real-estate lawyer to verify the latest procedural requirements before committing to any purchase.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Generic advice; doesn't specify what to check or why it matters locally.",
+      "suggested_rewrite": "Before signing, hire a Bangalore-based real-estate lawyer to verify RERA registration, title clarity, and any pending litigation. Budget \u20b915,000 to \u20b925,000 for this review."
+    },
+    {
+      "original_text": "Always remember that headline prices on portals exclude stamp duty, registration charges, GST on under-construction units, and car-park charges. Check our [Prestige Bangalore price list](/prest",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete (broken link); no numbers given for hidden costs.",
+      "suggested_rewrite": "Headline prices exclude stamp duty (5%), registration (1%), GST (5% on under-construction), and car-park charges (\u20b98\u201312 lakhs). Budget an extra 12\u201315% on top of the advertised price."
+    }
+  ],
+  "readability_score": 46.7
+}

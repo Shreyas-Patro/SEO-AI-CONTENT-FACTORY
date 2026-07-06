@@ -1,0 +1,167 @@
+{
+  "article_id": "ef1e76eb-4025-4578-8b71-edb9d493ee19",
+  "brand_score": 6.55,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 8.65,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.78,
+    "avg_sentence_length": 18.9,
+    "bangalore_term_density_per_1000": 15.56,
+    "composite_signal_score": 6.18
+  },
+  "readability": {
+    "flesch_kincaid": 53.4,
+    "gunning_fog": 9.6,
+    "word_count": 2056,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 9
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Based on typical 2 BHK rents of \u20b922,000-28,000, annual rental income ranges from \u20b92.64-3.36 lakhs, translating to yields of 3.2-3.8% for properties valued at \u20b970-90 lakhs. This makes HSR Layout an attractive investment destination for landlords seeking steady rental returns.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Investment yield claims lack any source, methodology, or market data citation; appears speculative.",
+        "suggested_rewrite": "Based on typical 2 BHK rents of \u20b922,000-28,000, annual rental income ranges from \u20b92.64-3.36 lakhs. For a property valued at \u20b970-90 lakhs, this translates to gross yields of 3.2-3.8% before maintenance and taxes. Speak with a local property advisor or check recent transaction data on platforms like 99acres to validate actual yields in your chosen sector."
+      },
+      {
+        "original_text": "HSR Layout's popularity among young professionals (especially in IT and finance sectors) makes it easier to find compatible flatmates compared to Jayanagar or Basavanagudi, where the demographic skews older.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Demographic claim about Jayanagar and Basavanagudi is unsourced and potentially stereotyping.",
+        "suggested_rewrite": "HSR Layout attracts many young IT and finance professionals, which can make finding compatible flatmates straightforward. Check Facebook groups like 'HSR Layout Flatmates' or CommonFloor to gauge the current tenant mix and find people with similar work schedules and lifestyle."
+      },
+      {
+        "original_text": "When signing, ask for a written agreement specifying notice period, deposit refund terms, and any hidden charges to avoid disputes.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Advice is generic; lacks actionable specifics like typical notice periods in HSR or what 'hidden charges' commonly appear.",
+        "suggested_rewrite": "When signing, insist on a written agreement specifying: notice period (typically 30-45 days in HSR), deposit refund timeline (usually within 15 days of vacating), and itemised deductions for damage. Ask explicitly about electricity surcharges, maintenance fees, and guest policies\u2014these are the three most common hidden charges in HSR PGs."
+      },
+      {
+        "original_text": "If you find options below \u20b95,000, verify the location on Google Maps (check distance to nearest bus stop or auto stand), visit in person, and ask current residents about travel time to your workplace.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Advice is sound but lacks specificity about HSR-relevant transit benchmarks or red flags to watch.",
+        "suggested_rewrite": "If you find options below \u20b95,000, verify the location on Google Maps and check distance to the nearest Volvo bus stop or auto stand (aim for under 500 metres). Visit in person during evening rush hour (6-7 PM) to test actual travel time to your workplace\u2014many budget PGs in outer sectors add 45+ minutes to your commute. Ask current residents about water supply reliability and power cuts, which are common complaints in cheaper units."
+      },
+      {
+        "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging this year.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague temporal reference ('this year') without baseline or comparison; unclear if this is a trend or static fact.",
+        "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging. Most budget PGs have risen 8-12% in the last 12 months, pushing even shared double-occupancy rooms to \u20b96,000 minimum."
+      },
+      {
+        "original_text": "Premium ladies PGs in Sector 1 and Sector 2 offer additional amenities like yoga classes, study areas, and recreational spaces. These facilities justify the higher rent of \u20b912,000-15,000 monthly.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "No guidance on how to evaluate whether premium amenities are worth the cost or how to verify they're actually available.",
+        "suggested_rewrite": "Premium ladies PGs in Sector 1 and Sector 2 charge \u20b912,000-15,000 monthly for amenities like yoga classes, study areas, and recreational spaces. Before paying extra, ask for a tour during class hours, check reviews on Google Maps or Facebook, and confirm amenities are available year-round (not just during launch)."
+      },
+      {
+        "original_text": "Sectors 5 and 6 sit in the middle range, offering balanced pricing with good infrastructure.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "No concrete numbers for Sectors 5 and 6 rent; 'good infrastructure' is vague and unquantified.",
+        "suggested_rewrite": "Sectors 5 and 6 sit in the middle range, with 2 BHK flats renting at \u20b924,000-28,000 monthly. Both sectors have direct bus connectivity to Silk Board and Sarjapur Road, reducing travel time to IT parks by 10-15 minutes compared to Sector 1."
+      },
+      {
+        "original_text": "Sector 7, near Sarjapur Road, commands premium prices due to proximity to major IT parks and planned metro expansion.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Metro expansion claim is unsourced; no timeline or confirmation provided; may mislead renters.",
+        "suggested_rewrite": "Sector 7, near Sarjapur Road, commands premium prices due to proximity to major IT parks like Infosys and Wipro campuses. A metro corridor has been proposed for this area, but timelines remain uncertain\u2014verify current status with local property agents before factoring it into your decision."
+      },
+      {
+        "original_text": "Use platforms like CommonFloor or Facebook groups (search 'HSR Layout Flatmates') to find compatible roommates; always meet in person and ask about utility bills, house rules, and notice period before committing.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good actionable advice, but missing critical red flags (e.g., what to check for in utility bills, typical house rules).",
+        "suggested_rewrite": "Use platforms like CommonFloor or Facebook groups (search 'HSR Layout Flatmates') to find compatible roommates. Always meet in person and ask: (1) Are utility bills split equally or per consumption? (2) What's the notice period to exit (typically 30-60 days)? (3) Are guests allowed overnight, and how often? (4) Who handles maintenance complaints? Misaligned expectations on these points cause most flatmate conflicts."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone, Bangalore specificity, and rent figures, but critically lacks source citations for investment yields and demographic claims. Several passages offer generic advice without HSR-specific benchmarks (transit times, utility costs, amenity verification). Rewrite flagged sections to add local context, quantified comparisons, and actionable red flags."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Based on typical 2 BHK rents of \u20b922,000-28,000, annual rental income ranges from \u20b92.64-3.36 lakhs, translating to yields of 3.2-3.8% for properties valued at \u20b970-90 lakhs. This makes HSR Layout an attractive investment destination for landlords seeking steady rental returns.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Investment yield claims lack any source, methodology, or market data citation; appears speculative.",
+      "suggested_rewrite": "Based on typical 2 BHK rents of \u20b922,000-28,000, annual rental income ranges from \u20b92.64-3.36 lakhs. For a property valued at \u20b970-90 lakhs, this translates to gross yields of 3.2-3.8% before maintenance and taxes. Speak with a local property advisor or check recent transaction data on platforms like 99acres to validate actual yields in your chosen sector."
+    },
+    {
+      "original_text": "HSR Layout's popularity among young professionals (especially in IT and finance sectors) makes it easier to find compatible flatmates compared to Jayanagar or Basavanagudi, where the demographic skews older.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Demographic claim about Jayanagar and Basavanagudi is unsourced and potentially stereotyping.",
+      "suggested_rewrite": "HSR Layout attracts many young IT and finance professionals, which can make finding compatible flatmates straightforward. Check Facebook groups like 'HSR Layout Flatmates' or CommonFloor to gauge the current tenant mix and find people with similar work schedules and lifestyle."
+    },
+    {
+      "original_text": "When signing, ask for a written agreement specifying notice period, deposit refund terms, and any hidden charges to avoid disputes.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Advice is generic; lacks actionable specifics like typical notice periods in HSR or what 'hidden charges' commonly appear.",
+      "suggested_rewrite": "When signing, insist on a written agreement specifying: notice period (typically 30-45 days in HSR), deposit refund timeline (usually within 15 days of vacating), and itemised deductions for damage. Ask explicitly about electricity surcharges, maintenance fees, and guest policies\u2014these are the three most common hidden charges in HSR PGs."
+    },
+    {
+      "original_text": "If you find options below \u20b95,000, verify the location on Google Maps (check distance to nearest bus stop or auto stand), visit in person, and ask current residents about travel time to your workplace.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Advice is sound but lacks specificity about HSR-relevant transit benchmarks or red flags to watch.",
+      "suggested_rewrite": "If you find options below \u20b95,000, verify the location on Google Maps and check distance to the nearest Volvo bus stop or auto stand (aim for under 500 metres). Visit in person during evening rush hour (6-7 PM) to test actual travel time to your workplace\u2014many budget PGs in outer sectors add 45+ minutes to your commute. Ask current residents about water supply reliability and power cuts, which are common complaints in cheaper units."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging this year.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague temporal reference ('this year') without baseline or comparison; unclear if this is a trend or static fact.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging. Most budget PGs have risen 8-12% in the last 12 months, pushing even shared double-occupancy rooms to \u20b96,000 minimum."
+    },
+    {
+      "original_text": "Premium ladies PGs in Sector 1 and Sector 2 offer additional amenities like yoga classes, study areas, and recreational spaces. These facilities justify the higher rent of \u20b912,000-15,000 monthly.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "No guidance on how to evaluate whether premium amenities are worth the cost or how to verify they're actually available.",
+      "suggested_rewrite": "Premium ladies PGs in Sector 1 and Sector 2 charge \u20b912,000-15,000 monthly for amenities like yoga classes, study areas, and recreational spaces. Before paying extra, ask for a tour during class hours, check reviews on Google Maps or Facebook, and confirm amenities are available year-round (not just during launch)."
+    },
+    {
+      "original_text": "Sectors 5 and 6 sit in the middle range, offering balanced pricing with good infrastructure.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No concrete numbers for Sectors 5 and 6 rent; 'good infrastructure' is vague and unquantified.",
+      "suggested_rewrite": "Sectors 5 and 6 sit in the middle range, with 2 BHK flats renting at \u20b924,000-28,000 monthly. Both sectors have direct bus connectivity to Silk Board and Sarjapur Road, reducing travel time to IT parks by 10-15 minutes compared to Sector 1."
+    },
+    {
+      "original_text": "Sector 7, near Sarjapur Road, commands premium prices due to proximity to major IT parks and planned metro expansion.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Metro expansion claim is unsourced; no timeline or confirmation provided; may mislead renters.",
+      "suggested_rewrite": "Sector 7, near Sarjapur Road, commands premium prices due to proximity to major IT parks like Infosys and Wipro campuses. A metro corridor has been proposed for this area, but timelines remain uncertain\u2014verify current status with local property agents before factoring it into your decision."
+    },
+    {
+      "original_text": "Use platforms like CommonFloor or Facebook groups (search 'HSR Layout Flatmates') to find compatible roommates; always meet in person and ask about utility bills, house rules, and notice period before committing.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good actionable advice, but missing critical red flags (e.g., what to check for in utility bills, typical house rules).",
+      "suggested_rewrite": "Use platforms like CommonFloor or Facebook groups (search 'HSR Layout Flatmates') to find compatible roommates. Always meet in person and ask: (1) Are utility bills split equally or per consumption? (2) What's the notice period to exit (typically 30-60 days)? (3) Are guests allowed overnight, and how often? (4) Who handles maintenance complaints? Misaligned expectations on these points cause most flatmate conflicts."
+    }
+  ]
+}

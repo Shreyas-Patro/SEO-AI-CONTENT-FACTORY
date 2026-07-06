@@ -1,0 +1,24 @@
+{
+  "source_name": "RERA-UNVERIFIED.txt",
+  "total_facts": 134,
+  "stages": {
+    "extract": {
+      "char_count": 17207,
+      "word_count": 2484
+    },
+    "chunk": {
+      "chunk_count": 27,
+      "table_preprocessing": false
+    },
+    "fact_extract": {
+      "facts_extracted": 134,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.1116
+    },
+    "plausibility": {
+      "checked": 134,
+      "flagged": 17,
+      "cost_usd": 0.0423
+    }
+  }
+}

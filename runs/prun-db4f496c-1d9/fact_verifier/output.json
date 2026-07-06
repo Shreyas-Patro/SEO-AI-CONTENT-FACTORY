@@ -1,0 +1,254 @@
+{
+  "article_id": "art-943a8963-8fc",
+  "fact_check_score": 0.5,
+  "verification": {
+    "total_claims": 24,
+    "sourced": 12,
+    "unsourced": 6,
+    "conflicting": 6,
+    "overall_score": 0.5,
+    "claims": [
+      {
+        "claim_text": "BBMP property tax is calculated using the Unit Area Value (UAV) system as per the Karnataka Municipal Corporations Act, 1976 (Section 108A).",
+        "status": "sourced",
+        "kb_fact_id": "fact-0141f217-3f4",
+        "kb_fact_text": "BBMP's Property Tax Rules define Taxable Annual Value as Unit Area Value (UAV) multiplied by Total built-up area multiplied by 10 months.",
+        "reason": "KB facts confirm BBMP uses the UAV system for property tax calculation, though the specific statutory reference to Section 108A is not mentioned in the KB.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Payment is due by 30 April each year",
+        "status": "sourced",
+        "kb_fact_id": "fact-e5e1d8d1-7b8",
+        "kb_fact_text": "Full payment due by end-April for the assessment year.",
+        "reason": "KB fact confirms full payment is due by end-April, which is consistent with 30 April as the deadline.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "5% rebate for early payment before 31 May",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8e1f4dac-add",
+        "kb_fact_text": "For FY 2025\u201326, guides report a 5% rebate for full payment made by 31 May 2026.",
+        "reason": "KB fact specifies the 5% rebate deadline is 31 May 2026 for FY 2025\u201326, not a general 31 May without year specification; the claim lacks temporal specificity.",
+        "category": "finance",
+        "numeric_value": "5%",
+        "location": null
+      },
+      {
+        "claim_text": "2% monthly penalties for delays",
+        "status": "sourced",
+        "kb_fact_id": "fact-3a5dbeff-9d5",
+        "kb_fact_text": "the operative penalty interest rate is 2% per month on overdue tax",
+        "reason": "KB fact directly confirms that 2% per month penalty applies to overdue property tax.",
+        "category": "finance",
+        "numeric_value": "2%",
+        "location": null
+      },
+      {
+        "claim_text": "For FY 2025-26, the 5% early payment rebate deadline is 31 May 2025",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8e1f4dac-add",
+        "kb_fact_text": "For FY 2025\u201326, guides report a 5% rebate for full payment made by 31 May 2026.",
+        "reason": "KB facts state the rebate deadline for FY 2025\u201326 is 31 May 2026, not 31 May 2025; the claim has the wrong year.",
+        "category": "finance",
+        "numeric_value": "5%",
+        "location": null
+      },
+      {
+        "claim_text": "For FY 2025-26, the standard payment due date is 30 April 2026",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention a 31 May 2026 rebate deadline and a 31/05/2025 extended deadline, but do not specify a standard payment due date of 30 April 2026.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Zone A (MG Road, Brigade Road) has the highest UAV rates",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ae631c26-266",
+        "kb_fact_text": "Premium central zones such as MG Road and Brigade Road have higher Unit Area Values (UAV) compared to peripheral zones.",
+        "reason": "KB facts state MG Road and Brigade Road are premium central zones with higher UAV, but do not confirm these are specifically Zone A or that Zone A has the highest rates overall.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "MG Road, Brigade Road"
+      },
+      {
+        "claim_text": "Zone F (peripheral areas) has the lowest UAV rates",
+        "status": "sourced",
+        "kb_fact_id": "fact-ae631c26-266",
+        "kb_fact_text": "Premium central zones such as MG Road and Brigade Road have higher Unit Area Values (UAV) compared to peripheral zones.",
+        "reason": "KB facts confirm that peripheral zones have lower UAV compared to premium central zones, and Zone F is identified as a peripheral zone with UAV bands of 1.5\u20133, supporting that it has the lowest rates.",
+        "category": "property",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "You need your 10-digit PID (Property Identification) number to pay online",
+        "status": "sourced",
+        "kb_fact_id": "fact-5935c433-b22",
+        "kb_fact_text": "Property tax payment requires entry of Property Identification Number (PID) or SAS Application Number and owner name.",
+        "reason": "KB facts confirm that PID (Property Identification Number) is required for online property tax payment, though they do not specify the 10-digit length.",
+        "category": "legal",
+        "numeric_value": "10",
+        "location": null
+      },
+      {
+        "claim_text": "Missing the deadline incurs 2% monthly interest on unpaid tax",
+        "status": "sourced",
+        "kb_fact_id": "fact-3a5dbeff-9d5",
+        "kb_fact_text": "The operative penalty interest rate is 2% per month on overdue tax.",
+        "reason": "KB facts directly confirm that 2% per month interest is charged on overdue tax amounts after missing payment deadlines.",
+        "category": "finance",
+        "numeric_value": "2%",
+        "location": null
+      },
+      {
+        "claim_text": "BBMP property tax is calculated as UAV \u00d7 built-up area \u00d7 10 months, minus depreciation based on building age",
+        "status": "sourced",
+        "kb_fact_id": "fact-bf8260c1-59e",
+        "kb_fact_text": "Taxable annual value = **UAV \u00d7 built\u2011up area \u00d7 10 months**, then reduced by **depreciation** based on building age.",
+        "reason": "KB fact directly confirms the complete calculation formula including both the base formula and depreciation adjustment.",
+        "category": "finance",
+        "numeric_value": "10",
+        "location": null
+      },
+      {
+        "claim_text": "Zone B includes established inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, typically 15-25 minutes by auto from MG Road",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ed60e95e-6a9",
+        "kb_fact_text": "Zone B \u2013 upscale inner residential/commercial: Indiranagar, Koramangala, core Jayanagar, Basavanagudi.",
+        "reason": "KB facts confirm the Zone B localities but contain no information about travel time (15-25 minutes by auto from MG Road), making the time-distance claim unsourced; however, the locality list is sourced.",
+        "category": "infrastructure",
+        "numeric_value": "15-25",
+        "location": "Indiranagar, Koramangala, Jayanagar, Basavanagudi"
+      },
+      {
+        "claim_text": "Zone A residential UAV may be \u20b9200+ per sq ft whilst Zone F may be \u20b950-80 per sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention Zone A UAV of \u20b92.5 per sq ft per month (not annual) and indicate higher UAV for premium zones, but provide no specific annual rates of \u20b9200+ for Zone A or \u20b950-80 for Zone F.",
+        "category": "property",
+        "numeric_value": "\u20b9200, \u20b950-80",
+        "location": null
+      },
+      {
+        "claim_text": "Tax differences of 2-3 lakh rupees for the same-sized property between Zone A and Zone F",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts do not provide comparative tax calculations between Zone A and Zone F properties of the same size; only one example (HSR Layout Zone C) is given.",
+        "category": "finance",
+        "numeric_value": "2-3 lakh",
+        "location": null
+      },
+      {
+        "claim_text": "Zone A covers premium central areas including MG Road, Brigade Road, Commercial Street, Lavelle Road",
+        "status": "sourced",
+        "kb_fact_id": "fact-2271e293-ccc",
+        "kb_fact_text": "Zone A \u2013 premium central areas: MG Road, Brigade Road, Commercial Street, Lavelle Road.",
+        "reason": "KB fact directly and verbatim confirms all four premium central areas listed as Zone A coverage.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "MG Road, Brigade Road, Commercial Street, Lavelle Road"
+      },
+      {
+        "claim_text": "Zone F includes peripheral areas like Whitefield or Sarjapur Road",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4e911bf8-8ac, fact-8da0af9b-29b, fact-05d1094d-4d3",
+        "kb_fact_text": "Zone C \u2013 IT corridors / growing suburbs: Whitefield, Marathahalli, HSR Layout, BTM Layout, JP Nagar. In Sarjapur Road: Likely Zone is C/D. Zone F \u2013 Outer, low-value areas and certain merged villages.",
+        "reason": "KB facts show Whitefield is in Zone C and Sarjapur Road is Zone C/D, not Zone F; Zone F comprises outer, low-value areas and merged villages.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "Whitefield, Sarjapur Road"
+      },
+      {
+        "claim_text": "UAV system was introduced via Section 108A of the Karnataka Municipal Corporations Act, 1976",
+        "status": "sourced",
+        "kb_fact_id": "fact-f095b027-35e",
+        "kb_fact_text": "For Bengaluru, the Act was amended to introduce assessment under the Unit Area Value (UAV) system via a new section 108A, with detailed rules",
+        "reason": "KB fact directly confirms that the UAV system was introduced via Section 108A of the KMC Act.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "BBMP Taxation Rules 2009 formally adopted the UAV system",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention UAV system and BBMP Property Tax Rules but do not specify the year 2009 or confirm formal adoption in that specific year.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Residential UAV rates are listed in Annexure I, Table I of the BBMP Taxation Rules 2009",
+        "status": "sourced",
+        "kb_fact_id": "fact-24300592-5f0",
+        "kb_fact_text": "Residential UAV table: Annexure I \u2013 Table I.",
+        "reason": "KB fact directly confirms that residential UAV rates are found in Annexure I \u2013 Table I.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "A 1,200 sq ft residential flat in Zone B with a UAV of \u20b9150 per sq ft would have a gross value of \u20b91,80,000",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about the calculation method for gross value or confirms the specific formula or example given in this claim.",
+        "category": "property",
+        "numeric_value": "1,200, \u20b9150, \u20b91,80,000",
+        "location": null
+      },
+      {
+        "claim_text": "After applying the 10-month factor and depreciation (approximately 20% for a 10-year-old building), the taxable value drops to roughly \u20b91,44,000",
+        "status": "sourced",
+        "kb_fact_id": "fact-bf8260c1-59e",
+        "kb_fact_text": "Taxable annual value = **UAV \u00d7 built\u2011up area \u00d7 10 months**, then reduced by **depreciation** based on building age.",
+        "reason": "KB fact confirms the methodology of applying 10-month factor and depreciation based on building age, which matches the claim's calculation approach.",
+        "category": "finance",
+        "numeric_value": "10, 20%, 10-year, \u20b91,44,000",
+        "location": null
+      },
+      {
+        "claim_text": "Your BBMP PID (Property Identification) is a unique 10-digit number assigned to every property in Bangalore",
+        "status": "conflicting",
+        "kb_fact_id": "fact-aec1c631-899",
+        "kb_fact_text": "In BBMP property\u2011tax context, **PID** stands for **Property Identification Number**.",
+        "reason": "KB facts confirm PID stands for Property Identification Number but do not specify that it is a '10-digit number' or that it is assigned to 'every property in Bangalore'\u2014these specific details are unsupported.",
+        "category": "legal",
+        "numeric_value": "10",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Credit and debit card payments are typically processed within 1-2 business days",
+        "status": "sourced",
+        "kb_fact_id": "fact-f82fad06-43a",
+        "kb_fact_text": "To be safe, assume **1\u20132 working days** for the transaction to fully reflect in BBMP's records and the receipt\u2011print system.",
+        "reason": "KB fact directly supports the claim that credit/debit card payments are processed within 1-2 working days for BBMP transactions.",
+        "category": "finance",
+        "numeric_value": "1-2",
+        "location": null
+      },
+      {
+        "claim_text": "UPI transactions usually complete within seconds",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about UPI transaction completion times.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

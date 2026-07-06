@@ -1,0 +1,28 @@
+{
+  "filepath": "C:\\Users\\Shrey\\AppData\\Local\\Temp\\tmp1fbflzp4.docx",
+  "topic": "Brigade",
+  "started_at": "2026-06-26T12:23:50.738107",
+  "stages": {
+    "extract": {
+      "char_count": 49320,
+      "word_count": 6918
+    },
+    "chunk": {
+      "chunk_count": 74,
+      "table_preprocessing": false
+    },
+    "fact_extract": {
+      "facts_extracted": 421,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.336
+    },
+    "plausibility": {
+      "checked": 421,
+      "flagged": 40,
+      "cost_usd": 0.1241
+    }
+  },
+  "completed_at": "2026-06-26T12:44:49.203696",
+  "total_facts": 421,
+  "total_cost_usd": 0.4601
+}

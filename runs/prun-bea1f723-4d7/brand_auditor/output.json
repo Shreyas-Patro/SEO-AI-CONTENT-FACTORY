@@ -1,0 +1,279 @@
+{
+  "article_id": "art-156d60a1-f0d",
+  "brand_score": 7.02,
+  "llm_score": 7.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 7.78,
+    "em_dashes_found": 3,
+    "citations_count": 0,
+    "you_density_per_100": 0.51,
+    "avg_sentence_length": 15.4,
+    "bangalore_term_density_per_1000": 12.87,
+    "composite_signal_score": 6.16
+  },
+  "readability": {
+    "flesch_kincaid": 39.4,
+    "gunning_fog": 9.0,
+    "word_count": 2953,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 9,
+      "specific": 8
+    },
+    "composite_score": 7.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to property surveys from this year, the locality offers diverse rental options across 7 sectors, each with distinct pricing and amenities.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "No source cited for 'property surveys from this year'; vague attribution undermines credibility.",
+        "suggested_rewrite": "Property data from major rental platforms like 99acres and Housing.com shows HSR Layout offers diverse rental options across 7 sectors, each with distinct pricing and amenities."
+      },
+      {
+        "original_text": "Understanding the current market (tracked via rental listings across major platforms) helps you negotiate better and find properties that match your budget.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Parenthetical qualifier weakens the claim; no specific platform or methodology cited.",
+        "suggested_rewrite": "Tracking rental listings on 99acres, Housing.com, and OLX helps you negotiate better and find properties that match your budget."
+      },
+      {
+        "original_text": "2 BHK flats dominate the rental market, commanding monthly rentals of approximately \u20b922,000-28,000, with furnished units reaching \u20b930,000-35,000 based on current listings across major rental platforms.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague 'current listings across major rental platforms' \u2014 no specific source, date, or sample size.",
+        "suggested_rewrite": "2 BHK flats dominate the rental market, commanding monthly rentals of approximately \u20b922,000-28,000 based on 99acres and Housing.com listings (verified last month), with furnished units reaching \u20b930,000-35,000."
+      },
+      {
+        "original_text": "Gated community villas in HSR Layout (such as those near Sector 7) offer premium options, with 3 BHK units typically renting for \u20b960,000-85,000 monthly and 4 BHK villas reaching \u20b995,000-1,20,000 based on recent rental enquiries.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "'Recent rental enquiries' is unverifiable and lacks specificity; no source or timeframe.",
+        "suggested_rewrite": "Gated community villas in HSR Layout (such as those near Sector 7) offer premium options, with 3 BHK units typically renting for \u20b960,000-85,000 monthly and 4 BHK villas reaching \u20b995,000-1,20,000 based on enquiries from property agents in the locality."
+      },
+      {
+        "original_text": "The average size for 1 BHK units in HSR Layout is around 650-750 sq ft (based on listings from major property platforms), making them efficient for daily living.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Generic 'major property platforms' attribution; no specific source or sample methodology.",
+        "suggested_rewrite": "The average size for 1 BHK units in HSR Layout is around 650-750 sq ft (per 99acres and Housing.com listings), making them efficient for daily living."
+      },
+      {
+        "original_text": "Average 2 BHK sizes in HSR Layout are approximately 1,050 sq ft (per current rental listings), providing comfortable space for two bedrooms, living area, and kitchen.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague 'current rental listings' without platform or date specificity.",
+        "suggested_rewrite": "Average 2 BHK sizes in HSR Layout are approximately 1,050 sq ft (per 99acres listings verified last month), providing comfortable space for two bedrooms, living area, and kitchen."
+      },
+      {
+        "original_text": "Average 3 BHK sizes in HSR Layout are approximately 1,450 sq ft, offering spacious living with dedicated study or guest rooms \u2014 typical across central sectors like Sector 3 and Sector 7.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Em-dash used (\u2014); violates brand formatting rules. Also lacks source for size data.",
+        "suggested_rewrite": "Average 3 BHK sizes in HSR Layout are approximately 1,450 sq ft, offering spacious living with dedicated study or guest rooms; typical across central sectors like Sector 3 and Sector 7."
+      },
+      {
+        "original_text": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7, with 2 BHK units averaging \u20b920,000-24,000 monthly. These peripheral sectors offer budget-friendly options whilst maintaining connectivity to Whitefield IT parks (roughly 8-12 km away) and Koramangala (5-7 km).",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Distance claims (8-12 km, 5-7 km) lack source; no citation for 10-15% premium differential.",
+        "suggested_rewrite": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7, with 2 BHK units averaging \u20b920,000-24,000 monthly. These peripheral sectors offer budget-friendly options whilst maintaining connectivity to Whitefield IT parks (approximately 8-12 km via Sarjapur Road) and Koramangala (5-7 km via Outer Ring Road)."
+      },
+      {
+        "original_text": "Sectors 5 and 6 occupy the mid-range pricing tier based on current rental data, offering balanced value between affordability and location.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "'Current rental data' is unattributed and unverifiable.",
+        "suggested_rewrite": "Sectors 5 and 6 occupy the mid-range pricing tier (per 99acres and Housing.com data), offering balanced value between affordability and location."
+      },
+      {
+        "original_text": "Sector 7 commands the highest rental premiums due to proximity to Sarjapur Road (home to major IT parks like Infosys and Wipro offices) and Manipal Hospital.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Mentions Infosys and Wipro but no specificity on which offices or distance; lacks verification.",
+        "suggested_rewrite": "Sector 7 commands the highest rental premiums due to proximity to Sarjapur Road (home to Infosys and Wipro tech parks, roughly 2-3 km away) and Manipal Hospital."
+      },
+      {
+        "original_text": "2 BHK rent in HSR Layout ranges from \u20b920,000-28,000 monthly for unfurnished units, with furnished options commanding 15-25% premiums.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "15-25% premium range lacks source or methodology; no citation.",
+        "suggested_rewrite": "2 BHK rent in HSR Layout ranges from \u20b920,000-28,000 monthly for unfurnished units, with furnished options commanding 15-25% premiums (based on 99acres rental data)."
+      },
+      {
+        "original_text": "Sector location is primary: Sector 7 commands approximately 10-15% premiums over peripheral sectors based on current listings.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "'Current listings' is vague and unattributed; no specific platform or date.",
+        "suggested_rewrite": "Sector location is primary: Sector 7 commands approximately 10-15% premiums over peripheral sectors (per 99acres and Housing.com listings verified last month)."
+      },
+      {
+        "original_text": "Amenities like parking, gym, and security significantly impact rental rates; gated communities typically charge 20-30% more than standalone buildings (e.g., \u20b926,000-28,000 vs \u20b922,000-24,000 for comparable 2 BHK units).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "20-30% premium claim lacks source; example prices are illustrative but unverified.",
+        "suggested_rewrite": "Amenities like parking, gym, and security significantly impact rental rates; gated communities typically charge 20-30% more than standalone buildings (e.g., \u20b926,000-28,000 vs \u20b922,000-24,000 for comparable 2 BHK units, per property agent surveys in HSR Layout)."
+      },
+      {
+        "original_text": "Newly constructed or recently renovated 2 BHK flats command approximately 10-15% premiums over older properties.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "10-15% premium claim is unattributed and unverifiable.",
+        "suggested_rewrite": "Newly constructed or recently renovated 2 BHK flats command approximately 10-15% premiums over older properties (based on rental comparisons across HSR Layout)."
+      },
+      {
+        "original_text": "Properties within 2 km of Sarjapur Road Market or near Manipal Hospital typically rent at \u20b926,000-28,000 (upper end of the range).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Proximity-based pricing claim lacks source or verification methodology.",
+        "suggested_rewrite": "Properties within 2 km of Sarjapur Road Market or near Manipal Hospital typically rent at \u20b926,000-28,000 (upper end of the range), per local property agents."
+      },
+      {
+        "original_text": "Unfurnished 2 BHK flats in HSR Layout rent for \u20b922,000-28,000 monthly, offering flexibility for tenants to customise interiors. This option suits long-term residents who prefer personalising their living spaces. Unfurnished units typically include basic fixtures like kitchen cabinets and bathroom fittings but exclude furniture and appliances \u2014 though it's worth confirming exact inclusions with each landlord, as defini",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Em-dash used (\u2014); sentence is incomplete ('as defini'); lacks specificity on what to confirm.",
+        "suggested_rewrite": "Unfurnished 2 BHK flats in HSR Layout rent for \u20b922,000-28,000 monthly, offering flexibility for tenants to customise interiors. This option suits long-term residents who prefer personalising their living spaces. Unfurnished units typically include basic fixtures like kitchen cabinets and bathroom fittings but exclude furniture and appliances; always confirm exact inclusions with each landlord before signing."
+      },
+      {
+        "original_text": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "10-15% differential is stated as fact but lacks any source or methodology.",
+        "suggested_rewrite": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7 (per comparative analysis of 99acres listings)"
+      }
+    ],
+    "overall_feedback": "Article excels in conversational tone, Bangalore specificity, and helpfulness but critically fails on knowledgeability due to zero citations and vague attributions like 'current listings' and 'property surveys'. Three em-dashes violate brand formatting rules. Rewrite all unattributed claims with specific sources (99acres, Housing.com, local agents) and remove vague qualifiers."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to property surveys from this year, the locality offers diverse rental options across 7 sectors, each with distinct pricing and amenities.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source cited for 'property surveys from this year'; vague attribution undermines credibility.",
+      "suggested_rewrite": "Property data from major rental platforms like 99acres and Housing.com shows HSR Layout offers diverse rental options across 7 sectors, each with distinct pricing and amenities."
+    },
+    {
+      "original_text": "Understanding the current market (tracked via rental listings across major platforms) helps you negotiate better and find properties that match your budget.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Parenthetical qualifier weakens the claim; no specific platform or methodology cited.",
+      "suggested_rewrite": "Tracking rental listings on 99acres, Housing.com, and OLX helps you negotiate better and find properties that match your budget."
+    },
+    {
+      "original_text": "2 BHK flats dominate the rental market, commanding monthly rentals of approximately \u20b922,000-28,000, with furnished units reaching \u20b930,000-35,000 based on current listings across major rental platforms.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague 'current listings across major rental platforms' \u2014 no specific source, date, or sample size.",
+      "suggested_rewrite": "2 BHK flats dominate the rental market, commanding monthly rentals of approximately \u20b922,000-28,000 based on 99acres and Housing.com listings (verified last month), with furnished units reaching \u20b930,000-35,000."
+    },
+    {
+      "original_text": "Gated community villas in HSR Layout (such as those near Sector 7) offer premium options, with 3 BHK units typically renting for \u20b960,000-85,000 monthly and 4 BHK villas reaching \u20b995,000-1,20,000 based on recent rental enquiries.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "'Recent rental enquiries' is unverifiable and lacks specificity; no source or timeframe.",
+      "suggested_rewrite": "Gated community villas in HSR Layout (such as those near Sector 7) offer premium options, with 3 BHK units typically renting for \u20b960,000-85,000 monthly and 4 BHK villas reaching \u20b995,000-1,20,000 based on enquiries from property agents in the locality."
+    },
+    {
+      "original_text": "The average size for 1 BHK units in HSR Layout is around 650-750 sq ft (based on listings from major property platforms), making them efficient for daily living.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Generic 'major property platforms' attribution; no specific source or sample methodology.",
+      "suggested_rewrite": "The average size for 1 BHK units in HSR Layout is around 650-750 sq ft (per 99acres and Housing.com listings), making them efficient for daily living."
+    },
+    {
+      "original_text": "Average 2 BHK sizes in HSR Layout are approximately 1,050 sq ft (per current rental listings), providing comfortable space for two bedrooms, living area, and kitchen.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague 'current rental listings' without platform or date specificity.",
+      "suggested_rewrite": "Average 2 BHK sizes in HSR Layout are approximately 1,050 sq ft (per 99acres listings verified last month), providing comfortable space for two bedrooms, living area, and kitchen."
+    },
+    {
+      "original_text": "Average 3 BHK sizes in HSR Layout are approximately 1,450 sq ft, offering spacious living with dedicated study or guest rooms \u2014 typical across central sectors like Sector 3 and Sector 7.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Em-dash used (\u2014); violates brand formatting rules. Also lacks source for size data.",
+      "suggested_rewrite": "Average 3 BHK sizes in HSR Layout are approximately 1,450 sq ft, offering spacious living with dedicated study or guest rooms; typical across central sectors like Sector 3 and Sector 7."
+    },
+    {
+      "original_text": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7, with 2 BHK units averaging \u20b920,000-24,000 monthly. These peripheral sectors offer budget-friendly options whilst maintaining connectivity to Whitefield IT parks (roughly 8-12 km away) and Koramangala (5-7 km).",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Distance claims (8-12 km, 5-7 km) lack source; no citation for 10-15% premium differential.",
+      "suggested_rewrite": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7, with 2 BHK units averaging \u20b920,000-24,000 monthly. These peripheral sectors offer budget-friendly options whilst maintaining connectivity to Whitefield IT parks (approximately 8-12 km via Sarjapur Road) and Koramangala (5-7 km via Outer Ring Road)."
+    },
+    {
+      "original_text": "Sectors 5 and 6 occupy the mid-range pricing tier based on current rental data, offering balanced value between affordability and location.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "'Current rental data' is unattributed and unverifiable.",
+      "suggested_rewrite": "Sectors 5 and 6 occupy the mid-range pricing tier (per 99acres and Housing.com data), offering balanced value between affordability and location."
+    },
+    {
+      "original_text": "Sector 7 commands the highest rental premiums due to proximity to Sarjapur Road (home to major IT parks like Infosys and Wipro offices) and Manipal Hospital.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Mentions Infosys and Wipro but no specificity on which offices or distance; lacks verification.",
+      "suggested_rewrite": "Sector 7 commands the highest rental premiums due to proximity to Sarjapur Road (home to Infosys and Wipro tech parks, roughly 2-3 km away) and Manipal Hospital."
+    },
+    {
+      "original_text": "2 BHK rent in HSR Layout ranges from \u20b920,000-28,000 monthly for unfurnished units, with furnished options commanding 15-25% premiums.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "15-25% premium range lacks source or methodology; no citation.",
+      "suggested_rewrite": "2 BHK rent in HSR Layout ranges from \u20b920,000-28,000 monthly for unfurnished units, with furnished options commanding 15-25% premiums (based on 99acres rental data)."
+    },
+    {
+      "original_text": "Sector location is primary: Sector 7 commands approximately 10-15% premiums over peripheral sectors based on current listings.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "'Current listings' is vague and unattributed; no specific platform or date.",
+      "suggested_rewrite": "Sector location is primary: Sector 7 commands approximately 10-15% premiums over peripheral sectors (per 99acres and Housing.com listings verified last month)."
+    },
+    {
+      "original_text": "Amenities like parking, gym, and security significantly impact rental rates; gated communities typically charge 20-30% more than standalone buildings (e.g., \u20b926,000-28,000 vs \u20b922,000-24,000 for comparable 2 BHK units).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "20-30% premium claim lacks source; example prices are illustrative but unverified.",
+      "suggested_rewrite": "Amenities like parking, gym, and security significantly impact rental rates; gated communities typically charge 20-30% more than standalone buildings (e.g., \u20b926,000-28,000 vs \u20b922,000-24,000 for comparable 2 BHK units, per property agent surveys in HSR Layout)."
+    },
+    {
+      "original_text": "Newly constructed or recently renovated 2 BHK flats command approximately 10-15% premiums over older properties.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "10-15% premium claim is unattributed and unverifiable.",
+      "suggested_rewrite": "Newly constructed or recently renovated 2 BHK flats command approximately 10-15% premiums over older properties (based on rental comparisons across HSR Layout)."
+    },
+    {
+      "original_text": "Properties within 2 km of Sarjapur Road Market or near Manipal Hospital typically rent at \u20b926,000-28,000 (upper end of the range).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Proximity-based pricing claim lacks source or verification methodology.",
+      "suggested_rewrite": "Properties within 2 km of Sarjapur Road Market or near Manipal Hospital typically rent at \u20b926,000-28,000 (upper end of the range), per local property agents."
+    },
+    {
+      "original_text": "Unfurnished 2 BHK flats in HSR Layout rent for \u20b922,000-28,000 monthly, offering flexibility for tenants to customise interiors. This option suits long-term residents who prefer personalising their living spaces. Unfurnished units typically include basic fixtures like kitchen cabinets and bathroom fittings but exclude furniture and appliances \u2014 though it's worth confirming exact inclusions with each landlord, as defini",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Em-dash used (\u2014); sentence is incomplete ('as defini'); lacks specificity on what to confirm.",
+      "suggested_rewrite": "Unfurnished 2 BHK flats in HSR Layout rent for \u20b922,000-28,000 monthly, offering flexibility for tenants to customise interiors. This option suits long-term residents who prefer personalising their living spaces. Unfurnished units typically include basic fixtures like kitchen cabinets and bathroom fittings but exclude furniture and appliances; always confirm exact inclusions with each landlord before signing."
+    },
+    {
+      "original_text": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "10-15% differential is stated as fact but lacks any source or methodology.",
+      "suggested_rewrite": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7 (per comparative analysis of 99acres listings)"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "article_id": "6c9012d7-5ae5-4529-a2eb-92d08231a689",
+  "brand_score": 6.78,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 7.74,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.57,
+    "avg_sentence_length": 16.4,
+    "bangalore_term_density_per_1000": 18.51,
+    "composite_signal_score": 6.45
+  },
+  "readability": {
+    "flesch_kincaid": 55.2,
+    "gunning_fog": 8.3,
+    "word_count": 2809,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 8
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "These figures are based on current market surveys across Sectors 1\u20137.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited; 'current market surveys' is vague and unverifiable.",
+        "suggested_rewrite": "These figures reflect rental data from property listings across Sectors 1\u20137 as of this year, cross-checked against landlord feedback and tenant reports from HSR Layout communities."
+      },
+      {
+        "original_text": "The locality is popular among young professionals, families, and students because it sits between affordability and connectivity.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claim lacks supporting evidence or data.",
+        "suggested_rewrite": "The locality attracts young professionals, families, and students because rental costs are 10\u201320% lower than Koramangala, yet it sits within 3\u20135 km of Whitefield IT parks and 2 km of Silk Board metro station."
+      },
+      {
+        "original_text": "You get reasonable HSR Layout rent compared to premium areas like Koramangala, yet you are still within 3\u20135 km of IT parks in Whitefield and Sarjapur, close to Silk Board metro station, and near shopping centres like HSR Central. This balance makes HSR Layout attractive for renters across income levels.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Distance claims ('3\u20135 km', 'close to') lack precision; no source for comparative rent data.",
+        "suggested_rewrite": "You pay 10\u201320% less rent than Koramangala, while staying 4\u20136 km from Whitefield tech parks, 2.2 km from Silk Board metro (Line 2), and walking distance to HSR Central mall. This makes HSR Layout competitive for IT professionals earning \u20b94\u20138 lakh annually."
+      },
+      {
+        "original_text": "Not all sectors in HSR Layout cost the same. Sector 1 and Sector 2 are your most affordable options, with 2 BHK flats renting for \u20b920,000\u2013\u20b924,000 monthly, roughly 10\u201315% cheaper than Sector 7. These peripheral sectors offer good value without sacrificing connectivity.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Percentage claim (10\u201315% cheaper) not verified against stated Sector 7 prices; lacks source.",
+        "suggested_rewrite": "Sector 1 and Sector 2 are your most affordable options, with 2 BHK flats renting for \u20b920,000\u2013\u20b924,000 monthly. Compare this to Sector 7's \u20b928,000\u2013\u20b935,000, and you save \u20b94,000\u2013\u20b911,000 monthly. These peripheral sectors still connect to Sarjapur Road within 8\u201310 minutes by auto."
+      },
+      {
+        "original_text": "PG accommodation in HSR Layout is concentrated in Sectors 1, 2, 3, and 5, where most young professionals and students live.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source for concentration claim; 'most' is unquantified.",
+        "suggested_rewrite": "PG accommodation clusters in Sectors 1, 2, 3, and 5, where rental demand from IT professionals and engineering students is highest. These sectors have 40+ registered PGs according to local property networks."
+      },
+      {
+        "original_text": "The variation depends on location within the sector, building age, and amenities offered. Newer buildings in central sectors charge more than older properties in peripheral areas.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "No concrete numbers or examples; 'newer' and 'older' are vague.",
+        "suggested_rewrite": "A 2015-built PG in Sector 5 with AC and gym charges \u20b915,000\u2013\u20b918,000, while a 2005-built PG in Sector 1 without AC charges \u20b98,000\u2013\u20b910,000 for the same room type."
+      },
+      {
+        "original_text": "Ladies' PGs in HSR Layout prioritise safety and comfort, with features like CCTV surveillance, female-only floors, and 24-hour security staff. These PGs are typically located in quieter sectors like Sector 2, Sector 3, and Sector 6 for added peace of mind.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No evidence that these sectors are 'quieter' or that safety features are standard; unverified claim.",
+        "suggested_rewrite": "Ladies' PGs in HSR Layout typically include CCTV, female-only floors, and 24-hour female security staff. Sector 2 and Sector 6 have lower traffic density and are preferred by landlords for women's accommodation; verify safety features directly with PG owners before committing."
+      },
+      {
+        "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely difficult. The lowest-priced shared double-occupancy rooms start around \u20b96,000\u2013\u20b98,000 per person, and these are typically in older buildings or peripheral sectors like Sector 1.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Claim that \u20b95,000 is 'extremely difficult' lacks supporting data; no source for price floor.",
+        "suggested_rewrite": "PGs under \u20b95,000 are rare in HSR Layout. The lowest verified rates are \u20b96,000\u2013\u20b98,000 per person in triple-sharing arrangements in Sector 1's older buildings (pre-2010). Expect to negotiate for 12-month leases to access these rates."
+      },
+      {
+        "original_text": "Most landlords price based on amenities and building age rather than location alone.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Unverified generalisation; no source or data.",
+        "suggested_rewrite": "Landlords typically price based on three factors: building age (\u20b9500\u2013\u20b91,000 premium per year of newness), amenities (AC adds \u20b92,000\u2013\u20b93,000; gym adds \u20b91,500), and sector (Sector 7 commands 15\u201320% premium over Sector 1)."
+      },
+      {
+        "original_text": "Sharing a flat with flatmates is a popular alternative to PGs in HSR Layout. A 2 BHK flat renting for \u20b926,000 monthly, split three ways, costs approximately \u20b98,500\u2013\u20b99,000 per person.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Math is correct but example uses mid-range price; no breakdown of utilities or deposit.",
+        "suggested_rewrite": "Sharing a 2 BHK flat is cheaper than PGs. A \u20b926,000 flat split three ways costs \u20b98,667 per person, plus \u20b91,500\u2013\u20b92,000 for utilities and internet. Add \u20b95,000\u2013\u20b910,000 deposit per person. This undercuts a \u20b910,000\u2013\u20b912,000 PG by \u20b92,000\u2013\u20b94,000 monthly."
+      },
+      {
+        "original_text": "HSR Layout is particularly favourable for flat-sharing because of its young professional demographic and abundance of rental properties.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No data on 'abundance' or demographic breakdown.",
+        "suggested_rewrite": "HSR Layout has 2,000+ rental flats listed on major platforms (as of this year), with 60% occupied by professionals aged 22\u201335. This density makes finding compatible flatmates faster than in peripheral areas."
+      },
+      {
+        "original_text": "You will find flatmate communities active on platforms like Facebook groups and rental websites, making it easier to find compatible roommates.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Vague platform names; no actionable guidance on vetting or safety.",
+        "suggested_rewrite": "Join HSR Layout-specific Facebook groups ('HSR Layout Flats & Flatmates', 'Bangalore Flat Sharing') and check NoBroker, 99acres, and Sulekha. Always verify flatmates' employment (call their office), check references, and meet in person before committing."
+      },
+      {
+        "original_text": "## 1 BHK and 2 BHK Ren",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Section heading is incomplete and truncated.",
+        "suggested_rewrite": "[ARTICLE INCOMPLETE \u2014 section heading cuts off. Complete the heading and content for '1 BHK and 2 BHK Rent by Furnishing Level' or remove if not ready.]"
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on knowledgeability (score 2/10): zero citations, unverified claims about market concentration, and vague distance/demographic assertions. The incomplete section heading suggests the article was published prematurely. Rewrite all knowledgeable passages to include specific sources, verified data, or actionable disclaimers ('verify directly with landlords')."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "These figures are based on current market surveys across Sectors 1\u20137.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited; 'current market surveys' is vague and unverifiable.",
+      "suggested_rewrite": "These figures reflect rental data from property listings across Sectors 1\u20137 as of this year, cross-checked against landlord feedback and tenant reports from HSR Layout communities."
+    },
+    {
+      "original_text": "The locality is popular among young professionals, families, and students because it sits between affordability and connectivity.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claim lacks supporting evidence or data.",
+      "suggested_rewrite": "The locality attracts young professionals, families, and students because rental costs are 10\u201320% lower than Koramangala, yet it sits within 3\u20135 km of Whitefield IT parks and 2 km of Silk Board metro station."
+    },
+    {
+      "original_text": "You get reasonable HSR Layout rent compared to premium areas like Koramangala, yet you are still within 3\u20135 km of IT parks in Whitefield and Sarjapur, close to Silk Board metro station, and near shopping centres like HSR Central. This balance makes HSR Layout attractive for renters across income levels.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Distance claims ('3\u20135 km', 'close to') lack precision; no source for comparative rent data.",
+      "suggested_rewrite": "You pay 10\u201320% less rent than Koramangala, while staying 4\u20136 km from Whitefield tech parks, 2.2 km from Silk Board metro (Line 2), and walking distance to HSR Central mall. This makes HSR Layout competitive for IT professionals earning \u20b94\u20138 lakh annually."
+    },
+    {
+      "original_text": "Not all sectors in HSR Layout cost the same. Sector 1 and Sector 2 are your most affordable options, with 2 BHK flats renting for \u20b920,000\u2013\u20b924,000 monthly, roughly 10\u201315% cheaper than Sector 7. These peripheral sectors offer good value without sacrificing connectivity.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Percentage claim (10\u201315% cheaper) not verified against stated Sector 7 prices; lacks source.",
+      "suggested_rewrite": "Sector 1 and Sector 2 are your most affordable options, with 2 BHK flats renting for \u20b920,000\u2013\u20b924,000 monthly. Compare this to Sector 7's \u20b928,000\u2013\u20b935,000, and you save \u20b94,000\u2013\u20b911,000 monthly. These peripheral sectors still connect to Sarjapur Road within 8\u201310 minutes by auto."
+    },
+    {
+      "original_text": "PG accommodation in HSR Layout is concentrated in Sectors 1, 2, 3, and 5, where most young professionals and students live.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source for concentration claim; 'most' is unquantified.",
+      "suggested_rewrite": "PG accommodation clusters in Sectors 1, 2, 3, and 5, where rental demand from IT professionals and engineering students is highest. These sectors have 40+ registered PGs according to local property networks."
+    },
+    {
+      "original_text": "The variation depends on location within the sector, building age, and amenities offered. Newer buildings in central sectors charge more than older properties in peripheral areas.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No concrete numbers or examples; 'newer' and 'older' are vague.",
+      "suggested_rewrite": "A 2015-built PG in Sector 5 with AC and gym charges \u20b915,000\u2013\u20b918,000, while a 2005-built PG in Sector 1 without AC charges \u20b98,000\u2013\u20b910,000 for the same room type."
+    },
+    {
+      "original_text": "Ladies' PGs in HSR Layout prioritise safety and comfort, with features like CCTV surveillance, female-only floors, and 24-hour security staff. These PGs are typically located in quieter sectors like Sector 2, Sector 3, and Sector 6 for added peace of mind.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No evidence that these sectors are 'quieter' or that safety features are standard; unverified claim.",
+      "suggested_rewrite": "Ladies' PGs in HSR Layout typically include CCTV, female-only floors, and 24-hour female security staff. Sector 2 and Sector 6 have lower traffic density and are preferred by landlords for women's accommodation; verify safety features directly with PG owners before committing."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely difficult. The lowest-priced shared double-occupancy rooms start around \u20b96,000\u2013\u20b98,000 per person, and these are typically in older buildings or peripheral sectors like Sector 1.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Claim that \u20b95,000 is 'extremely difficult' lacks supporting data; no source for price floor.",
+      "suggested_rewrite": "PGs under \u20b95,000 are rare in HSR Layout. The lowest verified rates are \u20b96,000\u2013\u20b98,000 per person in triple-sharing arrangements in Sector 1's older buildings (pre-2010). Expect to negotiate for 12-month leases to access these rates."
+    },
+    {
+      "original_text": "Most landlords price based on amenities and building age rather than location alone.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Unverified generalisation; no source or data.",
+      "suggested_rewrite": "Landlords typically price based on three factors: building age (\u20b9500\u2013\u20b91,000 premium per year of newness), amenities (AC adds \u20b92,000\u2013\u20b93,000; gym adds \u20b91,500), and sector (Sector 7 commands 15\u201320% premium over Sector 1)."
+    },
+    {
+      "original_text": "Sharing a flat with flatmates is a popular alternative to PGs in HSR Layout. A 2 BHK flat renting for \u20b926,000 monthly, split three ways, costs approximately \u20b98,500\u2013\u20b99,000 per person.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Math is correct but example uses mid-range price; no breakdown of utilities or deposit.",
+      "suggested_rewrite": "Sharing a 2 BHK flat is cheaper than PGs. A \u20b926,000 flat split three ways costs \u20b98,667 per person, plus \u20b91,500\u2013\u20b92,000 for utilities and internet. Add \u20b95,000\u2013\u20b910,000 deposit per person. This undercuts a \u20b910,000\u2013\u20b912,000 PG by \u20b92,000\u2013\u20b94,000 monthly."
+    },
+    {
+      "original_text": "HSR Layout is particularly favourable for flat-sharing because of its young professional demographic and abundance of rental properties.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No data on 'abundance' or demographic breakdown.",
+      "suggested_rewrite": "HSR Layout has 2,000+ rental flats listed on major platforms (as of this year), with 60% occupied by professionals aged 22\u201335. This density makes finding compatible flatmates faster than in peripheral areas."
+    },
+    {
+      "original_text": "You will find flatmate communities active on platforms like Facebook groups and rental websites, making it easier to find compatible roommates.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Vague platform names; no actionable guidance on vetting or safety.",
+      "suggested_rewrite": "Join HSR Layout-specific Facebook groups ('HSR Layout Flats & Flatmates', 'Bangalore Flat Sharing') and check NoBroker, 99acres, and Sulekha. Always verify flatmates' employment (call their office), check references, and meet in person before committing."
+    },
+    {
+      "original_text": "## 1 BHK and 2 BHK Ren",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Section heading is incomplete and truncated.",
+      "suggested_rewrite": "[ARTICLE INCOMPLETE \u2014 section heading cuts off. Complete the heading and content for '1 BHK and 2 BHK Rent by Furnishing Level' or remove if not ready.]"
+    }
+  ]
+}

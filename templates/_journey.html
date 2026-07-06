@@ -187,6 +187,31 @@
 .art-no-select { display:flex; align-items:center; justify-content:center; height:160px; color:#4b5563; font-size:13px; flex-direction:column; gap:8px; }
 .jny-open-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#1d4ed8; color:#fff; border-radius:6px; font-size:12px; font-weight:500; text-decoration:none; margin-bottom:16px; }
 .jny-open-btn:hover { background:#2563eb; }
+
+/* ── Stage 6: Coverage Map ── */
+.cov-search-bar { display:flex; gap:10px; align-items:center; margin-bottom:20px; }
+.cov-search-bar input { flex:1; max-width:360px; background:#111827; border:1px solid #374151; border-radius:6px; padding:7px 12px; color:#e2e8f0; font-size:12px; outline:none; }
+.cov-search-bar input:focus { border-color:#3b82f6; }
+.cov-stat { font-size:11px; color:#4b5563; }
+.cov-art-row { border:1px solid #1f2937; border-radius:8px; margin-bottom:8px; overflow:hidden; }
+.cov-art-header { display:flex; gap:10px; align-items:flex-start; padding:10px 14px; cursor:pointer; background:#111827; transition:background .12s; }
+.cov-art-header:hover { background:#151e2d; }
+.cov-art-title { font-size:12px; font-weight:600; color:#f1f5f9; flex:1; line-height:1.4; }
+.cov-art-kw { font-size:11px; color:#60a5fa; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+.cov-art-body { display:none; padding:12px 14px; background:#0a1118; border-top:1px solid #1f2937; }
+.cov-art-body.open { display:block; }
+.cov-kw-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+.cov-chip { font-size:10px; padding:2px 8px; border-radius:8px; }
+.cov-chip-sec  { background:#2d1b69; color:#c4b5fd; border:1px solid #6d28d9; }
+.cov-chip-supp { background:#1f2937; color:#94a3b8; border:1px solid #374151; }
+.cov-chip-paa  { background:#3b0764; color:#f0abfc; border:1px solid #7e22ce; }
+.cov-directive { background:#0d1525; border:1px solid #1e3a5f; border-radius:6px; padding:10px 12px; font-size:11px; color:#93c5fd; line-height:1.6; margin-top:8px; }
+.cov-comp-box  { background:#1a0000; border:1px solid #991b1b; border-radius:6px; padding:10px 12px; font-size:11px; color:#fca5a5; line-height:1.6; margin-top:8px; }
+.cov-schema-tag { font-size:10px; padding:2px 8px; border-radius:8px; background:#052e16; color:#4ade80; border:1px solid #166534; }
+.cov-vacuum-tag { font-size:10px; padding:2px 8px; border-radius:8px; background:#1e3a5f; color:#93c5fd; border:1px solid #1d4ed8; }
+.paa-index-row { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #1a2030; }
+.paa-index-row:last-child { border-bottom:none; }
+.paa-covered-badge { font-size:10px; padding:2px 8px; border-radius:8px; white-space:nowrap; flex-shrink:0; }
 </style>
 {% endblock %}
 
@@ -377,10 +402,154 @@ function buildAnalysisHtml(analysis) {
         <strong>How to use it:</strong> The content gaps and priority queries directly inform which articles to write first and what angles are missing from the current search landscape.
       </div>
       ${summary ? `<div style="color:#cbd5e1;line-height:1.7;margin-bottom:${gaps.length || topQ.length ? '14px' : '0'}">${esc(summary)}</div>` : ''}
-      ${gaps.length ? `<div style="margin-bottom:12px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Content Gaps</div>${gapItems}</div>` : ''}
-      ${topQ.length ? `<div style="margin-bottom:${competes.length ? '12px' : '0'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Priority Targets (write these first)</div>${qItems}</div>` : ''}
-      ${competes.length ? `<div style="margin-bottom:${relatedItems ? '12px' : '0'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Key Competitors</div>${compItems}</div>` : ''}
-      ${relatedItems ? `<div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:6px;font-weight:600">Explore Adjacent Topics</div><div class="rs-tags">${relatedItems}</div></div>` : ''}
+      ${gaps.length ? `
+        <div style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;font-weight:600">Content Gaps</div>
+            <button class="info-btn" onclick="toggleInfo('info-content-gaps')">ⓘ</button>
+          </div>
+          <div class="info-panel" id="info-content-gaps">
+            <strong>What is this?</strong> Queries and topic angles where current search results have no clear, authoritative answer — either no featured snippet exists, results are thin, or no AI Overview covers the question.<br>
+            <strong>Input:</strong> The Trend Scout AI (Claude Haiku) analyzed 15 live SERP results, 30+ People Also Ask questions, 20 autocomplete suggestions, and AEO opportunity scores to identify these gaps.<br>
+            <strong>How to use:</strong> Each gap is a direct brief for an article section or a standalone article. Topics with gaps + high AEO scores are the highest-ROI content to write first.
+          </div>
+          ${gapItems}
+        </div>` : ''}
+      ${topQ.length ? `
+        <div style="margin-bottom:${competes.length ? '12px' : '0'}">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;font-weight:600">Priority Targets (write these first)</div>
+            <button class="info-btn" onclick="toggleInfo('info-priority-targets')">ⓘ</button>
+          </div>
+          <div class="info-panel" id="info-priority-targets">
+            <strong>What is this?</strong> The top 5 queries the Trend Scout AI recommends targeting first — selected for the combination of search demand, open SERP feature slots (no strong featured snippet holder), and strategic fit.<br>
+            <strong>How was it inferred?</strong> The AI (Claude Haiku) read: AEO opportunity scores per query (0–100, algorithmic), People Also Ask patterns, competitor presence counts, and Google Trends direction — then ranked by combined opportunity. This is an AI inference, not a mechanical sort.<br>
+            <strong>Bold text:</strong> The exact query to target (use as your H1 or article focus).<br>
+            <strong>Sub-text below it:</strong> The AI's reasoning for why this query is high priority.
+          </div>
+          ${qItems}
+        </div>` : ''}
+      ${competes.length ? `
+        <div style="margin-bottom:${relatedItems ? '12px' : '0'}">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;font-weight:600">Key Competition</div>
+            <button class="info-btn" onclick="toggleInfo('info-key-comp')">ⓘ</button>
+          </div>
+          <div class="info-panel" id="info-key-comp">
+            <strong>What is this?</strong> The domains that appeared most frequently in actual Google search results (SerpAPI) when the pipeline ran 15 queries for this topic — these are the sites you need to outrank.<br>
+            <strong>Source:</strong> Live SERP data from 15 queries run by the Trend Scout agent (geo-targeted: Bangalore, India). The list is NOT hardcoded — it reflects whoever was actually ranking at the time the pipeline ran.<br>
+            <strong>Bold name:</strong> The competitor domain.<br>
+            <strong>Text after it:</strong> AI-inferred strength based on URL patterns and 200-character SERP snippets — not a full content audit. Use the Competitors tab (Tab 3) for per-query detail.
+          </div>
+          ${compItems}
+        </div>` : ''}
+      ${relatedItems ? `
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;font-weight:600">Explore Adjacent Topics</div>
+            <button class="info-btn" onclick="toggleInfo('info-adjacent')">ⓘ</button>
+          </div>
+          <div class="info-panel" id="info-adjacent">
+            <strong>What is this?</strong> Related topics the AI suggests exploring as follow-up content — typically sub-topics or closely connected subjects that share search intent with your main topic.<br>
+            <strong>Source:</strong> Generated by the Trend Scout AI (Claude Haiku) based on PAA patterns, related search clusters, and autocomplete signals. These are topic ideas, not yet keyword-analyzed clusters.<br>
+            <strong>Note:</strong> These topics are not automatically queued for analysis. To run one, start a new pipeline run with that topic as the input.
+          </div>
+          <div class="rs-tags">${relatedItems}</div>
+        </div>` : ''}
+    </div>`;
+}
+
+function buildTrendChartHtml(tr) {
+  const timeline = tr.timeline || [];
+  if (timeline.length < 2) return '';
+
+  const W = 600, H = 80, PAD_X = 2, PAD_Y = 6;
+  const vals = timeline.map(p => p.value);
+  const maxV = Math.max(...vals) || 1;
+
+  const pts = vals.map((v, i) => {
+    const x = PAD_X + (i / (vals.length - 1)) * (W - 2 * PAD_X);
+    const y = H - PAD_Y - ((v / maxV) * (H - 2 * PAD_Y));
+    return [x.toFixed(1), y.toFixed(1)];
+  });
+
+  const polyPts = pts.map(p => p.join(',')).join(' ');
+  const areaPath = [
+    `M ${pts[0].join(' ')}`,
+    ...pts.slice(1).map(p => `L ${p.join(' ')}`),
+    `L ${pts[pts.length-1][0]} ${H}`,
+    `L ${pts[0][0]} ${H}`,
+    'Z'
+  ].join(' ');
+
+  const dir = tr.direction || 'stable';
+  const isUp   = ['up','rising','rising_fast'].includes(dir);
+  const isDown = ['down','declining','declining_fast'].includes(dir);
+  const color  = isUp ? '#4ade80' : isDown ? '#f87171' : '#60a5fa';
+
+  const firstDate = timeline[0].date || '';
+  const lastDate  = timeline[timeline.length - 1].date || '';
+
+  return `
+    <div style="margin-top:8px">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:72px;display:block;overflow:visible" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="tg-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${color}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#tg-grad)"/>
+        <polyline points="${polyPts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#4b5563;margin-top:2px">
+        <span>${esc(firstDate)}</span>
+        <span>${esc(lastDate)}</span>
+      </div>
+    </div>`;
+}
+
+function buildTrendQueriesHtml(tr) {
+  const rising = tr.rising_queries_detail || (tr.rising_queries || []).map(q => ({query:q, value:'Breakout', extracted_value:0}));
+  const top    = tr.top_queries_detail    || (tr.top_queries    || []).map(q => ({query:q, value:'',         extracted_value:0}));
+  if (!rising.length && !top.length) return '';
+
+  const topRows = top.map(r => {
+    const barW = r.extracted_value ? Math.round((r.extracted_value / 100) * 80) : 0;
+    return `
+      <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1a2030">
+        <div style="flex:1;min-width:0;font-size:12px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.query)}</div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+          ${barW ? `<div style="width:60px;height:4px;background:#1f2937;border-radius:2px;overflow:hidden"><div style="width:${barW}%;height:100%;background:#60a5fa;border-radius:2px"></div></div>` : ''}
+          <span style="font-size:11px;font-family:monospace;color:#60a5fa;min-width:28px;text-align:right">${esc(r.value || '')}</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const risingRows = rising.map(r => {
+    const isBreakout = String(r.value).toLowerCase() === 'breakout' || r.extracted_value > 999;
+    const badge = isBreakout
+      ? `<span style="background:#2d1b00;color:#fb923c;border:1px solid #c2410c;border-radius:10px;font-size:10px;padding:2px 7px;font-weight:700;white-space:nowrap">Breakout</span>`
+      : `<span style="background:#052e16;color:#4ade80;border:1px solid #166534;border-radius:10px;font-size:10px;padding:2px 7px;font-weight:700;white-space:nowrap">+${esc(String(r.value || r.extracted_value || ''))}</span>`;
+    return `
+      <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1a2030">
+        <div style="flex:1;min-width:0;font-size:12px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.query)}</div>
+        ${badge}
+      </div>`;
+  }).join('');
+
+  return `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      ${top.length ? `
+        <div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;font-weight:700;margin-bottom:6px">Top Queries</div>
+          ${topRows}
+        </div>` : ''}
+      ${rising.length ? `
+        <div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;font-weight:700;margin-bottom:6px">Rising Queries</div>
+          ${risingRows}
+        </div>` : ''}
     </div>`;
 }
 
@@ -392,28 +561,31 @@ function renderStage1() {
   const totalRelated = (t.related_searches || []).length;
   const totalAC      = (t.autocomplete || []).length;
 
-  // Hero — topic + cool Google Trends visual (no text badges)
+  // Hero — topic + Google Trends visual
   const avgInterest  = tr.average_interest || 0;
   const peakInterest = tr.peak_interest    || 0;
   const dir          = tr.direction || 'stable';
-  const trendColor   = dir === 'up' ? '#4ade80' : dir === 'down' ? '#f87171' : '#60a5fa';
-  const dirLabel     = dir === 'up' ? '▲ growing' : dir === 'down' ? '▼ declining' : '→ stable';
+  const isUp   = ['up','rising','rising_fast'].includes(dir);
+  const isDown = ['down','declining','declining_fast'].includes(dir);
+  const trendColor = isUp ? '#4ade80' : isDown ? '#f87171' : '#60a5fa';
+  const dirLabel   = isUp ? '▲ growing' : isDown ? '▼ declining' : '→ stable';
+  const hasTrends  = !!avgInterest;
+
   const heroHtml = `
     <div class="jny-hero" style="flex-direction:column;align-items:flex-start;gap:12px">
       <span class="jny-hero-kw">${esc(journeyData.run.topic)}</span>
-      ${avgInterest ? `
-      <div style="width:100%;max-width:360px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">
-          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563" data-tip="Google Trends interest score (0–100) averaged over the past 12 months. 100 = peak popularity ever recorded for this topic.">Google Trends Interest</span>
-          <span style="font-size:10px;color:#4b5563">peak ${peakInterest}</span>
+      ${hasTrends ? `
+      <div style="width:100%">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563" data-tip="Google Trends interest score (0–100) for Karnataka, India over the past 12 months. 100 = peak popularity ever recorded for this topic.">Interest Over Time · Karnataka, India</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;font-weight:700;color:${trendColor}">${avgInterest} / 100 avg</span>
+            <span style="font-size:11px;color:${trendColor}">${dirLabel}</span>
+            ${tr.is_seasonal ? `<span style="font-size:10px;color:#fbbf24">◈ seasonal</span>` : ''}
+          </div>
         </div>
-        <div style="background:#1f2937;border-radius:6px;height:10px;position:relative;overflow:hidden" data-tip="${dir === 'up' ? 'Growing — search demand is increasing month-over-month.' : dir === 'down' ? 'Declining — search demand has dropped from peak. Focus on evergreen subtopics.' : 'Stable — consistent search demand, good for long-term content.'}">
-          <div style="width:${avgInterest}%;height:100%;background:${trendColor};border-radius:6px;opacity:.85"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;margin-top:4px">
-          <span style="font-size:12px;font-weight:700;color:${trendColor}">${avgInterest} / 100</span>
-          <span style="font-size:11px;color:${trendColor}">${dirLabel}</span>
-        </div>
+        ${buildTrendChartHtml(tr)}
+        ${buildTrendQueriesHtml(tr)}
       </div>` : ''}
     </div>`;
 
@@ -479,6 +651,22 @@ function renderStage1() {
     `<div style="padding:3px 0;color:#94a3b8;font-family:monospace;font-size:11px">${esc(s)}</div>`).join('');
 
   el('stage-1').innerHTML = `
+    <div style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:8px;background:#111827;border:1px solid #374151;border-radius:8px;padding:8px 12px">
+        <svg width="14" height="14" fill="none" stroke="#4b5563" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input
+          id="art-search-input"
+          type="text"
+          placeholder="Find article by keyword, PAA question, or title…"
+          oninput="searchArticles(this.value)"
+          style="flex:1;background:none;border:none;outline:none;color:#e2e8f0;font-size:12px;min-width:0">
+        <button onclick="clearArticleSearch()"
+                style="background:none;border:none;color:#4b5563;cursor:pointer;font-size:16px;padding:0;line-height:1;display:none"
+                id="art-search-clear">×</button>
+      </div>
+      <div id="art-search-results" style="display:none;margin-top:8px"></div>
+    </div>
+    <div id="art-search-main">
     ${heroHtml}
     ${analysisHtml}
     ${quickWinsHtml}
@@ -525,7 +713,8 @@ function renderStage1() {
       <div style="background:#111827;border:1px solid #1f2937;border-radius:6px;padding:10px 14px;max-height:240px;overflow-y:auto;columns:2;column-gap:16px">
         ${acHtml || '<div style="color:#4b5563;font-size:12px">No autocomplete data.</div>'}
       </div>
-    </div>`;
+    </div>
+    </div>`; /* close art-search-main */
 }
 
 // ── Stage 2: Keywords ──────────────────────────────────────────────────────
@@ -885,7 +1074,39 @@ function renderStage4() {
 
   // Priority badge
   const priorityHtml = b.priority != null
-    ? `<span class="badge badge-flat" data-tip="Internal priority score (0–100). Higher = should be written earlier. Calculated from search volume, competition, and strategic importance.">${b.priority} priority</span>`
+    ? `<span class="badge badge-flat" data-tip="Priority score (0–100). Driven by total capturable search volume across the full keyword family (primary + head term + secondary), AEO opportunity, and competition. Higher = write this sooner.">${b.priority} priority</span>`
+    : '';
+
+  // Total capturable volume — computed client-side so it works on old runs too
+  const _kdpMeta = briefData.keyword_density_plan || {};
+  (function() {
+    // Accumulate deduplicated volumes across primary + head term + secondary + long-tail
+    const _seen = new Set();
+    let _tcv = 0;
+    function _addKw(name, vol) {
+      const n = (name || '').toLowerCase().trim();
+      if (!n || _seen.has(n)) return;
+      _seen.add(n);
+      _tcv += (vol || 0);
+    }
+    _addKw(_kdpMeta.primary_keyword, _kdpMeta.primary_volume);
+    if (_kdpMeta.head_term) _addKw(_kdpMeta.head_term, _kdpMeta.head_term_volume);
+    (_kdpMeta.secondary_keywords || []).forEach(s => {
+      const k = typeof s === 'object' ? s.keyword : String(s);
+      _addKw(k, typeof s === 'object' ? s.volume : 0);
+    });
+    (_kdpMeta.long_tail_keywords || []).forEach(lt => {
+      const k = typeof lt === 'object' ? lt.keyword : String(lt);
+      _addKw(k, typeof lt === 'object' ? lt.volume : 0);
+    });
+    // Fallback: if we have a stored value (new runs), prefer it
+    const _stored = _kdpMeta.total_capturable_volume;
+    window._currentTCV = (_stored && _stored > _tcv) ? _stored : _tcv;
+  })();
+  const _tcv = window._currentTCV || 0;
+  const _tcvFmt = _tcv >= 1000 ? ((_tcv / 1000).toFixed(1) + 'K') : (_tcv > 0 ? String(_tcv) : null);
+  const totalVolHtml = _tcvFmt
+    ? `<span class="badge badge-flat" style="color:#34d399;border-color:#064e3b" data-tip="Total monthly searches this article can realistically capture — primary keyword (${(_kdpMeta.primary_volume||0).toLocaleString()}/mo) + head term ${_kdpMeta.head_term ? '&quot;'+_kdpMeta.head_term+'&quot; ('+(_kdpMeta.head_term_volume||0).toLocaleString()+'/mo)' : '(none)'} + secondary + long-tail keywords, deduplicated. An article ranks for the full keyword family, not just its primary.">~${_tcvFmt}/mo total reach</span>`
     : '';
 
   // SERP signals
@@ -944,6 +1165,7 @@ function renderStage4() {
       <div class="brief-art-meta">
         <span class="badge ${typeCls}" data-tip="${esc(a.type === 'hub' ? 'Hub article — the main piece covering the full topic. Other spoke articles link back to it.' : a.type === 'faq' ? 'FAQ article — answers common questions. Good for PAA rankings and voice search.' : 'Spoke article — covers a specific sub-topic and links back to the hub.')}">${esc(a.type||'article')}</span>
         ${priorityHtml}
+        ${totalVolHtml}
         <span style="font-family:monospace;font-size:11px;color:#60a5fa">/${esc(a.slug)}</span>
         <span style="font-size:11px;color:#6b7280">target: ${Number(a.word_count_target||0).toLocaleString()} words</span>
         ${serpSignalsHtml}
@@ -966,29 +1188,97 @@ function renderStage4() {
       </div>
       ${(() => {
         const pk   = briefData.primary_keyword || '';
-        const secs = briefData.secondary_keywords || [];
-        const sup  = briefData.supporting_keywords || [];
         const vols = briefData.keyword_volumes || {};
-        const allKws = [
-          { kw: pk,  type: 'primary',   label: 'Primary' },
-          ...secs.map(k => ({ kw: k, type: 'secondary', label: 'Secondary' })),
-          ...sup.filter(k => !secs.includes(k) && k !== pk).map(k => ({ kw: k, type: 'supporting', label: 'Supporting' })),
-        ];
-        const typeStyle = { primary: 'color:#60a5fa;font-weight:700', secondary: 'color:#a78bfa', supporting: 'color:#94a3b8' };
+        // Normalized lookup: strips trailing ? ! so PAA questions match GKP-returned keys
+        const _normKw = s => (s||'').trim().replace(/[?!.,;:]+$/, '').toLowerCase();
+        const volsNorm = {};
+        for (const [k, v] of Object.entries(vols)) volsNorm[_normKw(k)] = v;
+        const lookupVol = kw => vols[kw] || vols[(kw||'').toLowerCase()] || volsNorm[_normKw(kw)] || null;
+        const kdp  = briefData.keyword_density_plan || {};
+
+        // Build the full keyword list from every source
+        const seen = new Set();
+        const allKws = [];
+        function addKw(kw, type, label) {
+          if (!kw || seen.has(kw.toLowerCase())) return;
+          seen.add(kw.toLowerCase());
+          allKws.push({ kw, type, label });
+        }
+
+        // 1. Primary
+        addKw(pk, 'primary', 'Primary');
+
+        // 2. Head term (from KDP)
+        if (kdp.head_term) addKw(kdp.head_term, 'head', 'Head term');
+
+        // 3. Secondary (from KDP — these are the article's own secondary keywords)
+        (kdp.secondary_keywords || []).forEach(s => {
+          const k = typeof s === 'object' ? (s.keyword || '') : String(s);
+          if (k && !s.is_head_term) addKw(k, 'secondary', 'Secondary');
+        });
+
+        // 4. Supporting (from the signal — broader semantic terms)
+        (briefData.supporting_keywords || []).forEach(k => addKw(k, 'supporting', 'Supporting'));
+
+        // 5. Long-tail (from KDP — from the keyword group plan)
+        (kdp.long_tail_keywords || []).forEach(lt => {
+          const k = typeof lt === 'object' ? (lt.keyword || '') : String(lt);
+          addKw(k, 'longtail', 'Long-tail');
+        });
+
+        // 6. PAA questions
+        (briefData.paa_questions_to_answer || []).forEach(q => addKw(q, 'paa', 'PAA'));
+
+        const typeStyle = {
+          primary:   'color:#60a5fa;font-weight:700',
+          head:      'color:#fcd34d',
+          secondary: 'color:#a78bfa',
+          supporting:'color:#94a3b8',
+          longtail:  'color:#6ee7b7',
+          paa:       'color:#f9a8d4',
+        };
+        const typeBg = {
+          primary:   '#1e3a5f',
+          head:      '#1c1400',
+          secondary: '#2d1b69',
+          supporting:'#1f2937',
+          longtail:  '#052e16',
+          paa:       '#3b0764',
+        };
+
         const rows2 = allKws.map(entry => {
-          const v    = vols[entry.kw.toLowerCase()] || vols[entry.kw] || null;
-          const vol  = v ? Number(v.avg_monthly_searches || 0).toLocaleString() : '—';
+          const v    = lookupVol(entry.kw);
+          const avg  = v ? (v.avg_monthly_searches || 0) : null;
+          const vol  = v ? (avg > 0 ? Number(avg).toLocaleString() : (v.volume_range || '< 100')) : '—';
           const rng  = v ? v.volume_range || '—' : '—';
           const comp = v ? v.competition || '—' : '—';
           const cc   = comp === 'low' ? 'badge-low' : comp === 'high' ? 'badge-high' : comp === 'medium' ? 'badge-med' : 'badge-flat';
+          const bg   = typeBg[entry.type] || '#1f2937';
           return `<tr>
-            <td><span style="font-size:9px;padding:2px 6px;border-radius:8px;background:#1f2937;color:#4b5563;margin-right:6px">${esc(entry.label)}</span><span style="${typeStyle[entry.type]}">${esc(entry.kw)}</span></td>
+            <td><span style="font-size:9px;padding:2px 6px;border-radius:8px;background:${bg};color:#6b7280;margin-right:6px">${esc(entry.label)}</span><span style="${typeStyle[entry.type]}">${esc(entry.kw)}</span></td>
             <td style="font-family:monospace;color:#34d399;font-weight:600">${vol}</td>
             <td><span class="badge badge-flat" style="font-size:10px">${esc(rng)}</span></td>
             <td><span class="badge ${cc}" style="font-size:10px">${esc(comp)}</span></td>
           </tr>`;
         }).join('');
-        return `<table class="vol-table">
+        // Reuse the same deduplication logic as the header badge
+        let tcv = 0;
+        { const _s2 = new Set();
+          function _a2(n, v) { const k=(n||'').toLowerCase().trim(); if(!k||_s2.has(k))return; _s2.add(k); tcv+=(v||0); }
+          _a2(kdp.primary_keyword, kdp.primary_volume);
+          if(kdp.head_term) _a2(kdp.head_term, kdp.head_term_volume);
+          (kdp.secondary_keywords||[]).forEach(s=>_a2(typeof s==='object'?s.keyword:s, typeof s==='object'?s.volume:0));
+          (kdp.long_tail_keywords||[]).forEach(lt=>_a2(typeof lt==='object'?lt.keyword:lt, typeof lt==='object'?lt.volume:0));
+          const _st=kdp.total_capturable_volume; if(_st&&_st>tcv)tcv=_st;
+        }
+        const tcvFmt = tcv >= 1000 ? ((tcv/1000).toFixed(1)+'K') : (tcv > 0 ? tcv : 0);
+        const tcvBanner = tcv > 0 ? `
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:8px 12px;background:#052e16;border:1px solid #065f46;border-radius:6px;flex-wrap:wrap">
+            <span style="color:#6ee7b7;font-size:11px;font-weight:600;font-family:monospace">~${tcvFmt}/mo total reach</span>
+            <span style="color:#4b5563;font-size:10px">across all keywords this article ranks for</span>
+            <span style="color:#374151;font-size:10px">(primary ${(kdp.primary_volume||0).toLocaleString()}/mo${kdp.head_term ? ' + head term '+( kdp.head_term_volume||0).toLocaleString()+'/mo' : ''} + secondary + long-tail)</span>
+          </div>` : '';
+        return `${tcvBanner}<table class="vol-table">
           <thead><tr>
             <th>Keyword</th>
             <th data-tip="Average monthly searches from Google Keyword Planner.">Monthly Searches</th>
@@ -999,6 +1289,88 @@ function renderStage4() {
         </table>`;
       })()}
     </div>
+
+    ${(() => {
+      const kdp = briefData.keyword_density_plan;
+      if (!kdp || !kdp.primary_keyword) return '';
+      const dt       = kdp.density_targets || {};
+      const priCount = kdp.primary_target_count || (dt.primary||{}).target_count || '—';
+      const secCount = (dt.secondary||{}).target_count || '—';
+      const lsiCount = (dt.lsi||{}).target_count || '—';
+      const priVol   = kdp.primary_volume ? Number(kdp.primary_volume).toLocaleString() + '/mo' : '';
+      const justify  = kdp.primary_justification || '';
+
+      const secRows = (kdp.secondary_keywords||[]).slice(0,6).map(kw => {
+        const name = typeof kw === 'object' ? (kw.keyword||'') : String(kw);
+        const vol  = typeof kw === 'object' && kw.volume ? `<span style="color:#374151;font-family:monospace;font-size:10px">${Number(kw.volume).toLocaleString()}/mo</span>` : '';
+        return `<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #1a2030">
+          <span style="color:#94a3b8;font-family:monospace;font-size:11px;flex:1">• ${esc(name)}</span>
+          ${vol}
+        </div>`;
+      }).join('');
+
+      const ltRows = (kdp.long_tail_keywords||[]).slice(0,6).map(kw => {
+        const name = typeof kw === 'object' ? (kw.keyword||'') : String(kw);
+        const vol  = typeof kw === 'object' && kw.volume ? `<span style="color:#374151;font-family:monospace;font-size:10px">${Number(kw.volume).toLocaleString()}/mo</span>` : '';
+        return `<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #1a2030">
+          <span style="color:#94a3b8;font-family:monospace;font-size:11px;flex:1">• ${esc(name)}</span>
+          ${vol}
+        </div>`;
+      }).join('');
+
+      return `
+      <div class="jny-section">
+        <div class="jny-section-title">
+          <span>Keyword Targets — Exact Use Counts</span>
+          <button class="info-btn" onclick="toggleInfo('info-kw-targets')">ⓘ</button>
+        </div>
+        <div class="info-panel" id="info-kw-targets">
+          <strong>What are these counts?</strong> The exact number of times each keyword should appear in the article — calculated from real Google Keyword Planner volume using a fixed density basis (1,200 words equivalent), not from the word-count target. This prevents bloating the article just to fit more keyword mentions.<br>
+          <strong>Primary (${priCount}×):</strong> Place in H1, first paragraph, 1-2 H2s, and conclusion.<br>
+          <strong>Secondary (${secCount}× each):</strong> Use naturally in H2 headings and body paragraphs.<br>
+          <strong>Long-tail (${lsiCount}-${lsiCount+1}× each):</strong> Weave into FAQs, comparisons, and supporting paragraphs.
+        </div>
+
+        <div style="background:#111827;border:1px solid #1f2937;border-radius:8px;padding:14px 16px">
+
+          <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #1f2937">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+              <span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;min-width:72px">Primary</span>
+              <code style="color:#6ee7b7;background:#052e16;padding:2px 9px;border-radius:4px;font-size:12px">${esc(kdp.primary_keyword)}</code>
+              <span style="background:#1a2a1a;border:1px solid #1a4a1a;color:#4ade80;padding:2px 8px;border-radius:4px;font-size:11px;font-family:monospace;font-weight:700">use ${priCount}×</span>
+              ${priVol ? `<span style="color:#374151;font-family:monospace;font-size:10px">${priVol}</span>` : ''}
+            </div>
+            ${justify ? `<div style="font-size:11px;color:#4b5563;padding-left:80px;line-height:1.5">${esc(justify)}</div>` : ''}
+            ${kdp.head_term ? `
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:6px;padding-left:80px">
+              <span style="color:#4b5563;font-size:10px;min-width:72px;">↳ head term</span>
+              <code style="color:#fcd34d;background:#1c1400;padding:2px 9px;border-radius:4px;font-size:12px">${esc(kdp.head_term)}</code>
+              ${kdp.head_term_volume ? `<span style="color:#92400e;font-family:monospace;font-size:11px">${Number(kdp.head_term_volume).toLocaleString()}/mo</span>` : ''}
+              <span style="color:#555;font-size:10px;font-style:italic;">also ranks for this</span>
+            </div>` : ''}
+          </div>
+
+          ${secRows ? `
+          <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #1f2937">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;min-width:72px">Secondary</span>
+              <span style="background:#0a1a2a;border:1px solid #1e3a5f;color:#60a5fa;padding:2px 8px;border-radius:4px;font-size:11px;font-family:monospace;font-weight:700">use ${secCount}× each</span>
+            </div>
+            <div style="padding-left:80px">${secRows}</div>
+          </div>` : ''}
+
+          ${ltRows ? `
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;min-width:72px">Long-tail</span>
+              <span style="background:#1a1a0a;border:1px solid #3a3a00;color:#a3a300;padding:2px 8px;border-radius:4px;font-size:11px;font-family:monospace;font-weight:700">use ${lsiCount}-${lsiCount+1}× each</span>
+            </div>
+            <div style="padding-left:80px">${ltRows}</div>
+          </div>` : ''}
+
+        </div>
+      </div>`;
+    })()}
 
     ${paaHtml ? `
     <div class="jny-section">
@@ -1095,6 +1467,422 @@ function renderStage5() {
       <div class="art-md">${rendered}</div>
     </div>`;
 }
+
+// ── Article search (Tab 1 sticky bar) ─────────────────────────────────────
+function _highlightMatch(text, query) {
+  if (!query || !text) return esc(text || '');
+  const idx = (text || '').toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) +
+    `<mark style="background:#1d4ed8;color:#fff;border-radius:2px;padding:0 1px">${esc(text.slice(idx, idx + query.length))}</mark>` +
+    esc(text.slice(idx + query.length));
+}
+
+window.clearArticleSearch = function() {
+  const inp = el('art-search-input');
+  if (inp) inp.value = '';
+  const resultsEl = el('art-search-results');
+  const mainEl    = el('art-search-main');
+  const clearBtn  = el('art-search-clear');
+  if (resultsEl) resultsEl.style.display = 'none';
+  if (mainEl)    mainEl.style.display    = '';
+  if (clearBtn)  clearBtn.style.display  = 'none';
+};
+
+window.searchArticles = function(q) {
+  const qTrim    = (q || '').trim();
+  const resultsEl = el('art-search-results');
+  const mainEl    = el('art-search-main');
+  const clearBtn  = el('art-search-clear');
+  if (!resultsEl) return;
+
+  if (!qTrim) {
+    clearArticleSearch();
+    return;
+  }
+
+  if (clearBtn) clearBtn.style.display = '';
+  if (mainEl)   mainEl.style.display   = 'none';
+  resultsEl.style.display = '';
+
+  const ql     = qTrim.toLowerCase();
+  const briefs = journeyData.article_seo_briefs || [];
+  const kvol   = journeyData.keyword_volumes    || {};
+
+  // Helper: get volume display for a keyword
+  function volStr(kw) {
+    const v = kvol[(kw||'').toLowerCase()] || kvol[kw] || null;
+    if (!v || !v.avg_monthly_searches) return '';
+    return ` <span style="font-family:monospace;color:#34d399;font-size:10px">${Number(v.avg_monthly_searches).toLocaleString()}/mo</span>`;
+  }
+
+  const matches = [];
+  for (const b of briefs) {
+    const matchedKws  = [];
+    const matchedPaa  = [];
+    const titleMatch  = (b.title || '').toLowerCase().includes(ql);
+
+    if ((b.primary_keyword || '').toLowerCase().includes(ql)) {
+      matchedKws.push({ kw: b.primary_keyword, primary: true });
+    }
+    for (const kw of (b.supporting_keywords || [])) {
+      if ((kw || '').toLowerCase().includes(ql)) matchedKws.push({ kw, primary: false });
+    }
+    for (const paa of (b.paa_questions_to_answer || [])) {
+      if ((paa || '').toLowerCase().includes(ql)) matchedPaa.push(paa);
+    }
+
+    if (titleMatch || matchedKws.length || matchedPaa.length) {
+      matches.push({ b, matchedKws, matchedPaa, titleMatch });
+    }
+  }
+
+  if (!matches.length) {
+    resultsEl.innerHTML = `
+      <div style="background:#111827;border:1px solid #374151;border-radius:8px;padding:16px;color:#4b5563;font-size:12px;text-align:center">
+        No articles, keywords, or PAA questions match <strong style="color:#6b7280">"${esc(qTrim)}"</strong>
+      </div>`;
+    return;
+  }
+
+  resultsEl.innerHTML = `
+    <div style="font-size:11px;color:#4b5563;margin-bottom:8px">
+      ${matches.length} article${matches.length > 1 ? 's' : ''} match <strong style="color:#6b7280">"${esc(qTrim)}"</strong> — click to open brief
+    </div>
+    ${matches.map(m => {
+      const b        = m.b;
+      const typeCls  = b.article_type === 'hub' ? 'badge-hub' : b.article_type === 'faq' ? 'badge-faq' : 'badge-spoke';
+      const titleHtml = m.titleMatch ? _highlightMatch(b.title, qTrim) : esc(b.title);
+
+      const kwLines = m.matchedKws.slice(0, 4).map(k =>
+        `<div style="font-size:11px;padding:2px 0;display:flex;align-items:center;gap:4px">
+          <span style="color:#3b82f6;font-size:10px">🔑</span>
+          <span style="color:#60a5fa">${_highlightMatch(k.kw, qTrim)}</span>
+          ${volStr(k.kw)}
+          ${k.primary ? '<span style="font-size:9px;color:#4b5563;border:1px solid #374151;padding:1px 5px;border-radius:6px">primary</span>' : ''}
+        </div>`
+      ).join('');
+
+      const paaLines = m.matchedPaa.slice(0, 3).map(p =>
+        `<div style="font-size:11px;padding:2px 0;display:flex;align-items:center;gap:4px">
+          <span style="color:#7c3aed;font-size:10px">❓</span>
+          <span style="color:#c084fc">${_highlightMatch(p, qTrim)}</span>
+        </div>`
+      ).join('');
+
+      const extra = (m.matchedKws.length > 4 || m.matchedPaa.length > 3)
+        ? `<div style="font-size:10px;color:#4b5563;margin-top:3px">+${Math.max(0, m.matchedKws.length - 4) + Math.max(0, m.matchedPaa.length - 3)} more matches</div>`
+        : '';
+
+      return `
+        <div style="background:#111827;border:1px solid #1f2937;border-radius:8px;padding:10px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .12s,background .12s"
+             onmouseenter="this.style.borderColor='#3b82f6';this.style.background='#0f1e35'"
+             onmouseleave="this.style.borderColor='#1f2937';this.style.background='#111827'"
+             onclick="selectArticle('${esc(b.article_id)}');showTab(4)">
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">
+            <span class="badge ${typeCls}" style="font-size:10px;flex-shrink:0;margin-top:1px">${esc(b.article_type||'')}</span>
+            <span style="font-size:12px;font-weight:600;color:#f1f5f9;flex:1;line-height:1.4">${titleHtml}</span>
+            <span style="color:#3b82f6;font-size:11px;flex-shrink:0;margin-top:1px">Brief →</span>
+          </div>
+          ${kwLines}${paaLines}${extra}
+        </div>`;
+    }).join('')}`;
+};
+
+// ── Stage 6: Coverage Map ──────────────────────────────────────────────────
+let _cov6Query = '';
+
+function renderStage6() {
+  const briefs    = journeyData.article_seo_briefs || [];
+  const signals   = journeyData.brief_signals      || [];
+  const allPaa    = journeyData.trend.paa_questions || [];
+  const snipers   = journeyData.snippet_snipers     || [];
+  const vacuums   = journeyData.schema_vacuums      || [];
+
+  // Build signal lookup by primary_keyword for composite priority
+  const sigByKw = {};
+  for (const s of signals) {
+    const k = (s.primary_keyword || '').toLowerCase();
+    if (k) sigByKw[k] = s;
+  }
+
+  // Build PAA → [article titles] reverse index across article briefs
+  const paaCoverage = {}; // question → [{title, article_id, type}]
+  for (const b of briefs) {
+    for (const q of (b.paa_questions_to_answer || [])) {
+      if (!paaCoverage[q]) paaCoverage[q] = [];
+      paaCoverage[q].push({ title: b.title, article_id: b.article_id, type: b.article_type });
+    }
+  }
+
+  // Also map PAA from SERP that don't appear in any brief
+  const allPaaSet = new Set(allPaa);
+
+  function _articleMatchesQuery(b, q) {
+    const ql = q.toLowerCase();
+    return (b.title || '').toLowerCase().includes(ql) ||
+           (b.primary_keyword || '').toLowerCase().includes(ql) ||
+           (b.supporting_keywords || []).some(k => k.toLowerCase().includes(ql)) ||
+           (b.paa_questions_to_answer || []).some(p => p.toLowerCase().includes(ql));
+  }
+
+  function renderBriefs(filterQ) {
+    const fq = (filterQ || '').toLowerCase().trim();
+    const filtered = fq
+      ? briefs.filter(b => _articleMatchesQuery(b, fq))
+      : briefs;
+
+    if (!filtered.length) {
+      return `<div style="color:#4b5563;font-size:12px;padding:20px 0">No articles match "${esc(filterQ)}".</div>`;
+    }
+
+    return filtered.map((b, i) => {
+      const sig      = sigByKw[(b.primary_keyword || '').toLowerCase()] || {};
+      const typeCls  = b.article_type === 'hub' ? 'badge-hub' : b.article_type === 'faq' ? 'badge-faq' : 'badge-spoke';
+      const aeo      = b.aeo_opportunity_score ?? sig.aeo_opportunity_score ?? '—';
+      const priority = sig.priority ?? '—';
+      const schemaTag = b.recommended_schema
+        ? `<span class="cov-schema-tag" data-tip="Recommended schema markup for this article. Adding ${b.recommended_schema} structured data helps Google understand the content type.">${esc(b.recommended_schema)}</span>`
+        : '';
+      const vacTag = b.has_schema_vacuum
+        ? `<span class="cov-vacuum-tag" data-tip="Schema vacuum: no competitor uses structured data for this keyword. First to add ${b.recommended_schema||'schema'} markup wins the rich result.">Schema vacuum ✦</span>`
+        : '';
+
+      const suppChips = (b.supporting_keywords || []).map(k =>
+        `<span class="cov-chip cov-chip-supp">${esc(k)}</span>`).join('');
+
+      const paaChips = (b.paa_questions_to_answer || []).map(q =>
+        `<span class="cov-chip cov-chip-paa" data-tip="This article must answer this PAA question. Include as an H2 heading with a direct ≤40-word answer.">${esc(q)}</span>`).join('');
+
+      const directiveHtml = b.snippet_directive
+        ? `<div class="cov-directive"><strong style="color:#e2e8f0">Writing directive:</strong> ${esc(b.snippet_directive)}</div>`
+        : '';
+
+      const compHtml = b.competitor_to_beat
+        ? (() => {
+            const c = b.competitor_to_beat;
+            const snippetHtml = c.their_snippet
+              ? `<div style="margin-top:6px;padding:6px 8px;background:#2a0000;border-radius:4px;font-style:italic;color:#fca5a5">"${esc(c.their_snippet)}"</div>`
+              : '';
+            return `<div class="cov-comp-box">
+              <strong style="color:#f87171">Beat:</strong> ${esc(c.domain || '')} at position #${c.position || '?'}
+              ${c.strategy ? `<div style="margin-top:4px;color:#fca5a5">${esc(c.strategy)}</div>` : ''}
+              ${snippetHtml}
+            </div>`;
+          })()
+        : '';
+
+      const metaRow = [
+        priority !== '—' ? `<span class="badge badge-flat" data-tip="Composite priority score from SEO Intel engine. Drives write order.">${priority} priority</span>` : '',
+        aeo !== '—' ? `<span class="badge badge-info" data-tip="AEO opportunity score. 70–100 = answer slot is open.">${aeo} AEO</span>` : '',
+        b.snippet_format ? `<span style="font-size:10px;color:#6b7280;border:1px solid #374151;padding:2px 7px;border-radius:8px">${esc(b.snippet_format)}</span>` : '',
+        schemaTag,
+        vacTag,
+      ].filter(Boolean).join('');
+
+      return `
+        <div class="cov-art-row" id="cov-row-${i}">
+          <div class="cov-art-header" onclick="toggleCovRow(${i})">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+                <span class="badge ${typeCls}" style="font-size:10px">${esc(b.article_type||'article')}</span>
+                <span class="cov-art-title">${esc(b.title)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="cov-art-kw">${esc(b.primary_keyword||'')}</span>
+                <span style="color:#4b5563;font-size:10px">${(b.paa_questions_to_answer||[]).length} PAA · ${(b.supporting_keywords||[]).length} support KWs</span>
+                ${metaRow}
+              </div>
+            </div>
+            <span style="color:#4b5563;font-size:16px;flex-shrink:0;user-select:none" id="cov-arrow-${i}">›</span>
+          </div>
+          <div class="cov-art-body" id="cov-body-${i}">
+            ${suppChips ? `
+              <div style="margin-bottom:10px">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;margin-bottom:5px">Supporting keywords passed to writer</div>
+                <div class="cov-kw-chips">${suppChips}</div>
+              </div>` : ''}
+            ${paaChips ? `
+              <div style="margin-bottom:10px">
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4b5563;margin-bottom:5px">PAA questions the writer must answer as H2s</div>
+                <div class="cov-kw-chips">${paaChips}</div>
+              </div>` : ''}
+            ${directiveHtml}
+            ${compHtml}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderPaaIndex(filterQ) {
+    const fq = (filterQ || '').toLowerCase().trim();
+
+    // Collect all PAA from both SERP pool and article briefs
+    const allQSet = new Set([
+      ...allPaa,
+      ...briefs.flatMap(b => b.paa_questions_to_answer || []),
+    ]);
+    const allQ = [...allQSet];
+    const filtered = fq ? allQ.filter(q => q.toLowerCase().includes(fq)) : allQ;
+
+    const covered   = filtered.filter(q => paaCoverage[q]);
+    const uncovered = filtered.filter(q => !paaCoverage[q]);
+
+    const makeRow = (q, isCovered) => {
+      const arts = paaCoverage[q] || [];
+      const artLinks = arts.map(a =>
+        `<span style="font-size:10px;background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:8px;cursor:pointer" onclick="filterCoverage('${esc(a.title.replace(/'/g,"\\'"))}')">${esc(a.title.slice(0,50))}${a.title.length>50?'…':''}</span>`
+      ).join(' ');
+      const badge = isCovered
+        ? `<span class="paa-covered-badge" style="background:#052e16;color:#4ade80;border:1px solid #166534">covered</span>`
+        : `<span class="paa-covered-badge" style="background:#450a0a;color:#f87171;border:1px solid #991b1b">gap</span>`;
+      return `
+        <div class="paa-index-row">
+          ${badge}
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12px;color:#e2e8f0;line-height:1.5">${esc(q)}</div>
+            ${isCovered ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px">${artLinks}</div>` : ''}
+          </div>
+        </div>`;
+    };
+
+    return `
+      <div style="display:flex;gap:10px;margin-bottom:10px;font-size:11px;color:#4b5563;flex-wrap:wrap">
+        <span style="color:#4ade80">${covered.length} covered</span>
+        <span>·</span>
+        <span style="color:#f87171">${uncovered.length} gaps</span>
+        <span>·</span>
+        <span>${filtered.length} total</span>
+      </div>
+      ${covered.map(q => makeRow(q, true)).join('')}
+      ${uncovered.map(q => makeRow(q, false)).join('')}`;
+  }
+
+  function renderSnipers() {
+    if (!snipers.length) return '';
+    const rows = snipers.slice(0, 10).map(s => `
+      <div style="background:#0a0d00;border:1px solid #3a2e00;border-radius:6px;padding:10px 12px;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <span style="font-size:12px;color:#fbbf24;font-weight:600">${esc(s.query||'')}</span>
+          <span style="font-size:10px;background:#3a2e00;color:#fbbf24;border:1px solid #92400e;padding:2px 8px;border-radius:8px">sniper ${s.sniper_score ?? '—'}</span>
+        </div>
+        <div style="font-size:11px;color:#6b7280">Competitor: <span style="color:#f87171">${esc(s.competitor_domain||'')} @ #${s.competitor_position||'?'}</span></div>
+        ${s.their_snippet ? `<div style="margin-top:5px;font-size:11px;font-style:italic;color:#78716c;padding:5px 8px;background:#1a1200;border-radius:4px">"${esc(s.their_snippet)}"</div>` : ''}
+        ${s.takeover_strategy ? `<div style="margin-top:5px;font-size:11px;color:#d97706">${esc(s.takeover_strategy)}</div>` : ''}
+      </div>`).join('');
+    return `
+      <div class="jny-section">
+        <div class="jny-section-title">
+          <span>Snippet Sniper Targets (${snipers.length})</span>
+          <button class="info-btn" onclick="toggleInfo('info-snipers')">ⓘ</button>
+        </div>
+        <div class="info-panel" id="info-snipers">
+          <strong>What is this?</strong> Queries where a competitor holds a featured snippet from a weak position (#5+) or with thin content — meaning it can be displaced by better-structured content.<br>
+          <strong>Sniper score (0–100):</strong> Higher = easier to take the snippet. Computed from: competitor's position (lower = easier), content type (thin blog > portal listing), and whether they use schema markup.<br>
+          <strong>Their snippet:</strong> The exact 150-char text Google currently shows. Write a cleaner, more direct answer to steal it.
+        </div>
+        ${rows}
+      </div>`;
+  }
+
+  function renderVacuums() {
+    if (!vacuums.length) return '';
+    const rows = vacuums.slice(0, 10).map(v => `
+      <div style="background:#001a24;border:1px solid #0e4a6a;border-radius:6px;padding:10px 12px;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <span style="font-size:12px;color:#7dd3fc;font-weight:600">${esc(v.query||'')}</span>
+          <span style="font-size:10px;background:#0e4a6a;color:#7dd3fc;border:1px solid #0369a1;padding:2px 8px;border-radius:8px">${esc(v.recommended_schema||'schema')}</span>
+          ${v.aeo_score != null ? `<span style="font-size:10px;color:#93c5fd;border:1px solid #1d4ed8;padding:2px 7px;border-radius:8px">AEO ${v.aeo_score}</span>` : ''}
+        </div>
+        <div style="font-size:11px;color:#7dd3fc;line-height:1.5">${esc(v.action || 'No competitor uses structured data for this query — first publisher wins the rich result.')}</div>
+      </div>`).join('');
+    return `
+      <div class="jny-section">
+        <div class="jny-section-title">
+          <span>Schema Vacuums (${vacuums.length})</span>
+          <button class="info-btn" onclick="toggleInfo('info-vacuums')">ⓘ</button>
+        </div>
+        <div class="info-panel" id="info-vacuums">
+          <strong>What is this?</strong> Queries where ZERO competitors use structured data (schema.org markup). Google can't return a rich result because no one has told it what type of content this is.<br>
+          <strong>Opportunity:</strong> Publish with the recommended schema type and you become the only structured result — Google has a strong incentive to show it as a rich snippet.<br>
+          <strong>Source:</strong> SEO Intelligence Engine checked each query's SERP features via SerpAPI for the presence of FAQ results, HowTo cards, ItemList rich results, or knowledge panels.
+        </div>
+        ${rows}
+      </div>`;
+  }
+
+  const noBriefs = !briefs.length;
+
+  el('stage-6').innerHTML = `
+    <div style="margin-bottom:8px">
+      <div style="font-size:11px;color:#4b5563;margin-bottom:14px;line-height:1.6">
+        Every keyword, PAA question, schema directive, and writing instruction that was passed to the Lead Writer for each article.
+        Search by keyword, PAA question, or article title to trace what drove any content decision.
+      </div>
+      <div class="cov-search-bar">
+        <input id="cov-search" type="text" placeholder="Search by keyword, PAA question, or article title…" oninput="filterCoverage(this.value)">
+        <span class="cov-stat" id="cov-stat">${briefs.length} articles · ${Object.values(paaCoverage).flat().length > 0 ? Object.keys(paaCoverage).length : 0} PAA covered</span>
+      </div>
+    </div>
+
+    ${noBriefs ? `<div class="jny-callout amber">Article SEO briefs not yet generated — run the pipeline through Research Prompt Generator to see this data.</div>` : ''}
+
+    ${!noBriefs ? `
+    <div class="jny-section">
+      <div class="jny-section-title">
+        <span>Article → Keywords + PAA Matrix (${briefs.length} articles)</span>
+        <button class="info-btn" onclick="toggleInfo('info-cov-matrix')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-cov-matrix">
+        <strong>What is this?</strong> Every article in this cluster mapped to the exact keywords and PAA questions the Lead Writer was given — this is the full downstream brief the writer received.<br>
+        <strong>Supporting keywords</strong> (purple) = secondary search terms woven into headings and body.<br>
+        <strong>PAA questions</strong> (pink) = exact questions the writer was instructed to answer as H2 headings with ≤40-word direct answers.<br>
+        <strong>Writing directive</strong> = the exact plain-English instruction for how to structure the opening to win a featured snippet.<br>
+        <strong>Beat</strong> = the specific competitor URL and snippet the writer was told to outperform.
+      </div>
+      <div id="cov-briefs-list">${renderBriefs('')}</div>
+    </div>
+
+    <div class="jny-section">
+      <div class="jny-section-title">
+        <span>PAA Coverage Index</span>
+        <button class="info-btn" onclick="toggleInfo('info-paa-index')">ⓘ</button>
+      </div>
+      <div class="info-panel" id="info-paa-index">
+        <strong>What is this?</strong> Every People Also Ask question discovered from SERP, mapped to which article in this cluster answers it.<br>
+        <strong>Covered</strong> (green) = the writer was briefed to answer this question as an H2 heading.<br>
+        <strong>Gap</strong> (red) = this PAA question has no article assigned. No content in this cluster will answer it — an opportunity left on the table.<br>
+        <strong>Click an article tag</strong> to filter the Article Matrix above to just that article.<br>
+        <strong>Source:</strong> PAA questions from Trend Scout's 15 SerpAPI calls. Coverage from Research Prompt Generator's article_seo_briefs.
+      </div>
+      <div id="cov-paa-index">${renderPaaIndex('')}</div>
+    </div>` : ''}
+
+    ${renderSnipers()}
+    ${renderVacuums()}`;
+
+  // Store render functions on window for the filter to call
+  window._cov6RenderBriefs = renderBriefs;
+  window._cov6RenderPaa    = renderPaaIndex;
+}
+
+window.filterCoverage = function(q) {
+  _cov6Query = q || '';
+  const inp = el('cov-search');
+  if (inp && inp.value !== _cov6Query) inp.value = _cov6Query;
+  const briefsEl = el('cov-briefs-list');
+  const paaEl    = el('cov-paa-index');
+  if (briefsEl && window._cov6RenderBriefs) briefsEl.innerHTML = window._cov6RenderBriefs(_cov6Query);
+  if (paaEl    && window._cov6RenderPaa)    paaEl.innerHTML    = window._cov6RenderPaa(_cov6Query);
+};
+
+window.toggleCovRow = function(i) {
+  const body  = el('cov-body-'  + i);
+  const arrow = el('cov-arrow-' + i);
+  if (!body) return;
+  const open = body.classList.toggle('open');
+  if (arrow) arrow.textContent = open ? '⌄' : '›';
+};
 
 // ── Init ────────────────────────────────────────────────────────────────────
 async function init() {

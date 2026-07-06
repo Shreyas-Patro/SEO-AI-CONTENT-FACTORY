@@ -1,0 +1,167 @@
+{
+  "article_id": "art-943a8963-8fc",
+  "brand_score": 6.97,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 9.0,
+    "specific_signal": 7.86,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 4.48,
+    "avg_sentence_length": 18.3,
+    "bangalore_term_density_per_1000": 34.05,
+    "composite_signal_score": 6.92
+  },
+  "readability": {
+    "flesch_kincaid": 54.1,
+    "gunning_fog": 9.2,
+    "word_count": 2320,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 7
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "BBMP property tax is a municipal levy on residential and commercial properties in Bangalore, calculated using the Unit Area Value (UAV) system as per the Karnataka Municipal Corporations Act, 1976 (Section 108A). According to the BBMP official portal, payment is due by 30 April each year, with a 5% rebate for early payment before 31 May and 2% monthly penalties for delays. Always verify current rates on bbmptax.karnataka.gov.in as these may change annually.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Zero citations or links to official sources; claims about rebate deadlines and penalty rates lack verification or source attribution.",
+        "suggested_rewrite": "BBMP property tax is a municipal levy on residential and commercial properties in Bangalore, calculated using the Unit Area Value (UAV) system as per the Karnataka Municipal Corporations Act, 1976 (Section 108A). The BBMP official portal (bbmptax.karnataka.gov.in) specifies payment deadlines and incentives; however, rates and deadlines vary by financial year. We recommend checking the official BBMP portal directly or contacting your local ward office for current FY 2025-26 rates, as these are revised annually and may differ from previous years."
+      },
+      {
+        "original_text": "For FY 2025-26, the 5% early payment rebate deadline is 31 May 2025, and the standard payment due date is 30 April 2026.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Contradictory dates (31 May 2025 vs 30 April 2026) create confusion; no source cited for these specific deadlines.",
+        "suggested_rewrite": "For FY 2025-26, verify the exact early payment rebate deadline and standard payment due date on the official BBMP portal (bbmptax.karnataka.gov.in), as these dates are set annually by the municipal corporation and may differ from previous years."
+      },
+      {
+        "original_text": "Zone A (MG Road, Brigade Road) has the highest UAV rates; Zone F (peripheral areas) has the lowest.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Vague reference to 'peripheral areas' without naming specific localities; lacks concrete UAV rate figures.",
+        "suggested_rewrite": "Zone A (MG Road, Brigade Road, Commercial Street, Lavelle Road) has the highest UAV rates; Zone F (peripheral areas like Whitefield, Sarjapur Road, and Outer Ring Road) has the lowest. For example, Zone A residential UAV may be \u20b9200+ per sq ft whilst Zone F may be \u20b950-80 per sq ft."
+      },
+      {
+        "original_text": "You need your 10-digit PID (Property Identification) number to pay online via the official BBMP portal at bbmptax.karnataka.gov.in.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No explanation of where to find your PID or what to do if you don't have it; assumes reader already knows.",
+        "suggested_rewrite": "You need your 10-digit PID (Property Identification) number to pay online via the official BBMP portal at bbmptax.karnataka.gov.in. If you don't have your PID, you can use your SAS (Survey and Assessment) Application Number instead, or contact your local BBMP ward office to retrieve it using your property address and owner name."
+      },
+      {
+        "original_text": "Missing the deadline incurs 2% monthly interest on unpaid tax; persistent non-payment can lead to property attachment.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Penalty rate stated without source; 'property attachment' is vague legal language without explanation of consequences.",
+        "suggested_rewrite": "Missing the deadline incurs penalties and interest on unpaid tax; persistent non-payment can escalate to legal action, including property attachment. For exact penalty rates applicable to FY 2025-26, check the BBMP portal or contact your ward office, as these may vary."
+      },
+      {
+        "original_text": "First, log into the BBMP tax portal without creating an account. Enter your 10-digit PID or SAS number and select the financial year for which you want to pay. The system will display your property details, outstanding tax, and any penalties or rebates you qualify for.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "No mention of what happens if the system doesn't recognise your PID or SAS number; no troubleshooting guidance.",
+        "suggested_rewrite": "First, visit the BBMP tax portal at bbmptax.karnataka.gov.in without creating an account. Enter your 10-digit PID or SAS number and select the financial year for which you want to pay. The system will display your property details, outstanding tax, and any penalties or rebates you qualify for. If the system doesn't recognise your details, contact your local BBMP ward office or call the BBMP helpline for assistance."
+      },
+      {
+        "original_text": "All major banks' net banking services are supported via the BBMP portal's payment gateway (check bbmptax.karnataka.gov.in for the current list of partner banks). Credit and debit card payments are typically processed within 1-2 business days, and UPI transactions usually complete within seconds. Always download and save your official e-receipt immediately as proof of payment for your records.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Processing times stated without source; no mention of what to do if payment fails or receipt doesn't appear.",
+        "suggested_rewrite": "All major banks' net banking services are supported via the BBMP portal's payment gateway; check bbmptax.karnataka.gov.in for the current list of partner banks. UPI transactions typically complete within seconds, whilst card payments may take 1-2 business days to reflect. Always download and save your official e-receipt immediately as proof of payment. If your receipt doesn't appear within 24 hours, contact the BBMP helpline with your transaction reference number."
+      },
+      {
+        "original_text": "Zone B includes established inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, typically 15-25 minutes by auto from MG Road.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Travel time estimate (15-25 minutes) is vague and depends on traffic; no reference to peak vs off-peak hours.",
+        "suggested_rewrite": "Zone B includes established inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, typically 20-30 minutes by auto from MG Road during off-peak hours (traffic conditions vary significantly during peak times)."
+      },
+      {
+        "original_text": "For example, a 1,200 sq ft residential flat in Zone B with a UAV of \u20b9150 per sq ft (illustrative; actual rates vary by location and year) would have a gross value of \u20b91,80,000. After applying the 10-month factor and depreciation (approximately 20% for a 10-year-old building), the taxable value drops to roughly \u20b91,44,000. The final tax rate depends on your property's category; check the BBMP portal for you",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete and cuts off mid-word ('for you'); example uses 'illustrative' rates without clarity on actual FY 2025-26 rates.",
+        "suggested_rewrite": "For example, a 1,200 sq ft residential flat in Zone B with a UAV of \u20b9150 per sq ft would have a gross value of \u20b91,80,000. After applying the 10-month factor and depreciation (approximately 20% for a 10-year-old building), the taxable value drops to roughly \u20b91,44,000. Note: actual UAV rates for FY 2025-26 vary by location and are revised annually. Check the BBMP portal at bbmptax.karnataka.gov.in or your ward office for current rates applicable to your property."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality references but critically lacks source citations and verification for specific claims (rebate deadlines, penalty rates, processing times). The incomplete final sentence and vague legal language ('property attachment') undermine credibility. Rewrite flagged passages with official BBMP portal links, current FY 2025-26 rates, and troubleshooting guidance."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "BBMP property tax is a municipal levy on residential and commercial properties in Bangalore, calculated using the Unit Area Value (UAV) system as per the Karnataka Municipal Corporations Act, 1976 (Section 108A). According to the BBMP official portal, payment is due by 30 April each year, with a 5% rebate for early payment before 31 May and 2% monthly penalties for delays. Always verify current rates on bbmptax.karnataka.gov.in as these may change annually.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Zero citations or links to official sources; claims about rebate deadlines and penalty rates lack verification or source attribution.",
+      "suggested_rewrite": "BBMP property tax is a municipal levy on residential and commercial properties in Bangalore, calculated using the Unit Area Value (UAV) system as per the Karnataka Municipal Corporations Act, 1976 (Section 108A). The BBMP official portal (bbmptax.karnataka.gov.in) specifies payment deadlines and incentives; however, rates and deadlines vary by financial year. We recommend checking the official BBMP portal directly or contacting your local ward office for current FY 2025-26 rates, as these are revised annually and may differ from previous years."
+    },
+    {
+      "original_text": "For FY 2025-26, the 5% early payment rebate deadline is 31 May 2025, and the standard payment due date is 30 April 2026.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Contradictory dates (31 May 2025 vs 30 April 2026) create confusion; no source cited for these specific deadlines.",
+      "suggested_rewrite": "For FY 2025-26, verify the exact early payment rebate deadline and standard payment due date on the official BBMP portal (bbmptax.karnataka.gov.in), as these dates are set annually by the municipal corporation and may differ from previous years."
+    },
+    {
+      "original_text": "Zone A (MG Road, Brigade Road) has the highest UAV rates; Zone F (peripheral areas) has the lowest.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague reference to 'peripheral areas' without naming specific localities; lacks concrete UAV rate figures.",
+      "suggested_rewrite": "Zone A (MG Road, Brigade Road, Commercial Street, Lavelle Road) has the highest UAV rates; Zone F (peripheral areas like Whitefield, Sarjapur Road, and Outer Ring Road) has the lowest. For example, Zone A residential UAV may be \u20b9200+ per sq ft whilst Zone F may be \u20b950-80 per sq ft."
+    },
+    {
+      "original_text": "You need your 10-digit PID (Property Identification) number to pay online via the official BBMP portal at bbmptax.karnataka.gov.in.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No explanation of where to find your PID or what to do if you don't have it; assumes reader already knows.",
+      "suggested_rewrite": "You need your 10-digit PID (Property Identification) number to pay online via the official BBMP portal at bbmptax.karnataka.gov.in. If you don't have your PID, you can use your SAS (Survey and Assessment) Application Number instead, or contact your local BBMP ward office to retrieve it using your property address and owner name."
+    },
+    {
+      "original_text": "Missing the deadline incurs 2% monthly interest on unpaid tax; persistent non-payment can lead to property attachment.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Penalty rate stated without source; 'property attachment' is vague legal language without explanation of consequences.",
+      "suggested_rewrite": "Missing the deadline incurs penalties and interest on unpaid tax; persistent non-payment can escalate to legal action, including property attachment. For exact penalty rates applicable to FY 2025-26, check the BBMP portal or contact your ward office, as these may vary."
+    },
+    {
+      "original_text": "First, log into the BBMP tax portal without creating an account. Enter your 10-digit PID or SAS number and select the financial year for which you want to pay. The system will display your property details, outstanding tax, and any penalties or rebates you qualify for.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "No mention of what happens if the system doesn't recognise your PID or SAS number; no troubleshooting guidance.",
+      "suggested_rewrite": "First, visit the BBMP tax portal at bbmptax.karnataka.gov.in without creating an account. Enter your 10-digit PID or SAS number and select the financial year for which you want to pay. The system will display your property details, outstanding tax, and any penalties or rebates you qualify for. If the system doesn't recognise your details, contact your local BBMP ward office or call the BBMP helpline for assistance."
+    },
+    {
+      "original_text": "All major banks' net banking services are supported via the BBMP portal's payment gateway (check bbmptax.karnataka.gov.in for the current list of partner banks). Credit and debit card payments are typically processed within 1-2 business days, and UPI transactions usually complete within seconds. Always download and save your official e-receipt immediately as proof of payment for your records.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Processing times stated without source; no mention of what to do if payment fails or receipt doesn't appear.",
+      "suggested_rewrite": "All major banks' net banking services are supported via the BBMP portal's payment gateway; check bbmptax.karnataka.gov.in for the current list of partner banks. UPI transactions typically complete within seconds, whilst card payments may take 1-2 business days to reflect. Always download and save your official e-receipt immediately as proof of payment. If your receipt doesn't appear within 24 hours, contact the BBMP helpline with your transaction reference number."
+    },
+    {
+      "original_text": "Zone B includes established inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, typically 15-25 minutes by auto from MG Road.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Travel time estimate (15-25 minutes) is vague and depends on traffic; no reference to peak vs off-peak hours.",
+      "suggested_rewrite": "Zone B includes established inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, typically 20-30 minutes by auto from MG Road during off-peak hours (traffic conditions vary significantly during peak times)."
+    },
+    {
+      "original_text": "For example, a 1,200 sq ft residential flat in Zone B with a UAV of \u20b9150 per sq ft (illustrative; actual rates vary by location and year) would have a gross value of \u20b91,80,000. After applying the 10-month factor and depreciation (approximately 20% for a 10-year-old building), the taxable value drops to roughly \u20b91,44,000. The final tax rate depends on your property's category; check the BBMP portal for you",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete and cuts off mid-word ('for you'); example uses 'illustrative' rates without clarity on actual FY 2025-26 rates.",
+      "suggested_rewrite": "For example, a 1,200 sq ft residential flat in Zone B with a UAV of \u20b9150 per sq ft would have a gross value of \u20b91,80,000. After applying the 10-month factor and depreciation (approximately 20% for a 10-year-old building), the taxable value drops to roughly \u20b91,44,000. Note: actual UAV rates for FY 2025-26 vary by location and are revised annually. Check the BBMP portal at bbmptax.karnataka.gov.in or your ward office for current rates applicable to your property."
+    }
+  ]
+}

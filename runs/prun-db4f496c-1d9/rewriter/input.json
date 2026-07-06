@@ -1,0 +1,185 @@
+{
+  "article_id": "art-943a8963-8fc",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "The 5% rebate deadline for FY 2025-26 is 31 May 2025",
+      "status": "conflicting",
+      "kb_fact_id": "fact-8e1f4dac-add",
+      "kb_fact_text": "For FY 2025\u201326, guides report a 5% rebate for full payment made by 31 May 2026.",
+      "reason": "KB facts indicate the rebate deadline for FY 2025-26 is 31 May 2026, not 2025; the year in the claim is incorrect.",
+      "category": "legal",
+      "numeric_value": "31 May 2025",
+      "location": null
+    },
+    {
+      "claim_text": "Paying BBMP property tax online takes under 10 minutes",
+      "status": "unsourced",
+      "kb_fact_id": "fact-ffdd2ec3-431",
+      "kb_fact_text": null,
+      "reason": "KB facts describe payment methods and steps but do not mention the time required to complete the payment process.",
+      "category": "infrastructure",
+      "numeric_value": "10 minutes",
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "Enter your 10-digit PID or SAS number",
+      "status": "conflicting",
+      "kb_fact_id": "fact-f3c6651e-296",
+      "kb_fact_text": "Users must enter PID or SAS Application Number and select the Assessment Year (e.g. 2025\u201326) to check payment status",
+      "reason": "KB fact confirms entering PID or SAS number but does not specify that it must be 10 digits; the claim adds a specific digit requirement not found in the KB.",
+      "category": "legal",
+      "numeric_value": "10-digit",
+      "location": null
+    },
+    {
+      "claim_text": "select the financial year (2025-26)",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "KB facts reference Assessment Year 2025\u201326 and 2026\u201327 but do not contain any instruction to select a 'financial year' (2025-26) in the context of the claimed action.",
+      "category": "legal",
+      "numeric_value": "2025-26",
+      "location": null
+    },
+    {
+      "claim_text": "non-residential rates appear in Annexure II, Table II",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact provided covers non-residential rates or Annexure II, Table II; the provided facts discuss only property prices in specific localities.",
+      "category": "legal",
+      "numeric_value": null,
+      "location": null
+    },
+    {
+      "claim_text": "a 1,200 sq ft residential flat in Zone B with a UAV of \u20b915 per sq ft would have a gross value of \u20b918,000",
+      "status": "unsourced",
+      "kb_fact_id": "fact-318013c7-02b",
+      "kb_fact_text": null,
+      "reason": "No KB fact provides information about a specific calculation example with these parameters or validates this particular gross value figure.",
+      "category": "property",
+      "numeric_value": "1,200 sq ft, \u20b915, \u20b918,000",
+      "location": "Zone B",
+      "prelinked": true
+    },
+    {
+      "claim_text": "20% for a 10-year-old building",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses depreciation or valuation adjustments for 10-year-old buildings; the provided facts cover under-construction premiums and general price growth rates, not building age depreciation.",
+      "category": "property",
+      "numeric_value": "20%",
+      "location": null
+    },
+    {
+      "claim_text": "taxable value drops to approximately \u20b914,400",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact supports a taxable value of \u20b914,400; the facts mention \u20b912,000 unpaid amounts and \u20b917,760 totals with penalties, but not a \u20b914,400 taxable value figure.",
+      "category": "finance",
+      "numeric_value": "\u20b914,400",
+      "location": null
+    },
+    {
+      "claim_text": "typically 0.5% to 1% for residential properties",
+      "status": "conflicting",
+      "kb_fact_id": "fact-a1d17080-d8a",
+      "kb_fact_text": "Self-occupied residential property tax is roughly 0.3%\u20130.5% of UAV-based annual value.",
+      "reason": "KB facts show self-occupied residential tax is 0.3%\u20130.5% (not 0.5%\u20131%), and rented residential is 0.5%\u20130.8%; the claim's upper bound of 1% exceeds both categories.",
+      "category": "finance",
+      "numeric_value": "0.5% to 1%",
+      "location": null
+    },
+    {
+      "claim_text": "BBMP property tax system introduced via section 108A of the Karnataka Municipal Corporations Act, 1976",
+      "status": "unsourced",
+      "kb_fact_id": "fact-cb635d56-b10",
+      "kb_fact_text": null,
+      "reason": "KB facts confirm the Karnataka Municipal Corporations Act, 1976 governs BBMP, but no fact mentions section 108A or when the system was introduced.",
+      "category": "legal",
+      "numeric_value": "1976",
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "rules drafted around 2008",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact provides information about when BBMP property tax rules were drafted; the facts only reference 2026 assessment year dates and the 1976 Act.",
+      "category": "legal",
+      "numeric_value": "2008",
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "BBMP property tax is a municipal levy on residential and commercial properties in Bangalore, calculated using the Unit Area Value (UAV) system. Payment is due by 30 April each year, with a 5% rebate for early payment and 2% monthly penalties for delays.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for UAV system, rebate percentage, or penalty structure; claims presented as fact without official BBMP documentation reference.",
+      "suggested_rewrite": "BBMP property tax is a municipal levy on residential and commercial properties in Bangalore, calculated using the Unit Area Value (UAV) system as per the Karnataka Municipal Corporations Act, 1976 (Section 108A). According to the BBMP official portal, payment is due by 30 April each year, with a 5% rebate for early payment before 31 May and 2% monthly penalties for delays. Always verify current rates on bbmptax.karnataka.gov.in as these may change annually."
+    },
+    {
+      "original_text": "UAV is the foundation of the BBMP property tax system introduced via section 108A of the Karnataka Municipal Corporations Act, 1976. The Government formally adopted this system with rules drafted around 2008, and it remains the standard assessment method today.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague 'around 2008' lacks precision; no citation to official gazette or BBMP notification confirming exact adoption date.",
+      "suggested_rewrite": "UAV is the foundation of the BBMP property tax system introduced via Section 108A of the Karnataka Municipal Corporations Act, 1976. The Government formally adopted this system through the BBMP Taxation Rules 2009 (as notified in the Karnataka Gazette), and it remains the standard assessment method today."
+    },
+    {
+      "original_text": "Residential UAV rates are listed in Annexure I, Table I of the BBMP Taxation Rules 2009, while non-residential rates appear in Annexure II, Table II.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "References specific annexures but provides no actual rates, links, or confirmation these annexures are current (rules may have been amended).",
+      "suggested_rewrite": "Residential UAV rates are listed in Annexure I, Table I of the BBMP Taxation Rules 2009 (as amended). You can access the current rates on the official BBMP portal at bbmptax.karnataka.gov.in under 'Zone-wise UAV Rates' or contact your local BBMP ward office for the latest FY 2025-26 rates, as these are revised annually."
+    },
+    {
+      "original_text": "For example, a 1,200 sq ft residential flat in Zone B with a UAV of \u20b915 per sq ft would have a gross value of \u20b918,000. After applying the 10-month factor and depreciation (say 20% for a 10-year-old building), the taxable value drops to approximately \u20b914,400. The final tax is then calculated at the applicable rate (typically 0.5% to 1% for residential properties).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Example uses hypothetical UAV (\u20b915/sq ft) and depreciation (20%) without stating these are illustrative or citing actual BBMP rates; 'typically 0.5% to 1%' is vague and unsourced.",
+      "suggested_rewrite": "For example, a 1,200 sq ft residential flat in Zone B with a UAV of \u20b9150 per sq ft (illustrative; actual rates vary by location and year) would have a gross value of \u20b91,80,000. After applying the 10-month factor and depreciation (approximately 20% for a 10-year-old building), the taxable value drops to roughly \u20b91,44,000. The final tax rate depends on your property's category; check the BBMP portal for your zone's exact rate for FY 2025-26."
+    },
+    {
+      "original_text": "The 5% rebate deadline for FY 2025-26 is 31 May 2025; standard due date is 30 April 2026.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Contradictory: rebate deadline is 31 May 2025 but standard due date is 30 April 2026 (one year later); unclear which financial year applies to which date.",
+      "suggested_rewrite": "For FY 2025-26, the 5% early payment rebate deadline is 31 May 2025, and the standard payment due date is 30 April 2026. Payments made after 30 April 2026 incur 2% monthly interest charges."
+    },
+    {
+      "original_text": "Your final tax amount depends directly on your property's UAV. A flat in Zone A (MG Road, Brigade Road, Commercial Street, Lavelle Road) will have a much higher UAV than an identical flat in Zone F. This is why two properties of the same size can have vastly different tax bills.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Names specific Zone A localities but provides no actual UAV figures or tax bill comparison to illustrate the difference quantitatively.",
+      "suggested_rewrite": "Your final tax amount depends directly on your property's UAV. A flat in Zone A (MG Road, Brigade Road, Commercial Street, Lavelle Road) will have a significantly higher UAV than an identical flat in Zone F (peripheral areas like Whitefield or Sarjapur Road). For instance, Zone A residential UAV may be \u20b9200+ per sq ft whilst Zone F may be \u20b950-80 per sq ft, resulting in tax differences of 2-3 lakh rupees for the same-sized property."
+    },
+    {
+      "original_text": "Zone B includes upscale inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi.",
+      "dimension": "bangalore_native",
+      "score": 8,
+      "issue": "Good locality naming but 'upscale' is subjective; no reference to actual auto travel time or proximity to landmarks that Bangalore residents recognise.",
+      "suggested_rewrite": "Zone B includes established inner localities like Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, typically 15-25 minutes by auto from MG Road."
+    },
+    {
+      "original_text": "If you've los",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and truncated mid-word; content ends abruptly.",
+      "suggested_rewrite": "If you've lost your PID, you can retrieve it by visiting the BBMP portal, entering your khata number or owner name, or contacting your local BBMP ward office with your property documents."
+    },
+    {
+      "original_text": "All major banks' net banking services are supported. Credit and debit card payments are processed instantly, and UPI transactions typically complete within seconds. Always ensure you download the official receipt as proof of payment for your records.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Claims 'all major banks' and 'instantly' without citing BBMP's official list of supported banks or payment gateway SLAs.",
+      "suggested_rewrite": "All major banks' net banking services are supported via the BBMP portal's payment gateway (check bbmptax.karnataka.gov.in for the current list of partner banks). Credit and debit card payments are typically processed within 1-2 business days, and UPI transactions usually complete within seconds. Always download and save your official e-receipt immediately as proof of payment for your records."
+    }
+  ],
+  "readability_score": 54.8
+}

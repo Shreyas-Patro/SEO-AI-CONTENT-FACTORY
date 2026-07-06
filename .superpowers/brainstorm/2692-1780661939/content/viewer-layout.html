@@ -1,0 +1,130 @@
+<h2>Viewer Page Layout</h2>
+<p class="subtitle">How should the article selector, frontmatter, editor, and preview be arranged?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Top bar selector + collapsible frontmatter + full-height split</h3>
+      <div class="mockup" style="margin-top:10px">
+        <div class="mockup-header">Layout A</div>
+        <div class="mockup-body" style="padding:0;font-size:12px">
+          <!-- Top bar -->
+          <div style="background:#2a2a3a;padding:8px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #444">
+            <span style="color:#aaa;font-size:11px">Article:</span>
+            <span style="background:#3a3a4a;border:1px solid #555;border-radius:4px;padding:3px 10px;color:#eee;flex:1;max-width:300px">▾ how-to-build-a-granny-flat.md</span>
+            <span style="background:#1a6b3a;border-radius:4px;padding:3px 10px;color:#6ef;font-size:11px">↓ Download</span>
+          </div>
+          <!-- Collapsible frontmatter -->
+          <div style="background:#1e2030;border-bottom:1px solid #444;padding:6px 12px">
+            <div style="color:#aaa;font-size:11px;cursor:pointer">▸ SEO Frontmatter <span style="color:#555">(click to expand)</span></div>
+          </div>
+          <!-- Split editor -->
+          <div style="display:flex;height:220px">
+            <div style="flex:1;border-right:2px solid #444;padding:10px;background:#1a1a2e">
+              <div style="color:#6ef;font-size:10px;margin-bottom:6px">MARKDOWN EDITOR</div>
+              <div style="color:#aaa;font-size:11px;font-family:monospace;line-height:1.6">
+                # How to Build a Granny Flat<br>
+                <span style="color:#c792ea">A granny flat, also known as a</span><br>
+                <span style="color:#c792ea">secondary dwelling, is a self-contained</span><br>
+                <span style="color:#7ec8e3">[learn more about planning permits](/planning)</span><br>
+                <span style="color:#c792ea">before beginning construction...</span>
+              </div>
+            </div>
+            <div style="flex:1;padding:10px;background:#0f1117">
+              <div style="color:#8af;font-size:10px;margin-bottom:6px">RENDERED PREVIEW</div>
+              <div style="font-size:12px;line-height:1.6;color:#ddd">
+                <strong style="font-size:14px">How to Build a Granny Flat</strong><br>
+                A granny flat, also known as a secondary dwelling, is a self-contained <a style="color:#6ef;text-decoration:underline">learn more about planning permits</a> before beginning construction...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:8px;color:#aaa;font-size:12px">Frontmatter hidden by default, toggle open. Download in top bar. Full height split below.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Left sidebar selector + frontmatter panel + split editor</h3>
+      <div class="mockup" style="margin-top:10px">
+        <div class="mockup-header">Layout B</div>
+        <div class="mockup-body" style="padding:0;font-size:12px;display:flex;height:260px">
+          <!-- Left sidebar -->
+          <div style="width:160px;background:#1a1a2e;border-right:1px solid #444;padding:8px;overflow:hidden">
+            <div style="color:#6ef;font-size:10px;margin-bottom:6px">ARTICLES (12)</div>
+            <div style="background:#2a3a5a;border-radius:3px;padding:4px 6px;color:#eee;font-size:10px;margin-bottom:3px">▶ how-to-build-a...</div>
+            <div style="padding:4px 6px;color:#888;font-size:10px;margin-bottom:3px">granny-flat-cost...</div>
+            <div style="padding:4px 6px;color:#888;font-size:10px;margin-bottom:3px">planning-permits...</div>
+            <div style="padding:4px 6px;color:#888;font-size:10px;margin-bottom:3px">council-approval...</div>
+            <div style="padding:4px 6px;color:#888;font-size:10px">secondary-dwell...</div>
+          </div>
+          <!-- Main area -->
+          <div style="flex:1;display:flex;flex-direction:column">
+            <!-- Frontmatter -->
+            <div style="background:#1e2030;border-bottom:1px solid #444;padding:8px 10px">
+              <div style="color:#aaa;font-size:10px;margin-bottom:4px">SEO FRONTMATTER</div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <span style="font-size:10px;color:#aaa"><span style="color:#6ef">title:</span> How to Build a Granny Flat</span>
+                <span style="font-size:10px;color:#aaa"><span style="color:#6ef">desc:</span> Learn the step-by-step...</span>
+                <span style="font-size:10px"><span style="color:#6ef">slug:</span> /how-to-build-a-granny-flat</span>
+              </div>
+            </div>
+            <!-- Split -->
+            <div style="display:flex;flex:1">
+              <div style="flex:1;border-right:1px solid #444;padding:8px;background:#1a1a2e;font-family:monospace;font-size:10px;color:#c792ea;line-height:1.5">
+                # How to Build a Granny Flat<br>A granny flat, also known...<br><span style="color:#7ec8e3">[planning permits](/planning)</span>
+              </div>
+              <div style="flex:1;padding:8px;background:#0f1117;font-size:10px;color:#ddd;line-height:1.5">
+                <strong>How to Build a Granny Flat</strong><br>A granny flat, also known... <a style="color:#6ef">planning permits</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:4px"><span style="background:#1a6b3a;border-radius:4px;padding:3px 10px;color:#6ef;font-size:10px">↓ Download .md</span></div>
+      <p style="margin-top:6px;color:#aaa;font-size:12px">Persistent article list on left. Frontmatter always visible. Download at bottom.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Top dropdown + inline frontmatter (always visible) + split editor</h3>
+      <div class="mockup" style="margin-top:10px">
+        <div class="mockup-header">Layout C</div>
+        <div class="mockup-body" style="padding:0;font-size:12px">
+          <!-- Top controls -->
+          <div style="background:#1e2030;padding:8px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #444;flex-wrap:wrap">
+            <select style="background:#2a2a3a;border:1px solid #555;border-radius:4px;padding:4px 8px;color:#eee;font-size:11px">
+              <option>how-to-build-a-granny-flat.md</option>
+            </select>
+            <span style="background:#1a6b3a;border-radius:4px;padding:3px 10px;color:#6ef;font-size:11px;cursor:pointer">↓ Download</span>
+          </div>
+          <!-- Frontmatter (always open, inline) -->
+          <div style="background:#12142a;border-bottom:1px solid #444;padding:8px 12px;display:flex;gap:16px;flex-wrap:wrap">
+            <div><span style="color:#6ef;font-size:10px">SEO TITLE</span><br><span style="font-size:11px;color:#eee">How to Build a Granny Flat in...</span></div>
+            <div><span style="color:#6ef;font-size:10px">META DESC</span><br><span style="font-size:11px;color:#eee">A complete guide to building a...</span></div>
+            <div><span style="color:#6ef;font-size:10px">SLUG</span><br><span style="font-size:11px;color:#eee">/how-to-build-a-granny-flat</span></div>
+            <div><span style="color:#6ef;font-size:10px">TYPE</span><br><span style="font-size:11px;color:#8af">hub</span></div>
+            <div><span style="color:#6ef;font-size:10px">WORD COUNT</span><br><span style="font-size:11px;color:#eee">3,450</span></div>
+          </div>
+          <!-- Split editor full height -->
+          <div style="display:flex;height:160px">
+            <div style="flex:1;border-right:2px solid #444;padding:8px;background:#1a1a2e">
+              <div style="color:#6ef;font-size:9px;margin-bottom:4px;letter-spacing:1px">MARKDOWN ✎</div>
+              <div style="font-family:monospace;font-size:10px;color:#c792ea;line-height:1.5"># How to Build a Granny Flat<br>A granny flat, also known as a<br>secondary dwelling...<br><span style="color:#7ec8e3">[planning permits](/planning)</span></div>
+            </div>
+            <div style="flex:1;padding:8px;background:#0f1117">
+              <div style="color:#8af;font-size:9px;margin-bottom:4px;letter-spacing:1px">PREVIEW</div>
+              <div style="font-size:11px;color:#ddd;line-height:1.5"><strong>How to Build a Granny Flat</strong><br>A granny flat, also known as a secondary dwelling... <a style="color:#6ef">planning permits</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:8px;color:#aaa;font-size:12px">Frontmatter always visible as a clean info bar. Dropdown selector. Most compact.</p>
+    </div>
+  </div>
+</div>

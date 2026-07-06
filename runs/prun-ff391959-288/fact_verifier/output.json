@@ -1,0 +1,44 @@
+{
+  "article_id": "66d9b049-f2a8-413c-bb52-ffe6c348ccbf",
+  "fact_check_score": 0.0,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 0,
+    "unsourced": 0,
+    "conflicting": 3,
+    "overall_score": 0.0,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats rent for \u20b922,000-35,000 monthly; furnished units reach \u20b930,000-35,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9a49ed9d-87d",
+        "kb_fact_text": "2 BHK semi-furnished units of 1,000\u20131,200 sq ft in mainstream gated communities typically rent for \u20b930,000\u201338,000 per month.",
+        "reason": "The claim states 2 BHK flats rent from \u20b922,000-35,000, but KB facts consistently show the range starting at \u20b930,000 minimum, not \u20b922,000, making the lower bound significantly different.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-35,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000-22,000 monthly; studios start at \u20b910,000-13,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-d323aed8-bfd",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The claim states 1 BHK flats cost \u20b914,000-22,000, but the KB fact shows the range is \u20b918,000\u2013\u20b925,000, with the claim's upper bound (\u20b922,000) falling below the KB fact's range.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000-22,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "PG accommodation ranges from \u20b98,000-15,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-bf839a1e-961",
+        "kb_fact_text": "Most PG beds in Indiranagar range from \u20b98,000\u2013\u20b920,000 per month depending on sharing and brand.",
+        "reason": "The claim states PG ranges from \u20b98,000-15,000, but KB facts show the range extends to \u20b920,000 or higher (\u20b924,999 for premium options), making the claim's upper bound too low.",
+        "category": "rental",
+        "numeric_value": "\u20b98,000-15,000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

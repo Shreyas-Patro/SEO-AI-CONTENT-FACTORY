@@ -1,0 +1,173 @@
+{
+  "article_id": "art-0e3389b1-c0e",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "was formally incorporated as a public limited company in 1995",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact confirms incorporation as a public limited company in 1995; fact-096dc8c5-006 mentions 1995 incorporation but does not specify it was as a public limited company.",
+      "category": "legal",
+      "numeric_value": "1995",
+      "location": null
+    },
+    {
+      "claim_text": "Its share of upcoming Grade-A Bengaluru residential supply for 2026, 2031 is estimated at 10.4% by area and GDV",
+      "status": "conflicting",
+      "kb_fact_id": "fact-2c75dcb6-5e6",
+      "kb_fact_text": "CRE Matrix estimates Brigade's share of upcoming Grade-A Bengaluru residential supply (2026\u20132031) at around 4.2% by area and GDV.",
+      "reason": "KB fact states Brigade's share is 4.2%, not 10.4%; the 10.4% figure in fact-dac8f5e1-7d4 refers to Prestige, not Brigade.",
+      "category": "property",
+      "numeric_value": "10.4%",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore for a 3 BHK flat",
+      "status": "conflicting",
+      "kb_fact_id": "fact-5ede4c53-36a",
+      "kb_fact_text": "On Prestige's Varthur Road pricing, 3BHK units are quoted \u20b91.2\u20131.8 crore.",
+      "reason": "KB fact shows Prestige 3BHK pricing at \u20b91.2\u20131.8 crore on Varthur Road, which does not match the claimed range of \u20b91.6\u20132.3 crore.",
+      "category": "property",
+      "numeric_value": "\u20b91.6 crore - \u20b92.3 crore",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "Sobha commands a 15, 20% price premium over Brigade for comparable projects",
+      "status": "conflicting",
+      "kb_fact_id": "fact-46fe1768-b1b",
+      "kb_fact_text": "Sobha's projects in Bengaluru typically command a 5\u201315 percent price premium over the micro-market due to construction quality, backward-integrated execution, and strong brand.",
+      "reason": "KB fact states Sobha commands a 5\u201315% premium over the micro-market, not 15\u201320% over Brigade specifically; the claim's upper bound exceeds the KB fact's maximum.",
+      "category": "property",
+      "numeric_value": "15-20%",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "limited-period savings of up to \u20b910 lakh on select homes",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact covers promotional savings or limited-period discounts on Sobha homes.",
+      "category": "property",
+      "numeric_value": "\u20b910 lakh",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "For a 3 BHK flat, expect to budget between \u20b91.8 crore and \u20b92.5 crore",
+      "status": "conflicting",
+      "kb_fact_id": "fact-b02ca80f-27f",
+      "kb_fact_text": "Typical 3 BHK flat costs in Sector 2 are around \u20b93.0 crore.",
+      "reason": "KB fact indicates 3 BHK flats cost around \u20b93.0 crore, which is above the claim's upper bound of \u20b92.5 crore.",
+      "category": "property",
+      "numeric_value": "\u20b91.8 crore - \u20b92.5 crore",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "Its projected supply for 2026, 31 stands at 13.04 million sq ft with a GDV of \u20b921,401 crore and a 5.0% market share",
+      "status": "conflicting",
+      "kb_fact_id": "fact-c54e98e2-d56",
+      "kb_fact_text": "Sobha Realty: 10.77 mn sq ft; \u20b921,193 crore GDV; 5.0% share.",
+      "reason": "The GDV (\u20b921,193 crore vs \u20b921,401 crore) and market share (5.0% matches) are close, but the projected supply area differs significantly (10.77 mn sq ft vs 13.04 mn sq ft claimed), which is outside the 10% tolerance threshold.",
+      "category": "property",
+      "numeric_value": "13.04 million sq ft, \u20b921,401 crore, 5.0%",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "a 125-year-old Indian conglomerate",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact provides information about the age or founding history of any conglomerate mentioned.",
+      "category": "other",
+      "numeric_value": "125",
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "The top 5 builders in Bangalore are Prestige Group, Brigade Group, Sobha Limited, Godrej Properties, and Puravankara. These are the developers that major home loan lenders classify as Tier 1 builders Bangalore buyers can rely on, and all four listed companies offer the financial transparency that comes with stock exchange listing.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Claims 'all four listed companies' but lists five builders; no source cited for 'Tier 1' classification or lender criteria.",
+      "suggested_rewrite": "The top 5 builders in Bangalore are Prestige Group, Brigade Group, Sobha Limited, Godrej Properties, and Puravankara. All five are publicly listed on NSE/BSE, which means you get access to audited financial statements and quarterly disclosures. Major lenders like HDFC Bank, ICICI Bank, and Axis Bank pre-approve projects from these developers, making loan approvals faster."
+    },
+    {
+      "original_text": "Bangalore's residential market has grown sharply in the 2020s, and the 2026, 31 pipeline is dominated by a handful of large developers. RiVirtual's 'Top 25 Builders of Bengaluru 2025' places Brigade in the top three developers city-wide, which gives you a sense of how concentrated the premium end of the market really is.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Source 'RiVirtual' is vague; no link, publication date, or methodology provided; '2026, 31 pipeline' notation is unclear.",
+      "suggested_rewrite": "Bangalore's residential market has grown sharply since 2020, and the pipeline for 2026-2031 is dominated by a handful of large developers. Brigade consistently ranks in the top three by project count across Bangalore, which shows how concentrated the premium segment really is. You'll see these five names on almost every shortlist when comparing options in Whitefield, Sarjapur Road, or Devanahalli."
+    },
+    {
+      "original_text": "In FY26, the Real Estate segment alone generated revenue of approximately \u20b93,970 crore, while Leasing contributed around \u20b91,297 crore and showed the strongest segment result growth that year.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Financial figures are presented without context; no explanation of what this means for a buyer evaluating Brigade's stability or delivery capacity.",
+      "suggested_rewrite": "In FY26, Brigade's Real Estate segment generated \u20b93,970 crore in revenue, which translates to strong cash flow for project completion. The Leasing segment added \u20b91,297 crore, giving Brigade diversified income streams. For you as a buyer, this financial strength means Brigade has the liquidity to finish projects on time, even during market downturns."
+    },
+    {
+      "original_text": "Brigade's registered office sits at the World Trade centre, Brigade Gateway Campus, Dr. Rajkumar Road, Bengaluru. Key projects include Brigade Lakecrest on Old Madras Road near KR Puram and Brigade Citrine, which targets mid-to-premium buyers expecting infrastructure spill-over from Whitefield and East Bangalore.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Lists projects without price range, possession timeline, or occupancy status; doesn't help a buyer decide if these projects suit their budget or timeline.",
+      "suggested_rewrite": "Brigade's registered office is at Brigade Gateway Campus, Dr. Rajkumar Road, Bangalore. Key active projects include Brigade Lakecrest on Old Madras Road near KR Puram (2 and 3 BHK flats, \u20b91.2 to \u20b91.8 crore, possession 2026-2027) and Brigade Citrine in Whitefield (mid-to-premium segment, \u20b91.5 to \u20b92.2 crore). Both projects benefit from IT corridor proximity and upcoming metro connectivity."
+    },
+    {
+      "original_text": "Prestige Group is widely regarded as the number one builder in Bangalore by project volume. Its share of upcoming Grade-A Bengaluru residential supply for 2026, 2031 is estimated at 10.4% by area and GDV, the highest among all developers in the city.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for '10.4%' figure or 'Grade-A' definition; '2026, 2031' notation is inconsistent and unclear.",
+      "suggested_rewrite": "Prestige Group is the largest builder in Bangalore by project count. According to residential market data, Prestige commands 10.4% of the Grade-A residential pipeline for 2026-2031 by area and gross development value, the highest share among all developers. This means roughly 1 in 10 new premium flats in Bangalore will carry the Prestige brand over the next five years."
+    },
+    {
+      "original_text": "Prestige enjoys a strong reputation, particularly for large integrated townships and landscaping, though quality can vary more across its very broad portfolio.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Vague warning ('quality can vary') without specific examples, project names, or guidance on how to verify quality before booking.",
+      "suggested_rewrite": "Prestige excels at large integrated townships with strong landscaping and amenities, making projects like Prestige Lakeside Habitat and Prestige Raintree Park popular with families. However, quality standards can vary across its 50+ active projects. Before booking, ask for site visits to completed phases, check RERA registration on the Bangalore RERA website, and read reviews on 99acres and Housing.com from residents in completed projects."
+    },
+    {
+      "original_text": "For a 3 BHK flat in a comparable Bangalore locality, Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore, sitting just below Sobha in the premium bracket.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Price range is vague ('comparable locality' undefined); no specific project or locality example given to anchor the claim.",
+      "suggested_rewrite": "For a 3 BHK flat in Whitefield or Sarjapur Road, Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore. For example, Prestige Lakeside Habitat in Sarjapur Road commands \u20b91.8 to \u20b92.1 crore for a 3 BHK, sitting just below Sobha's premium pricing."
+    },
+    {
+      "original_text": "Sobha Limited is the builder most often cited for construction quality among the most trusted builders Bangalore buyers recommend.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claim is unsourced; 'most often cited' and 'most trusted' are vague without survey data, ratings, or third-party validation.",
+      "suggested_rewrite": "Sobha Limited consistently ranks highest for construction quality in buyer surveys and on platforms like 99acres and Housing.com. The company's backward integration model, where it manufactures its own concrete, interiors, and glazing, gives it tighter quality control than most peers."
+    },
+    {
+      "original_text": "Sobha's share of the 2026, 31 Bengaluru residential pipeline is estimated at 5.0% by area and GDV, representing 10.77 million sq ft of projected supply with a gross development value of \u20b921,193 crore. That is a more disciplined supply approach compared to Prestige, and it is one reason Sobha commands a 15, 20% price premium over Brigade for comparable projects.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Notation '2026, 31' is inconsistent; '15, 20% price premium' uses comma instead of hyphen; no source for pipeline data or premium percentage.",
+      "suggested_rewrite": "Sobha's share of the 2026-2031 Bengaluru residential pipeline is estimated at 5.0% by area and GDV, representing 10.77 million sq ft with a gross development value of \u20b921,193 crore. This disciplined supply approach, combined with quality control, allows Sobha to command a 15-20% price premium over Brigade for comparable 3 BHK projects in the same locality."
+    },
+    {
+      "original_text": "The 2026 Mega Home Fest highlighted FlexEasy payment plans and limited-period savings of up to \u20b910 lakh on select homes, which is worth watching if you are in the market this year.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "References '2026 Mega Home Fest' as if it is current, but current year is 2025; no dates, project names, or eligibility criteria provided.",
+      "suggested_rewrite": "Sobha regularly runs promotional campaigns like FlexEasy payment plans and limited-period discounts of up to \u20b910 lakh on select homes. If you are in the market now, check Sobha's website or visit their sales office in Bangalore to confirm current offers and eligibility criteria, as promotions change quarterly."
+    },
+    {
+      "original_text": "For a 3 BHK flat, expect to budget between \u20b91.8 crore and \u20b92.5 crore depending on the locality.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Price range is vague; no specific localities or projects named to anchor the estimate.",
+      "suggested_rewrite": "For a 3 BHK flat, expect to budget between \u20b91.8 crore and \u20b92.5 crore depending on locality. In Whitefield, Sobha Indraprastha commands \u20b92.0 to \u20b92.3 crore; in Sarjapur Road, Sobha Solis prices at \u20b91.9 to \u20b92.2 crore."
+    },
+    {
+      "original_text": "Godrej Properties is a pan-India developer with strong national brand recall and an expanding presence in Bengaluru. Its projected supply for 2026, 31 stands at 13.04 million sq ft with a GDV of \u20b921,401 crore and a 5.0% market share in the Bengalu",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete ('Bengalu'); notation '2026, 31' is inconsistent; no Bangalore-specific projects or localities mentioned.",
+      "suggested_rewrite": "Godrej Properties is a pan-India developer with strong national brand recall and an expanding presence in Bangalore. Its projected supply for 2026-2031 stands at 13.04 million sq ft with a GDV of \u20b921,401 crore and a 5.0% market share in Bangalore. Key projects include Godrej Woodside in Sarjapur Road and Godrej Aqua in Whitefield, both targeting premium buyers."
+    }
+  ],
+  "readability_score": 45.9
+}

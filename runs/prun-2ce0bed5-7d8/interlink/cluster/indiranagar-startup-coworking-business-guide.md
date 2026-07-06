@@ -9,11 +9,11 @@ cluster_id: cl-7e701b9b-9fd
 # Indiranagar for Startups: Coworking Spaces, Business Environment & Networking
 
 **TL;DR**
-• Indiranagar offers premium coworking spaces from ₹3,000-25,000 monthly with excellent networking opportunities
-• Strategic location provides easy access to tech hubs via ORR and metro connectivity
-• Dense commercial ecosystem attracts startups with cafes, business services, and investor proximity
-• Limited budget options available in interior areas, with premium spaces dominating the market
-• Active startup community hosts 10-15 networking events monthly across coworking spaces and venues
+-  Indiranagar offers premium coworking spaces from ₹3,000-25,000 monthly with excellent networking opportunities
+-  Strategic location provides easy access to tech hubs via ORR and metro connectivity
+-  Dense commercial ecosystem attracts startups with cafes, business services, and investor proximity
+-  Limited budget options available in interior areas, with premium spaces dominating the market
+- Active startup community hosts 10-15 networking events monthly across coworking spaces and venues
 
 If you're a startup founder in Bangalore, Indiranagar should be on your shortlist. The locality combines strategic location advantages (15-20 min to Koramangala, 45 min to Whitefield) with a thriving business community of 200+ registered startups, making it ideal for entrepreneurs seeking both work opportunities and lifestyle amenities. JLL identifies Indiranagar, Koramangala, and HSR Layout as prime office and co-living locations for Bengaluru startups due to dense commercial stock and proximity to ORR tech parks
 

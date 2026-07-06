@@ -2,7 +2,8 @@
 AllDoors Dashboard — FastAPI + HTMX.
 
 Run with:
-    uvicorn app:app --host 127.0.0.1 --port 8000
+    uvicorn app:app --host 0.0.0.0 --port 8000
+(or use start_server.bat — 0.0.0.0 is required for LAN access, e.g. Prachi/Meenakshi)
 """
 import asyncio
 import json
@@ -2889,4 +2890,4 @@ async def viewer_resolve_verification(item_id: str, user=Depends(require_user)):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)
+    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=False)

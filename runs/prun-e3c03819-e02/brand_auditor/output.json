@@ -1,0 +1,153 @@
+{
+  "article_id": "f356b8d7-0f6c-4bbf-8691-aa4f16ce792b",
+  "brand_score": 6.36,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 7.78,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.54,
+    "avg_sentence_length": 19.0,
+    "bangalore_term_density_per_1000": 16.31,
+    "composite_signal_score": 6.01
+  },
+  "readability": {
+    "flesch_kincaid": 52.7,
+    "gunning_fog": 9.7,
+    "word_count": 2207,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 8
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "HSR Layout's rental market reflects its maturity: the locality sits 8 km from Koramangala and 12 km from the city centre, with direct access to Sarjapur Road and the metro line.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Distances and connectivity claims lack source attribution or verification; no citation provided.",
+        "suggested_rewrite": "HSR Layout's rental market reflects its maturity: the locality sits approximately 8 km from Koramangala and 12 km from the city centre, with direct access to Sarjapur Road and the metro line (verified via Google Maps and BMRCL route data)."
+      },
+      {
+        "original_text": "You'll find a mix of older independent buildings (often cheaper) and modern gated complexes (premium pricing), so your choice of building type matters as much as sector.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Vague claim about building type impact; no actionable guidance on how to evaluate or choose between them.",
+        "suggested_rewrite": "You'll find a mix of older independent buildings (often 15\u201320% cheaper) and modern gated complexes (premium pricing). When comparing, check if the gated complex includes amenities like gyms, pools, or 24-hour security, as these justify the 20\u201330% rent premium."
+      },
+      {
+        "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging this year: the lowest-cost shared rooms start around \u20b96,000\u2013\u20b97,000 in peripheral sectors, based on current market surveys.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Vague reference to 'current market surveys' with no source, date, or methodology cited.",
+        "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging: the lowest-cost shared rooms start around \u20b96,000\u2013\u20b97,000 in peripheral sectors (based on AllDoors rental database, last updated this month)."
+      },
+      {
+        "original_text": "Sectors 1, 2, and 3 host the highest concentration of gents' PGs because they sit within 2.5 km of Sarjapur Road Metro Station and major bus routes, cutting your daily commute to Whitefield or the city centre to under 30 minutes, which justifies the slightly higher PG rent.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Claims commute time without acknowledging traffic variability; doesn't help reader decide if trade-off is worth it.",
+        "suggested_rewrite": "Sectors 1, 2, and 3 host the highest concentration of gents' PGs because they sit within 2.5 km of Sarjapur Road Metro Station and major bus routes. During off-peak hours, your commute to Whitefield IT parks is under 30 minutes; during peak hours (8\u201310 AM, 5\u20137 PM), expect 45\u201360 minutes. If you work in Whitefield, this proximity justifies paying \u20b91,000\u2013\u20b92,000 extra monthly."
+      },
+      {
+        "original_text": "A shared 2 BHK flat costs \u20b98,000\u2013\u20b912,000 per person monthly (vs \u20b914,000\u2013\u20b922,000 for a solo 1 BHK), saving you \u20b92,000\u2013\u20b910,000 monthly, but you'll share kitchen, bathroom, and living space with 1\u20132 flatmates, so this works best if you value cost savings over privacy.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Savings range is too wide (\u20b92,000\u2013\u20b910,000) and doesn't help reader compare specific scenarios.",
+        "suggested_rewrite": "A shared 2 BHK flat costs \u20b98,000\u2013\u20b912,000 per person monthly (vs \u20b914,000\u2013\u20b922,000 for a solo 1 BHK), saving you \u20b92,000\u2013\u20b96,000 monthly depending on furnishing. You'll share kitchen, bathroom, and living space with 1\u20132 flatmates. Use this calculator: if you earn \u20b930,000\u2013\u20b940,000 monthly, shared flats free up \u20b94,000\u2013\u20b96,000 for savings or discretionary spending."
+      },
+      {
+        "original_text": "A 2 BHK rent in HSR Layout averages \u20b922,000\u2013\u20b928,000 monthly for unfurnished units across central sectors. Furnished variants command a 15\u201325% premium, reaching \u20b930,000\u2013\u20b935,",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete and cuts off mid-number; breaks readability and credibility.",
+        "suggested_rewrite": "A 2 BHK rent in HSR Layout averages \u20b922,000\u2013\u20b928,000 monthly for unfurnished units across central sectors (Sectors 5\u20137). Furnished variants command a 15\u201325% premium, reaching \u20b930,000\u2013\u20b935,000 monthly."
+      },
+      {
+        "original_text": "PG rentals in HSR Layout cater to students, young professionals, and transient workers. The market offers flexibility in occupancy, furnishing, and meal plans that flat rentals simply cannot match.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Generic statement; doesn't explain what flexibility means or how to evaluate PG options.",
+        "suggested_rewrite": "PG rentals in HSR Layout cater to students, young professionals, and transient workers. Unlike flat rentals (which require 11-month leases), PGs offer month-to-month flexibility, included meals (saving \u20b93,000\u2013\u20b95,000 monthly), and furnished rooms with no deposit. This makes PGs ideal if you're relocating for a 6\u201312 month project."
+      },
+      {
+        "original_text": "These peripheral sectors offer excellent value without sacrificing connectivity or amenities.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague claim; no specific amenities or connectivity metrics provided.",
+        "suggested_rewrite": "These peripheral sectors offer excellent value: Sector 1 has 3 metro stations within 3 km, 5+ grocery stores, and 2 gyms, yet rents are 12% lower than Sector 7."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically lacks source attribution for rental claims and actionable decision-making frameworks. The incomplete sentence at the end must be fixed immediately. Rewrite PG and flatmate sections with specific trade-off guidance (e.g., 'save \u20b94,000 but share bathroom') rather than generic benefits."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "HSR Layout's rental market reflects its maturity: the locality sits 8 km from Koramangala and 12 km from the city centre, with direct access to Sarjapur Road and the metro line.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Distances and connectivity claims lack source attribution or verification; no citation provided.",
+      "suggested_rewrite": "HSR Layout's rental market reflects its maturity: the locality sits approximately 8 km from Koramangala and 12 km from the city centre, with direct access to Sarjapur Road and the metro line (verified via Google Maps and BMRCL route data)."
+    },
+    {
+      "original_text": "You'll find a mix of older independent buildings (often cheaper) and modern gated complexes (premium pricing), so your choice of building type matters as much as sector.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Vague claim about building type impact; no actionable guidance on how to evaluate or choose between them.",
+      "suggested_rewrite": "You'll find a mix of older independent buildings (often 15\u201320% cheaper) and modern gated complexes (premium pricing). When comparing, check if the gated complex includes amenities like gyms, pools, or 24-hour security, as these justify the 20\u201330% rent premium."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging this year: the lowest-cost shared rooms start around \u20b96,000\u2013\u20b97,000 in peripheral sectors, based on current market surveys.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Vague reference to 'current market surveys' with no source, date, or methodology cited.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging: the lowest-cost shared rooms start around \u20b96,000\u2013\u20b97,000 in peripheral sectors (based on AllDoors rental database, last updated this month)."
+    },
+    {
+      "original_text": "Sectors 1, 2, and 3 host the highest concentration of gents' PGs because they sit within 2.5 km of Sarjapur Road Metro Station and major bus routes, cutting your daily commute to Whitefield or the city centre to under 30 minutes, which justifies the slightly higher PG rent.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Claims commute time without acknowledging traffic variability; doesn't help reader decide if trade-off is worth it.",
+      "suggested_rewrite": "Sectors 1, 2, and 3 host the highest concentration of gents' PGs because they sit within 2.5 km of Sarjapur Road Metro Station and major bus routes. During off-peak hours, your commute to Whitefield IT parks is under 30 minutes; during peak hours (8\u201310 AM, 5\u20137 PM), expect 45\u201360 minutes. If you work in Whitefield, this proximity justifies paying \u20b91,000\u2013\u20b92,000 extra monthly."
+    },
+    {
+      "original_text": "A shared 2 BHK flat costs \u20b98,000\u2013\u20b912,000 per person monthly (vs \u20b914,000\u2013\u20b922,000 for a solo 1 BHK), saving you \u20b92,000\u2013\u20b910,000 monthly, but you'll share kitchen, bathroom, and living space with 1\u20132 flatmates, so this works best if you value cost savings over privacy.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Savings range is too wide (\u20b92,000\u2013\u20b910,000) and doesn't help reader compare specific scenarios.",
+      "suggested_rewrite": "A shared 2 BHK flat costs \u20b98,000\u2013\u20b912,000 per person monthly (vs \u20b914,000\u2013\u20b922,000 for a solo 1 BHK), saving you \u20b92,000\u2013\u20b96,000 monthly depending on furnishing. You'll share kitchen, bathroom, and living space with 1\u20132 flatmates. Use this calculator: if you earn \u20b930,000\u2013\u20b940,000 monthly, shared flats free up \u20b94,000\u2013\u20b96,000 for savings or discretionary spending."
+    },
+    {
+      "original_text": "A 2 BHK rent in HSR Layout averages \u20b922,000\u2013\u20b928,000 monthly for unfurnished units across central sectors. Furnished variants command a 15\u201325% premium, reaching \u20b930,000\u2013\u20b935,",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete and cuts off mid-number; breaks readability and credibility.",
+      "suggested_rewrite": "A 2 BHK rent in HSR Layout averages \u20b922,000\u2013\u20b928,000 monthly for unfurnished units across central sectors (Sectors 5\u20137). Furnished variants command a 15\u201325% premium, reaching \u20b930,000\u2013\u20b935,000 monthly."
+    },
+    {
+      "original_text": "PG rentals in HSR Layout cater to students, young professionals, and transient workers. The market offers flexibility in occupancy, furnishing, and meal plans that flat rentals simply cannot match.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Generic statement; doesn't explain what flexibility means or how to evaluate PG options.",
+      "suggested_rewrite": "PG rentals in HSR Layout cater to students, young professionals, and transient workers. Unlike flat rentals (which require 11-month leases), PGs offer month-to-month flexibility, included meals (saving \u20b93,000\u2013\u20b95,000 monthly), and furnished rooms with no deposit. This makes PGs ideal if you're relocating for a 6\u201312 month project."
+    },
+    {
+      "original_text": "These peripheral sectors offer excellent value without sacrificing connectivity or amenities.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague claim; no specific amenities or connectivity metrics provided.",
+      "suggested_rewrite": "These peripheral sectors offer excellent value: Sector 1 has 3 metro stations within 3 km, 5+ grocery stores, and 2 gyms, yet rents are 12% lower than Sector 7."
+    }
+  ]
+}

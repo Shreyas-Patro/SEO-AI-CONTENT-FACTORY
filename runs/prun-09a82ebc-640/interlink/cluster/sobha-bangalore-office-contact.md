@@ -8,12 +8,12 @@ cluster_id: cl-1eb08a87-5d5
 
 # Sobha Bangalore Office: Contact Details, Locations & Career Opportunities
 
-**TL;DR:**
-• Sobha's Bangalore headquarters is at Sarjapur-Marathahalli ORR, Bellandur, with 8 experience centres across the city
-• Contact via +91-80-4933-6000 (general) or 1800-103-7070 (sales helpline) with 24/7 customer service
-• Strong career opportunities in sales, engineering, and project management with competitive benefits
-• 60-70% of Sobha's sales come from Bengaluru, making it their primary market focus
-• Experience centres offer virtual tours, project models, and complimentary site visits with prior booking
+**TL; DR:**
+- Sobha's Bangalore headquarters is at Sarjapur-Marathahalli ORR, Bellandur, with 8 experience centres across the city
+- Contact via +91-80-4933-6000 (general) or 1800-103-7070 (sales helpline) with 24/7 customer service
+- Strong career opportunities in sales, engineering, and project management with competitive benefits
+- 55% of Sobha's sales come from Bengaluru, making it their primary market focus
+- Experience centres offer virtual tours, project models, and complimentary site visits with prior booking
 
 Looking for Sobha Bangalore office contact details or exploring career opportunities with one of India's leading premium developers? Sobha Limited, founded in 1995 and listed on NSE/BSE, is a Bengaluru-headquartered premium residential developer with IGBC Green Building certification across 60+ projects. The company maintains multiple touchpoints for customers and job seekers across the city.
 

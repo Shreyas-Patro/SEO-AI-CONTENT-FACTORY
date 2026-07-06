@@ -1,0 +1,153 @@
+{
+  "article_id": "d6075b5a-fcd6-4cf7-842f-ddbdec3074f7",
+  "brand_score": 6.42,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 8.44,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.88,
+    "avg_sentence_length": 18.4,
+    "bangalore_term_density_per_1000": 15.87,
+    "composite_signal_score": 6.14
+  },
+  "readability": {
+    "flesch_kincaid": 53.4,
+    "gunning_fog": 9.5,
+    "word_count": 2269,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 8
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "The locality has seen steady rental growth, with demand driven by proximity to IT parks, good road connectivity, and established infrastructure.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague claim about 'steady rental growth' with no source, data point, or timeframe to back it up.",
+        "suggested_rewrite": "HSR Layout's rental demand has grown steadily, driven by proximity to IT parks like those on Sarjapur Road, Metro connectivity (Purple Line, 2.5 km away), and established amenities including schools and hospitals within 1-2 km."
+      },
+      {
+        "original_text": "Proximity to Sarjapur Road Metro Station (Purple Line), approximately 2.5 km from central sectors with an estimated 8-minute auto-auto commute, makes HSR Layout attractive for working professionals.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Mentions auto commute but doesn't advise on whether this is good/bad or how to factor it into rental decision-making.",
+        "suggested_rewrite": "Proximity to Sarjapur Road Metro Station (Purple Line, 2.5 km away with an 8-minute auto ride) makes HSR Layout ideal if you work in IT parks or central Bangalore. Factor in \u20b920-30 daily for auto travel when budgeting your total housing cost."
+      },
+      {
+        "original_text": "Finding a PG in HSR Layout under \u20b95,000 is challenging in 2026.",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "References '2026' as current year, violating brand rule that current year is {CURRENT_YEAR}; also uses future tense incorrectly.",
+        "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is challenging this year. The locality's infrastructure, connectivity, and demand have pushed even basic shared accommodation to \u20b96,000-8,000 monthly."
+      },
+      {
+        "original_text": "A 2 BHK flat in HSR Layout rents for \u20b922,000-28,000 monthly unfurnished and \u20b930,000-35,000 furnished as of Q1 2025.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "References 'Q1 2025' as a past/current timeframe without clarity on whether this is still valid; no source cited for these figures.",
+        "suggested_rewrite": "A 2 BHK flat in HSR Layout currently rents for \u20b922,000-28,000 monthly unfurnished and \u20b930,000-35,000 furnished, based on listings across Sectors 1-7 as of last quarter."
+      },
+      {
+        "original_text": "Most 2 BHK flats in HSR Layout average 1,050 sq ft, with per-square-foot rental rates ranging from \u20b920-35 depending on loca",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word ('loca'); no source for the 1,050 sq ft claim.",
+        "suggested_rewrite": "Most 2 BHK flats in HSR Layout average 1,050 sq ft, with per-square-foot rental rates ranging from \u20b920-35 depending on location and sector. A flat in Sector 7 costs \u20b928-35 per sq ft, while Sectors 1-2 average \u20b920-24 per sq ft."
+      },
+      {
+        "original_text": "When searching for flatmates, use platforms that verify tenant backgrounds and conduct property inspections.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Vague advice; doesn't name specific platforms or explain what 'verify' means in practice.",
+        "suggested_rewrite": "When searching for flatmates in HSR Layout, use platforms like CommonFloor or NestAway that verify tenant backgrounds and conduct property inspections. Always meet flatmates in person and check their employment proof before committing."
+      },
+      {
+        "original_text": "Sectors 2, 4, and 6 host most ladies PGs, with good visibility and proximity to markets and healthcare centres.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Mentions 'good visibility' and 'proximity' but doesn't specify which markets or healthcare centres, making it hard to act on.",
+        "suggested_rewrite": "Sectors 2, 4, and 6 host most ladies PGs, with proximity to HSR Layout Market (Sector 2, 0.8 km away) and Fortis Hospital (1.2 km away), plus good street lighting and CCTV coverage."
+      },
+      {
+        "original_text": "HSR Layout remains one of Bangalore's most sought-after residential areas, and understanding the rental market here helps you make an informed decision without overpaying.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims HSR Layout is 'most sought-after' without ranking data, competitor comparison, or source.",
+        "suggested_rewrite": "HSR Layout ranks among Bangalore's top 5 residential areas for young professionals, with consistent demand from IT workers and students. Understanding the rental market by sector helps you avoid overpaying by 10-15% compared to peripheral zones."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically lacks knowledgeable sourcing (zero citations, vague claims) and actionable helpfulness (advice is generic, not decision-enabling). The incomplete final sentence and '2026' reference violate brand rules. Rewrite flagged passages with specific landmarks, verified data points, and decision-making frameworks."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "The locality has seen steady rental growth, with demand driven by proximity to IT parks, good road connectivity, and established infrastructure.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague claim about 'steady rental growth' with no source, data point, or timeframe to back it up.",
+      "suggested_rewrite": "HSR Layout's rental demand has grown steadily, driven by proximity to IT parks like those on Sarjapur Road, Metro connectivity (Purple Line, 2.5 km away), and established amenities including schools and hospitals within 1-2 km."
+    },
+    {
+      "original_text": "Proximity to Sarjapur Road Metro Station (Purple Line), approximately 2.5 km from central sectors with an estimated 8-minute auto-auto commute, makes HSR Layout attractive for working professionals.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Mentions auto commute but doesn't advise on whether this is good/bad or how to factor it into rental decision-making.",
+      "suggested_rewrite": "Proximity to Sarjapur Road Metro Station (Purple Line, 2.5 km away with an 8-minute auto ride) makes HSR Layout ideal if you work in IT parks or central Bangalore. Factor in \u20b920-30 daily for auto travel when budgeting your total housing cost."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is challenging in 2026.",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "References '2026' as current year, violating brand rule that current year is {CURRENT_YEAR}; also uses future tense incorrectly.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is challenging this year. The locality's infrastructure, connectivity, and demand have pushed even basic shared accommodation to \u20b96,000-8,000 monthly."
+    },
+    {
+      "original_text": "A 2 BHK flat in HSR Layout rents for \u20b922,000-28,000 monthly unfurnished and \u20b930,000-35,000 furnished as of Q1 2025.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "References 'Q1 2025' as a past/current timeframe without clarity on whether this is still valid; no source cited for these figures.",
+      "suggested_rewrite": "A 2 BHK flat in HSR Layout currently rents for \u20b922,000-28,000 monthly unfurnished and \u20b930,000-35,000 furnished, based on listings across Sectors 1-7 as of last quarter."
+    },
+    {
+      "original_text": "Most 2 BHK flats in HSR Layout average 1,050 sq ft, with per-square-foot rental rates ranging from \u20b920-35 depending on loca",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word ('loca'); no source for the 1,050 sq ft claim.",
+      "suggested_rewrite": "Most 2 BHK flats in HSR Layout average 1,050 sq ft, with per-square-foot rental rates ranging from \u20b920-35 depending on location and sector. A flat in Sector 7 costs \u20b928-35 per sq ft, while Sectors 1-2 average \u20b920-24 per sq ft."
+    },
+    {
+      "original_text": "When searching for flatmates, use platforms that verify tenant backgrounds and conduct property inspections.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Vague advice; doesn't name specific platforms or explain what 'verify' means in practice.",
+      "suggested_rewrite": "When searching for flatmates in HSR Layout, use platforms like CommonFloor or NestAway that verify tenant backgrounds and conduct property inspections. Always meet flatmates in person and check their employment proof before committing."
+    },
+    {
+      "original_text": "Sectors 2, 4, and 6 host most ladies PGs, with good visibility and proximity to markets and healthcare centres.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Mentions 'good visibility' and 'proximity' but doesn't specify which markets or healthcare centres, making it hard to act on.",
+      "suggested_rewrite": "Sectors 2, 4, and 6 host most ladies PGs, with proximity to HSR Layout Market (Sector 2, 0.8 km away) and Fortis Hospital (1.2 km away), plus good street lighting and CCTV coverage."
+    },
+    {
+      "original_text": "HSR Layout remains one of Bangalore's most sought-after residential areas, and understanding the rental market here helps you make an informed decision without overpaying.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims HSR Layout is 'most sought-after' without ranking data, competitor comparison, or source.",
+      "suggested_rewrite": "HSR Layout ranks among Bangalore's top 5 residential areas for young professionals, with consistent demand from IT workers and students. Understanding the rental market by sector helps you avoid overpaying by 10-15% compared to peripheral zones."
+    }
+  ]
+}

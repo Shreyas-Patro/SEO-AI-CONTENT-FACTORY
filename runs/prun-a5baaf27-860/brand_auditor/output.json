@@ -1,0 +1,195 @@
+{
+  "article_id": "art-5bc0a8d5-846",
+  "brand_score": 6.72,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 5.45,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 4.61,
+    "avg_sentence_length": 19.0,
+    "bangalore_term_density_per_1000": 25.41,
+    "composite_signal_score": 6.59
+  },
+  "readability": {
+    "flesch_kincaid": 53.4,
+    "gunning_fog": 9.2,
+    "word_count": 4919,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 6
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "BBMP property tax is calculated using the Unit Area Value (UAV) system based on your property's location zone, built-up area, and age. According to the official BBMP Taxation Rules, you can pay online via bbmptax.karnataka.gov.in using net banking, UPI, or card. The deadline for 2025-26 is 30 April 2026, with a 5% rebate for early payment and 2% monthly penalty for late payment.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Zero citations or links to official BBMP documentation; claims about rebate/penalty percentages lack source attribution.",
+        "suggested_rewrite": "BBMP property tax is calculated using the Unit Area Value (UAV) system based on your property's location zone, built-up area, and age. You can pay online via the official BBMP portal (bbmptax.karnataka.gov.in) using net banking, UPI, or card. As per the current BBMP Taxation Rules, the deadline for 2025-26 is 30 April 2026; early payment by this date qualifies for a 5% rebate, whilst late payments incur a 2% monthly penalty. Always verify current rates on the official BBMP website before payment."
+      },
+      {
+        "original_text": "BBMP property tax uses the UAV system; as per the current BBMP Taxation Rules, rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F (rates updated annually by BBMP).",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "States rates are 'updated annually' but provides no date of last update or link to current rate table.",
+        "suggested_rewrite": "BBMP property tax uses the UAV system; as per the BBMP Taxation Rules (check bbmptax.karnataka.gov.in for the latest version), rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F. Rates are updated annually by BBMP, typically in April; verify your zone's current rate before calculating your tax."
+      },
+      {
+        "original_text": "Retrieve your PID online by owner name, address, or khata number without visiting an office.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "No link, step-by-step instructions, or specific page reference provided for PID retrieval.",
+        "suggested_rewrite": "Retrieve your PID online at bbmptax.karnataka.gov.in by entering your owner name, address, or khata number; no office visit needed. If you cannot find it online, contact your local BBMP ward office with your property documents."
+      },
+      {
+        "original_text": "Paying BBMP property tax online is straightforward and takes just a few minutes from your home or office. The official BBMP portal accepts multiple payment methods and generates an instant e-receipt. This receipt is recognised by BBMP for property tax compliance and is typically required for property registrations and municipal clearances.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Vague claim about e-receipt being 'typically required' without naming specific scenarios or documents.",
+        "suggested_rewrite": "Paying BBMP property tax online takes just 5-10 minutes from your home or office. The official BBMP portal accepts multiple payment methods and generates an instant e-receipt. This receipt is recognised by BBMP and is required when applying for property registrations, mortgage clearances, and municipal no-objection certificates (NOCs)."
+      },
+      {
+        "original_text": "The BBMP portal accepts net banking from major Indian banks including HDFC, ICICI, Axis, SBI, and Kotak. Debit and credit cards from Visa, Mastercard, and RuPay networks are also supported.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Lists 5 banks but does not confirm whether all banks are currently supported; no date of verification.",
+        "suggested_rewrite": "The BBMP portal accepts net banking from major Indian banks including HDFC, ICICI, Axis, SBI, and Kotak (verify your bank is listed on bbmptax.karnataka.gov.in before attempting payment). Debit and credit cards from Visa, Mastercard, and RuPay networks are also supported."
+      },
+      {
+        "original_text": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, with UAV rates up to \u20b925 per sq ft. Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, with UAV rates typically between \u20b915\u2013\u20b920 per sq ft.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for zone classifications or rate ranges; 'typically' is vague and unverified.",
+        "suggested_rewrite": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, with UAV rates up to \u20b925 per sq ft (as per current BBMP Taxation Rules). Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, with UAV rates between \u20b915\u2013\u20b920 per sq ft. Check the official BBMP GIS mapping tool to confirm your property's zone."
+      },
+      {
+        "original_text": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar, with UAV rates typically \u20b910\u2013\u20b915 per sq ft. Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts, with UAV rates ranging from \u20b92.50\u2013\u20b98 per sq ft.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source verification; 'typically' and 'ranging from' are unattributed estimates.",
+        "suggested_rewrite": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar, with UAV rates between \u20b910\u2013\u20b915 per sq ft. Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts, with UAV rates between \u20b92.50\u2013\u20b98 per sq ft (as per the latest BBMP Taxation Rules available at bbmptax.karnataka.gov.in)."
+      },
+      {
+        "original_text": "To find your property's UAV, first identify which zone your property falls into using the BBMP GIS mapping tool or by checking your previous tax receipt. Once you know your zone, refer to the official BBMP UAV tables for residential or non-residential properties.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Mentions BBMP GIS mapping tool but provides no direct link or step-by-step instructions.",
+        "suggested_rewrite": "To find your property's UAV, first identify which zone your property falls into using the BBMP GIS mapping tool (available at bbmptax.karnataka.gov.in under 'Property Search') or by checking your previous tax receipt. Once you know your zone, refer to the official BBMP UAV tables for residential or non-residential properties on the same portal."
+      },
+      {
+        "original_text": "Residential properties use UAV rates from Annexure I, Table I of the BBMP Taxation Rules (latest version available at bbmptax.karnataka.gov.in). Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II. These rates are updated annually by BBMP.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "References 'Annexure I' and 'Annexure II' without confirming these documents are publicly accessible or providing a direct link.",
+        "suggested_rewrite": "Residential properties use UAV rates from Annexure I, Table I of the BBMP Taxation Rules (download the latest version at bbmptax.karnataka.gov.in under 'Downloads'). Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II. These rates are updated annually by BBMP, typically in April; check the portal for the current year's rates."
+      },
+      {
+        "original_text": "For example, a residential property in Zone A has a UAV of \u20b925 per sq ft, while the same property type in Zone F has a UAV of \u20b92.50 per sq ft (as per current BBMP Taxation Rules).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Cites 'current BBMP Taxation Rules' but provides no link, date of verification, or source document reference.",
+        "suggested_rewrite": "For example, a residential property in Zone A has a UAV of \u20b925 per sq ft, whilst the same property type in Zone F has a UAV of \u20b92.50 per sq ft (as per the BBMP Taxation Rules; verify current rates at bbmptax.karnataka.gov.in, as these are updated annually)."
+      },
+      {
+        "original_text": "Once you have your UAV and know your property's built-up area (in square feet), you can calculate your taxable value. The formula is straightforward: multiply your built-up area by the UAV ra",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word ('UAV ra'); no complete formula provided.",
+        "suggested_rewrite": "Once you have your UAV and know your property's built-up area (in square feet), you can calculate your taxable value. The formula is straightforward: multiply your built-up area by the UAV rate. For example, a 1,200 sq ft flat in Zone B with a UAV of \u20b918 per sq ft would have a taxable value of \u20b921,600 (1,200 \u00d7 \u20b918)."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality references but critically lacks source citations and verification links for all tax rates, deadlines, and official procedures. The incomplete final sentence and vague claims ('typically', 'ranging from') undermine credibility; every factual claim must link to bbmptax.karnataka.gov.in or official BBMP documentation."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "BBMP property tax is calculated using the Unit Area Value (UAV) system based on your property's location zone, built-up area, and age. According to the official BBMP Taxation Rules, you can pay online via bbmptax.karnataka.gov.in using net banking, UPI, or card. The deadline for 2025-26 is 30 April 2026, with a 5% rebate for early payment and 2% monthly penalty for late payment.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Zero citations or links to official BBMP documentation; claims about rebate/penalty percentages lack source attribution.",
+      "suggested_rewrite": "BBMP property tax is calculated using the Unit Area Value (UAV) system based on your property's location zone, built-up area, and age. You can pay online via the official BBMP portal (bbmptax.karnataka.gov.in) using net banking, UPI, or card. As per the current BBMP Taxation Rules, the deadline for 2025-26 is 30 April 2026; early payment by this date qualifies for a 5% rebate, whilst late payments incur a 2% monthly penalty. Always verify current rates on the official BBMP website before payment."
+    },
+    {
+      "original_text": "BBMP property tax uses the UAV system; as per the current BBMP Taxation Rules, rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F (rates updated annually by BBMP).",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "States rates are 'updated annually' but provides no date of last update or link to current rate table.",
+      "suggested_rewrite": "BBMP property tax uses the UAV system; as per the BBMP Taxation Rules (check bbmptax.karnataka.gov.in for the latest version), rates range from \u20b92.50 to \u20b925 per sq ft across zones A-F. Rates are updated annually by BBMP, typically in April; verify your zone's current rate before calculating your tax."
+    },
+    {
+      "original_text": "Retrieve your PID online by owner name, address, or khata number without visiting an office.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No link, step-by-step instructions, or specific page reference provided for PID retrieval.",
+      "suggested_rewrite": "Retrieve your PID online at bbmptax.karnataka.gov.in by entering your owner name, address, or khata number; no office visit needed. If you cannot find it online, contact your local BBMP ward office with your property documents."
+    },
+    {
+      "original_text": "Paying BBMP property tax online is straightforward and takes just a few minutes from your home or office. The official BBMP portal accepts multiple payment methods and generates an instant e-receipt. This receipt is recognised by BBMP for property tax compliance and is typically required for property registrations and municipal clearances.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague claim about e-receipt being 'typically required' without naming specific scenarios or documents.",
+      "suggested_rewrite": "Paying BBMP property tax online takes just 5-10 minutes from your home or office. The official BBMP portal accepts multiple payment methods and generates an instant e-receipt. This receipt is recognised by BBMP and is required when applying for property registrations, mortgage clearances, and municipal no-objection certificates (NOCs)."
+    },
+    {
+      "original_text": "The BBMP portal accepts net banking from major Indian banks including HDFC, ICICI, Axis, SBI, and Kotak. Debit and credit cards from Visa, Mastercard, and RuPay networks are also supported.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Lists 5 banks but does not confirm whether all banks are currently supported; no date of verification.",
+      "suggested_rewrite": "The BBMP portal accepts net banking from major Indian banks including HDFC, ICICI, Axis, SBI, and Kotak (verify your bank is listed on bbmptax.karnataka.gov.in before attempting payment). Debit and credit cards from Visa, Mastercard, and RuPay networks are also supported."
+    },
+    {
+      "original_text": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, with UAV rates up to \u20b925 per sq ft. Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, with UAV rates typically between \u20b915\u2013\u20b920 per sq ft.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for zone classifications or rate ranges; 'typically' is vague and unverified.",
+      "suggested_rewrite": "Zone A includes premium central localities such as MG Road, Brigade Road, Commercial Street, and Lavelle Road, with UAV rates up to \u20b925 per sq ft (as per current BBMP Taxation Rules). Zone B covers upscale inner residential and commercial areas including Indiranagar, Koramangala, core Jayanagar, and Basavanagudi, with UAV rates between \u20b915\u2013\u20b920 per sq ft. Check the official BBMP GIS mapping tool to confirm your property's zone."
+    },
+    {
+      "original_text": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar, with UAV rates typically \u20b910\u2013\u20b915 per sq ft. Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts, with UAV rates ranging from \u20b92.50\u2013\u20b98 per sq ft.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source verification; 'typically' and 'ranging from' are unattributed estimates.",
+      "suggested_rewrite": "Zone C encompasses IT corridors and growing suburbs such as Whitefield, Marathahalli, HSR Layout, BTM Layout, and JP Nagar, with UAV rates between \u20b910\u2013\u20b915 per sq ft. Lower zones (D through F) comprise older residential areas and outer localities like Yeshwanthpur, RR Nagar, Banashankari outskirts, Kengeri, and Mahadevapura outskirts, with UAV rates between \u20b92.50\u2013\u20b98 per sq ft (as per the latest BBMP Taxation Rules available at bbmptax.karnataka.gov.in)."
+    },
+    {
+      "original_text": "To find your property's UAV, first identify which zone your property falls into using the BBMP GIS mapping tool or by checking your previous tax receipt. Once you know your zone, refer to the official BBMP UAV tables for residential or non-residential properties.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Mentions BBMP GIS mapping tool but provides no direct link or step-by-step instructions.",
+      "suggested_rewrite": "To find your property's UAV, first identify which zone your property falls into using the BBMP GIS mapping tool (available at bbmptax.karnataka.gov.in under 'Property Search') or by checking your previous tax receipt. Once you know your zone, refer to the official BBMP UAV tables for residential or non-residential properties on the same portal."
+    },
+    {
+      "original_text": "Residential properties use UAV rates from Annexure I, Table I of the BBMP Taxation Rules (latest version available at bbmptax.karnataka.gov.in). Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II. These rates are updated annually by BBMP.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "References 'Annexure I' and 'Annexure II' without confirming these documents are publicly accessible or providing a direct link.",
+      "suggested_rewrite": "Residential properties use UAV rates from Annexure I, Table I of the BBMP Taxation Rules (download the latest version at bbmptax.karnataka.gov.in under 'Downloads'). Non-residential properties (shops, offices, warehouses) use rates from Annexure II, Table II. These rates are updated annually by BBMP, typically in April; check the portal for the current year's rates."
+    },
+    {
+      "original_text": "For example, a residential property in Zone A has a UAV of \u20b925 per sq ft, while the same property type in Zone F has a UAV of \u20b92.50 per sq ft (as per current BBMP Taxation Rules).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Cites 'current BBMP Taxation Rules' but provides no link, date of verification, or source document reference.",
+      "suggested_rewrite": "For example, a residential property in Zone A has a UAV of \u20b925 per sq ft, whilst the same property type in Zone F has a UAV of \u20b92.50 per sq ft (as per the BBMP Taxation Rules; verify current rates at bbmptax.karnataka.gov.in, as these are updated annually)."
+    },
+    {
+      "original_text": "Once you have your UAV and know your property's built-up area (in square feet), you can calculate your taxable value. The formula is straightforward: multiply your built-up area by the UAV ra",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word ('UAV ra'); no complete formula provided.",
+      "suggested_rewrite": "Once you have your UAV and know your property's built-up area (in square feet), you can calculate your taxable value. The formula is straightforward: multiply your built-up area by the UAV rate. For example, a 1,200 sq ft flat in Zone B with a UAV of \u20b918 per sq ft would have a taxable value of \u20b921,600 (1,200 \u00d7 \u20b918)."
+    }
+  ]
+}

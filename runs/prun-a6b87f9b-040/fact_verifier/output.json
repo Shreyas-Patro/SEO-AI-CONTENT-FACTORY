@@ -1,0 +1,44 @@
+{
+  "article_id": "bdebc2fe-6336-4f21-a12f-7c59460e67f4",
+  "fact_check_score": 0.0,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 0,
+    "unsourced": 1,
+    "conflicting": 2,
+    "overall_score": 0.0,
+    "claims": [
+      {
+        "claim_text": "HSR Layout rent ranges from \u20b96,000/month for a shared PG to \u20b91,20,000/month for a premium villa.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts provide average rent (\u20b943K) and 2 BHK ranges (\u20b928K\u2013\u20b935K) for HSR Layout, but do not specify rent ranges for shared PGs or premium villas, nor do they support the \u20b96,000 or \u20b91,20,000 endpoints claimed.",
+        "category": "rental",
+        "numeric_value": "\u20b96,000 to \u20b91,20,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "2 BHK flats cost \u20b922,000 to \u20b935,000/month; furnished units go higher.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-707660b0-0fa",
+        "kb_fact_text": "2 BHK flat rent ranges from \u20b930,000\u2013\u20b940,000/month for mid-segment properties, with higher rates for premium gated communities.",
+        "reason": "KB fact states 2 BHK rent is \u20b930,000\u2013\u20b940,000/month for mid-segment, but claim states \u20b922,000\u2013\u20b935,000/month; the lower bound of \u20b922,000 is significantly below the KB fact's \u20b930,000 minimum.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000 to \u20b935,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "3 BHK flats cost \u20b935,000 to \u20b955,000/month.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-264ae720-820",
+        "kb_fact_text": "3 BHK flats in Bangalore rent between \u20b912,000 and \u20b937,000 per month as of 2026",
+        "reason": "KB fact states 3 BHK rent ranges up to \u20b937,000/month, but claim states \u20b935,000\u2013\u20b955,000/month; the upper bound of \u20b955,000 significantly exceeds the KB fact's maximum of \u20b937,000.",
+        "category": "rental",
+        "numeric_value": "\u20b935,000 to \u20b955,000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

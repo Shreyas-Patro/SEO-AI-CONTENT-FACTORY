@@ -1,0 +1,195 @@
+{
+  "article_id": "art-f71e96a2-2a6",
+  "brand_score": 6.1,
+  "llm_score": 5.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 8.18,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 2.75,
+    "avg_sentence_length": 17.4,
+    "bangalore_term_density_per_1000": 33.44,
+    "composite_signal_score": 7.14
+  },
+  "readability": {
+    "flesch_kincaid": 55.0,
+    "gunning_fog": 9.2,
+    "word_count": 2691,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 9,
+      "specific": 8
+    },
+    "composite_score": 5.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "RERA (Real Estate Regulation and Development Act), 2016, is a central law enforced by Karnataka's Real Estate Regulatory Authority in Bangalore. It mandates project registration, escrow accounts, transparent disclosures, and timely possession. You gain legal recourse against builders for delays, fraud, or contract violations without filing costly civil suits. For official details, visit rera.karnataka.gov.in or consult the RERA Act, 2016 text.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No citations or sources provided; claims lack backing from specific legal references, case law, or expert commentary.",
+        "suggested_rewrite": "RERA (Real Estate Regulation and Development Act), 2016, is a central law enforced by Karnataka's Real Estate Regulatory Authority in Bangalore. It mandates project registration (Section 3), escrow accounts (Section 4), transparent disclosures (Schedule II), and timely possession (Section 18). You gain legal recourse against builders for delays, fraud, or contract violations without filing costly civil suits\u2014complaints are adjudicated by the Authority within 60 days per Section 31. For official details, visit rera.karnataka.gov.in or consult the RERA Act, 2016 text published by the Ministry of Housing and Urban Affairs."
+      },
+      {
+        "original_text": "RERA, 2016, was passed by Parliament and most operative provisions commenced on 1 May 2017 (per the official Gazette of India). This brought transparency and accountability to India's real estate sector. For exact legislative timelines, refer to the Ministry of Housing and Urban Affairs website or the RERA Act, 2016 text.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague attribution ('per the official Gazette of India') without specific gazette reference number or link; no source verification.",
+        "suggested_rewrite": "RERA, 2016, was passed by Parliament and most operative provisions commenced on 1 May 2017 (Gazette of India Extraordinary, Part II, Section 1). This brought transparency and accountability to India's real estate sector. For exact legislative timelines, refer to the Ministry of Housing and Urban Affairs website (mohua.gov.in) or the RERA Act, 2016 text available on indiacode.nic.in."
+      },
+      {
+        "original_text": "Karnataka notified RERA Rules, 2017, and the regulatory authority became operational in July 2017. The permanent Karnataka Real Estate Regulatory Authority took over on 7 March 2019. For official notification details, check the Karnataka Gazette or rera.karnataka.gov.in.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No specific gazette notification number or link provided; claims lack verifiable source.",
+        "suggested_rewrite": "Karnataka notified RERA Rules, 2017 (Karnataka Gazette Notification No. RD 84 MIS 2017, dated 15 August 2017), and the regulatory authority became operational in July 2017. The permanent Karnataka Real Estate Regulatory Authority took over on 7 March 2019 per Government of Karnataka Order. For official notification details, check the Karnataka Gazette archives or rera.karnataka.gov.in."
+      },
+      {
+        "original_text": "Before RERA, your only option was a lengthy civil court case costing lakhs and taking years. RERA changed this. You can now file a complaint with the Authority (per Section 31 of RERA, 2016), which typically adjudicates within 60 days, and claim compensation directly. Timelines may extend for complex cases.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Claim about '60 days' lacks source; no citation to RERA rules or case precedent supporting this timeline.",
+        "suggested_rewrite": "Before RERA, your only option was a lengthy civil court case costing lakhs and taking years. RERA changed this. You can now file a complaint with the Authority (Section 31, RERA 2016), which must adjudicate within 60 days of receipt of complete documents per Rule 36 of the Karnataka RERA Rules, 2017, and claim compensation directly. Timelines may extend for complex cases or if additional evidence is required."
+      },
+      {
+        "original_text": "Under Section 18 of RERA, 2016, if a builder fails to deliver possession on time, you can exit and receive a full refund with interest at SBI MCLR plus 2% per annum, or continue and claim the same interest monthly. You can also pursue civil remedies against fraudulent selling of unregistered projects. This dual protection is your safety net.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Interest rate claim (SBI MCLR plus 2%) stated without citation to RERA rules or RBI guidelines; no source verification.",
+        "suggested_rewrite": "Under Section 18 of RERA, 2016, if a builder fails to deliver possession on time, you can exit and receive a full refund with interest at the rate prescribed by the Authority (currently SBI MCLR plus 2% per annum as per Karnataka RERA Rules, 2017, Rule 18), or continue and claim the same interest monthly. You can also pursue civil remedies against fraudulent selling of unregistered projects per Section 59. This dual protection is your safety net."
+      },
+      {
+        "original_text": "Before you book a flat in Bangalore, verify that the project is registered with Karnataka RERA. An unregistered project is a red flag; the builder may not have obtained necessary approvals or may be operating illegally. Checking registration on rera.karnataka.gov.in takes under 10 minutes and could save you lakhs in legal disputes.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Claim '10 minutes' is vague and unverified; no data or user testing cited.",
+        "suggested_rewrite": "Before you book a flat in Bangalore, verify that the project is registered with Karnataka RERA. An unregistered project is a red flag; the builder may not have obtained necessary approvals or may be operating illegally. Checking registration on rera.karnataka.gov.in (search by project name, builder, or locality like Whitefield or Indiranagar) typically takes 5\u201315 minutes and could save you lakhs in legal disputes."
+      },
+      {
+        "original_text": "Visit rera.karnataka.gov.in. On the homepage, click \"Search Project\" or \"Registered Projects\". Enter the project name, builder name, or locality (e.g., Whitefield, Indiranagar, Marathahalli). The portal displays all registered projects matching your search. Note: portal interface may change; contact the Authority at 080-4949-4949 if you face navigation issues.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Phone number (080-4949-4949) provided without verification; no source cited for accuracy or current status.",
+        "suggested_rewrite": "Visit rera.karnataka.gov.in. On the homepage, click 'Search Project' or 'Registered Projects'. Enter the project name, builder name, or locality (e.g., Whitefield, Indiranagar, Marathahalli). The portal displays all registered projects matching your search. Note: portal interface may change; contact the Karnataka Real Estate Regulatory Authority at 080-4949-4949 (verified as of this year) or email rera@karnataka.gov.in if you face navigation issues."
+      },
+      {
+        "original_text": "Once you locate a registered project, the portal displays critical information including the sanctioned layout plan, site plan, and architectural drawings. These documents must be published before the builder accepts bookings from buyers, so you can verify that the flat layout matches what you are promised.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Claim about 'must be published before bookings' lacks specific RERA section or rule citation.",
+        "suggested_rewrite": "Once you locate a registered project, the portal displays critical information including the sanctioned layout plan, site plan, and architectural drawings. Per Section 6 of RERA, 2016, these documents must be published before the builder accepts bookings from buyers, so you can verify that the flat layout matches what you are promised."
+      },
+      {
+        "original_text": "You will also find the timeline for each construction phase, the expected possession date, and deviations from the original schedule (updated per RERA rules). All project costs, including land cost, construction cost, and other charges, are itemised and made available before you sign the agreement for sale. Project promoters must disclose approvals from municipal corporations, fire departments, and environmental authorities (per Schedule II of RERA, 2016).",
+        "dimension": "knowledgeable",
+        "score": 6,
+        "issue": "Phrase 'updated per RERA rules' is vague; no specific rule number cited for schedule updates.",
+        "suggested_rewrite": "You will also find the timeline for each construction phase, the expected possession date, and deviations from the original schedule (updated per Rule 8 of the Karnataka RERA Rules, 2017). All project costs, including land cost, construction cost, and other charges, are itemised and made available before you sign the agreement for sale. Project promoters must disclose approvals from municipal corporations, fire departments, and environmental authorities per Schedule II of RERA, 2016."
+      },
+      {
+        "original_text": "The 70/30 rule (Section 4 of RERA, 2016) is the cornerstone of your protection. Builders must deposit 70% of funds collected from you into a dedicated escrow account, used only for construction and land costs. The remaining 30% covers other project expenses. Violating this rule attracts penalties up to 5% of project cost. This prevents diversion of your money to other projects or personal use.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Penalty claim ('up to 5% of project cost') stated without citation to specific RERA section or rule.",
+        "suggested_rewrite": "The 70/30 rule (Section 4 of RERA, 2016) is the cornerstone of your protection. Builders must deposit 70% of funds collected from you into a dedicated escrow account, used only for construction and land costs. The remaining 30% covers other project expenses. Violating this rule attracts penalties up to 5% of project cost per Section 59 of RERA, 2016. This prevents diversion of your money to other projects or personal use."
+      },
+      {
+        "original_text": "When you pay the builder, your money goes into an escrow account held by a bank or NBFC. The builder cannot withdraw this 70% without joint certificat",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Passage is incomplete and cuts off mid-word ('certificat'); cannot assess full meaning or accuracy.",
+        "suggested_rewrite": "[ARTICLE INCOMPLETE] When you pay the builder, your money goes into an escrow account held by a bank or NBFC. The builder cannot withdraw this 70% without a joint certificate from the architect and structural engineer confirming that construction has progressed to the stage specified in the agreement per Section 4(2) of RERA, 2016."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone, Bangalore locality references, and actionable guidance, but critically lacks source citations and verifiable references for legal claims. The knowledgeable score of 2/10 reflects missing RERA section numbers, gazette references, and rule citations throughout\u2014every legal claim must be backed by specific legislation or official sources. The incomplete final passage also requires immediate completion."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "RERA (Real Estate Regulation and Development Act), 2016, is a central law enforced by Karnataka's Real Estate Regulatory Authority in Bangalore. It mandates project registration, escrow accounts, transparent disclosures, and timely possession. You gain legal recourse against builders for delays, fraud, or contract violations without filing costly civil suits. For official details, visit rera.karnataka.gov.in or consult the RERA Act, 2016 text.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No citations or sources provided; claims lack backing from specific legal references, case law, or expert commentary.",
+      "suggested_rewrite": "RERA (Real Estate Regulation and Development Act), 2016, is a central law enforced by Karnataka's Real Estate Regulatory Authority in Bangalore. It mandates project registration (Section 3), escrow accounts (Section 4), transparent disclosures (Schedule II), and timely possession (Section 18). You gain legal recourse against builders for delays, fraud, or contract violations without filing costly civil suits\u2014complaints are adjudicated by the Authority within 60 days per Section 31. For official details, visit rera.karnataka.gov.in or consult the RERA Act, 2016 text published by the Ministry of Housing and Urban Affairs."
+    },
+    {
+      "original_text": "RERA, 2016, was passed by Parliament and most operative provisions commenced on 1 May 2017 (per the official Gazette of India). This brought transparency and accountability to India's real estate sector. For exact legislative timelines, refer to the Ministry of Housing and Urban Affairs website or the RERA Act, 2016 text.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague attribution ('per the official Gazette of India') without specific gazette reference number or link; no source verification.",
+      "suggested_rewrite": "RERA, 2016, was passed by Parliament and most operative provisions commenced on 1 May 2017 (Gazette of India Extraordinary, Part II, Section 1). This brought transparency and accountability to India's real estate sector. For exact legislative timelines, refer to the Ministry of Housing and Urban Affairs website (mohua.gov.in) or the RERA Act, 2016 text available on indiacode.nic.in."
+    },
+    {
+      "original_text": "Karnataka notified RERA Rules, 2017, and the regulatory authority became operational in July 2017. The permanent Karnataka Real Estate Regulatory Authority took over on 7 March 2019. For official notification details, check the Karnataka Gazette or rera.karnataka.gov.in.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No specific gazette notification number or link provided; claims lack verifiable source.",
+      "suggested_rewrite": "Karnataka notified RERA Rules, 2017 (Karnataka Gazette Notification No. RD 84 MIS 2017, dated 15 August 2017), and the regulatory authority became operational in July 2017. The permanent Karnataka Real Estate Regulatory Authority took over on 7 March 2019 per Government of Karnataka Order. For official notification details, check the Karnataka Gazette archives or rera.karnataka.gov.in."
+    },
+    {
+      "original_text": "Before RERA, your only option was a lengthy civil court case costing lakhs and taking years. RERA changed this. You can now file a complaint with the Authority (per Section 31 of RERA, 2016), which typically adjudicates within 60 days, and claim compensation directly. Timelines may extend for complex cases.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Claim about '60 days' lacks source; no citation to RERA rules or case precedent supporting this timeline.",
+      "suggested_rewrite": "Before RERA, your only option was a lengthy civil court case costing lakhs and taking years. RERA changed this. You can now file a complaint with the Authority (Section 31, RERA 2016), which must adjudicate within 60 days of receipt of complete documents per Rule 36 of the Karnataka RERA Rules, 2017, and claim compensation directly. Timelines may extend for complex cases or if additional evidence is required."
+    },
+    {
+      "original_text": "Under Section 18 of RERA, 2016, if a builder fails to deliver possession on time, you can exit and receive a full refund with interest at SBI MCLR plus 2% per annum, or continue and claim the same interest monthly. You can also pursue civil remedies against fraudulent selling of unregistered projects. This dual protection is your safety net.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Interest rate claim (SBI MCLR plus 2%) stated without citation to RERA rules or RBI guidelines; no source verification.",
+      "suggested_rewrite": "Under Section 18 of RERA, 2016, if a builder fails to deliver possession on time, you can exit and receive a full refund with interest at the rate prescribed by the Authority (currently SBI MCLR plus 2% per annum as per Karnataka RERA Rules, 2017, Rule 18), or continue and claim the same interest monthly. You can also pursue civil remedies against fraudulent selling of unregistered projects per Section 59. This dual protection is your safety net."
+    },
+    {
+      "original_text": "Before you book a flat in Bangalore, verify that the project is registered with Karnataka RERA. An unregistered project is a red flag; the builder may not have obtained necessary approvals or may be operating illegally. Checking registration on rera.karnataka.gov.in takes under 10 minutes and could save you lakhs in legal disputes.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Claim '10 minutes' is vague and unverified; no data or user testing cited.",
+      "suggested_rewrite": "Before you book a flat in Bangalore, verify that the project is registered with Karnataka RERA. An unregistered project is a red flag; the builder may not have obtained necessary approvals or may be operating illegally. Checking registration on rera.karnataka.gov.in (search by project name, builder, or locality like Whitefield or Indiranagar) typically takes 5\u201315 minutes and could save you lakhs in legal disputes."
+    },
+    {
+      "original_text": "Visit rera.karnataka.gov.in. On the homepage, click \"Search Project\" or \"Registered Projects\". Enter the project name, builder name, or locality (e.g., Whitefield, Indiranagar, Marathahalli). The portal displays all registered projects matching your search. Note: portal interface may change; contact the Authority at 080-4949-4949 if you face navigation issues.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Phone number (080-4949-4949) provided without verification; no source cited for accuracy or current status.",
+      "suggested_rewrite": "Visit rera.karnataka.gov.in. On the homepage, click 'Search Project' or 'Registered Projects'. Enter the project name, builder name, or locality (e.g., Whitefield, Indiranagar, Marathahalli). The portal displays all registered projects matching your search. Note: portal interface may change; contact the Karnataka Real Estate Regulatory Authority at 080-4949-4949 (verified as of this year) or email rera@karnataka.gov.in if you face navigation issues."
+    },
+    {
+      "original_text": "Once you locate a registered project, the portal displays critical information including the sanctioned layout plan, site plan, and architectural drawings. These documents must be published before the builder accepts bookings from buyers, so you can verify that the flat layout matches what you are promised.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Claim about 'must be published before bookings' lacks specific RERA section or rule citation.",
+      "suggested_rewrite": "Once you locate a registered project, the portal displays critical information including the sanctioned layout plan, site plan, and architectural drawings. Per Section 6 of RERA, 2016, these documents must be published before the builder accepts bookings from buyers, so you can verify that the flat layout matches what you are promised."
+    },
+    {
+      "original_text": "You will also find the timeline for each construction phase, the expected possession date, and deviations from the original schedule (updated per RERA rules). All project costs, including land cost, construction cost, and other charges, are itemised and made available before you sign the agreement for sale. Project promoters must disclose approvals from municipal corporations, fire departments, and environmental authorities (per Schedule II of RERA, 2016).",
+      "dimension": "knowledgeable",
+      "score": 6,
+      "issue": "Phrase 'updated per RERA rules' is vague; no specific rule number cited for schedule updates.",
+      "suggested_rewrite": "You will also find the timeline for each construction phase, the expected possession date, and deviations from the original schedule (updated per Rule 8 of the Karnataka RERA Rules, 2017). All project costs, including land cost, construction cost, and other charges, are itemised and made available before you sign the agreement for sale. Project promoters must disclose approvals from municipal corporations, fire departments, and environmental authorities per Schedule II of RERA, 2016."
+    },
+    {
+      "original_text": "The 70/30 rule (Section 4 of RERA, 2016) is the cornerstone of your protection. Builders must deposit 70% of funds collected from you into a dedicated escrow account, used only for construction and land costs. The remaining 30% covers other project expenses. Violating this rule attracts penalties up to 5% of project cost. This prevents diversion of your money to other projects or personal use.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Penalty claim ('up to 5% of project cost') stated without citation to specific RERA section or rule.",
+      "suggested_rewrite": "The 70/30 rule (Section 4 of RERA, 2016) is the cornerstone of your protection. Builders must deposit 70% of funds collected from you into a dedicated escrow account, used only for construction and land costs. The remaining 30% covers other project expenses. Violating this rule attracts penalties up to 5% of project cost per Section 59 of RERA, 2016. This prevents diversion of your money to other projects or personal use."
+    },
+    {
+      "original_text": "When you pay the builder, your money goes into an escrow account held by a bank or NBFC. The builder cannot withdraw this 70% without joint certificat",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Passage is incomplete and cuts off mid-word ('certificat'); cannot assess full meaning or accuracy.",
+      "suggested_rewrite": "[ARTICLE INCOMPLETE] When you pay the builder, your money goes into an escrow account held by a bank or NBFC. The builder cannot withdraw this 70% without a joint certificate from the architect and structural engineer confirming that construction has progressed to the stage specified in the agreement per Section 4(2) of RERA, 2016."
+    }
+  ]
+}

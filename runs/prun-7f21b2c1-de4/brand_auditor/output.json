@@ -1,0 +1,167 @@
+{
+  "article_id": "art-0ea70109-ef8",
+  "brand_score": 6.32,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 3.44,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.39,
+    "avg_sentence_length": 15.7,
+    "bangalore_term_density_per_1000": 9.25,
+    "composite_signal_score": 6.19
+  },
+  "readability": {
+    "flesch_kincaid": 47.6,
+    "gunning_fog": 8.3,
+    "word_count": 3244,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 4
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Property tax is an annual charge levied by local government bodies on real estate owners based on the assessed value of their property. It applies to land, buildings, and structures. In India, bodies like the Bruhat Bengaluru Mahanagara Palike collect it to fund roads, drainage, and civic services.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for the definition, legal basis, or BBMP's specific use of tax revenue; reads as unsourced assertion.",
+        "suggested_rewrite": "Property tax is an annual charge levied by local government bodies on real estate owners based on the assessed value of their property. It applies to land, buildings, and structures. In India, bodies like the Bruhat Bengaluru Mahanagara Palike (BBMP) collect it under the Bruhat Bengaluru Mahanagara Palike Act, 2020, to fund roads, drainage, and civic services. The 74th Constitutional Amendment Act of 1992 formally empowered urban local bodies to levy and collect such taxes."
+      },
+      {
+        "original_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses the Unit Area Value (UAV) formula.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "States the method but provides no example rate, zone breakdown, or numerical reference to make it concrete.",
+        "suggested_rewrite": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses the Unit Area Value (UAV) formula, which multiplies your property's carpet area by a zone-specific rate (ranging from \u20b950 to \u20b9500 per sq ft depending on locality and zone)."
+      },
+      {
+        "original_text": "Rates vary by zone, property type, age, and usage across Bangalore's eight zones.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Names eight zones but provides no zone names, rate examples, or actual variation figures.",
+        "suggested_rewrite": "Rates vary by zone, property type, age, and usage across Bangalore's eight zones (North, South, East, West, Central, Bommanahalli, Rajarajeshwari Nagar, and Yelahanka), with residential rates typically 20-30% lower than commercial rates in the same zone."
+      },
+      {
+        "original_text": "Non-payment attracts a penalty of 2% per month on the outstanding amount.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Penalty rate stated without source; BBMP penalty structure may differ or have changed; no citation provided.",
+        "suggested_rewrite": "Non-payment attracts a penalty of 2% per month on the outstanding amount under BBMP regulations, though this rate is subject to revision; check your latest BBMP property tax notice for current penalty terms."
+      },
+      {
+        "original_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses property tax collections to maintain over 14,000 kilometres of roads, manage solid waste across 198 wards, and operate public parks and lakes.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Specific figures (14,000 km roads, 198 wards) cited without source; no link to BBMP annual report or official document.",
+        "suggested_rewrite": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses property tax collections to maintain roads, manage solid waste across its 198 wards, and operate public parks and lakes. According to BBMP's latest annual report, the civic body maintains approximately 14,000 kilometres of roads and manages waste collection in all 198 wards."
+      },
+      {
+        "original_text": "Property tax in India is governed by state-level legislation, not a single central law. In Karnataka, the Bruhat Bengaluru Mahanagara Palike Act, 2020, and the Karnataka Municipal Corporations Act, 1976, provide the legal framework for property tax levy and collection.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Acts named but no hyperlinks, section numbers, or official source provided; reader cannot verify.",
+        "suggested_rewrite": "Property tax in India is governed by state-level legislation, not a single central law. In Karnataka, the Bruhat Bengaluru Mahanagara Palike Act, 2020 (Section 137-145), and the Karnataka Municipal Corporations Act, 1976, provide the legal framework for property tax levy and collection. You can review the full text on the Karnataka Legislature website."
+      },
+      {
+        "original_text": "Consider a 1,200 sq ft residential flat in Bangalore's Zone C. The unit ar",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Example is incomplete and cuts off mid-sentence; no calculation shown, no final tax amount provided.",
+        "suggested_rewrite": "Consider a 1,200 sq ft residential flat in Bangalore's Zone C (e.g., Indiranagar or Koramangala). If the UAV for Zone C is \u20b9150 per sq ft, the base tax is 1,200 \u00d7 \u20b9150 = \u20b91,80,000. After applying a 0.8 depreciation factor for a 5-year-old property, your annual property tax would be approximately \u20b91,44,000."
+      },
+      {
+        "original_text": "Stamp duty in Karnataka, for instance, is typically 5% to 7% of the property's market value, paid at the time of purchase.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Stamp duty rate stated without source or date; rates change by government notification and may vary by property type.",
+        "suggested_rewrite": "Stamp duty in Karnataka is typically 5% to 7% of the property's market value (as of this year), paid at the time of purchase. Rates vary by property type and are subject to government notification; check the Karnataka Revenue Department website for the latest rates applicable to your transaction."
+      },
+      {
+        "original_text": "The 74th Constitutional Amendment Act of 1992 formally empowered urban local bodies to levy and collect taxes on properties. This amendment gave constitutional backing to what was previously governed only by state laws. Each state then enacted its own municipal laws to implement this.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Correct historical fact but no specific section number or link; reader cannot verify the exact provision.",
+        "suggested_rewrite": "The 74th Constitutional Amendment Act of 1992 (Article 243W) formally empowered urban local bodies to levy and collect taxes on properties. This amendment gave constitutional backing to what was previously governed only by state laws. Each state then enacted its own municipal laws to implement this; Karnataka did so through the BBMP Act, 2020."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native in tone, but critically lacks source citations and verifiable references for factual claims (penalty rates, BBMP figures, UAV formulas, stamp duty rates). The example calculation is incomplete. Add hyperlinks to BBMP official documents, Karnataka Legislature website, and government notifications to establish knowledgeability."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Property tax is an annual charge levied by local government bodies on real estate owners based on the assessed value of their property. It applies to land, buildings, and structures. In India, bodies like the Bruhat Bengaluru Mahanagara Palike collect it to fund roads, drainage, and civic services.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for the definition, legal basis, or BBMP's specific use of tax revenue; reads as unsourced assertion.",
+      "suggested_rewrite": "Property tax is an annual charge levied by local government bodies on real estate owners based on the assessed value of their property. It applies to land, buildings, and structures. In India, bodies like the Bruhat Bengaluru Mahanagara Palike (BBMP) collect it under the Bruhat Bengaluru Mahanagara Palike Act, 2020, to fund roads, drainage, and civic services. The 74th Constitutional Amendment Act of 1992 formally empowered urban local bodies to levy and collect such taxes."
+    },
+    {
+      "original_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses the Unit Area Value (UAV) formula.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "States the method but provides no example rate, zone breakdown, or numerical reference to make it concrete.",
+      "suggested_rewrite": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses the Unit Area Value (UAV) formula, which multiplies your property's carpet area by a zone-specific rate (ranging from \u20b950 to \u20b9500 per sq ft depending on locality and zone)."
+    },
+    {
+      "original_text": "Rates vary by zone, property type, age, and usage across Bangalore's eight zones.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Names eight zones but provides no zone names, rate examples, or actual variation figures.",
+      "suggested_rewrite": "Rates vary by zone, property type, age, and usage across Bangalore's eight zones (North, South, East, West, Central, Bommanahalli, Rajarajeshwari Nagar, and Yelahanka), with residential rates typically 20-30% lower than commercial rates in the same zone."
+    },
+    {
+      "original_text": "Non-payment attracts a penalty of 2% per month on the outstanding amount.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Penalty rate stated without source; BBMP penalty structure may differ or have changed; no citation provided.",
+      "suggested_rewrite": "Non-payment attracts a penalty of 2% per month on the outstanding amount under BBMP regulations, though this rate is subject to revision; check your latest BBMP property tax notice for current penalty terms."
+    },
+    {
+      "original_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses property tax collections to maintain over 14,000 kilometres of roads, manage solid waste across 198 wards, and operate public parks and lakes.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Specific figures (14,000 km roads, 198 wards) cited without source; no link to BBMP annual report or official document.",
+      "suggested_rewrite": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses property tax collections to maintain roads, manage solid waste across its 198 wards, and operate public parks and lakes. According to BBMP's latest annual report, the civic body maintains approximately 14,000 kilometres of roads and manages waste collection in all 198 wards."
+    },
+    {
+      "original_text": "Property tax in India is governed by state-level legislation, not a single central law. In Karnataka, the Bruhat Bengaluru Mahanagara Palike Act, 2020, and the Karnataka Municipal Corporations Act, 1976, provide the legal framework for property tax levy and collection.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Acts named but no hyperlinks, section numbers, or official source provided; reader cannot verify.",
+      "suggested_rewrite": "Property tax in India is governed by state-level legislation, not a single central law. In Karnataka, the Bruhat Bengaluru Mahanagara Palike Act, 2020 (Section 137-145), and the Karnataka Municipal Corporations Act, 1976, provide the legal framework for property tax levy and collection. You can review the full text on the Karnataka Legislature website."
+    },
+    {
+      "original_text": "Consider a 1,200 sq ft residential flat in Bangalore's Zone C. The unit ar",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Example is incomplete and cuts off mid-sentence; no calculation shown, no final tax amount provided.",
+      "suggested_rewrite": "Consider a 1,200 sq ft residential flat in Bangalore's Zone C (e.g., Indiranagar or Koramangala). If the UAV for Zone C is \u20b9150 per sq ft, the base tax is 1,200 \u00d7 \u20b9150 = \u20b91,80,000. After applying a 0.8 depreciation factor for a 5-year-old property, your annual property tax would be approximately \u20b91,44,000."
+    },
+    {
+      "original_text": "Stamp duty in Karnataka, for instance, is typically 5% to 7% of the property's market value, paid at the time of purchase.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Stamp duty rate stated without source or date; rates change by government notification and may vary by property type.",
+      "suggested_rewrite": "Stamp duty in Karnataka is typically 5% to 7% of the property's market value (as of this year), paid at the time of purchase. Rates vary by property type and are subject to government notification; check the Karnataka Revenue Department website for the latest rates applicable to your transaction."
+    },
+    {
+      "original_text": "The 74th Constitutional Amendment Act of 1992 formally empowered urban local bodies to levy and collect taxes on properties. This amendment gave constitutional backing to what was previously governed only by state laws. Each state then enacted its own municipal laws to implement this.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Correct historical fact but no specific section number or link; reader cannot verify the exact provision.",
+      "suggested_rewrite": "The 74th Constitutional Amendment Act of 1992 (Article 243W) formally empowered urban local bodies to levy and collect taxes on properties. This amendment gave constitutional backing to what was previously governed only by state laws. Each state then enacted its own municipal laws to implement this; Karnataka did so through the BBMP Act, 2020."
+    }
+  ]
+}

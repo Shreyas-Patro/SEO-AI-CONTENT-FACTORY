@@ -1,0 +1,133 @@
+{
+  "core_topic": "UB City Bangalore",
+  "geo_context": "Bangalore",
+  "topic_type": "lifestyle",
+  "competitor_domains": [
+    "wikipedia.org",
+    "timesofindia.indiatimes.com",
+    "ubcitybangalore.in",
+    "tripadvisor.in",
+    "nativeplanet.com",
+    "livemint.com"
+  ],
+  "section_intent_map": [
+    {
+      "section": "About UB City",
+      "intent": "informational",
+      "queries": [
+        "what is UB City Bangalore",
+        "UB City Bangalore history"
+      ]
+    },
+    {
+      "section": "Shops and Brands",
+      "intent": "informational",
+      "queries": [
+        "UB City Bangalore luxury brands list",
+        "which brands are in UB City Bangalore"
+      ]
+    },
+    {
+      "section": "Restaurants and Dining",
+      "intent": "transactional",
+      "queries": [
+        "best restaurants in UB City Bangalore",
+        "UB City Bangalore restaurants"
+      ]
+    },
+    {
+      "section": "How to Reach",
+      "intent": "how_to",
+      "queries": [
+        "how to reach UB City Bangalore",
+        "UB City Bangalore metro station"
+      ]
+    },
+    {
+      "section": "Parking",
+      "intent": "informational",
+      "queries": [
+        "UB City Bangalore parking charges",
+        "UB City Bangalore parking facility"
+      ]
+    },
+    {
+      "section": "Events and Activities",
+      "intent": "informational",
+      "queries": [
+        "UB City Bangalore events 2026",
+        "things to do at UB City Bangalore"
+      ]
+    },
+    {
+      "section": "Timings and Entry",
+      "intent": "informational",
+      "queries": [
+        "UB City Bangalore timings",
+        "UB City Bangalore entry fee"
+      ]
+    }
+  ],
+  "curated_queries": [
+    {
+      "query": "UB City Bangalore",
+      "group": "core",
+      "priority": 1
+    },
+    {
+      "query": "UB City Bangalore mall",
+      "group": "core",
+      "priority": 2
+    },
+    {
+      "query": "UB City Bangalore 2026",
+      "group": "core",
+      "priority": 3
+    },
+    {
+      "query": "what is UB City Bangalore",
+      "group": "faq_paa",
+      "priority": 4
+    },
+    {
+      "query": "which luxury brands are in UB City Bangalore",
+      "group": "faq_paa",
+      "priority": 5
+    },
+    {
+      "query": "how to reach UB City Bangalore by metro",
+      "group": "faq_paa",
+      "priority": 6
+    },
+    {
+      "query": "UB City Bangalore restaurants",
+      "group": "long_tail",
+      "priority": 7
+    },
+    {
+      "query": "UB City Bangalore shops list",
+      "group": "long_tail",
+      "priority": 8
+    },
+    {
+      "query": "UB City Bangalore timings and entry fee",
+      "group": "long_tail",
+      "priority": 9
+    },
+    {
+      "query": "UB City Bangalore parking charges",
+      "group": "long_tail",
+      "priority": 10
+    },
+    {
+      "query": "UB City Bangalore events",
+      "group": "long_tail",
+      "priority": 11
+    },
+    {
+      "query": "UB City Bangalore address and location",
+      "group": "how_to",
+      "priority": 12
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ingestion Progress — Design Options</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111; color: #eee; font-family: system-ui, sans-serif; padding: 24px; }
+
+  h1 { font-size: 1.1rem; color: #aaa; margin-bottom: 6px; }
+  .subtitle { font-size: 0.85rem; color: #666; margin-bottom: 28px; }
+
+  .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
+
+  .option-card {
+    border: 2px solid #2a2a2a;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    background: #161616;
+  }
+  .option-card:hover { border-color: #6366f1; transform: translateY(-2px); }
+  .option-card.selected { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+
+  .option-label {
+    padding: 10px 14px;
+    background: #1d1d1d;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .option-letter {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #6366f1; color: #fff;
+    font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-label h3 { font-size: 0.85rem; color: #ddd; }
+
+  .mockup-area { padding: 14px; }
+
+  /* ── SHARED FORM MOCK ── */
+  .form-mock { margin-bottom: 12px; }
+  .form-row { background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 4px;
+              padding: 6px 8px; font-size: 0.72rem; color: #555; margin-bottom: 6px; }
+  .btn-mock {
+    display: inline-block; padding: 6px 14px; border-radius: 4px;
+    background: #6366f1; color: #fff; font-size: 0.75rem; font-weight: 600;
+    margin-bottom: 0;
+  }
+
+  /* ── OPTION A: Inline Steps + Bar ── */
+  .stage-bar { margin-top: 12px; }
+  .bar-track { height: 6px; background: #222; border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #818cf8); border-radius: 3px; }
+  .stages { display: flex; gap: 4px; }
+  .stage-pill {
+    flex: 1; text-align: center; font-size: 0.6rem; padding: 4px 2px;
+    border-radius: 3px; border: 1px solid #2a2a2a; color: #555;
+  }
+  .stage-pill.done { background: #1a2a1a; border-color: #2a4a2a; color: #4ade80; }
+  .stage-pill.active { background: #1e1e35; border-color: #6366f1; color: #818cf8; font-weight: 600; }
+  .stage-pill.pending { color: #333; }
+  .status-line { font-size: 0.65rem; color: #818cf8; margin-top: 8px; }
+  .counter { font-size: 0.6rem; color: #555; margin-top: 4px; }
+
+  /* ── OPTION B: Modal Overlay ── */
+  .modal-backdrop {
+    background: rgba(0,0,0,0.7); border-radius: 6px; padding: 12px;
+    position: relative; margin-top: 10px;
+  }
+  .modal-box {
+    background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
+    padding: 14px; font-size: 0.72rem;
+  }
+  .modal-title { font-size: 0.8rem; font-weight: 600; color: #ddd; margin-bottom: 10px;
+                 display: flex; align-items: center; gap: 6px; }
+  .spinner { width: 12px; height: 12px; border: 2px solid #333; border-top-color: #6366f1;
+             border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .modal-bar-track { height: 4px; background: #222; border-radius: 2px; margin-bottom: 10px; }
+  .modal-bar-fill { height: 100%; background: #6366f1; border-radius: 2px; }
+  .modal-steps { display: flex; flex-direction: column; gap: 6px; }
+  .modal-step { display: flex; align-items: center; gap: 6px; font-size: 0.65rem; }
+  .step-icon { width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center;
+               justify-content: center; font-size: 0.55rem; flex-shrink: 0; }
+  .step-icon.done { background: #1a3a1a; color: #4ade80; }
+  .step-icon.active { background: #1e1e35; color: #818cf8; border: 1px solid #6366f1; }
+  .step-icon.pending { background: #1a1a1a; color: #333; border: 1px solid #2a2a2a; }
+  .step-label.active { color: #ccc; }
+  .step-label.done { color: #666; }
+  .step-label.pending { color: #333; }
+  .step-detail { font-size: 0.58rem; color: #4a4a4a; }
+  .modal-log { margin-top: 10px; background: #0d0d0d; border-radius: 4px; padding: 6px 8px; }
+  .log-line { font-size: 0.6rem; color: #4a7a4a; font-family: monospace; line-height: 1.6; }
+  .log-line.current { color: #818cf8; }
+
+  /* ── OPTION C: Expanding Log Drawer ── */
+  .drawer { margin-top: 10px; background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 6px;
+            overflow: hidden; }
+  .drawer-header { padding: 8px 12px; background: #151515; border-bottom: 1px solid #1a1a1a;
+                   display: flex; align-items: center; justify-content: space-between; }
+  .drawer-title { font-size: 0.72rem; color: #aaa; display: flex; align-items: center; gap: 6px; }
+  .pct-badge { font-size: 0.65rem; color: #818cf8; font-weight: 600; }
+  .drawer-bar { height: 3px; background: #1a1a1a; }
+  .drawer-bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #818cf8); }
+  .drawer-body { padding: 8px 12px; max-height: 130px; overflow-y: auto; }
+  .log-entry { display: flex; gap: 6px; margin-bottom: 4px; font-size: 0.62rem; font-family: monospace; }
+  .log-ts { color: #333; flex-shrink: 0; }
+  .log-stage { color: #6366f1; flex-shrink: 0; width: 70px; }
+  .log-msg { color: #aaa; }
+  .log-msg.ok { color: #4ade80; }
+  .log-msg.active { color: #818cf8; }
+  .log-cursor { display: inline-block; width: 6px; height: 10px; background: #6366f1;
+                animation: blink 1s step-end infinite; vertical-align: middle; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── PRO/CON TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; padding: 0 14px 12px; }
+  .tag { font-size: 0.6rem; padding: 2px 7px; border-radius: 10px; }
+  .tag.pro { background: #1a3a1a; color: #4ade80; }
+  .tag.con { background: #2a1a1a; color: #f87171; }
+  .tag.neutral { background: #1a1a2a; color: #818cf8; }
+
+  /* ── SELECTION ── */
+  .selection-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #1a1a1a; border-top: 1px solid #333;
+    padding: 10px 24px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; color: #888;
+  }
+  .selection-bar span { color: #6366f1; font-weight: 600; }
+  .confirm-btn {
+    padding: 6px 16px; background: #6366f1; color: #fff; border: none;
+    border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+  }
+  body { padding-bottom: 60px; }
+</style>
+</head>
+<body>
+
+<h1>Ingestion Progress — Pick a UI Approach</h1>
+<p class="subtitle">All three show the same 4 stages: Extract → Chunk → Extract Facts (per chunk, slow) → Plausibility. Click a card to select.</p>
+
+<div class="options-grid">
+
+  <!-- ═══ OPTION A ═══ -->
+  <div class="option-card" data-choice="a" onclick="selectCard(this)">
+    <div class="option-label">
+      <div class="option-letter">A</div>
+      <h3>Inline Steps + Progress Bar</h3>
+    </div>
+    <div class="mockup-area">
+      <div class="form-mock">
+        <div class="form-row">📄 sarjapur-research.pdf</div>
+        <div class="form-row" style="color:#333">Topic (optional)…</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="btn-mock" style="opacity:0.5">Ingesting…</div>
+        <span style="font-size:0.65rem;color:#555">Takes 1–5 min</span>
+      </div>
+
+      <div class="stage-bar">
+        <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+        <div class="stages">
+          <div class="stage-pill done">✓ Extract</div>
+          <div class="stage-pill done">✓ Chunk</div>
+          <div class="stage-pill active">⟳ Facts</div>
+          <div class="stage-pill pending">Verify</div>
+        </div>
+        <div class="status-line">⟳ Extracting facts from chunk 11 / 20…</div>
+        <div class="counter">37 facts found so far · $0.0018 spent</div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pro">minimal UI change</span>
+      <span class="tag pro">no modal</span>
+      <span class="tag neutral">stays inline</span>
+      <span class="tag con">less detail</span>
+    </div>
+  </div>
+
+  <!-- ═══ OPTION B ═══ -->
+  <div class="option-card" data-choice="b" onclick="selectCard(this)">
+    <div class="option-label">
+      <div class="option-letter">B</div>
+      <h3>Step-by-Step Modal</h3>
+    </div>
+    <div class="mockup-area">
+      <div class="modal-backdrop">
+        <div class="modal-box">
+          <div class="modal-title">
+            <div class="spinner"></div>
+            Ingesting sarjapur-research.pdf
+          </div>
+          <div class="modal-bar-track"><div class="modal-bar-fill" style="width:55%"></div></div>
+          <div class="modal-steps">
+            <div class="modal-step">
+              <div class="step-icon done">✓</div>
+              <div>
+                <div class="step-label done">Extract text</div>
+                <div class="step-detail">4,820 words extracted</div>
+              </div>
+            </div>
+            <div class="modal-step">
+              <div class="step-icon done">✓</div>
+              <div>
+                <div class="step-label done">Chunk</div>
+                <div class="step-detail">20 chunks · table preprocessing applied</div>
+              </div>
+            </div>
+            <div class="modal-step">
+              <div class="step-icon active"><div class="spinner" style="width:8px;height:8px;border-width:1.5px;"></div></div>
+              <div>
+                <div class="step-label active">Extract facts (11/20 chunks)</div>
+                <div class="step-detail" style="color:#818cf8">37 facts · $0.0018 so far</div>
+              </div>
+            </div>
+            <div class="modal-step">
+              <div class="step-icon pending">4</div>
+              <div>
+                <div class="step-label pending">Plausibility check</div>
+                <div class="step-detail">Waiting…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pro">rich detail</span>
+      <span class="tag pro">clear stages</span>
+      <span class="tag neutral">focuses attention</span>
+      <span class="tag con">covers the form</span>
+    </div>
+  </div>
+
+  <!-- ═══ OPTION C ═══ -->
+  <div class="option-card" data-choice="c" onclick="selectCard(this)">
+    <div class="option-label">
+      <div class="option-letter">C</div>
+      <h3>Live Log Drawer</h3>
+    </div>
+    <div class="mockup-area">
+      <div class="form-mock">
+        <div class="form-row">📄 sarjapur-research.pdf</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+        <div class="btn-mock" style="opacity:0.5">Ingesting…</div>
+      </div>
+
+      <div class="drawer">
+        <div class="drawer-header">
+          <div class="drawer-title">
+            <div class="spinner" style="width:10px;height:10px;border-width:1.5px;"></div>
+            Ingestion log
+          </div>
+          <span class="pct-badge">55%</span>
+        </div>
+        <div class="drawer-bar"><div class="drawer-bar-fill" style="width:55%"></div></div>
+        <div class="drawer-body">
+          <div class="log-entry"><span class="log-ts">00:01</span><span class="log-stage">[extract]</span><span class="log-msg ok">4,820 words · done</span></div>
+          <div class="log-entry"><span class="log-ts">00:02</span><span class="log-stage">[chunk]</span><span class="log-msg ok">20 chunks created</span></div>
+          <div class="log-entry"><span class="log-ts">00:05</span><span class="log-stage">[facts]</span><span class="log-msg ok">chunk 1 → 4 facts</span></div>
+          <div class="log-entry"><span class="log-ts">00:07</span><span class="log-stage">[facts]</span><span class="log-msg ok">chunk 2 → 3 facts</span></div>
+          <div class="log-entry"><span class="log-ts">00:09</span><span class="log-stage">[facts]</span><span class="log-msg ok">chunk 3 → 5 facts</span></div>
+          <div class="log-entry"><span class="log-ts">00:11</span><span class="log-stage">[facts]</span><span class="log-msg active">chunk 11 → processing… <span class="log-cursor"></span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pro">terminal feel</span>
+      <span class="tag pro">per-chunk detail</span>
+      <span class="tag neutral">expandable</span>
+      <span class="tag con">can get noisy</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="selection-bar" id="selBar" style="display:none">
+  Selected: <span id="selLabel">—</span>
+  &nbsp;·&nbsp; Let me know in the terminal or click another to compare.
+</div>
+
+<script>
+  function selectCard(el) {
+    document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const labels = { a: 'A — Inline Steps + Bar', b: 'B — Step Modal', c: 'C — Live Log' };
+    document.getElementById('selLabel').textContent = labels[el.dataset.choice] || el.dataset.choice;
+    document.getElementById('selBar').style.display = 'flex';
+    // record event
+    try {
+      fetch('/__event', { method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ type: 'click', choice: el.dataset.choice,
+          text: el.querySelector('h3').textContent }) });
+    } catch(e) {}
+  }
+</script>
+</body>
+</html>

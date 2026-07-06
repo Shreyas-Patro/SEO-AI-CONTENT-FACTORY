@@ -1,0 +1,44 @@
+{
+  "article_id": "c83f5ee2-16e0-4195-9ca5-6521cdeccbaf",
+  "fact_check_score": 0.0,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 0,
+    "unsourced": 1,
+    "conflicting": 2,
+    "overall_score": 0.0,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000 to \u20b935,000 per month; furnished units go higher.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9636a262-214",
+        "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026. | verbatim: prevailing rents (2 BHK at \u20b928,000\u2013\u20b948,000 per month in 2026 and 3 BHK at higher levels)",
+        "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000/month, which conflicts with the claimed range of \u20b922,000\u2013\u20b935,000/month \u2014 both the lower and upper bounds differ significantly.",
+        "category": "rental",
+        "numeric_value": "22000-35000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000 to \u20b922,000 monthly; PGs start from \u20b96,000.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors. | verbatim: 1 BHK flat: \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact places 1 BHK rents at \u20b918,000\u2013\u20b925,000/month, conflicting with the claimed lower bound of \u20b914,000; additionally, no KB fact covers PG pricing starting from \u20b96,000.",
+        "category": "rental",
+        "numeric_value": "14000-22000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "Sector 7 is the most premium area in HSR Layout.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts only confirm that HSR Layout is divided into Sectors 1\u20137 but provide no information about any sector being the most premium.",
+        "category": "location_quality",
+        "numeric_value": null,
+        "location": "HSR Layout Sector 7"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

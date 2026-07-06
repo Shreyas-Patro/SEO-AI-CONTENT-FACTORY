@@ -1,0 +1,73 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_layer1 args=('prun-6dec9124-94e',)
+
+============================================================
+[Pipeline prun-6dec9124-94e] Layer 1 (LangGraph)
+============================================================
+
+────────────────────────────────────────────────────────────
+[Trend Scout v2] Analyzing: gift deed
+────────────────────────────────────────────────────────────
+  [1/6] Classifying topic...
+    Type: property_document
+    Categories: ['property_document']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Generated 15 unique queries across 5 groups
+  [3/6] Fetching Google Trends...
+    Direction: rising_fast
+    Rising queries: 0
+  [4/6] Running 15 SERP searches...
+    [1/15] (core) gift deed Bangalore
+    [2/15] (core) what is gift deed
+    [3/15] (core) gift deed meaning
+    [4/15] (core) gift deed Karnataka
+    [5/15] (how_to) how to apply for gift deed Bangalore
+    [6/15] (how_to) how to get gift deed online
+    [7/15] (how_to) gift deed documents required
+    [8/15] (how_to) gift deed process step by step
+    [9/15] (official_portals) gift deed kaveri online
+    [10/15] (official_portals) gift deed bhoomi portal
+    [11/15] (official_portals) gift deed BBMP
+    [12/15] (fees_timeline) gift deed fees charges
+    [13/15] (fees_timeline) gift deed stamp duty
+    [14/15] (fees_timeline) how long does gift deed take
+    [15/15] (risks_faqs) gift deed problems issues
+    Total PAA questions: 36
+    Total related searches: 90
+  [5/6] Fetching autocomplete (5 calls)...
+    Found 41 autocomplete suggestions
+  [6/6] Running LLM analysis...
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+
+  ──────────────────────────────────────────────────
+  ✅ Trend Scout v2 complete
+     Topic type: property_document
+     PAA questions: 36
+     Related searches: 90
+     Autocomplete: 41
+     High AEO opportunities: 15
+     Competitor coverage: {"bajajfinserv.in": 3, "cleartax.in": 5, "brigadegroup.com": 1, "nobroker.in": 10}
+     SERP calls used: 15/15
+     Cost: $0.0013
+  ──────────────────────────────────────────────────
+  ✓ Node done: trend_scout
+[Pipeline prun-6dec9124-94e] ⏸ Paused — waiting for resume...
+Process SpawnProcess-1:3:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

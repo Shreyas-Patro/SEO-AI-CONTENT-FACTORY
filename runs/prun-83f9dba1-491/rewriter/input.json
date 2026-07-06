@@ -1,0 +1,126 @@
+{
+  "article_id": "art-9def8990-777",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "Visit bbmptax.karnataka.gov.in, enter your PID or SAS application number, select the assessment year 2025, 26, choose your payment method, and download your receipt. The entire process takes under 10 minutes.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-d8b4953b-40e, fact-f3c6651e-296",
+      "kb_fact_text": "After payment, go to https://bbmptax.karnataka.gov.in/forms/PrintForms.aspx?rptype=3. Enter PID/SAS and assessment year; the system shows... | Enter your PID or SAS Application Number, select the Assessment Year (e.g. 2025\u201326), and submit.",
+      "reason": "KB facts confirm the portal steps and assessment year selection, but the claim includes 'choose your payment method' and 'under 10 minutes' which are not mentioned in any KB fact; the KB facts describe checking payment status and downloading receipts after payment, not the payment method selection process itself.",
+      "category": "finance",
+      "numeric_value": "10 minutes",
+      "location": null
+    },
+    {
+      "claim_text": "BBMP property tax is a mandatory annual levy on all properties within Bruhat Bengaluru Mahanagara Palike's jurisdiction. It is levied under Sections 103 and related provisions of the Karnataka Municipal Corporations Act, 1976.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-160f235a-22b, fact-1e64c50b-a9b, fact-b6866559-d26",
+      "kb_fact_text": "BBMP property tax has legal basis under KMC Act. BBMP/GBA levy property tax on residential properties (apartments, independent houses) and commercial properties (shops, offices, malls, hotels).",
+      "reason": "KB facts confirm KMC Act basis and that BBMP levies property tax on properties, but do not mention Sections 103 or confirm it applies to 'all properties' without exception\u2014only specific property types are listed.",
+      "category": "legal",
+      "numeric_value": "1976",
+      "location": null
+    },
+    {
+      "claim_text": "This guide covers FY 2025, 26 and 2026 in full.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-a87de985-586, fact-b3336dbb-842",
+      "kb_fact_text": "Data overview covers the period 2024\u20132026. The dataset is forward-looking for 2026\u201331 and does not provide an exhaustive list of projects specifically launching in calendar years 2025\u201326.",
+      "reason": "KB facts indicate the data covers 2024\u20132026 and explicitly state it does NOT provide exhaustive coverage for 2025\u201326, contradicting the claim of 'full' coverage.",
+      "category": "other",
+      "numeric_value": null,
+      "location": null
+    },
+    {
+      "claim_text": "The official portal is bbmptax.karnataka.gov.in, and it is available around the clock.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-9c1bf899-507",
+      "kb_fact_text": "The official BBMP/GBA property-tax payment portal is https://bbmptax.karnataka.gov.in (BBMP Property Tax System).",
+      "reason": "KB facts confirm the portal URL but provide no information about 24/7 availability; the claim about 'around the clock' availability is unsupported by any KB fact.",
+      "category": "finance",
+      "numeric_value": null,
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "BBMP property tax is a mandatory annual levy on all properties within Bruhat Bengaluru Mahanagara Palike's jurisdiction. It is levied under Sections 103 and related provisions of the Karnataka Municipal Corporations Act, 1976. This guide covers FY 2025, 26 and 2026 in full.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims specific legal sections (103, 108A) without citing official BBMP documentation, government gazette, or legal source links.",
+      "suggested_rewrite": "BBMP property tax is a mandatory annual levy on all properties within Bruhat Bengaluru Mahanagara Palike's jurisdiction, governed by the Karnataka Municipal Corporations Act, 1976. This guide covers the current financial year. For the exact legal text, refer to the official BBMP website or the Karnataka government's municipal law portal."
+    },
+    {
+      "original_text": "The legal framework was strengthened when the KMC Act was amended to introduce Section 108A, formally bringing in the Unit Area Value (UAV) system. The BBMP Taxation Rules 2009 specify how zones, categories, unit area values, and depreciation are determined, giving BBMP a clear statutory basis for assessment.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Asserts Section 108A and BBMP Taxation Rules 2009 without verifiable source; no link to official gazette or BBMP notification provided.",
+      "suggested_rewrite": "The BBMP uses the Unit Area Value (UAV) system to calculate property tax based on location zones and property type. For the current rules and zone classifications, check the official BBMP portal or contact your local BBMP ward office, as rates and rules are updated periodically."
+    },
+    {
+      "original_text": "The Government amended the KMC Act to insert Section 108A, formally introducing the UAV system and retaining the rates prescribed in SAS 2000 for the new regime.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "References 'SAS 2000' and Section 108A without any source citation or link; appears to be unsourced technical claim.",
+      "suggested_rewrite": "The BBMP uses the Unit Area Value (UAV) system, which assigns a per-square-foot annual value to every property based on its location zone and usage type. Current rates are available on the official BBMP portal."
+    },
+    {
+      "original_text": "Current UAV rate slabs are organised across Zones A to F. Residential UAV rates are listed in Annexure I, Table I, while non-residential rates are in Annexure II, Table II.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "References 'Annexure I, Table I' and 'Annexure II, Table II' without providing actual rates, links, or where to find them.",
+      "suggested_rewrite": "Current UAV rate slabs are organised across Zones A to F. Residential and non-residential rates vary by zone. To view the exact rates for your property, visit bbmptax.karnataka.gov.in and enter your PID, or contact your local BBMP ward office."
+    },
+    {
+      "original_text": "There is no documented percentage increase to the basic UAV slab rates in the last two years. Changes have instead focused on guidance-value classification, arrears, and enforcement.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims 'no documented percentage increase' without citing any official BBMP notification, gazette, or audit report as source.",
+      "suggested_rewrite": "UAV rates are reviewed periodically by BBMP. To confirm whether rates have changed this year, check the latest notification on the official BBMP website or contact your ward office directly."
+    },
+    {
+      "original_text": "The taxable annual value is calculated as UAV multiplied by built-up area multiplied by 10 months, then reduced by depreciation based on the building's age. Depreciation is applied once for the building and is used to reduce the taxable annual value before computing the final tax.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "States '10 months' and depreciation rules without citing the official BBMP Taxation Rules or providing a source link.",
+      "suggested_rewrite": "The taxable annual value is calculated using the built-up area, the UAV rate for your zone, and depreciation based on the building's age. The exact formula and depreciation percentages are set out in the BBMP Taxation Rules; verify the current rates on bbmptax.karnataka.gov.in before calculating your estimate."
+    },
+    {
+      "original_text": "For example, if your flat in HSR Layout (Zone C) has a built-up area of 1,000 sq ft, you would apply the Zone C residential UAV rate from Annexure I, Table I, multiply by 10, and then apply the relevant tax and depreciation rates. HSR Layout is classified as part of an IT-corridor zone (Zone C) with moderate-to-high residential and commercial UAV rates. Koramangala, by contrast, sits in Zone B and carries higher UAV rates than HSR Layout.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "References 'Annexure I, Table I' without providing actual UAV rates; example is illustrative but lacks concrete numbers (e.g., \u20b9X per sq ft for Zone C).",
+      "suggested_rewrite": "For example, if your flat in HSR Layout (Zone C) has a built-up area of 1,000 sq ft, you would apply the Zone C residential UAV rate, multiply by 10, and then apply depreciation. To find the exact UAV rate for HSR Layout this year, enter your PID on bbmptax.karnataka.gov.in. Koramangala (Zone B) typically carries higher UAV rates than HSR Layout, so your tax will vary based on your exact locality."
+    },
+    {
+      "original_text": "To pay BBMP property tax online, follow these steps:  1. Visit bbmptax.karnataka.gov.in. 2. Click on \"Property Tax Payment\" on the homepage. 3. Enter your PID or SAS Application Number and select the assessment year 2025, 26.  4. Verify the property details displayed on screen. 5. Review the tax amount calculated by the system. 6. Select your preferred payment method and complete the transaction. 7. Note the transaction reference number and dow",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Step 7 is incomplete ('and dow'); entire instruction set lacks specific payment method names (UPI, net banking, card) and confirmation details.",
+      "suggested_rewrite": "To pay BBMP property tax online, follow these steps:  1. Visit bbmptax.karnataka.gov.in. 2. Click on 'Property Tax Payment' on the homepage. 3. Enter your PID or SAS Application Number and select the current assessment year. 4. Verify the property details displayed on screen. 5. Review the tax amount calculated by the system. 6. Select your preferred payment method: UPI, net banking, or debit/credit card. 7. Complete the transaction and note the transaction reference number for your records. 8. Download and save your receipt immediately."
+    },
+    {
+      "original_text": "A 5% rebate applies if you pay in full before the due date for FY 2025, 26.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "States '5% rebate' and 'FY 2025, 26' without specifying the actual due date or confirming this rebate is current.",
+      "suggested_rewrite": "A 5% rebate typically applies if you pay your full property tax before the due date set by BBMP each financial year. Check the current due date and rebate eligibility on bbmptax.karnataka.gov.in or your demand notice."
+    },
+    {
+      "original_text": "Late payments attract 2% interest per month on the overdue amount.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "States '2% interest per month' without citing the official BBMP rule or confirming this is the current rate.",
+      "suggested_rewrite": "Late payments attract interest on the overdue amount as per BBMP rules. The exact interest rate and calculation method are specified in your demand notice; confirm the current rate on bbmptax.karnataka.gov.in or contact your ward office."
+    },
+    {
+      "original_text": "BBMP spans approximately 712 to 713 sq km and is divided into 198 wards.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Range '712 to 713 sq km' is vague; '198 wards' lacks source confirmation.",
+      "suggested_rewrite": "BBMP spans approximately 713 sq km and is divided into 198 wards across Bangalore."
+    }
+  ],
+  "readability_score": 56.0
+}

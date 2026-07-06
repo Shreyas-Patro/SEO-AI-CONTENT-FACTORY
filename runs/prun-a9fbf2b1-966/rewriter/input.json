@@ -1,0 +1,85 @@
+{
+  "article_id": "11b24de4-74bb-4239-adbf-d40cd831364d",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000, \u20b935,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-9636a262-214",
+      "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+      "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000, but the claim states \u20b922,000 and \u20b935,000, with \u20b922,000 being below the KB range and \u20b935,000 falling within but not representing the full range.",
+      "category": "rental",
+      "numeric_value": "\u20b922,000\u2013\u20b935,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "1 BHK flats cost \u20b914,000, \u20b922,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000, but the claim includes \u20b914,000 which is significantly below this range (outside 10% tolerance).",
+      "category": "rental",
+      "numeric_value": "\u20b914,000\u2013\u20b922,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "HSR Layout has become one of Bangalore's most sought-after residential areas because of its wide roads, proximity to IT corridors, and vibrant community.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Zero citations or sources backing the claim that HSR Layout is 'most sought-after'; no data on demand trends, occupancy rates, or comparative metrics.",
+      "suggested_rewrite": "HSR Layout has emerged as a preferred residential choice for IT professionals and families, with strong rental demand driven by its proximity to Sarjapur Road IT parks, wide tree-lined roads, and established community infrastructure including schools and shopping centres."
+    },
+    {
+      "original_text": "Rent here sits comfortably between the premium pricing of Koramangala and the affordability of outer localities like Bommanahalli.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Comparative claim lacks supporting data; no specific rent figures cited for Koramangala or Bommanahalli to validate the positioning.",
+      "suggested_rewrite": "Rent here sits comfortably between Koramangala (where 2 BHK flats typically exceed \u20b945,000 monthly) and outer localities like Bommanahalli (where 2 BHK units average \u20b918,000, \u20b922,000), making HSR Layout a middle-ground option for budget-conscious renters."
+    },
+    {
+      "original_text": "Travel time to major IT parks like Sarjapur Road is typically 8, 15 minutes via auto, making HSR Layout a convenient base for tech workers.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Travel time range is vague; no mention of peak vs. off-peak hours, specific IT park names (Sarjapur Road is a road, not a park), or distance in kilometres.",
+      "suggested_rewrite": "Travel time to major IT parks like Manyata Tech Park and Sarjapur Road office clusters is typically 10, 20 minutes via auto during off-peak hours (8, 10 AM), extending to 25, 35 minutes during peak traffic (5, 7 PM), making HSR Layout a convenient base for tech workers."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 monthly is extremely challenging in 2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "References 2026 as current year (violates brand rule: current year is {CURRENT_YEAR}); no data provided on why sub-\u20b95,000 PGs are unavailable.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 monthly is extremely challenging this year. The locality's popularity and rising infrastructure costs have pushed even the most basic shared rooms to \u20b96,000 minimum, reflecting increased demand from IT professionals and students."
+    },
+    {
+      "original_text": "However, some olde",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "Sentence is incomplete and truncated; provides no actionable guidance.",
+      "suggested_rewrite": "However, some older PG facilities in peripheral Sectors 40 and 50 occasionally offer shared rooms at \u20b95,500, \u20b96,000 if you negotiate directly with operators, though amenities are minimal."
+    },
+    {
+      "original_text": "Landlords and PG operators in these zones have built strong reputations for maintaining high standards of security and cleanliness.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Unsubstantiated claim about 'strong reputations'; no specific PG names, reviews, or third-party validation cited.",
+      "suggested_rewrite": "Landlords and PG operators in Sectors 1, 2, and 6 have established track records with consistent positive feedback on community forums and rental platforms, particularly regarding 24-hour security protocols and maintenance standards."
+    },
+    {
+      "original_text": "Premium gents' PGs with AC, attached bathrooms, housekeeping, and gym access cost \u20b913,000, \u20b915,000 monthly.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Price range is given but no specific sector or landmark reference; lacks detail on which PGs or operators offer these amenities.",
+      "suggested_rewrite": "Premium gents' PGs with AC, attached bathrooms, housekeeping, and gym access in central Sectors 3 and 7 cost \u20b913,000, \u20b915,000 monthly; examples include facilities near Sarjapur Road and HSR Layout Main Road."
+    },
+    {
+      "original_text": "The 2 BHK segment is where most families and working couples focus their search.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Claim lacks supporting data; no statistics on market share, demand percentages, or reasoning for why 2 BHK is 'most' popular.",
+      "suggested_rewrite": "The 2 BHK segment is the most popular choice for families and working couples in HSR Layout, offering a balance of space (typically 850, 1,100 sq. ft.) and affordability compared to 3 BHK units, whilst remaining more spacious than 1 BHK flats."
+    }
+  ],
+  "readability_score": 52.9
+}

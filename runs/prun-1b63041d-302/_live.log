@@ -1,0 +1,53 @@
+[bg] starting orchestrator.run_layer2 args=('prun-1b63041d-302',)
+
+============================================================
+[Pipeline prun-1b63041d-302] Layer 2 (LangGraph)
+============================================================
+
+┌─ [content_architect] starting (run=prun-1b63041d-302)
+  6 rising queries found (1 timely)
+  Enriched 1 keyword groups with real volume data
+
+[content_architect] Designing cluster for: Varthur
+  9 keyword groups, expecting ≥5 articles
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+  Inserted 15/15 articles
+└─ [content_architect] complete in 242.71s ($0.2348, 0 SERP, 1 LLM)
+  ✓ Node done: content_architect
+
+┌─ [faq_architect] starting (run=prun-1b63041d-302)
+[faq_architect] Generating FAQs for cluster cl-ec243655-ab3
+  Found 15 articles in DB
+  Done: 105 FAQs across 15/15 articles
+└─ [faq_architect] complete in 249.37s ($0.2278, 0 SERP, 1 LLM)
+  ✓ Node done: faq_architect
+
+┌─ [research_prompt_generator] starting (run=prun-1b63041d-302)
+[research_prompt_generator] Building research prompt for: 'Varthur' (SEO-enriched)
+  [seo_intel] GKP historical metrics error: HTTPSConnectionPool(host='accounts.google.com', port=443): Max retries exceeded with url: /o/oauth2/token (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x000002633C43B5D0>, 'Connection to accounts.google.com timed out. (connect timeout=120)'))
+  [RPG] Fetched 119 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 15 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 15 | With keyword density plan: 15
+└─ [research_prompt_generator] complete in 162.43s ($0.0975, 0 SERP, 1 LLM)
+  ✓ Node done: research_prompt
+[bg] completed orchestrator.run_layer2
+Process SpawnProcess-39:1:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

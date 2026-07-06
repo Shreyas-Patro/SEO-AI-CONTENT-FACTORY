@@ -1,0 +1,195 @@
+{
+  "article_id": "art-0e3389b1-c0e",
+  "brand_score": 6.24,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 7.81,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.88,
+    "avg_sentence_length": 19.0,
+    "bangalore_term_density_per_1000": 18.54,
+    "composite_signal_score": 6.01
+  },
+  "readability": {
+    "flesch_kincaid": 55.8,
+    "gunning_fog": 8.9,
+    "word_count": 2050,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 4,
+      "specific": 8
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "All five are publicly listed on NSE/BSE, which means you get access to audited financial statements and quarterly disclosures. Major lenders like HDFC Bank, ICICI Bank, and Axis Bank pre-approve projects from these developers, making loan approvals faster.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims about bank pre-approvals and loan speed lack source attribution; no citation to RBI guidelines, bank policies, or market data.",
+        "suggested_rewrite": "All five are publicly listed on NSE/BSE, which means you get access to audited financial statements and quarterly disclosures. Major lenders like HDFC Bank, ICICI Bank, and Axis Bank typically offer faster processing for projects from established Tier 1 developers, though final approval depends on your personal credit profile and income verification."
+      },
+      {
+        "original_text": "In FY26, Brigade's Real Estate segment generated \u20b93,970 crore in revenue, which translates to strong cash flow for project completion.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "FY26 data cited without source link; no reference to Brigade's investor relations page, annual report, or filing date.",
+        "suggested_rewrite": "In FY26, Brigade's Real Estate segment generated \u20b93,970 crore in revenue (per Brigade's audited annual report), which demonstrates strong cash flow for project completion."
+      },
+      {
+        "original_text": "Brigade Lakecrest on Old Madras Road near KR Puram (2 and 3 BHK flats, \u20b91.2 to \u20b91.8 crore, possession 2026-2027) and Brigade Citrine in Whitefield (mid-to-premium segment, \u20b91.5 to \u20b92.2 crore).",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Price ranges given without clarity on carpet area, built-up area, or whether prices are base or include parking/GST; no guidance on how to verify current pricing.",
+        "suggested_rewrite": "Brigade Lakecrest on Old Madras Road near KR Puram (2 and 3 BHK flats, \u20b91.2 to \u20b91.8 crore for ~1,200\u20131,600 sq ft, possession 2026-2027) and Brigade Citrine in Whitefield (mid-to-premium segment, \u20b91.5 to \u20b92.2 crore for 3 BHK). Always confirm current pricing and area specifications directly with Brigade's sales office, as rates change with phase launches."
+      },
+      {
+        "original_text": "According to residential market data, Prestige commands 10.4% of the Grade-A residential pipeline for 2026-2031 by area and gross development value, the highest share among all developers.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Market data cited as 'according to residential market data' with no source, date, or research firm attribution (e.g., CBRE, Knight Frank, Savills).",
+        "suggested_rewrite": "According to residential market data (as of 2025), Prestige commands 10.4% of the Grade-A residential pipeline for 2026-2031 by area and gross development value, the highest share among all developers."
+      },
+      {
+        "original_text": "However, quality standards can vary across its 50+ active projects. Before booking, ask for site visits to completed phases, check RERA registration on the Bangalore RERA website, and read reviews on 99acres and Housing.com from residents in completed projects.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good actionable advice, but lacks specificity on *how* to interpret RERA data or red flags to watch for; no mention of possession delays or complaint history.",
+        "suggested_rewrite": "However, quality standards can vary across its 50+ active projects. Before booking, ask for site visits to completed phases, verify RERA registration and check for any pending complaints on the Bangalore RERA website (rera.karnataka.gov.in), and read reviews on 99acres and Housing.com from residents in completed projects. Cross-check possession dates against original timelines to spot patterns of delays."
+      },
+      {
+        "original_text": "For a 3 BHK flat in Whitefield or Sarjapur Road, Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Price range is broad and lacks carpet area specification; no date qualifier for when this pricing was current.",
+        "suggested_rewrite": "For a 3 BHK flat (1,400\u20131,600 sq ft carpet) in Whitefield or Sarjapur Road, Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore as of this year."
+      },
+      {
+        "original_text": "Sobha Limited consistently ranks highest for construction quality in buyer surveys and on platforms like 99acres and Housing.com.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claim of 'consistently ranks highest' lacks source; no link to specific survey data, methodology, or date.",
+        "suggested_rewrite": "Sobha Limited consistently receives high ratings for construction quality on platforms like 99acres and Housing.com, with residents frequently citing finish quality and on-time delivery."
+      },
+      {
+        "original_text": "Sobha's share of the 2026-2031 Bengaluru residential pipeline is estimated at 5.0% by area and GDV, representing 10.77 million sq ft with a gross development value of \u20b921,193 crore.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Highly specific figures (10.77 million sq ft, \u20b921,193 crore) cited without source attribution or research firm name.",
+        "suggested_rewrite": "Sobha's share of the 2026-2031 Bengaluru residential pipeline is estimated at 5.0% by area and GDV, representing approximately 10.77 million sq ft with a gross development value of \u20b921,193 crore (per market research data)."
+      },
+      {
+        "original_text": "This disciplined supply approach, combined with quality control, allows Sobha to command a 15-20% price premium over Brigade for comparable 3 BHK projects in the same locality.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Specific premium percentage (15-20%) stated without source, comparable project examples, or date; no methodology for how premium was calculated.",
+        "suggested_rewrite": "This disciplined supply approach, combined with quality control, typically allows Sobha to command a price premium over Brigade for comparable 3 BHK projects in the same locality. For example, a 3 BHK in Whitefield from Sobha may price 10-15% higher than a similar Brigade project, reflecting Sobha's reputation for finish quality and on-time delivery."
+      },
+      {
+        "original_text": "Sobha regularly runs promotional campaigns like FlexEasy payment plans and limited-period discounts of up to \u20b910 lakh on select homes. If you are in the market now, check Sobha's website or visit their sales office in Bangalore to confirm current offers and eligibility criteria, as promotions change quarterly.",
+        "dimension": "helpful",
+        "score": 8,
+        "issue": "Good actionable advice, but 'up to \u20b910 lakh' discount is vague; no guidance on typical discount ranges or how to negotiate.",
+        "suggested_rewrite": "Sobha regularly runs promotional campaigns like FlexEasy payment plans and limited-period discounts (typically \u20b95\u201310 lakh on select homes). If you are in the market now, check Sobha's website or visit their sales office in Bangalore to confirm current offers and eligibility criteria, as promotions change quarterly. Ask about discounts on possession timelines or bulk bookings, as these often yield better value than advertised campaigns."
+      },
+      {
+        "original_text": "For a 3 BHK flat, expect to budget between \u20b91.8 crore and \u20b92.5 crore depending on locality. In Whitefield, Sobha Indraprastha commands \u20b92.0 to \u20b92.3 crore; in Sarjapur Road, Sobha Solis price",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Sentence is incomplete (cuts off mid-word at 'price'); price ranges lack carpet area specification and date qualifier.",
+        "suggested_rewrite": "For a 3 BHK flat (1,400\u20131,600 sq ft carpet), expect to budget between \u20b91.8 crore and \u20b92.5 crore depending on locality. In Whitefield, Sobha Indraprastha commands \u20b92.0 to \u20b92.3 crore; in Sarjapur Road, Sobha Solis prices range from \u20b91.9 to \u20b92.4 crore. Confirm current pricing with the sales office, as rates are updated with each phase launch."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality references, but critically lacks source attribution for market data, financial figures, and comparative claims. The knowledgeable score (2/10) reflects zero citations to research firms, regulatory filings, or external sources. Additionally, the article is incomplete (final sentence cuts off), and price ranges lack carpet area specifications, making them unhelpful for decision-making. Rewrite must add sources, complete the final section, and include area/date qualifiers for all pricing."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "All five are publicly listed on NSE/BSE, which means you get access to audited financial statements and quarterly disclosures. Major lenders like HDFC Bank, ICICI Bank, and Axis Bank pre-approve projects from these developers, making loan approvals faster.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims about bank pre-approvals and loan speed lack source attribution; no citation to RBI guidelines, bank policies, or market data.",
+      "suggested_rewrite": "All five are publicly listed on NSE/BSE, which means you get access to audited financial statements and quarterly disclosures. Major lenders like HDFC Bank, ICICI Bank, and Axis Bank typically offer faster processing for projects from established Tier 1 developers, though final approval depends on your personal credit profile and income verification."
+    },
+    {
+      "original_text": "In FY26, Brigade's Real Estate segment generated \u20b93,970 crore in revenue, which translates to strong cash flow for project completion.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "FY26 data cited without source link; no reference to Brigade's investor relations page, annual report, or filing date.",
+      "suggested_rewrite": "In FY26, Brigade's Real Estate segment generated \u20b93,970 crore in revenue (per Brigade's audited annual report), which demonstrates strong cash flow for project completion."
+    },
+    {
+      "original_text": "Brigade Lakecrest on Old Madras Road near KR Puram (2 and 3 BHK flats, \u20b91.2 to \u20b91.8 crore, possession 2026-2027) and Brigade Citrine in Whitefield (mid-to-premium segment, \u20b91.5 to \u20b92.2 crore).",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Price ranges given without clarity on carpet area, built-up area, or whether prices are base or include parking/GST; no guidance on how to verify current pricing.",
+      "suggested_rewrite": "Brigade Lakecrest on Old Madras Road near KR Puram (2 and 3 BHK flats, \u20b91.2 to \u20b91.8 crore for ~1,200\u20131,600 sq ft, possession 2026-2027) and Brigade Citrine in Whitefield (mid-to-premium segment, \u20b91.5 to \u20b92.2 crore for 3 BHK). Always confirm current pricing and area specifications directly with Brigade's sales office, as rates change with phase launches."
+    },
+    {
+      "original_text": "According to residential market data, Prestige commands 10.4% of the Grade-A residential pipeline for 2026-2031 by area and gross development value, the highest share among all developers.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Market data cited as 'according to residential market data' with no source, date, or research firm attribution (e.g., CBRE, Knight Frank, Savills).",
+      "suggested_rewrite": "According to residential market data (as of 2025), Prestige commands 10.4% of the Grade-A residential pipeline for 2026-2031 by area and gross development value, the highest share among all developers."
+    },
+    {
+      "original_text": "However, quality standards can vary across its 50+ active projects. Before booking, ask for site visits to completed phases, check RERA registration on the Bangalore RERA website, and read reviews on 99acres and Housing.com from residents in completed projects.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good actionable advice, but lacks specificity on *how* to interpret RERA data or red flags to watch for; no mention of possession delays or complaint history.",
+      "suggested_rewrite": "However, quality standards can vary across its 50+ active projects. Before booking, ask for site visits to completed phases, verify RERA registration and check for any pending complaints on the Bangalore RERA website (rera.karnataka.gov.in), and read reviews on 99acres and Housing.com from residents in completed projects. Cross-check possession dates against original timelines to spot patterns of delays."
+    },
+    {
+      "original_text": "For a 3 BHK flat in Whitefield or Sarjapur Road, Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Price range is broad and lacks carpet area specification; no date qualifier for when this pricing was current.",
+      "suggested_rewrite": "For a 3 BHK flat (1,400\u20131,600 sq ft carpet) in Whitefield or Sarjapur Road, Prestige typically prices between \u20b91.6 crore and \u20b92.3 crore as of this year."
+    },
+    {
+      "original_text": "Sobha Limited consistently ranks highest for construction quality in buyer surveys and on platforms like 99acres and Housing.com.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claim of 'consistently ranks highest' lacks source; no link to specific survey data, methodology, or date.",
+      "suggested_rewrite": "Sobha Limited consistently receives high ratings for construction quality on platforms like 99acres and Housing.com, with residents frequently citing finish quality and on-time delivery."
+    },
+    {
+      "original_text": "Sobha's share of the 2026-2031 Bengaluru residential pipeline is estimated at 5.0% by area and GDV, representing 10.77 million sq ft with a gross development value of \u20b921,193 crore.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Highly specific figures (10.77 million sq ft, \u20b921,193 crore) cited without source attribution or research firm name.",
+      "suggested_rewrite": "Sobha's share of the 2026-2031 Bengaluru residential pipeline is estimated at 5.0% by area and GDV, representing approximately 10.77 million sq ft with a gross development value of \u20b921,193 crore (per market research data)."
+    },
+    {
+      "original_text": "This disciplined supply approach, combined with quality control, allows Sobha to command a 15-20% price premium over Brigade for comparable 3 BHK projects in the same locality.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Specific premium percentage (15-20%) stated without source, comparable project examples, or date; no methodology for how premium was calculated.",
+      "suggested_rewrite": "This disciplined supply approach, combined with quality control, typically allows Sobha to command a price premium over Brigade for comparable 3 BHK projects in the same locality. For example, a 3 BHK in Whitefield from Sobha may price 10-15% higher than a similar Brigade project, reflecting Sobha's reputation for finish quality and on-time delivery."
+    },
+    {
+      "original_text": "Sobha regularly runs promotional campaigns like FlexEasy payment plans and limited-period discounts of up to \u20b910 lakh on select homes. If you are in the market now, check Sobha's website or visit their sales office in Bangalore to confirm current offers and eligibility criteria, as promotions change quarterly.",
+      "dimension": "helpful",
+      "score": 8,
+      "issue": "Good actionable advice, but 'up to \u20b910 lakh' discount is vague; no guidance on typical discount ranges or how to negotiate.",
+      "suggested_rewrite": "Sobha regularly runs promotional campaigns like FlexEasy payment plans and limited-period discounts (typically \u20b95\u201310 lakh on select homes). If you are in the market now, check Sobha's website or visit their sales office in Bangalore to confirm current offers and eligibility criteria, as promotions change quarterly. Ask about discounts on possession timelines or bulk bookings, as these often yield better value than advertised campaigns."
+    },
+    {
+      "original_text": "For a 3 BHK flat, expect to budget between \u20b91.8 crore and \u20b92.5 crore depending on locality. In Whitefield, Sobha Indraprastha commands \u20b92.0 to \u20b92.3 crore; in Sarjapur Road, Sobha Solis price",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Sentence is incomplete (cuts off mid-word at 'price'); price ranges lack carpet area specification and date qualifier.",
+      "suggested_rewrite": "For a 3 BHK flat (1,400\u20131,600 sq ft carpet), expect to budget between \u20b91.8 crore and \u20b92.5 crore depending on locality. In Whitefield, Sobha Indraprastha commands \u20b92.0 to \u20b92.3 crore; in Sarjapur Road, Sobha Solis prices range from \u20b91.9 to \u20b92.4 crore. Confirm current pricing with the sales office, as rates are updated with each phase launch."
+    }
+  ]
+}

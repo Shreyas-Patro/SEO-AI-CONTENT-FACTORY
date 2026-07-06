@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modal States</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111; color: #eee; font-family: system-ui, sans-serif; padding: 28px; }
+
+  h1 { font-size: 1rem; color: #aaa; margin-bottom: 4px; }
+  .sub { font-size: 0.8rem; color: #555; margin-bottom: 28px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .col-label { font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 0.08em;
+               margin-bottom: 10px; }
+
+  /* ── Dark page backdrop ── */
+  .page-bg {
+    background: #0d0d0d; border: 1px solid #222; border-radius: 8px; padding: 16px;
+    position: relative;
+  }
+
+  /* dim overlay */
+  .overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.6);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+  }
+
+  /* page content behind */
+  .bg-content { opacity: 0.25; }
+  .bg-row { background: #1a1a1a; border-radius: 4px; height: 10px; margin-bottom: 6px; }
+  .bg-row.short { width: 60%; }
+  .bg-row.shorter { width: 40%; }
+  .bg-btn { background: #6366f1; border-radius: 4px; height: 10px; width: 80px; margin-bottom: 6px; opacity: 0.5; }
+
+  /* ── Modal card ── */
+  .modal {
+    background: #1c1c1c; border: 1px solid #333; border-radius: 10px;
+    width: 300px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  }
+
+  .modal-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .modal-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;
+                justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+  .modal-icon.running { background: #1e1e35; border: 1px solid #6366f1; }
+  .modal-icon.done { background: #1a3a1a; }
+  .modal-title-text { font-size: 0.82rem; font-weight: 600; color: #ddd; }
+  .modal-filename { font-size: 0.65rem; color: #555; margin-top: 1px; }
+
+  /* progress bar */
+  .bar-track { height: 5px; background: #222; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+  .bar-fill.running { background: linear-gradient(90deg, #6366f1, #818cf8);
+                      animation: shimmer 1.5s ease-in-out infinite; background-size: 200% 100%; }
+  .bar-fill.done { background: #22c55e; }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* steps */
+  .steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .step { display: flex; align-items: flex-start; gap: 8px; }
+  .step-dot { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center;
+              justify-content: center; font-size: 0.6rem; flex-shrink: 0; margin-top: 1px; }
+  .step-dot.done { background: #1a3a1a; color: #4ade80; font-size: 0.65rem; }
+  .step-dot.active { background: #1e1e35; border: 1px solid #6366f1; }
+  .step-dot.pending { background: #161616; border: 1px solid #2a2a2a; }
+  .step-body { flex: 1; }
+  .step-name { font-size: 0.72rem; }
+  .step-name.done { color: #555; }
+  .step-name.active { color: #ccc; font-weight: 600; }
+  .step-name.pending { color: #333; }
+  .step-detail { font-size: 0.62rem; color: #4a4a4a; margin-top: 1px; }
+  .step-detail.active { color: #6366f1; }
+
+  /* spinner */
+  .spinner { width: 9px; height: 9px; border: 1.5px solid #2a2a35;
+             border-top-color: #818cf8; border-radius: 50%;
+             animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Done summary card ── */
+  .summary-box {
+    background: #141a14; border: 1px solid #1f3a1f; border-radius: 6px;
+    padding: 10px 12px; margin-bottom: 14px;
+  }
+  .summary-label { font-size: 0.6rem; color: #4a7a4a; text-transform: uppercase;
+                   letter-spacing: 0.08em; margin-bottom: 8px; }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .stat { }
+  .stat-val { font-size: 1rem; font-weight: 700; color: #4ade80; line-height: 1; }
+  .stat-key { font-size: 0.6rem; color: #4a7a4a; margin-top: 2px; }
+  .stat-val.warn { color: #fb923c; }
+  .stat-val.neutral { color: #818cf8; }
+
+  /* flagged row */
+  .flagged-row {
+    background: #1a1400; border: 1px solid #3a2800; border-radius: 4px;
+    padding: 6px 8px; display: flex; align-items: center; gap: 6px;
+    font-size: 0.65rem; color: #f59e0b; margin-bottom: 14px;
+  }
+
+  /* action buttons */
+  .modal-actions { display: flex; gap: 8px; }
+  .btn-primary { flex: 1; padding: 7px 12px; background: #6366f1; color: #fff; border: none;
+                 border-radius: 5px; cursor: pointer; font-size: 0.75rem; font-weight: 600; text-align: center; }
+  .btn-ghost { padding: 7px 12px; background: none; color: #555; border: 1px solid #2a2a2a;
+               border-radius: 5px; cursor: pointer; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+
+<h1>Modal — In-Progress vs Done</h1>
+<p class="sub">Left: what you see while ingestion runs. Right: done state with summary.</p>
+
+<div class="grid">
+
+  <!-- ══ LEFT: IN PROGRESS ══ -->
+  <div>
+    <div class="col-label">In progress (chunk 11 of 20)</div>
+    <div class="page-bg">
+      <div class="bg-content">
+        <div class="bg-row"></div><div class="bg-row short"></div>
+        <div class="bg-row shorter"></div><div class="bg-btn"></div>
+      </div>
+      <div class="overlay">
+        <div class="modal">
+          <div class="modal-header">
+            <div class="modal-icon running"><div class="spinner"></div></div>
+            <div>
+              <div class="modal-title-text">Ingesting document…</div>
+              <div class="modal-filename">sarjapur-research.pdf</div>
+            </div>
+          </div>
+
+          <div class="bar-track">
+            <div class="bar-fill running" style="width:55%"></div>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-dot done">✓</div>
+              <div class="step-body">
+                <div class="step-name done">Extract text</div>
+                <div class="step-detail">4,820 words</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot done">✓</div>
+              <div class="step-body">
+                <div class="step-name done">Chunk</div>
+                <div class="step-detail">20 chunks · tables flattened</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot active"><div class="spinner"></div></div>
+              <div class="step-body">
+                <div class="step-name active">Extract facts</div>
+                <div class="step-detail active">Chunk 11 / 20 · 37 facts so far</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-dot pending"></div>
+              <div class="step-body">
+                <div class="step-name pending">Plausibility check</div>
+                <div class="step-detail">Waiting…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RIGHT: DONE ══ -->
+  <div>
+    <div class="col-label">Done — summary shown</div>
+    <div class="page-bg">
+      <div class="bg-content">
+        <div class="bg-row"></div><div class="bg-row short"></div>
+        <div class="bg-row shorter"></div><div class="bg-btn"></div>
+      </div>
+      <div class="overlay">
+        <div class="modal">
+          <div class="modal-header">
+            <div class="modal-icon done">✅</div>
+            <div>
+              <div class="modal-title-text">Ingestion complete</div>
+              <div class="modal-filename">sarjapur-research.pdf</div>
+            </div>
+          </div>
+
+          <div class="bar-track">
+            <div class="bar-fill done" style="width:100%"></div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-label">Summary</div>
+            <div class="summary-grid">
+              <div class="stat">
+                <div class="stat-val">62</div>
+                <div class="stat-key">facts extracted</div>
+              </div>
+              <div class="stat">
+                <div class="stat-val neutral">20</div>
+                <div class="stat-key">chunks processed</div>
+              </div>
+              <div class="stat">
+                <div class="stat-val warn">3</div>
+                <div class="stat-key">flagged for review</div>
+              </div>
+              <div class="stat">
+                <div class="stat-val neutral">$0.004</div>
+                <div class="stat-key">LLM cost</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flagged-row">
+            ⚠️ 3 facts sent to verification queue — check Pending tab
+          </div>
+
+          <div class="modal-actions">
+            <div class="btn-primary">View ingested facts →</div>
+            <div class="btn-ghost">Close</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

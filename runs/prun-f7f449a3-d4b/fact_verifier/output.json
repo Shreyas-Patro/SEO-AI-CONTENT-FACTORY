@@ -1,0 +1,34 @@
+{
+  "article_id": "0658a8bc-4142-4638-b666-0d78e3a46d6e",
+  "fact_check_score": 0.0,
+  "verification": {
+    "total_claims": 2,
+    "sourced": 0,
+    "unsourced": 1,
+    "conflicting": 1,
+    "overall_score": 0.0,
+    "claims": [
+      {
+        "claim_text": "HSR Layout rent ranges from 6000 per month for a shared PG to 120000 per month for a premium villa",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers the specific range of \u20b96,000 for shared PG to \u20b91,20,000 for a premium villa in HSR Layout; the available facts only address average 2 BHK rents and a general lower bound for flats.",
+        "category": "rental",
+        "numeric_value": "6000 to 120000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats rent for 14000 to 22000 per month",
+        "status": "conflicting",
+        "kb_fact_id": "fact-6a9253b3-a27",
+        "kb_fact_text": "As of early-to-mid 2026, 1 BHK flats in HSR Layout rent for an average of around \u20b922,000 per month.",
+        "reason": "The KB fact states the average 1 BHK rent is around \u20b922,000/month, which aligns with the upper end of the claim but does not support a lower bound of \u20b914,000, making the stated range only partially consistent and the lower figure unsupported.",
+        "category": "rental",
+        "numeric_value": "14000 to 22000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

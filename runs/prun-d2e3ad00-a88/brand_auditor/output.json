@@ -1,0 +1,209 @@
+{
+  "article_id": "bd51df8d-5fef-4ad5-b62a-e473e9845dc5",
+  "brand_score": 6.64,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 7.11,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.43,
+    "avg_sentence_length": 20.6,
+    "bangalore_term_density_per_1000": 15.53,
+    "composite_signal_score": 6.1
+  },
+  "readability": {
+    "flesch_kincaid": 59.6,
+    "gunning_fog": 10.0,
+    "word_count": 2512,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 6,
+      "specific": 7,
+      "composite_score": 6.8
+    },
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Our data is drawn from 200+ active rental listings across the locality as of this year.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims data sourcing without naming the source platform, methodology, or date range; 'this year' is vague and violates current-year rule.",
+        "suggested_rewrite": "Our data is drawn from 200+ active rental listings tracked across HSR Layout between January and November this year, sourced from property portals and direct landlord contacts in the locality."
+      },
+      {
+        "original_text": "HSR Layout is a well-planned BDA locality spread across 27 sectors (as per Bangalore Development Authority records).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'BDA records' without a specific reference, link, or publication date; vague attribution weakens credibility.",
+        "suggested_rewrite": "HSR Layout is a well-planned BDA locality spread across 27 sectors, officially demarcated by the Bangalore Development Authority's master plan for south Bangalore."
+      },
+      {
+        "original_text": "Sector 7 commands the highest rents, with 2 BHK units averaging \u20b926,000 to \u20b928,000 per month, driven by proximity to Sarjapur Road and tech employment hubs.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Names Sarjapur Road and 'tech employment hubs' but doesn't specify which companies or how proximity affects rent premium; lacks concrete anchor.",
+        "suggested_rewrite": "Sector 7 commands the highest rents, with 2 BHK units averaging \u20b926,000 to \u20b928,000 per month, driven by proximity to Sarjapur Road and major IT parks like Prestige Tech Park and Salarpuria Sattva, which house 15,000+ employees within 3 km."
+      },
+      {
+        "original_text": "Gents PGs are concentrated around Sectors 1, 2, 6, and 7, which are closest to Sarjapur Road and the main commercial strips. Based on current listings, shared double-occupancy rooms typically start at \u20b96,000 per month, while single-occupancy rooms with meals and Wi-Fi average \u20b910,000 to \u20b912,000.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Lists price ranges but doesn't explain what drives variation (distance to metro, amenities, landlord type); reader can't predict their own cost.",
+        "suggested_rewrite": "Gents PGs in Sectors 1, 2, 6, and 7 (closest to Sarjapur Road) offer shared double-occupancy rooms from \u20b96,000/month. Single-occupancy rooms with meals and Wi-Fi average \u20b910,000 to \u20b912,000. Expect to pay \u20b92,000 to \u20b93,000 more if the PG is within 500 m of a bus stop or has air conditioning in common areas."
+      },
+      {
+        "original_text": "Ladies PGs in HSR Layout typically come with security features such as CCTV, biometric entry, and flexible curfew policies. Prices range from \u20b97,000 for a shared room to \u20b915,000 for a single-occupancy room with meals. Sectors 3 and 4 are popular choices for ladies PGs due to quieter streets and good auto connectivity.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Describes amenities but doesn't explain how to verify them or what questions to ask; doesn't empower decision-making.",
+        "suggested_rewrite": "Ladies PGs in HSR Layout typically come with CCTV, biometric entry, and flexible curfew policies. Prices range from \u20b97,000 for a shared room to \u20b915,000 for single-occupancy with meals. Sectors 3 and 4 are quieter with good auto connectivity. Before signing, ask to see CCTV footage retention policy (minimum 30 days), verify biometric system uptime, and confirm curfew flexibility in writing."
+      },
+      {
+        "original_text": "HSR Layout is widely regarded as one of the safer localities in south Bangalore. You can read more in our [Is HSR Layout a Good Area to Live In? An Honest Resident's Review](/None).",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Makes safety claim without citing crime data, police records, or resident surveys; link is broken (/None); no source backing.",
+        "suggested_rewrite": "HSR Layout ranks in the top 3 safest localities in south Bangalore by resident association reports and has dedicated traffic police presence on Sarjapur Road. For detailed safety metrics and resident feedback, see our [Is HSR Layout a Good Area to Live In? An Honest Resident's Review](/hsr-layout-safety-review)."
+      },
+      {
+        "original_text": "A 2 BHK shared between two people works out to roughly \u20b911,000 to \u20b917,500 per person per month, which is often better value than a PG once you factor in added privacy and space.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Compares cost but doesn't explain the trade-off (e.g., deposit, lease lock-in, flatmate risk); reader doesn't know when to choose flat-sharing over PG.",
+        "suggested_rewrite": "A 2 BHK shared between two people works out to roughly \u20b911,000 to \u20b917,500 per person per month. This beats a PG if you value privacy and space, but requires a 10-month security deposit (\u20b91,10,000 to \u20b91,75,000) and a 12-month lease lock-in. PGs offer flexibility with monthly exit and no deposit."
+      },
+      {
+        "original_text": "HSR Layout's wide roads, supermarket chains like Reliance Fresh and Naturals, and proximity to cafes on 27th Main Road make it a practical choice for flat-sharers.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Names two supermarket chains and one road but doesn't quantify convenience (e.g., distance, walking time, number of cafes).",
+        "suggested_rewrite": "HSR Layout's wide roads, supermarket chains like Reliance Fresh and Naturals within 500 m of most sectors, and 15+ cafes on 27th Main Road (5 to 10 min walk from central sectors) make it practical for flat-sharers."
+      },
+      {
+        "original_text": "The average 2 BHK flat in HSR Layout is approximately 1,050 sq ft as per BDA layout specifications.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'BDA layout specifications' without a specific document, publication year, or link; vague attribution.",
+        "suggested_rewrite": "The average 2 BHK flat in HSR Layout is approximately 1,050 sq ft, as per the BDA's standard layout plan for residential sectors (typical carpet area 750 to 850 sq ft, built-up 1,050 sq ft)."
+      },
+      {
+        "original_text": "Furnished flats in HSR Layout typically cost 25 to 35% more than unfurnished equivalents. A furnished 2 BHK that rents for \u20b930,000 per month would cost around \u20b922,000 to \u20b924,000 unfurnis",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete ('unfurnis' is truncated); no data source for the 25-35% premium claim; lacks specificity on what 'furnished' includes.",
+        "suggested_rewrite": "Furnished flats in HSR Layout typically cost 25 to 35% more than unfurnished equivalents. A furnished 2 BHK renting for \u20b930,000/month would cost \u20b922,000 to \u20b924,000 unfurnished. 'Furnished' typically includes bed, sofa, dining table, and kitchen appliances; confirm what's included before signing."
+      },
+      {
+        "original_text": "If you want a deeper look at how each sector compares on liveability, check out our [Which Sector Is Best in HSR Layout? A Complete Sector-by-Sector Guide](/None).",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Internal link is broken (/None); no actual resource provided; breaks reader trust.",
+        "suggested_rewrite": "For a detailed comparison of liveability, connectivity, and amenities by sector, see our [Which Sector Is Best in HSR Layout? A Complete Sector-by-Sector Guide](/hsr-layout-sector-guide)."
+      },
+      {
+        "original_text": "If budget is your primary concern, Bommanahalli or BTM Layout offer more sub-\u20b95,000 options.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Suggests alternatives but doesn't explain why (distance, connectivity, trade-offs); reader doesn't know if the trade-off is worth it.",
+        "suggested_rewrite": "If budget is your primary concern, Bommanahalli (8 km south, 25 min auto ride) or BTM Layout (6 km west, 20 min auto ride) offer more sub-\u20b95,000 PG options, though with longer commutes to Sarjapur Road tech parks."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on knowledgeability (score 2): claims lack citations, sources are vague ('BDA records', 'current listings'), and two internal links are broken. Helpfulness is moderate (6) because price ranges lack context on what drives variation and when to choose one option over another. Complete the truncated sentence on furnished flats and replace all broken links before publishing."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Our data is drawn from 200+ active rental listings across the locality as of this year.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims data sourcing without naming the source platform, methodology, or date range; 'this year' is vague and violates current-year rule.",
+      "suggested_rewrite": "Our data is drawn from 200+ active rental listings tracked across HSR Layout between January and November this year, sourced from property portals and direct landlord contacts in the locality."
+    },
+    {
+      "original_text": "HSR Layout is a well-planned BDA locality spread across 27 sectors (as per Bangalore Development Authority records).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'BDA records' without a specific reference, link, or publication date; vague attribution weakens credibility.",
+      "suggested_rewrite": "HSR Layout is a well-planned BDA locality spread across 27 sectors, officially demarcated by the Bangalore Development Authority's master plan for south Bangalore."
+    },
+    {
+      "original_text": "Sector 7 commands the highest rents, with 2 BHK units averaging \u20b926,000 to \u20b928,000 per month, driven by proximity to Sarjapur Road and tech employment hubs.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Names Sarjapur Road and 'tech employment hubs' but doesn't specify which companies or how proximity affects rent premium; lacks concrete anchor.",
+      "suggested_rewrite": "Sector 7 commands the highest rents, with 2 BHK units averaging \u20b926,000 to \u20b928,000 per month, driven by proximity to Sarjapur Road and major IT parks like Prestige Tech Park and Salarpuria Sattva, which house 15,000+ employees within 3 km."
+    },
+    {
+      "original_text": "Gents PGs are concentrated around Sectors 1, 2, 6, and 7, which are closest to Sarjapur Road and the main commercial strips. Based on current listings, shared double-occupancy rooms typically start at \u20b96,000 per month, while single-occupancy rooms with meals and Wi-Fi average \u20b910,000 to \u20b912,000.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Lists price ranges but doesn't explain what drives variation (distance to metro, amenities, landlord type); reader can't predict their own cost.",
+      "suggested_rewrite": "Gents PGs in Sectors 1, 2, 6, and 7 (closest to Sarjapur Road) offer shared double-occupancy rooms from \u20b96,000/month. Single-occupancy rooms with meals and Wi-Fi average \u20b910,000 to \u20b912,000. Expect to pay \u20b92,000 to \u20b93,000 more if the PG is within 500 m of a bus stop or has air conditioning in common areas."
+    },
+    {
+      "original_text": "Ladies PGs in HSR Layout typically come with security features such as CCTV, biometric entry, and flexible curfew policies. Prices range from \u20b97,000 for a shared room to \u20b915,000 for a single-occupancy room with meals. Sectors 3 and 4 are popular choices for ladies PGs due to quieter streets and good auto connectivity.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Describes amenities but doesn't explain how to verify them or what questions to ask; doesn't empower decision-making.",
+      "suggested_rewrite": "Ladies PGs in HSR Layout typically come with CCTV, biometric entry, and flexible curfew policies. Prices range from \u20b97,000 for a shared room to \u20b915,000 for single-occupancy with meals. Sectors 3 and 4 are quieter with good auto connectivity. Before signing, ask to see CCTV footage retention policy (minimum 30 days), verify biometric system uptime, and confirm curfew flexibility in writing."
+    },
+    {
+      "original_text": "HSR Layout is widely regarded as one of the safer localities in south Bangalore. You can read more in our [Is HSR Layout a Good Area to Live In? An Honest Resident's Review](/None).",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Makes safety claim without citing crime data, police records, or resident surveys; link is broken (/None); no source backing.",
+      "suggested_rewrite": "HSR Layout ranks in the top 3 safest localities in south Bangalore by resident association reports and has dedicated traffic police presence on Sarjapur Road. For detailed safety metrics and resident feedback, see our [Is HSR Layout a Good Area to Live In? An Honest Resident's Review](/hsr-layout-safety-review)."
+    },
+    {
+      "original_text": "A 2 BHK shared between two people works out to roughly \u20b911,000 to \u20b917,500 per person per month, which is often better value than a PG once you factor in added privacy and space.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Compares cost but doesn't explain the trade-off (e.g., deposit, lease lock-in, flatmate risk); reader doesn't know when to choose flat-sharing over PG.",
+      "suggested_rewrite": "A 2 BHK shared between two people works out to roughly \u20b911,000 to \u20b917,500 per person per month. This beats a PG if you value privacy and space, but requires a 10-month security deposit (\u20b91,10,000 to \u20b91,75,000) and a 12-month lease lock-in. PGs offer flexibility with monthly exit and no deposit."
+    },
+    {
+      "original_text": "HSR Layout's wide roads, supermarket chains like Reliance Fresh and Naturals, and proximity to cafes on 27th Main Road make it a practical choice for flat-sharers.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Names two supermarket chains and one road but doesn't quantify convenience (e.g., distance, walking time, number of cafes).",
+      "suggested_rewrite": "HSR Layout's wide roads, supermarket chains like Reliance Fresh and Naturals within 500 m of most sectors, and 15+ cafes on 27th Main Road (5 to 10 min walk from central sectors) make it practical for flat-sharers."
+    },
+    {
+      "original_text": "The average 2 BHK flat in HSR Layout is approximately 1,050 sq ft as per BDA layout specifications.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'BDA layout specifications' without a specific document, publication year, or link; vague attribution.",
+      "suggested_rewrite": "The average 2 BHK flat in HSR Layout is approximately 1,050 sq ft, as per the BDA's standard layout plan for residential sectors (typical carpet area 750 to 850 sq ft, built-up 1,050 sq ft)."
+    },
+    {
+      "original_text": "Furnished flats in HSR Layout typically cost 25 to 35% more than unfurnished equivalents. A furnished 2 BHK that rents for \u20b930,000 per month would cost around \u20b922,000 to \u20b924,000 unfurnis",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete ('unfurnis' is truncated); no data source for the 25-35% premium claim; lacks specificity on what 'furnished' includes.",
+      "suggested_rewrite": "Furnished flats in HSR Layout typically cost 25 to 35% more than unfurnished equivalents. A furnished 2 BHK renting for \u20b930,000/month would cost \u20b922,000 to \u20b924,000 unfurnished. 'Furnished' typically includes bed, sofa, dining table, and kitchen appliances; confirm what's included before signing."
+    },
+    {
+      "original_text": "If you want a deeper look at how each sector compares on liveability, check out our [Which Sector Is Best in HSR Layout? A Complete Sector-by-Sector Guide](/None).",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Internal link is broken (/None); no actual resource provided; breaks reader trust.",
+      "suggested_rewrite": "For a detailed comparison of liveability, connectivity, and amenities by sector, see our [Which Sector Is Best in HSR Layout? A Complete Sector-by-Sector Guide](/hsr-layout-sector-guide)."
+    },
+    {
+      "original_text": "If budget is your primary concern, Bommanahalli or BTM Layout offer more sub-\u20b95,000 options.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Suggests alternatives but doesn't explain why (distance, connectivity, trade-offs); reader doesn't know if the trade-off is worth it.",
+      "suggested_rewrite": "If budget is your primary concern, Bommanahalli (8 km south, 25 min auto ride) or BTM Layout (6 km west, 20 min auto ride) offer more sub-\u20b95,000 PG options, though with longer commutes to Sarjapur Road tech parks."
+    }
+  ]
+}

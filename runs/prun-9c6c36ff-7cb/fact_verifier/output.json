@@ -1,0 +1,44 @@
+{
+  "article_id": "6c9012d7-5ae5-4529-a2eb-92d08231a689",
+  "fact_check_score": 0.3333333333333333,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 1,
+    "unsourced": 0,
+    "conflicting": 2,
+    "overall_score": 0.3333333333333333,
+    "claims": [
+      {
+        "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000\u2013\u20b935,000 monthly",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9636a262-214",
+        "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+        "reason": "The KB fact states 2 BHK rents are \u20b928,000\u2013\u20b948,000, which is significantly higher than the claimed \u20b922,000\u2013\u20b935,000 range; the lower bound differs by \u20b96,000 and upper bound by \u20b913,000.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000\u2013\u20b935,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "furnished units reach \u20b930,000\u2013\u20b935,000",
+        "status": "sourced",
+        "kb_fact_id": "fact-9a49ed9d-87d",
+        "kb_fact_text": "2 BHK semi-furnished units of 1,000\u20131,200 sq ft in mainstream gated communities typically rent for \u20b930,000\u201338,000 per month.",
+        "reason": "The KB fact covers semi-furnished 2 BHK units at \u20b930,000\u201338,000, which overlaps with and supports the claimed \u20b930,000\u2013\u20b935,000 range.",
+        "category": "rental",
+        "numeric_value": "\u20b930,000\u2013\u20b935,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000\u2013\u20b922,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "The KB fact states \u20b918,000\u2013\u20b925,000, which differs from the claimed \u20b914,000\u2013\u20b922,000; the lower bound is \u20b94,000 higher and the upper bound is \u20b93,000 higher.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000\u2013\u20b922,000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

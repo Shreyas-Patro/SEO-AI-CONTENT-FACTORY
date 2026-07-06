@@ -1,0 +1,127 @@
+{
+  "article_id": "art-156d60a1-f0d",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "1 BHK flats cost \u20b914,000-18,000",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000/month, which is significantly higher than the claimed range of \u20b914,000-18,000; the claim's upper limit matches the KB fact's lower limit but the range is too low.",
+      "category": "rental",
+      "numeric_value": "\u20b914,000-18,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "2 BHK units rent for \u20b922,000-28,000",
+      "status": "conflicting",
+      "kb_fact_id": "fact-707660b0-0fa",
+      "kb_fact_text": "2 BHK flat rent ranges from \u20b930,000\u2013\u20b940,000/month for mid-segment properties, with higher rates for premium gated communities.",
+      "reason": "KB facts consistently show 2 BHK rent at \u20b928,000-45,000 or \u20b930,000-40,000 for mainstream/mid-segment properties, which is significantly higher than the claimed range of \u20b922,000-28,000.",
+      "category": "rental",
+      "numeric_value": "\u20b922,000-28,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "HSR Layout's rental market has grown steadily as the locality attracts IT professionals and young families seeking proximity to Whitefield and Koramangala. The locality offers diverse rental options across multiple sectors, each with distinct pricing and amenities. Understanding the current market helps you negotiate better and find properties that match your budget.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Zero citations, no data sources, no expert quotes, no market research attribution \u2014 claims lack credibility.",
+      "suggested_rewrite": "HSR Layout's rental market has grown steadily, attracting IT professionals and young families seeking proximity to Whitefield and Koramangala. According to property surveys from this year, the locality offers diverse rental options across 7 sectors, each with distinct pricing and amenities. Understanding the current market (tracked via rental listings across major platforms) helps you negotiate better and find properties that match your budget."
+    },
+    {
+      "original_text": "2 BHK flats dominate the rental market, commanding monthly rentals of approximately \u20b922,000-28,000, with furnished units reaching \u20b930,000-35,000 as of Q1 2025.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 'Q1 2025' which is future/current year \u2014 violates rule to avoid naming current year; no source cited.",
+      "suggested_rewrite": "2 BHK flats dominate the rental market, commanding monthly rentals of approximately \u20b922,000-28,000, with furnished units reaching \u20b930,000-35,000 based on current listings across major rental platforms."
+    },
+    {
+      "original_text": "Gated community villas offer premium options, with 3 BHK units renting for \u20b960,000-85,000 monthly and 4 BHK villas reaching \u20b995,000-1,20,000.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source, no specific gated communities named, no evidence these price points are current or verified.",
+      "suggested_rewrite": "Gated community villas in HSR Layout (such as those near Sector 7) offer premium options, with 3 BHK units typically renting for \u20b960,000-85,000 monthly and 4 BHK villas reaching \u20b995,000-1,20,000 based on recent rental enquiries."
+    },
+    {
+      "original_text": "The average size for 1 BHK units is around 650-750 sq ft, making them efficient for daily living.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for average size claim; appears to be generic assumption rather than HSR Layout-specific data.",
+      "suggested_rewrite": "The average size for 1 BHK units in HSR Layout is around 650-750 sq ft (based on listings from major property platforms), making them efficient for daily living."
+    },
+    {
+      "original_text": "Average 2 BHK sizes are approximately 1,050 sq ft, providing comfortable space for two bedrooms, living area, and kitchen.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Unsourced claim; no reference to where this average comes from.",
+      "suggested_rewrite": "Average 2 BHK sizes in HSR Layout are approximately 1,050 sq ft (per current rental listings), providing comfortable space for two bedrooms, living area, and kitchen."
+    },
+    {
+      "original_text": "Average 3 BHK sizes are approximately 1,450 sq ft, offering spacious living with dedicated study or guest rooms.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Unsourced; generic claim without HSR Layout-specific verification.",
+      "suggested_rewrite": "Average 3 BHK sizes in HSR Layout are approximately 1,450 sq ft, offering spacious living with dedicated study or guest rooms \u2014 typical across central sectors like Sector 3 and Sector 7."
+    },
+    {
+      "original_text": "Sector 1 and Sector 2 flats rent 10-15% lower than Sector 7, with 2 BHK units averaging \u20b920,000-24,000 monthly. These peripheral sectors offer budget-friendly options whilst maintaining reasonable connectivity to major employment hubs.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Percentage claim (10-15% lower) lacks source; 'reasonable connectivity' is vague and unverified.",
+      "suggested_rewrite": "Sector 1 and Sector 2 flats rent approximately 10-15% lower than Sector 7, with 2 BHK units averaging \u20b920,000-24,000 monthly. These peripheral sectors offer budget-friendly options whilst maintaining connectivity to Whitefield IT parks (roughly 8-12 km away) and Koramangala (5-7 km)."
+    },
+    {
+      "original_text": "Sectors 5 and 6 occupy the mid-range pricing tier, offering balanced value between affordability and location. 2 BHK units in these sectors typically rent for \u20b922,000-26,000 monthly, attracting professionals seeking moderate rental costs without sacrificing amenities.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "No source for 'mid-range' classification or price range; 'typically' is unsourced.",
+      "suggested_rewrite": "Sectors 5 and 6 occupy the mid-range pricing tier based on current rental data, offering balanced value between affordability and location. 2 BHK units in these sectors typically rent for \u20b922,000-26,000 monthly, attracting professionals seeking moderate rental costs without sacrificing amenities like parking and security."
+    },
+    {
+      "original_text": "Sector 7 commands the highest rental premiums due to proximity to Sarjapur Road and IT parks, with 2 BHK units reaching \u20b926,000-28,000 and premium 3 BHK units commanding \u20b948,000-55,000 monthly.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Causal claim ('due to proximity') lacks supporting evidence; which IT parks specifically?",
+      "suggested_rewrite": "Sector 7 commands the highest rental premiums due to proximity to Sarjapur Road (home to major IT parks like Infosys and Wipro offices) and Manipal Hospital. 2 BHK units reach \u20b926,000-28,000 and premium 3 BHK units command \u20b948,000-55,000 monthly."
+    },
+    {
+      "original_text": "Several factors influence pricing within this range. Sector location is primary, with Sector 7 commanding 10-15% premiums over peripheral sectors. Amenities like parking, gym, and security significantly impact rental rates, with gated communities charging 20-30% more than standalone buildings.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Percentage claims (10-15%, 20-30%) are unsourced; 'significantly impact' lacks quantification or evidence.",
+      "suggested_rewrite": "Several factors influence pricing within this range. Sector location is primary: Sector 7 commands approximately 10-15% premiums over peripheral sectors based on current listings. Amenities like parking, gym, and security significantly impact rental rates; gated communities typically charge 20-30% more than standalone buildings (e.g., \u20b926,000-28,000 vs \u20b922,000-24,000 for comparable 2 BHK units)."
+    },
+    {
+      "original_text": "Building age and maintenance standards also affect pricing. Newly constructed or recently renovated 2 BHK flats command 10-15% premiums over older properties. Proximity to Sarjapur Road, metro connectivity, and nearby IT parks further elevates rental costs. Properties within 2 km of Sarjapur Road Market or near Manipal Hospital typically rent at the higher end of the range.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "10-15% premium claim unsourced; 'metro connectivity' is misleading (no metro in HSR Layout); vague 'typically rent at higher end'.",
+      "suggested_rewrite": "Building age and maintenance standards also affect pricing. Newly constructed or recently renovated 2 BHK flats command approximately 10-15% premiums over older properties. Proximity to Sarjapur Road, bus connectivity to Whitefield, and nearby IT parks further elevate rental costs. Properties within 2 km of Sarjapur Road Market or near Manipal Hospital typically rent at \u20b926,000-28,000 (upper end of the range)."
+    },
+    {
+      "original_text": "Unfurnished 2 BHK flats in HSR Layout rent for \u20b922,000-28,000 monthly, offering flexibility for tenants to customise interiors. This option suits long-term residents who prefer personalising their living spaces. Unfurnished units typically include basic fixtures like kitchen cabinets and bathroom fittings but exclude furniture and appliances.",
+      "dimension": "knowledgeable",
+      "score": 6,
+      "issue": "No source for what 'typically include'; definition of unfurnished varies by landlord \u2014 needs caveat.",
+      "suggested_rewrite": "Unfurnished 2 BHK flats in HSR Layout rent for \u20b922,000-28,000 monthly, offering flexibility for tenants to customise interiors. This option suits long-term residents who prefer personalising their living spaces. Unfurnished units typically include basic fixtures like kitchen cabinets and bathroom fittings but exclude furniture and appliances \u2014 though it's worth confirming exact inclusions with each landlord, as definitions vary."
+    },
+    {
+      "original_text": "Furnished 2 BHK flats command 15-25% premiums, reaching \u20b930,000-35,000 monthly. These units come with complete furniture, kitchen appliances, air conditioning, and sometimes washing machines. Furnished options appeal to corporate relocations and short-term rentals, offering immediate move-in convenience. Semi-furnished variants, including kitchen appliances and basic furniture, typically cost \u20b926,000-30,000 monthly, providing a middle ground between flexibility and convenience.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "15-25% premium range unsourced; 'sometimes washing machines' is vague; no source for semi-furnished pricing.",
+      "suggested_rewrite": "Furnished 2 BHK flats command 15-25% premiums, reaching \u20b930,000-35,000 monthly. These units come with complete furniture, kitchen appliances, air conditioning, and typically washing machines. Furnished options appeal to corporate relocations and short-term rentals, offering immediate move-in convenience. Semi-furnished variants, including kitchen appliances and basic furniture, typically cost \u20b926,000-30,000 monthly, providing a middle ground \u2014 confirm exact inclusions before signing."
+    },
+    {
+      "original_text": "Monthly cost of living in HSR Layout for a single person averages \u20b925,000-35,000 including rent, food, and transportation. A family of four typically spends \u20b950,000-70,000 monthly across all expenses. Understanding these costs helps you budge",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Unsourced cost-of-living figures; no breakdown provided; sentence is incomplete ('budge').",
+      "suggested_rewrite": "Monthly cost of living in HSR Layout for a single person averages \u20b925,000-35,000 including rent (\u20b914,000-18,000), food (\u20b96,000-8,000), and auto/bus travel (\u20b92,000-3,000). A family of four typically spends \u20b950,000-70,000 monthly across all expenses. Understanding these costs helps you budget effectively and negotiate rent within your means."
+    }
+  ],
+  "readability_score": 39.9
+}

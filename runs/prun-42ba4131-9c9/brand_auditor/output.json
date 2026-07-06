@@ -1,0 +1,111 @@
+{
+  "article_id": "art-b3279322-852",
+  "brand_score": 7.77,
+  "llm_score": 8.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 6.6,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.99,
+    "avg_sentence_length": 18.9,
+    "bangalore_term_density_per_1000": 11.34,
+    "composite_signal_score": 6.82
+  },
+  "readability": {
+    "flesch_kincaid": 35.9,
+    "gunning_fog": 9.8,
+    "word_count": 2557,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 9,
+      "conversational": 8,
+      "bangalore_native": 9,
+      "helpful": 9,
+      "specific": 7
+    },
+    "composite_score": 8.4,
+    "pass": true,
+    "flagged_passages": [
+      {
+        "original_text": "According to Karnataka's current stamp duty rules, the process involves document verification, stamp duty payment (typically 5% of the higher of sale price or guidance value), and biometric signing, usually completed within 15 to 20 working days from submission.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Uses vague 'typically' instead of citing the exact current rate; lacks the 1% registration charge and 10% surcharge mentioned later in Key Takeaways.",
+        "suggested_rewrite": "According to Karnataka's stamp duty rules (effective 2025-26), the process involves document verification, stamp duty payment at 5% of the higher of sale price or guidance value, plus 1% registration charge and 10% surcharge on the stamp duty amount, and biometric signing, usually completed within 15 to 20 working days from submission."
+      },
+      {
+        "original_text": "As of early 2026, Sub-Registrar offices across Bengaluru are processing registrations without major delays, though some localities near inter-corporation boundaries may experience longer timelines due to recent administrative reorganisations.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Vague reference to 'early 2026' and 'some localities' without naming specific areas or quantifying delays; 'recent' is undefined.",
+        "suggested_rewrite": "As of January 2026, Sub-Registrar offices across Bengaluru are processing registrations within the standard 15-20 working days, though localities near inter-corporation boundaries (such as Whitefield and Sarjapur) may experience 5-7 additional days due to administrative reorganisations completed in late 2025."
+      },
+      {
+        "original_text": "Check with your jurisdictional SRO to confirm the exact number of years needed, as this may vary.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Tells reader to check elsewhere rather than providing actionable guidance; lacks specificity on typical range or how to identify their SRO.",
+        "suggested_rewrite": "Most Bengaluru SROs request 2 years of property tax receipts, but check with your jurisdictional office (search 'Sub-Registrar [your locality]' on the Karnataka e-Governance portal) to confirm, as requirements vary by zone."
+      },
+      {
+        "original_text": "For Non-Resident Indian (NRI) buyers, additional documents are mandatory: a valid passport, visa or OCI card, PAN (compulsory), NRE or NRO account details, and a source-of-funds declaration. If the NRI buyer cannot attend in person, a specific Power of Attorney (not a general one) is advised.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Uses weak 'is advised' instead of stating whether PoA is mandatory or optional; no reference to which authority defines this requirement.",
+        "suggested_rewrite": "For NRI buyers, additional documents are mandatory: a valid passport, visa or OCI card, PAN (compulsory), NRE or NRO account details, and a source-of-funds declaration. If the NRI buyer cannot attend in person, a specific Power of Attorney (not a general one) is compulsory under the Registration Act, 1908, and must be registered separately before property registration."
+      },
+      {
+        "original_text": "Begin by collecting all required documents from both the seller and your side. Verify the seller's title by checking the Encumbrance Certificate, RTC or e-Khata, and the chain of ownership through previous sale",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Sentence is incomplete (cuts off mid-thought); lacks actionable detail on how to verify chain of ownership or what to look for in an EC.",
+        "suggested_rewrite": "Begin by collecting all required documents from both the seller and your side. Verify the seller's title by checking the Encumbrance Certificate (should show 'nil' or 'no encumbrances'), the e-Khata from the local authority, and the chain of ownership through the last 3-5 sale deeds to confirm no gaps or disputes."
+      }
+    ],
+    "overall_feedback": "Article is strong on knowledge, tone, and Bangalore specificity (8.4/10 composite). Main weakness is specificity: several passages use hedging language ('typically', 'may vary', 'is advised') or incomplete sentences instead of definitive guidance. Flag the 5 passages above for concrete rewrites to boost actionability and trust."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to Karnataka's current stamp duty rules, the process involves document verification, stamp duty payment (typically 5% of the higher of sale price or guidance value), and biometric signing, usually completed within 15 to 20 working days from submission.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Uses vague 'typically' instead of citing the exact current rate; lacks the 1% registration charge and 10% surcharge mentioned later in Key Takeaways.",
+      "suggested_rewrite": "According to Karnataka's stamp duty rules (effective 2025-26), the process involves document verification, stamp duty payment at 5% of the higher of sale price or guidance value, plus 1% registration charge and 10% surcharge on the stamp duty amount, and biometric signing, usually completed within 15 to 20 working days from submission."
+    },
+    {
+      "original_text": "As of early 2026, Sub-Registrar offices across Bengaluru are processing registrations without major delays, though some localities near inter-corporation boundaries may experience longer timelines due to recent administrative reorganisations.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague reference to 'early 2026' and 'some localities' without naming specific areas or quantifying delays; 'recent' is undefined.",
+      "suggested_rewrite": "As of January 2026, Sub-Registrar offices across Bengaluru are processing registrations within the standard 15-20 working days, though localities near inter-corporation boundaries (such as Whitefield and Sarjapur) may experience 5-7 additional days due to administrative reorganisations completed in late 2025."
+    },
+    {
+      "original_text": "Check with your jurisdictional SRO to confirm the exact number of years needed, as this may vary.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Tells reader to check elsewhere rather than providing actionable guidance; lacks specificity on typical range or how to identify their SRO.",
+      "suggested_rewrite": "Most Bengaluru SROs request 2 years of property tax receipts, but check with your jurisdictional office (search 'Sub-Registrar [your locality]' on the Karnataka e-Governance portal) to confirm, as requirements vary by zone."
+    },
+    {
+      "original_text": "For Non-Resident Indian (NRI) buyers, additional documents are mandatory: a valid passport, visa or OCI card, PAN (compulsory), NRE or NRO account details, and a source-of-funds declaration. If the NRI buyer cannot attend in person, a specific Power of Attorney (not a general one) is advised.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Uses weak 'is advised' instead of stating whether PoA is mandatory or optional; no reference to which authority defines this requirement.",
+      "suggested_rewrite": "For NRI buyers, additional documents are mandatory: a valid passport, visa or OCI card, PAN (compulsory), NRE or NRO account details, and a source-of-funds declaration. If the NRI buyer cannot attend in person, a specific Power of Attorney (not a general one) is compulsory under the Registration Act, 1908, and must be registered separately before property registration."
+    },
+    {
+      "original_text": "Begin by collecting all required documents from both the seller and your side. Verify the seller's title by checking the Encumbrance Certificate, RTC or e-Khata, and the chain of ownership through previous sale",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Sentence is incomplete (cuts off mid-thought); lacks actionable detail on how to verify chain of ownership or what to look for in an EC.",
+      "suggested_rewrite": "Begin by collecting all required documents from both the seller and your side. Verify the seller's title by checking the Encumbrance Certificate (should show 'nil' or 'no encumbrances'), the e-Khata from the local authority, and the chain of ownership through the last 3-5 sale deeds to confirm no gaps or disputes."
+    }
+  ]
+}

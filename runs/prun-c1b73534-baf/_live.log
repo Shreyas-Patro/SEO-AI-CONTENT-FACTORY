@@ -1,0 +1,64 @@
+[bg] starting orchestrator.run_layer2 args=('prun-c1b73534-baf',)
+
+============================================================
+[Pipeline prun-c1b73534-baf] Layer 2 (LangGraph)
+============================================================
+
+┌─ [content_architect] starting (run=prun-c1b73534-baf)
+  8 rising queries found (0 timely)
+  Enriched 9 keyword groups with real volume data
+
+[content_architect] Designing cluster for: property tax
+  9 keyword groups, expecting ≥5 articles
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Inserted 1/1 articles
+   [content_architect] retry 2/2 — problems: ['only 1 articles inserted (need ≥5)']
+  8 rising queries found (0 timely)
+  Enriched 9 keyword groups with real volume data
+
+[content_architect] Designing cluster for: property tax
+  9 keyword groups, expecting ≥5 articles
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Inserted 15/15 articles
+└─ [content_architect] complete in 456.78s ($0.2361, 0 SERP, 2 LLM)
+  ✓ Node done: content_architect
+[Pipeline prun-c1b73534-baf] ⏸ Paused — waiting for resume...
+[Pipeline prun-c1b73534-baf] ▶ Resumed
+
+┌─ [faq_architect] starting (run=prun-c1b73534-baf)
+[faq_architect] Generating FAQs for cluster cl-1a73efa9-b9e
+  Found 16 articles in DB
+  Done: 110 FAQs across 16/16 articles
+└─ [faq_architect] complete in 239.46s ($0.2203, 0 SERP, 1 LLM)
+  ✓ Node done: faq_architect
+
+┌─ [research_prompt_generator] starting (run=prun-c1b73534-baf)
+[research_prompt_generator] Building research prompt for: 'property tax' (SEO-enriched)
+  [RPG] Fetched 168 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 15 | SEO-matched: 9 | With competitor target: 0 | With PAA questions: 15 | With keyword density plan: 15
+└─ [research_prompt_generator] complete in 147.9s ($0.1014, 0 SERP, 1 LLM)
+  ✓ Node done: research_prompt
+[bg] completed orchestrator.run_layer2
+Process SpawnProcess-1:4:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,164 @@
+{
+  "article_id": "art-0ea70109-ef8",
+  "fact_check_score": 0.2,
+  "verification": {
+    "total_claims": 15,
+    "sourced": 3,
+    "unsourced": 11,
+    "conflicting": 1,
+    "overall_score": 0.2,
+    "claims": [
+      {
+        "claim_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses the Unit Area Value (UAV) formula.",
+        "status": "sourced",
+        "kb_fact_id": "fact-9bb76aa6-68d",
+        "kb_fact_text": "Around 2008\u201309, BBMP introduced the Unit Area Value (UAV) self-assessment (SAS) method, replacing the older ARV system.",
+        "reason": "KB facts confirm that BBMP (Bruhat Bengaluru Mahanagara Palike) uses the UAV formula for property tax assessment.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Non-payment attracts a penalty of 2% per month on the outstanding amount.",
+        "status": "sourced",
+        "kb_fact_id": "fact-a2461a94-d20",
+        "kb_fact_text": "BBMP commonly uses a 2% per-month interest/penalty on outstanding property-tax amounts for payments made after due dates.",
+        "reason": "KB fact directly confirms that a 2% per-month penalty applies to outstanding property tax amounts after due dates.",
+        "category": "finance",
+        "numeric_value": "2%",
+        "location": null
+      },
+      {
+        "claim_text": "Stamp duty in Karnataka, for instance, is typically 5% to 7% of the property's market value, paid at the time of purchase.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-96562396-679",
+        "kb_fact_text": "Karnataka stamp duty for properties above \u20b945 lakh in urban areas typically stands around 5 percent of the consideration value.",
+        "reason": "KB facts indicate stamp duty in Karnataka is typically 5% (not 5% to 7% as claimed), at least for properties above \u20b945 lakh in urban areas.",
+        "category": "finance",
+        "numeric_value": "5% to 7%",
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses property tax collections to maintain over 14,000 kilometres of roads, manage solid waste across 198 wards, and operate public parks and lakes.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm property tax funds local services and infrastructure generally, but provide no specific details about road kilometers, ward numbers, or specific service areas.",
+        "category": "infrastructure",
+        "numeric_value": "14,000 kilometres",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "In Bangalore, the Bruhat Bengaluru Mahanagara Palike uses property tax collections to maintain over 14,000 kilometres of roads, manage solid waste across 198 wards, and operate public parks and lakes.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm property tax funds local services and infrastructure generally, but provide no specific details about road kilometers, ward numbers, or specific service areas.",
+        "category": "infrastructure",
+        "numeric_value": "198 wards",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "The 74th Constitutional Amendment Act of 1992 formally empowered urban local bodies to levy and collect taxes on properties.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions the 74th Constitutional Amendment Act of 1992 or its role in empowering urban local bodies; the KB facts only state that states empower ULBs through municipal Acts.",
+        "category": "legal",
+        "numeric_value": "1992",
+        "location": null
+      },
+      {
+        "claim_text": "Consider a 1,200 sq ft residential flat in Bangalore's Zone C.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about Zone C rates or characteristics in Bangalore; the facts mention other zones and locations but not Zone C specifically.",
+        "category": "property",
+        "numeric_value": "1,200 sq ft",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "The unit area value for Zone C is approximately \u20b94 per sq ft per month.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies the unit area value for Zone C; fact-8de28a86-9fb only provides Zone A UAV at \u20b92.5 per sq ft per month.",
+        "category": "finance",
+        "numeric_value": "\u20b94",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Carpet area (1,200 sq ft) multiplied by unit rate (\u20b94) multiplied by 12 months gives a gross annual value of \u20b957,600.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact supports this specific calculation or the \u20b94 per sq ft per month rate used in the formula.",
+        "category": "finance",
+        "numeric_value": "\u20b957,600",
+        "location": null
+      },
+      {
+        "claim_text": "After applying the residential usage factor (0.5) and an age depreciation factor for a 10-year-old building (0.85), the net taxable value comes to approximately \u20b924,480.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies a residential usage factor of 0.5 or an age depreciation factor of 0.85 for 10-year-old buildings; fact-d5048bcc-596 describes the base tax formula but not these specific factors.",
+        "category": "finance",
+        "numeric_value": "\u20b924,480",
+        "location": null
+      },
+      {
+        "claim_text": "At a tax rate of around 20%, the annual property tax works out to roughly \u20b94,896.",
+        "status": "sourced",
+        "kb_fact_id": "fact-35a2ef59-bee",
+        "kb_fact_text": "In Sarjapur Road: Likely Zone is C/D, Approx Annual Tax (Self\u2011Occupied, 1,200 sq ft)* is ~\u20b94,800\u2013\u20b96,500.",
+        "reason": "The claimed amount of \u20b94,896 falls within the KB fact range of \u20b94,800\u2013\u20b96,500 for annual property tax in Sarjapur Road (Zone C/D), which is consistent within acceptable rounding.",
+        "category": "finance",
+        "numeric_value": "\u20b94,896",
+        "location": null
+      },
+      {
+        "claim_text": "A 600 sq ft commercial shop in the same Zone C would attract a higher unit rate, typically \u20b910 per sq ft per month.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about commercial shop rental rates at \u20b910 per sq ft per month for Zone C properties; the available facts discuss office/retail in IT corridors (\u20b910,000\u201314,000 per sq ft annually, not monthly per sq ft).",
+        "category": "property",
+        "numeric_value": "600 sq ft",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "A 600 sq ft commercial shop in the same Zone C would attract a higher unit rate, typically \u20b910 per sq ft per month.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about commercial shop rental rates at \u20b910 per sq ft per month for Zone C properties; the available facts discuss office/retail in IT corridors (\u20b910,000\u201314,000 per sq ft annually, not monthly per sq ft).",
+        "category": "finance",
+        "numeric_value": "\u20b910",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "The gross annual value would be \u20b972,000.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact supports a gross annual value of \u20b972,000; the provided facts relate to miscellaneous expenses and unrelated revenue figures, not property valuation.",
+        "category": "finance",
+        "numeric_value": "\u20b972,000",
+        "location": null
+      },
+      {
+        "claim_text": "At a commercial tax rate of around 25%, the annual tax could be approximately \u20b918,000.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about commercial property tax rates or calculations; the provided facts relate to miscellaneous expenses and company revenue, not commercial property taxation.",
+        "category": "finance",
+        "numeric_value": "\u20b918,000",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

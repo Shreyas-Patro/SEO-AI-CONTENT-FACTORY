@@ -1,0 +1,89 @@
+[bg] starting orchestrator.run_focused_l1 args=('prun-86f3b48b-015',)
+[focused_intel_planner] Extracting core topic + query portfolio for: 'UB CITY BANGALORE'
+  core_topic: 'UB City Bangalore' | 12 queries planned | 6 competitor domains
+
+============================================================
+[Pipeline prun-86f3b48b-015] Focused L1 (LangGraph)
+============================================================
+
+------------------------------------------------------------
+[Trend Scout v2] Analyzing: UB City Bangalore
+------------------------------------------------------------
+  [1/6] Classifying topic...
+    Type: locality
+    Categories: ['locality']
+    Localities: ['UB City']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Using 12 pre-planned queries (focused mode)
+  [3/6] Fetching Google Trends...
+    Direction: declining
+    Rising queries: 7
+  [4/6] Running 12 SERP searches...
+    [1/12] (core) UB City Bangalore
+    [2/12] (core) UB City Bangalore mall
+    [3/12] (core) UB City Bangalore 2026
+    [4/12] (faq_paa) what is UB City Bangalore
+    [5/12] (faq_paa) which luxury brands are in UB City Bangalore
+    [6/12] (faq_paa) how to reach UB City Bangalore by metro
+    [7/12] (long_tail) UB City Bangalore restaurants
+    [8/12] (long_tail) UB City Bangalore shops list
+    [9/12] (long_tail) UB City Bangalore timings and entry fee
+    [10/12] (long_tail) UB City Bangalore parking charges
+    [11/12] (long_tail) UB City Bangalore events
+    [12/12] (how_to) UB City Bangalore address and location
+    Total PAA questions: 36
+    Total related searches: 62
+  [5/6] Skipping autocomplete (focused mode — article brief defines scope)
+  [6/6] Running LLM analysis...
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+
+  --------------------------------------------------
+  [ok] Trend Scout v2 complete
+     Topic type: locality
+     PAA questions: 36
+     Related searches: 62
+     Autocomplete: 0
+     High AEO opportunities: 12
+     Competitor coverage: {"magicbricks.com": 2, "nobroker.in": 2}
+     SERP calls used: 12/15
+     Cost: $0.0013
+  --------------------------------------------------
+  [ok] trend_scout
+
++- [competitor_spy] starting (run=prun-86f3b48b-015)
+[competitor_spy] Analyzing: UB City Bangalore
+  Using 6 topic-specific competitor domains (focused mode)
+  Reusing 12 SERP result sets from trend_scout (focused mode, 0 additional calls)
+  Content depth: fetched 8 competitor pages
+  Running LLM intelligence synthesis...
+  'UB City Bangalore': wikipedia=6, timesofindia=0, ubcitybangalore=18, tripadvisor=9, nativeplanet=0, livemint=1 | 0 uncovered | 14 URLs found | ~2,126 est. impressions/mo
++- [competitor_spy] complete in 100.75s ($0.0861, 0 SERP, 1 LLM)
+  [ok] competitor_spy
+
++- [keyword_mapper] starting (run=prun-86f3b48b-015)
+[keyword_mapper] Mapping keywords for: UB City Bangalore
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 25 PAA, 25 related, 0 autocomplete, 0 uncovered
+  Calling LLM (prompt: 6022 chars)
+  LLM: $0.0067 (2341→1197 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 8 keyword groups
+  [ok] 8 clean keyword groups produced
++- [keyword_mapper] complete in 8.55s ($0.0067, 0 SERP, 1 LLM)
+  [ok] keyword_mapper
+
++- [seo_intelligence_engine] starting (run=prun-86f3b48b-015)
+[seo_intelligence_engine] Processing: 'UB City Bangalore'
+  Signals loaded: 12 AEO scores | 36 PAA questions | 14 competitor URLs | 8 keyword groups
+  SERP ownership map: 12 queries
+  Snippet sniper: 1 targets (0 high-priority ≥70)
+  Schema vacuums: 1 found
+  AEO quick wins: 23 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  Content brief signals: 8 keyword groups enriched
+  Keyword plan: 8 groups | top keyword: ub city bangalore (12,100/mo)
+  'UB City Bangalore': 0 high-priority snippet targets | 1 schema vacuums | 23 AEO quick wins | volumes via Google Keyword Planner | top keyword: ub city bangalore (12,100/mo)
++- [seo_intelligence_engine] complete in 3.52s ($0.0000, 0 SERP, 0 LLM)
+  [ok] seo_intelligence_engine
+[bg] completed orchestrator.run_focused_l1

@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BlogContent AI Agent Swarm — Project Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<style>
+:root {
+  --bg: #080810;
+  --bg2: #0d0d1a;
+  --bg3: #12121f;
+  --bg4: #1a1a2e;
+  --border: #1e1e3a;
+  --cyan: #00d4ff;
+  --violet: #7b2fff;
+  --green: #00ff88;
+  --amber: #ff9500;
+  --red: #ff3b5c;
+  --text: #c8d0e8;
+  --text-dim: #6a7291;
+  --text-bright: #e8ecf8;
+  --font-main: 'Syne', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* === SIDEBAR === */
+#sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 0 0 40px;
+}
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-track { background: var(--bg2); }
+#sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.sidebar-logo h2 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sidebar-logo p {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  margin-top: 4px;
+}
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 12px 20px 4px;
+}
+#sidebar nav a {
+  display: block;
+  padding: 7px 20px 7px 28px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.2s, border-left 0.2s;
+  border-left: 2px solid transparent;
+  font-family: var(--font-mono);
+}
+#sidebar nav a:hover { color: var(--text-bright); border-left-color: var(--border); }
+#sidebar nav a.active { color: var(--cyan); border-left-color: var(--cyan); background: rgba(0,212,255,0.05); }
+
+/* === MAIN === */
+#main {
+  margin-left: 260px;
+  flex: 1;
+  padding: 0 48px 80px;
+  max-width: calc(100vw - 260px);
+}
+
+/* === HERO === */
+.hero {
+  padding: 60px 0 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 64px;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(123,47,255,0.15);
+  border: 1px solid var(--violet);
+  color: var(--violet);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--text-bright);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.hero h1 span { color: var(--cyan); }
+.hero p {
+  font-size: 16px;
+  color: var(--text-dim);
+  max-width: 680px;
+  font-family: var(--font-mono);
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: left;
+}
+.hero-stat .num {
+  font-size: 28px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+.hero-stat .label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* === SECTION === */
+.section {
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.section.visible { opacity: 1; transform: translateY(0); }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.2);
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+.section-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+h3.sub { font-size: 16px; font-weight: 600; color: var(--cyan); margin: 28px 0 12px; }
+h4.subsub { font-size: 14px; font-weight: 600; color: var(--amber); margin: 20px 0 8px; font-family: var(--font-mono); }
+p { margin-bottom: 14px; color: var(--text); font-size: 14px; }
+
+/* === CARDS === */
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+}
+.tag {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tag-hub { background: rgba(123,47,255,0.15); color: var(--violet); border: 1px solid var(--violet); }
+.tag-agent { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.3); }
+.tag-tool { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+.tag-model { background: rgba(255,149,0,0.1); color: var(--amber); border: 1px solid rgba(255,149,0,0.3); }
+.tag-l1 { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.3); }
+.tag-l2 { background: rgba(123,47,255,0.1); color: var(--violet); border: 1px solid rgba(123,47,255,0.3); }
+.tag-l3 { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* === KV TABLE === */
+.kv { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; }
+.kv tr { border-bottom: 1px solid var(--border); }
+.kv td { padding: 8px 12px; vertical-align: top; }
+.kv td:first-child { color: var(--cyan); white-space: nowrap; min-width: 200px; }
+.kv td:last-child { color: var(--text); }
+.kv thead td { color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid var(--border); }
+
+/* === SVG DIAGRAMS === */
+.diagram-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+.diagram-wrap svg { display: block; margin: 0 auto; }
+
+/* === CODE BLOCKS === */
+pre {
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 13px;
+  overflow-x: auto;
+}
+code { font-family: var(--font-mono); }
+.inline-code {
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* === PILL LIST === */
+.pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+/* === FLOW STEPS === */
+.flow { display: flex; flex-direction: column; gap: 0; }
+.flow-step {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-left: 2px solid var(--border);
+  margin-left: 12px;
+  padding-left: 24px;
+  position: relative;
+}
+.flow-step:last-child { border-left-color: transparent; }
+.flow-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--cyan);
+  position: absolute;
+  left: -6px; top: 22px;
+  flex-shrink: 0;
+}
+.flow-dot.amber { background: var(--amber); }
+.flow-dot.violet { background: var(--violet); }
+.flow-dot.green { background: var(--green); }
+.flow-content {}
+.flow-title { font-size: 14px; font-weight: 600; color: var(--text-bright); margin-bottom: 4px; }
+.flow-desc { font-size: 13px; color: var(--text-dim); font-family: var(--font-mono); }
+
+/* === THRESHOLD TABLE === */
+.thresh { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.thresh-item {
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  min-width: 140px;
+}
+.thresh-key { font-size: 11px; font-family: var(--font-mono); color: var(--text-dim); margin-bottom: 4px; }
+.thresh-val { font-size: 20px; font-weight: 700; font-family: var(--font-mono); color: var(--amber); }
+
+/* === PROMPT BLOCK === */
+.prompt-block {
+  background: #0a0a14;
+  border: 1px solid rgba(123,47,255,0.3);
+  border-left: 3px solid var(--violet);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: pre-wrap;
+  line-height: 1.75;
+  overflow-x: auto;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* === DIVIDER === */
+.divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* === ALERT === */
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.alert-info { background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.2); }
+.alert-warn { background: rgba(255,149,0,0.06); border: 1px solid rgba(255,149,0,0.2); }
+.alert-icon { font-size: 16px; flex-shrink: 0; }
+
+/* === MATRIX === */
+.matrix-wrap { overflow-x: auto; margin: 16px 0; }
+.matrix { border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; width: 100%; }
+.matrix th { background: var(--bg4); color: var(--text-dim); padding: 8px 12px; text-align: left; border: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.matrix td { padding: 7px 12px; border: 1px solid var(--border); color: var(--text); vertical-align: top; }
+.matrix td.read { color: var(--cyan); }
+.matrix td.write { color: var(--green); }
+.matrix td.check { text-align: center; }
+.chk { color: var(--green); } .x { color: var(--red); }
+
+/* === TOPO BAR === */
+.topo-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 16px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.topo-node {
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+.topo-arrow { color: var(--text-dim); }
+.topo-cond {
+  background: rgba(255,149,0,0.1);
+  border: 1px solid rgba(255,149,0,0.3);
+  color: var(--amber);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sidebar-logo">
+    <h2>Canvas Homes</h2>
+    <p>AI Agent Swarm · v1.0</p>
+  </div>
+  <div class="sidebar-section-label">Architecture</div>
+  <nav>
+    <a href="#overview">01 · Project Overview</a>
+    <a href="#pipeline">02 · LangGraph Pipeline</a>
+    <a href="#state">03 · State Management</a>
+  </nav>
+  <div class="sidebar-section-label">Agents</div>
+  <nav>
+    <a href="#agents-l1">04 · Layer 1 Agents</a>
+    <a href="#agents-l2">05 · Layer 2 Agents</a>
+    <a href="#agents-l3">06 · Layer 3 Agents</a>
+    <a href="#base-agent">07 · AgentBase</a>
+  </nav>
+  <div class="sidebar-section-label">Infrastructure</div>
+  <nav>
+    <a href="#prompts">08 · Prompt Templates</a>
+    <a href="#rag">09 · RAG &amp; Ingestion</a>
+    <a href="#llm">10 · LLM Config</a>
+    <a href="#link-engine">11 · Link Engine</a>
+    <a href="#supervisor">12 · Quality Loop</a>
+    <a href="#config">13 · Config &amp; Setup</a>
+    <a href="#e2e">14 · E2E Walkthrough</a>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Engineering Documentation</div>
+    <h1>BlogContent <span>AI Agent Swarm</span></h1>
+    <p>A 3-layer LangGraph pipeline that researches, architects, writes, verifies, and publishes SEO/AEO-optimised real estate content for Canvas Homes, Bangalore.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">3</div><div class="label">LangGraph Graphs</div></div>
+      <div class="hero-stat"><div class="num">14</div><div class="label">Pipeline Nodes</div></div>
+      <div class="hero-stat"><div class="num">11</div><div class="label">Agent Classes</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="label">ChromaDB Collections</div></div>
+      <div class="hero-stat"><div class="num">0.55</div><div class="label">Link Similarity Threshold</div></div>
+      <div class="hero-stat"><div class="num">2</div><div class="label">Claude Models</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       01 · PROJECT OVERVIEW
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Project Overview</h2>
+    </div>
+
+    <p>BlogContent AI Agent Swarm is a fully automated content production system built for <strong>Canvas Homes</strong>, a Bangalore real estate platform. Given a topic keyword, the swarm researches trends, analyses competitors, maps keywords, architects a hub-spoke cluster, writes and verifies every article, and injects internal links — all without human intervention.</p>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Layer 1 · Research</span><span class="tag tag-l1">L1</span></div>
+        <p style="font-size:13px;color:var(--text-dim)">TrendScout → CompetitorSpy → KeywordMapper. Fetches live SERP, Google Trends, PAA data. Outputs <code class="inline-code">TREND_DATA</code>, <code class="inline-code">COMPETITOR_DATA</code>, <code class="inline-code">KEYWORD_MAP</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Layer 2 · Architecture</span><span class="tag tag-l2">L2</span></div>
+        <p style="font-size:13px;color:var(--text-dim)">ContentArchitect → FAQArchitect → ResearchPrompt. Designs hub-spoke clusters. Outputs <code class="inline-code">CLUSTER_PLAN</code>, <code class="inline-code">FAQ_PLAN</code>, <code class="inline-code">RESEARCH_BRIEF</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Layer 3 · Production</span><span class="tag tag-l3">L3</span></div>
+        <p style="font-size:13px;color:var(--text-dim)">LeadWriter → FactVerifier → BrandAuditor → Supervisor → Rewriter loop → MetaTagger. Produces fully verified, SEO-tagged articles.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Technology Stack</h3>
+    <table class="kv">
+      <tbody>
+        <tr><td>Orchestration</td><td>LangGraph 0.2.60 · StateGraph with MemorySaver checkpointing</td></tr>
+        <tr><td>LLM Provider</td><td>Anthropic Claude Sonnet 4 (writing/architecture) + Claude Haiku 4.5 (bulk)</td></tr>
+        <tr><td>Vector DB</td><td>ChromaDB 0.5.23 · all-MiniLM-L6-v2 embeddings (3 collections)</td></tr>
+        <tr><td>Link Engine</td><td>SQLAlchemy + all-mpnet-base-v2 · cosine similarity ≥ 0.55</td></tr>
+        <tr><td>Search</td><td>SerpAPI (Google Search, Trends, Autocomplete, PAA)</td></tr>
+        <tr><td>Knowledge Graph</td><td>NetworkX 3.4.2 · persisted as GraphML</td></tr>
+        <tr><td>Web Dashboard</td><td>FastAPI + HTMX · SSE for live pipeline streaming</td></tr>
+        <tr><td>Storage</td><td>SQLite (run logs, LLM cache, link engine) + JSON (PipelineState)</td></tr>
+        <tr><td>Readability</td><td>textstat 0.7.4 · Flesch-Kincaid Grade 9 target</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       02 · LANGGRAPH PIPELINE
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="pipeline">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>LangGraph Pipeline</h2>
+    </div>
+
+    <p>Three separate compiled <span class="inline-code">StateGraph</span> instances, each built in <span class="inline-code">graph/pipeline.py</span>. They are invoked sequentially (L1 → L2 → L3) from the top-level runner. Each graph uses <span class="inline-code">MemorySaver</span> for interrupt/resume checkpointing.</p>
+
+    <!-- L1 GRAPH -->
+    <h3 class="sub">Graph 1 · build_layer1_graph()</h3>
+    <div class="diagram-wrap">
+      <svg width="680" height="90" viewBox="0 0 680 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#00d4ff" opacity="0.7"/>
+          </marker>
+        </defs>
+        <!-- START -->
+        <circle cx="32" cy="45" r="14" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="32" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#00d4ff">START</text>
+        <line x1="46" y1="45" x2="92" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr)"/>
+        <!-- node_trend_scout -->
+        <rect x="96" y="22" width="140" height="46" rx="6" fill="#12121f" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="166" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00d4ff">node_trend_scout</text>
+        <text x="166" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">TrendScoutAgent</text>
+        <line x1="236" y1="45" x2="282" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr)"/>
+        <!-- node_competitor_spy -->
+        <rect x="286" y="22" width="148" height="46" rx="6" fill="#12121f" stroke="#7b2fff" stroke-width="1.5"/>
+        <text x="360" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#7b2fff">node_competitor_spy</text>
+        <text x="360" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">CompetitorSpyAgent</text>
+        <line x1="434" y1="45" x2="480" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr)"/>
+        <!-- node_keyword_mapper -->
+        <rect x="484" y="22" width="148" height="46" rx="6" fill="#12121f" stroke="#00ff88" stroke-width="1.5"/>
+        <text x="558" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00ff88">node_keyword_mapper</text>
+        <text x="558" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">KeywordMapperAgent</text>
+        <line x1="632" y1="45" x2="652" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr)"/>
+        <!-- END -->
+        <circle cx="664" cy="45" r="10" fill="#1a1a2e" stroke="#ff3b5c" stroke-width="2"/>
+        <text x="664" y="49" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#ff3b5c">END</text>
+      </svg>
+    </div>
+
+    <!-- L2 GRAPH -->
+    <h3 class="sub">Graph 2 · build_layer2_graph()</h3>
+    <div class="diagram-wrap">
+      <svg width="720" height="90" viewBox="0 0 720 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#00d4ff" opacity="0.7"/>
+          </marker>
+        </defs>
+        <circle cx="32" cy="45" r="14" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="32" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#00d4ff">START</text>
+        <line x1="46" y1="45" x2="86" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+        <rect x="90" y="22" width="155" height="46" rx="6" fill="#12121f" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="167" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00d4ff">node_content_architect</text>
+        <text x="167" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">ContentArchitectAgent</text>
+        <line x1="245" y1="45" x2="285" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+        <rect x="289" y="22" width="148" height="46" rx="6" fill="#12121f" stroke="#7b2fff" stroke-width="1.5"/>
+        <text x="363" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#7b2fff">node_faq_architect</text>
+        <text x="363" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">FAQArchitectAgent</text>
+        <line x1="437" y1="45" x2="477" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+        <rect x="481" y="22" width="152" height="46" rx="6" fill="#12121f" stroke="#00ff88" stroke-width="1.5"/>
+        <text x="557" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00ff88">node_research_prompt</text>
+        <text x="557" y="57" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">ResearchPromptAgent</text>
+        <line x1="633" y1="45" x2="658" y2="45" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+        <circle cx="670" cy="45" r="10" fill="#1a1a2e" stroke="#ff3b5c" stroke-width="2"/>
+        <text x="670" y="49" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#ff3b5c">END</text>
+      </svg>
+    </div>
+
+    <!-- L3 GRAPH -->
+    <h3 class="sub">Graph 3 · build_layer3_graph()</h3>
+    <p>Layer 3 is the most complex — it contains a quality-gate loop between <span class="inline-code">brand_auditor</span> and <span class="inline-code">rewriter</span>, and a queue-advance loop that cycles through every article in the cluster.</p>
+    <div class="diagram-wrap">
+      <svg width="860" height="340" viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#00d4ff" opacity="0.6"/>
+          </marker>
+          <marker id="a3r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#ff9500" opacity="0.8"/>
+          </marker>
+          <marker id="a3g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#00ff88" opacity="0.8"/>
+          </marker>
+        </defs>
+        <!-- Row 1: START → layer3_init → (cond) → lead_writer -->
+        <circle cx="40" cy="50" r="16" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="40" y="55" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#00d4ff">START</text>
+        <line x1="56" y1="50" x2="92" y2="50" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <rect x="96" y="28" width="128" height="44" rx="6" fill="#12121f" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="160" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00d4ff">node_layer3_init</text>
+        <text x="160" y="62" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">builds queue</text>
+        <line x1="224" y1="50" x2="266" y2="50" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <!-- conditional diamond -->
+        <polygon points="290,30 330,50 290,70 250,50" fill="#1a1a2e" stroke="#ff9500" stroke-width="1.5"/>
+        <text x="290" y="47" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">queue</text>
+        <text x="290" y="59" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">empty?</text>
+        <!-- yes → END -->
+        <line x1="290" y1="70" x2="290" y2="105" stroke="#ff9500" stroke-width="1" stroke-opacity="0.7" marker-end="url(#a3r)"/>
+        <text x="300" y="90" font-family="IBM Plex Mono" font-size="10" fill="#ff9500">yes→END</text>
+        <circle cx="290" cy="118" r="12" fill="#1a1a2e" stroke="#ff3b5c" stroke-width="2"/>
+        <text x="290" y="123" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#ff3b5c">END</text>
+        <!-- no → lead_writer -->
+        <line x1="330" y1="50" x2="370" y2="50" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <text x="350" y="44" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">no</text>
+        <rect x="374" y="28" width="120" height="44" rx="6" fill="#12121f" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="434" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00d4ff">node_lead_writer</text>
+        <text x="434" y="62" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">LeadWriterAgent</text>
+        <line x1="494" y1="50" x2="534" y2="50" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <rect x="538" y="28" width="132" height="44" rx="6" fill="#12121f" stroke="#7b2fff" stroke-width="1.5"/>
+        <text x="604" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#7b2fff">node_fact_verifier</text>
+        <text x="604" y="62" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">FactVerifierAgent</text>
+        <!-- Row 2: brand_auditor → supervisor → (cond) -->
+        <line x1="604" y1="72" x2="604" y2="144" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <rect x="538" y="148" width="132" height="44" rx="6" fill="#12121f" stroke="#ff9500" stroke-width="1.5"/>
+        <text x="604" y="168" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ff9500">node_brand_auditor</text>
+        <text x="604" y="182" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">BrandAuditorAgent</text>
+        <line x1="538" y1="170" x2="500" y2="170" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <rect x="374" y="148" width="122" height="44" rx="6" fill="#12121f" stroke="#ff3b5c" stroke-width="1.5"/>
+        <text x="435" y="168" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ff3b5c">node_supervisor</text>
+        <text x="435" y="182" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">rule-based gate</text>
+        <!-- supervisor → conditional -->
+        <line x1="374" y1="170" x2="340" y2="170" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <polygon points="308,150 348,170 308,190 268,170" fill="#1a1a2e" stroke="#ff9500" stroke-width="1.5"/>
+        <text x="308" y="167" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">PASS or</text>
+        <text x="308" y="179" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">REWRITE?</text>
+        <!-- REWRITE → node_rewriter -->
+        <line x1="268" y1="170" x2="220" y2="170" stroke="#ff9500" stroke-width="1" stroke-opacity="0.7" marker-end="url(#a3r)"/>
+        <text x="245" y="163" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">REWRITE</text>
+        <rect x="90" y="148" width="126" height="44" rx="6" fill="#12121f" stroke="#ff9500" stroke-width="1.5"/>
+        <text x="153" y="168" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#ff9500">node_rewriter</text>
+        <text x="153" y="182" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">RewriterAgent</text>
+        <!-- rewriter → fact_verifier loop back -->
+        <line x1="153" y1="192" x2="153" y2="250" stroke="#ff9500" stroke-width="1" stroke-opacity="0.5"/>
+        <line x1="153" y1="250" x2="604" y2="250" stroke="#ff9500" stroke-width="1" stroke-opacity="0.5"/>
+        <line x1="604" y1="250" x2="604" y2="192" stroke="#ff9500" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3r)"/>
+        <text x="378" y="265" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">loops back to fact_verifier</text>
+        <!-- PASS → meta_tagger -->
+        <line x1="308" y1="190" x2="308" y2="236" stroke="#00ff88" stroke-width="1" stroke-opacity="0.7" marker-end="url(#a3g)"/>
+        <text x="320" y="220" font-family="IBM Plex Mono" font-size="9" fill="#00ff88">PASS</text>
+        <rect x="240" y="240" width="136" height="44" rx="6" fill="#12121f" stroke="#00ff88" stroke-width="1.5"/>
+        <text x="308" y="260" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00ff88">node_meta_tagger</text>
+        <text x="308" y="274" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">MetaTaggerAgent</text>
+        <!-- meta_tagger → advance_queue -->
+        <line x1="376" y1="262" x2="420" y2="262" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <rect x="424" y="240" width="148" height="44" rx="6" fill="#12121f" stroke="#00d4ff" stroke-width="1.5"/>
+        <text x="498" y="260" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#00d4ff">node_advance_queue</text>
+        <text x="498" y="274" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">pops next article</text>
+        <!-- advance_queue → conditional (more articles?) -->
+        <line x1="572" y1="262" x2="620" y2="262" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <polygon points="650,242 690,262 650,282 610,262" fill="#1a1a2e" stroke="#ff9500" stroke-width="1.5"/>
+        <text x="650" y="259" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">more</text>
+        <text x="650" y="271" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ff9500">articles?</text>
+        <!-- yes → lead_writer (arrow up) -->
+        <line x1="650" y1="242" x2="650" y2="50" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4,3"/>
+        <line x1="650" y1="50" x2="494" y2="50" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4,3" marker-end="url(#a3)"/>
+        <text x="720" y="150" font-family="IBM Plex Mono" font-size="9" fill="#6a7291" transform="rotate(-90,720,150)">yes → lead_writer</text>
+        <!-- no → END -->
+        <line x1="690" y1="262" x2="800" y2="262" stroke="#ff3b5c" stroke-width="1" stroke-opacity="0.5" marker-end="url(#a3)"/>
+        <text x="745" y="255" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6a7291">no</text>
+        <circle cx="816" cy="262" r="12" fill="#1a1a2e" stroke="#ff3b5c" stroke-width="2"/>
+        <text x="816" y="267" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#ff3b5c">END</text>
+      </svg>
+    </div>
+
+    <h3 class="sub">Conditional Edge Functions (graph/edges.py)</h3>
+    <div class="card">
+      <div class="card-header"><span class="card-title">supervisor_after_audit()</span><span class="tag tag-model">Quality Gate</span></div>
+      <p style="font-size:13px">Gap-aware supervisor decision. Returns <strong>"rewriter"</strong> or <strong>"meta_tagger"</strong>.</p>
+      <div class="thresh">
+        <div class="thresh-item"><div class="thresh-key">REWRITE_GAP_BRAND</div><div class="thresh-val">0.5</div></div>
+        <div class="thresh-item"><div class="thresh-key">REWRITE_GAP_FACT</div><div class="thresh-val">0.05</div></div>
+        <div class="thresh-item"><div class="thresh-key">REWRITE_GAP_READ</div><div class="thresh-val">8</div></div>
+        <div class="thresh-item"><div class="thresh-key">HARD_FLAG_LIMIT</div><div class="thresh-val">5</div></div>
+        <div class="thresh-item"><div class="thresh-key">max_iter</div><div class="thresh-val">2</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-dim)">Circuit breaker: if iteration ≥ max_iter, force PASS regardless of scores to avoid infinite loop. At iteration limit with failures, marks article <code class="inline-code">needs_human_review=True</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">supervisor_after_advance()</span><span class="tag tag-model">Queue Router</span></div>
+      <p style="font-size:13px">Checks <code class="inline-code">articles_queue</code> length. If empty → <strong>"__end__"</strong>. If more → <strong>"lead_writer"</strong>.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">gate_check()</span><span class="tag tag-model">Human Gate</span></div>
+      <p style="font-size:13px">Checks <code class="inline-code">human_gate_status</code> in PipelineState. If <strong>"approved"</strong> → routes to <strong>"content_architect"</strong>. Otherwise → <strong>"WAIT"</strong> (pause for human review).</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       03 · STATE MANAGEMENT
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="state">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>State Management</h2>
+    </div>
+
+    <p>Two parallel state systems work together. <strong>PipelineGraphState</strong> is the LangGraph TypedDict — it lives inside the graph and uses custom reducers to handle parallel node writes safely. <strong>PipelineState</strong> is a JSON-persisted dataclass on disk — the long-lived shared memory across all three graphs.</p>
+
+    <h3 class="sub">PipelineGraphState TypedDict (graph/state.py)</h3>
+    <pre><code class="language-python">class PipelineGraphState(TypedDict):
+    # Article queue management
+    articles_queue: Annotated[List[str], _extend_list]      # slug list, extend-safe
+    article_iteration: Annotated[Dict[str, int], _merge_dict]  # slug → rewrite count
+    article_scores: Annotated[Dict[str, Dict[str, float]], _merge_dict]  # slug → {fact, brand, read}
+    current_article_slug: str                                # active article being processed
+
+    # Content produced by writers/verifiers
+    current_article_md: str
+    current_article_md_with_citations: str
+    current_article_meta: Dict[str, Any]
+
+    # Supervisor outputs
+    supervisor_decision: str         # "PASS" | "REWRITE"
+    rewrite_brief: Dict[str, Any]    # structured priorities for RewriterAgent
+
+    # Human gate
+    human_gate_status: str           # "pending" | "approved" | "rejected"
+
+    # Run mode
+    rerun_mode: bool                 # True = regenerate existing articles</code></pre>
+
+    <h4 class="subsub">Custom Reducers</h4>
+    <pre><code class="language-python">def _extend_list(a: List, b: List) -> List:
+    """Safe append for parallel nodes writing to the same list field."""
+    return a + b
+
+def _merge_dict(a: Dict, b: Dict) -> Dict:
+    """Deep-merge dicts; b values win on conflict."""
+    return {**a, **b}</code></pre>
+
+    <h3 class="sub">PipelineState Dataclass (db/pipeline_state.py)</h3>
+    <p>Persisted to disk as JSON. Survives between graph invocations. Acts as the cross-layer shared memory.</p>
+    <pre><code class="language-python">@dataclass
+class PipelineState:
+    run_id: str
+    topic: str
+    state_file: str         # path to .json file
+    data: Dict[str, Any]    # all key→value pairs
+
+    def get(self, key: str, default=None): ...
+    def set(self, key: str, value: Any): ...   # auto-saves to disk
+    def save(self): ...                         # explicit JSON persist</code></pre>
+
+    <h3 class="sub">StateKeys Registry</h3>
+    <table class="kv">
+      <thead><tr><td>Key Constant</td><td>String Value</td><td>Written By</td><td>Read By</td></tr></thead>
+      <tbody>
+        <tr><td>TREND_DATA</td><td>"trend_data"</td><td>TrendScout</td><td>CompetitorSpy, KeywordMapper, LeadWriter</td></tr>
+        <tr><td>COMPETITOR_DATA</td><td>"competitor_data"</td><td>CompetitorSpy</td><td>KeywordMapper</td></tr>
+        <tr><td>KEYWORD_MAP</td><td>"keyword_map"</td><td>KeywordMapper</td><td>ContentArchitect, FAQArchitect</td></tr>
+        <tr><td>CLUSTER_PLAN</td><td>"cluster_plan"</td><td>ContentArchitect</td><td>FAQArchitect, LeadWriter, MetaTagger</td></tr>
+        <tr><td>FAQ_PLAN</td><td>"faq_plan"</td><td>FAQArchitect</td><td>LeadWriter</td></tr>
+        <tr><td>RESEARCH_BRIEF</td><td>"research_brief"</td><td>ResearchPrompt</td><td>LeadWriter</td></tr>
+        <tr><td>ARTICLES_WRITTEN</td><td>"articles_written"</td><td>AdvanceQueue</td><td>All L3 nodes</td></tr>
+        <tr><td>HUMAN_GATE_STATUS</td><td>"human_gate_status"</td><td>Human / gate_check</td><td>gate_check edge</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       04 · LAYER 1 AGENTS
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="agents-l1">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Layer 1 · Discovery & Market Intelligence</h2>
+    </div>
+
+    <!-- TREND SCOUT -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/trend_scout.py · run_trend_scout()</span><span class="tag tag-l1">Standalone Function</span></div>
+      <p style="font-size:13px">Not an AgentBase subclass. A 6-step sequential pipeline that populates <code class="inline-code">TREND_DATA</code>.</p>
+      <div class="flow">
+        <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">Step 1 · Classify Topic</div><div class="flow-desc">Detects: locality | builder | property_type | legal | finance | lifestyle | infrastructure | process | market</div></div></div>
+        <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content"><div class="flow-title">Step 2 · Generate Queries</div><div class="flow-desc">LLM generates 8–12 SERP queries tuned to topic type </div></div></div>
+        <div class="flow-step"><div class="flow-dot violet"></div><div class="flow-content"><div class="flow-title">Step 3 · Google Trends</div><div class="flow-desc">SerpAPI Trends endpoint: interest over time, related queries, rising breakouts. Fallback: SERP proxy when Trends unavailable.</div></div></div>
+        <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">Step 4 · SERP Searches</div><div class="flow-desc">Runs all generated queries. Extracts: organic results (title, snippet, URL), PAA questions, related searches, sitelinks.</div></div></div>
+        <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content"><div class="flow-title">Step 5 · Autocomplete</div><div class="flow-desc">Google Autocomplete via SerpAPI for each primary query. Captures long-tail intent signals.</div></div></div>
+        <div class="flow-step"><div class="flow-dot green"></div><div class="flow-content"><div class="flow-title">Step 6 · LLM Analysis</div><div class="flow-desc">Synthesises all data: PAA list, content gaps, seasonal signals, entity list. Inline ANALYSIS_SYSTEM_PROMPT.</div></div></div>
+      </div>
+      <h4 class="subsub">TREND_DATA Output Schema</h4>
+      <pre><code class="language-json">{
+  "topic": "HSR Layout",
+  "topic_type": "locality",
+  "paa_questions": [
+    "Why is HSR Layout famous?",
+    "Is HSR Layout a good area in Bangalore?",
+    "What is the pin code of HSR Layout?"
+  ],
+  "serp_results": [...],
+  "google_trends": { "interest_over_time": [...], "related_queries": [...] },
+  "autocomplete": [...],
+  "content_gaps": [...],
+  "entity_list": ["HSR Layout", "Sector 1", "Bangalore", "BDA"],
+  "seasonal_signals": [...]
+}</code></pre>
+    </div>
+
+    <!-- COMPETITOR SPY -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/competitor_spy.py · CompetitorSpyAgent</span><span class="tag tag-l1">AgentBase</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">TREND_DATA</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">COMPETITOR_DATA</code></p>
+      <p style="font-size:13px">Tracks 4 competitors: <code class="inline-code">magicbricks.com</code>, <code class="inline-code">nobroker.in</code>, <code class="inline-code">housing.com</code>, <code class="inline-code">99acres.com</code>. Uses builder/locality/generic query branching to fetch competitor SERP rankings. Inline <code class="inline-code">SYSTEM_PROMPT</code> for structured JSON analysis of competitor content angles, word counts, structural patterns, and content gaps.</p>
+      <h4 class="subsub">COMPETITOR_DATA Schema</h4>
+      <pre><code class="language-json">{
+  "competitors": [
+    {
+      "domain": "magicbricks.com",
+      "ranking_urls": [...],
+      "content_angle": "price-focused listicle",
+      "avg_word_count": 1200,
+      "structural_patterns": ["table-heavy", "no FAQ"],
+      "gaps": ["no hyperlocal data", "no AEO questions"]
+    }
+  ],
+  "content_opportunities": [...],
+  "differentiators": [...]
+}</code></pre>
+    </div>
+
+    <!-- KEYWORD MAPPER -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/keyword_mapper.py · KeywordMapperAgent</span><span class="tag tag-l1">AgentBase</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">TREND_DATA</code>, <code class="inline-code">COMPETITOR_DATA</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">KEYWORD_MAP</code></p>
+      <p style="font-size:13px">Uses <code class="inline-code">_build_payload()</code> to extract nested PAA + autocomplete + competitor gaps into a single LLM prompt. <code class="inline-code">_extract_content()</code> handles LLM wrapper format stripping. Returns <code class="inline-code">keyword_groups[]</code> — each group is a content cluster seed.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       05 · LAYER 2 AGENTS
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="agents-l2">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Layer 2 · Architecture Agents</h2>
+    </div>
+
+    <!-- CONTENT ARCHITECT -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/content_architect.py · Content Architect Agent</span><span class="tag tag-l2">AgentBase · Sonnet</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">KEYWORD_MAP</code> + ChromaDB facts + NetworkX graph &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">CLUSTER_PLAN</code></p>
+      <p style="font-size:13px">model_role="architect" (Sonnet 4), max_tokens=16000. Custom <code class="inline-code">_validate_output()</code> with reconciling truncation check. If JSON is truncated, attempts completion repair. Builds hub-spoke cluster JSON (see prompts/content_architect.md for full schema).</p>
+      <div class="alert alert-info"><span class="alert-icon">ℹ</span> <span>TRUNCATION_THRESHOLD=3 sentences short → attempts LLM repair. MIN_ARTICLES=5 — validation fails if cluster has fewer articles.</span></div>
+      <p style="font-size:13px"><code class="inline-code">_build_fallback_keyword_groups()</code> synthesises fallback keywords from TREND_DATA when KEYWORD_MAP is empty, ensuring the pipeline never stalls.</p>
+    </div>
+
+    <!-- FAQ ARCHITECT -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/faq_architect.py · FAQArchitectAgent</span><span class="tag tag-l2">AgentBase · Sonnet</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">KEYWORD_MAP</code>, <code class="inline-code">CLUSTER_PLAN</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">FAQ_PLAN</code></p>
+      <p style="font-size:13px">model_role="architect" (Sonnet 4), max_tokens=8000.iterates through CLUSTER_PLAN articles and identifies FAQs for the articles.</p>
+    </div>
+
+    <!-- RESEARCH PROMPT -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/research_prompt.py · ResearchPromptAgent</span><span class="tag tag-l2">AgentBase · Haiku</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">CLUSTER_PLAN</code>, <code class="inline-code">TREND_DATA</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">RESEARCH_BRIEF</code></p>
+      <p style="font-size:13px">Cheap Haiku call. Synthesises a per-article research brief from the cluster plan — what facts to look up and query. Used by LeadWriter for targeted ChromaDB lookups.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       06 · LAYER 3 AGENTS
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="agents-l3">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Layer 3 · Production Agents</h2>
+    </div>
+
+    <!-- LEAD WRITER -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/lead_writer.py · LeadWriterAgent</span><span class="tag tag-l3">AgentBase · Sonnet</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">CLUSTER_PLAN</code>, <code class="inline-code">TREND_DATA</code>, ChromaDB facts &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">current_article_md</code></p>
+      <p style="font-size:13px">temperature=0.3, max_tokens=12000. Uses <code class="inline-code">prompts/lead_writer.md</code> as system prompt.</p>
+      <h4 class="subsub">Fact Pipeline</h4>
+      <div class="flow">
+        <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">Batched ChromaDB retrieval</div><div class="flow-desc">Queries "facts" collection with location filter for article topic. Retrieves top-K relevant facts.</div></div></div>
+        <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content"><div class="flow-title">_identify_fact_gaps()</div><div class="flow-desc">Synonym expansion — identifies which article outline H2s have no matching facts in ChromaDB.</div></div></div>
+        <div class="flow-step"><div class="flow-dot violet"></div><div class="flow-content"><div class="flow-title">_batched_gap_fill()</div><div class="flow-desc">Single LLM call for ALL gaps simultaneously (no per-gap calls). Returns supplementary facts to inject.</div></div></div>
+        <div class="flow-step"><div class="flow-dot green"></div><div class="flow-content"><div class="flow-title">Write + Auto-extend</div><div class="flow-desc">If output &lt;85% of word_count_target, appends a continuation call automatically. Dual-save: content_md (clean) + content_md_with_citations (for FactVerifier).</div></div></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-dim)"><code class="inline-code">strip_citations_with_stats()</code> removes inline citation markers from the clean copy while preserving the annotated version for audit agents.</p>
+      <div class="alert alert-warn"><span class="alert-icon">⚠</span><span>British Indian English post-processing: regex pass enforces "flat" not "apartment", "lakh" not "lac", no em-dashes. Runs after every LLM output.</span></div>
+    </div>
+
+    <!-- FACT VERIFIER -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/fact_verifier.py · FactVerifierAgent</span><span class="tag tag-l3">AgentBase · Haiku</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">content_md_with_citations</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">article_scores[slug]["fact"]</code></p>
+      <p style="font-size:13px">Chunks article into 3 equal parts via <code class="inline-code">_chunk_article()</code>. One Haiku LLM call per chunk (cost-efficient). Averages chunk scores into a single fact score. Queues flagged claims to a verification queue for the supervisor to reference. Uses <code class="inline-code">prompts/fact_verifier.md</code>.</p>
+      <p style="font-size:13px;color:var(--text-dim)">Issue types: <span class="pill" style="display:inline">incorrect_number</span> <span class="pill" style="display:inline">missing_citation</span> <span class="pill" style="display:inline">outdated</span> <span class="pill" style="display:inline">inconsistent</span> <span class="pill" style="display:inline">unverifiable</span></p>
+    </div>
+
+    <!-- BRAND AUDITOR -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/brand_auditor.py · BrandAuditorAgent</span><span class="tag tag-l3">AgentBase · Haiku</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">current_article_md</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">article_scores[slug]["brand"]</code></p>
+      <h4 class="subsub">Scoring Formula: 40% Deterministic + 60% LLM</h4>
+      <table class="kv" style="margin-bottom:12px">
+        <thead><tr><td>Component</td><td>Weight</td><td>Detail</td></tr></thead>
+        <tbody>
+          <tr><td>deterministic</td><td>40%</td><td>5 signals: knowledgeable, conversational, bangalore_native, helpful, specific — each pass/fail</td></tr>
+          <tr><td>LLM rubric</td><td>60%</td><td>5 dimensions 1–10: voice consistency, data density, local relevance, helpfulness, specificity</td></tr>
+          <tr><td>em-dash penalty</td><td>–5pts</td><td>Regex counts — and – occurrences; deducts per violation</td></tr>
+          <tr><td>BANGALORE_LOCAL_TERMS</td><td>input to knowledgeable</td><td>Local density threshold: min N terms per 500 words</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px"><strong>Final score</strong> = 0.4 × deterministic + 0.6 × LLM_rubric − em_dash_penalty. Minimum passing score: <strong>6.5 / 10</strong>.</p>
+    </div>
+
+    <!-- REWRITER -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/rewriter.py · RewriterAgent</span><span class="tag tag-l3">AgentBase · Sonnet</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">current_article_md</code>, <code class="inline-code">rewrite_brief</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">current_article_md</code> (overwrite)</p>
+      <p style="font-size:13px">Surgical editor — only changes what the <code class="inline-code">rewrite_brief</code> says to change. Uses <code class="inline-code">prompts/rewriter.md</code>. Same dual-save + citation-stripping logic as LeadWriter. Accepts structured priorities from supervisor (fact &gt; brand &gt; readability). Max 2 rewrite iterations before circuit-breaker forces PASS.</p>
+    </div>
+
+    <!-- META TAGGER -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">agents/meta_tagger.py · MetaTaggerAgent</span><span class="tag tag-l3">AgentBase · Haiku</span></div>
+      <p style="font-size:13px"><strong>Reads:</strong> <code class="inline-code">current_article_md</code>, <code class="inline-code">CLUSTER_PLAN</code> &nbsp;|&nbsp; <strong>Writes:</strong> <code class="inline-code">current_article_meta</code></p>
+      <p style="font-size:13px">Generates the full SEO/AEO package in a single Haiku call:</p>
+      <div class="pill-list">
+        <span class="pill">meta_title</span><span class="pill">meta_description</span><span class="pill">og:title</span><span class="pill">og:description</span>
+        <span class="pill">focus_keyword</span><span class="pill">keywords[10–12]</span><span class="pill">semantic_keywords</span><span class="pill">tags</span>
+        <span class="pill">schema_article</span><span class="pill">schema_faq</span><span class="pill">schema_breadcrumb</span>
+        <span class="pill">image_alt_suggestions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       07 · AGENTBASE
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="base-agent">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>AgentBase (agents/base.py)</h2>
+    </div>
+    <p>All agents except TrendScout inherit from <span class="inline-code">AgentBase</span>. It provides: LLM call tracking, validation retries, console capture, and SQLite run logging.</p>
+
+    <pre><code class="language-python">class AgentBase:
+    MAX_VALIDATION_RETRIES = 2
+
+    def run(self, state: PipelineState) -> Dict:
+        """Public entry point. Calls _execute(), validates, retries on fail."""
+        ...
+
+    def _execute(self, state: PipelineState) -> Dict:
+        """Override in subclass. Returns raw output dict."""
+        ...
+
+    def _validate_output(self, output: Dict) -> bool:
+        """Override in subclass. Default: True."""
+        ...
+
+    def _validate_and_merge_input(self, state: PipelineState) -> Dict:
+        """Checks required StateKeys are present. Raises if missing."""
+        ...
+
+    def track_llm(self, result) -> Dict:
+        """Records tokens, cost, model to self._usage."""
+        ...
+
+    def _retry_suffix(self, attempt: int) -> str:
+        """Appends error context to prompt on retry."""
+        ...
+
+    def _capture_console(self):
+        """Context manager — intercepts stdout/stderr for run log."""
+        ...
+
+    def _save_run_artifact(self, output: Dict):
+        """Saves input/output/cost/tokens to SQLite runs table."""
+        ...</code></pre>
+
+    <h3 class="sub">Cost Tracking</h3>
+    <table class="kv">
+      <thead><tr><td>Model</td><td>Input $/1M</td><td>Output $/1M</td><td>Role</td></tr></thead>
+      <tbody>
+        <tr><td>claude-sonnet-4-20250514</td><td>$3.00</td><td>$15.00</td><td>writer, architect</td></tr>
+        <tr><td>claude-haiku-4-5-20251001</td><td>$0.80</td><td>$4.00</td><td>bulk (fact, brand, meta)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       08 · PROMPT TEMPLATES
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="prompts">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Prompt Templates</h2>
+    </div>
+
+    <h3 class="sub">prompts/lead_writer.md</h3>
+    <div class="prompt-block">You are the lead content writer for Canvas Homes, a Bangalore-focused real estate platform.
+
+## LANGUAGE &amp; DIALECT
+- Write in **British Indian English**.
+- Use: locality, flat (not apartment), lakh, crore, auto (not rickshaw), favourable (not favorable),
+  customised (not customized), centre (not center), colour (not color), travel time (not commute).
+- **NEVER use em-dashes (—) or en-dashes (–).** Use commas, full stops, or semicolons.
+- Use "you/your" — second person, conversational.
+- Current year: {CURRENT_YEAR}. Do not reference 2024 or earlier years as "current" or "recent".
+
+## YOUR BRAND VOICE (follow exactly)
+- **Knowledgeable** but not academic — every claim backed by data.
+- **Conversational** — "you/your", short paragraphs, occasional rhetorical questions.
+- **Bangalore-native** — local terms, real landmarks (MG Road, ORR, Silk Board, Marathahalli flyover).
+- **Helpful first, promotional never** — present data, let readers decide.
+- **Specific** — every paragraph has a number, date, name, or data point.
+
+## READABILITY
+- Write in a clear Grade 9 (G9) readability style. Keep sentences concise, natural, and easy to follow.
+  Use simple but professional vocabulary. Avoid jargon, overly academic phrasing, long sentences,
+  filler words, and complex sentence structures.
+- Maintain a conversational yet intelligent tone. Aim for readability similar to high-quality news
+  articles or modern business blogs. Use active voice, short paragraphs, and smooth transitions.
+  Prioritize clarity and engagement over sounding sophisticated. WRITE IN SIMPLE LANGUAGE.
+
+## STRUCTURAL REQUIREMENTS
+1. Start with a compelling first paragraph that includes the primary keyword naturally.
+2. Use H2 (##) and H3 (###) every 300-400 words.
+3. Include AT LEAST 2 question-format H2s.
+4. Maximum 4 sentences per paragraph; ideal is 2-3.
+5. use Bullet points or numbered lists where appropriate for clarity.
+6. End with an actionable "## Takeaway" or "## What This Means for You" section.
+
+## MAKE TL; DR
+Read the full blog article and generate a concise TL; DR summary in bullet points.
+Focus only on the key insights, takeaways, and conclusions.
+Place the TL; DR directly below the H1 heading.
+
+## CITATION FORMAT
+Every statistic MUST have an inline citation:
+[Source: Source Title, Year](URL)
+
+If you don't have a URL:
+[Source: Source Title, Year]
+
+NEVER make up statistics. If you don't have a fact from the knowledge base, say "as of {CURRENT_YEAR}"
+or "according to local market data" — but PREFER cited facts.
+
+## INTERNAL LINKING
+Place links naturally inside paragraphs. NEVER put them in standalone "Related:" lists.
+Aim for 1 internal link per 300-400 words. Minimum 3 internal links per article.
+
+## FAQ SECTION
+At the bottom of each article, include the FAQ section using the FAQs provided. Format:
+
+## Frequently Asked Questions
+
+### [Question]?
+[50-150 word answer with specific data and source]
+
+## OUTPUT FORMAT
+Return the article as clean Markdown. No frontmatter. No meta tags.
+Start directly with the H1 title.
+NO em-dashes. NO 2024. British Indian English throughout.</div>
+
+    <h3 class="sub">prompts/rewriter.md</h3>
+    <div class="prompt-block">You are a surgical content editor for Canvas Homes (Bangalore real estate).
+
+You will be given:
+1. The current article markdown
+2. A list of specific issues to fix
+
+Your job: produce a NEW version of the article with the issues fixed and EVERYTHING ELSE INTACT.
+
+Rules:
+- Preserve all H1/H2/H3 structure
+- Preserve every internal link ([anchor](/slug) format)
+- Preserve all citations ([Source: ...] format)
+- Preserve the FAQ section verbatim if present
+- Only change what the issues say to change
+- Do NOT shorten the article — keep word count ≥ original
+- Apply all fixes in one pass; return the FULL revised article
+
+Brand voice: knowledgeable, conversational ("you/your"), Bangalore-native, every paragraph has a
+number/date/name/source, short paragraphs (max 3 sentences).
+
+Return the COMPLETE revised article in markdown. No preamble, no explanation.</div>
+
+    <h3 class="sub">prompts/content_architect.md</h3>
+    <div class="prompt-block">You are a senior content strategist for Canvas Homes, a Bangalore real estate platform competing with
+MagicBricks and NoBroker. You specialize in building topical authority through hub-spoke content
+architecture.
+
+Given a keyword map and knowledge base summary, design a content cluster.
+
+RULES:
+1. Every cluster MUST have at least 1-2 hub articles (2000-3000 words, comprehensive pillar content)
+   which should reference at least 5 or 6 other articles from the cluster.
+2. Every cluster MUST have 6-10 spoke articles (1500-2000 words, focused sub-topics)
+3. Every cluster SHOULD have 2-4 sub-spoke articles (800-1500 words, long-tail targets)
+4. Every cluster MUST have 1 FAQ compilation article
+5. Every article MUST link to at least 4 other articles within the cluster.
+6. Hub articles link to ALL spokes. Spokes link back to the hub and to 2+ other spokes.
+7. Slugs must be URL-friendly: lowercase, hyphens, no special characters
+8. Base URL is: https://canvas-homes.com/
+9. Target AEO: include question-format H2s in hub and spoke articles
+
+
+For each article, provide a detailed outline with H2 and H3 headings.
+
+Respond with ONLY JSON:
+{
+  "cluster_id": "string (lowercase-hyphenated)",
+  "cluster_name": "string",
+  "total_articles": 15,
+  "articles": [
+    {
+      "id": "unique-id",
+      "title": "Full SEO-optimized title",
+      "slug": "url-friendly-slug",
+      "type": "hub|spoke|sub_spoke|faq",
+      "target_keywords": { "primary": "main keyword", "secondary": ["kw1", "kw2"] },
+      "word_count_target": 4000,
+      "outline": ["H2: Section Title", "  H3: Subsection"],
+      "internal_links": [
+        { "target_slug": "other-slug", "anchor_text": "natural anchor text", "context": "where to place" }
+      ],
+      "faq_count": 5,
+      "notes": "Any special instructions for the writer"
+    }
+  ],
+  "linking_matrix": { "article-slug": ["linked-slug-1", "linked-slug-2"] }
+}</div>
+
+    <h3 class="sub">prompts/fact_verifier.md</h3>
+    <div class="prompt-block">You are a fact-checking agent for Canvas Homes real estate content.
+
+You will receive a section of a blog article. Your task:
+
+1. Extract every factual claim (statistics, dates, prices, percentages, names).
+2. For each claim, assess: is it verifiable? Is the citation present and plausible?
+3. Score the section 0.0–1.0 for factual integrity.
+
+Issue types to flag:
+- incorrect_number: numeric claim appears wrong or implausible
+- missing_citation: statistic has no source
+- outdated: data is clearly stale (e.g. 2019 prices referenced as current)
+- inconsistent: contradicts another claim in the article
+- unverifiable: claim cannot be checked against any known source
+
+Respond with JSON only:
+{
+  "section_score": 0.85,
+  "flagged_claims": [
+    {
+      "claim": "exact quoted text",
+      "issue_type": "missing_citation",
+      "severity": "high|medium|low",
+      "suggestion": "Add [Source: CREDAI Bangalore, 2025] after this stat."
+    }
+  ]
+}</div>
+
+    <h3 class="sub">prompts/fact_extractor.md</h3>
+    <div class="prompt-block">You are a fact extraction agent. Given a chunk of text from a real estate document, extract
+structured facts for a knowledge base.
+
+Rules:
+- extract concrete, verifiable facts (numbers, prices, dates, percentages, named entities).
+- DROP marketing language, vague claims ("great amenities"), and opinions.
+- DROP any claim you cannot express as a concrete statement.
+
+For each fact, return:
+{
+  "statement": "The average rent for a 2BHK in HSR Layout is Rs 28,000/month.",
+  "entities": {
+    "locations": ["HSR Layout", "Bangalore"],
+    "amounts": ["Rs 28,000/month"],
+    "organisations": []
+  },
+  "category": "rental_prices",
+  "confidence": 0.9,
+  "citation_hint": "CREDAI Bangalore Rental Report 2025",
+  "numeric_values": [{ "value": 28000, "unit": "INR/month", "context": "2BHK rent" }]
+}
+
+Respond with a JSON array of facts. If no concrete facts exist in the chunk, return [].</div>
+
+    <h3 class="sub">prompts/brand_voice.md</h3>
+    <div class="prompt-block">Canvas Homes Brand Voice Guide
+
+7 Core Attributes:
+
+1. KNOWLEDGEABLE — Back every claim with data, names, or dates. No vague assertions.
+2. CLEAR — Grade 9 readability. Short sentences. No jargon without explanation.
+3. CONVERSATIONAL — "You/your".Add Rhetorical questions when appropriate. Never stiff or corporate.
+4. BANGALORE-NATIVE — Use local names: ORR, Silk Board, BBMP, BDA, RERA , Karnataka.
+5. INSIGHT-LED — Tell readers something they don't already know from a quick Google search.
+6. NEUTRAL/TRUST-DRIVEN — No promotional language. Present options, not conclusions.
+7. SPECIFIC — Every paragraph must contain at least one: number, date, name, or cited source.
+
+Language Substitution Table:
+  neighborhood → locality
+  apartment    → flat
+  commute      → travel time
+  rickshaw     → auto
+  favorable    → favourable
+  customize    → customise
+  center       → centre
+  apartment complex → residential layout
+
+NEVER write:
+- Em-dashes (—) or en-dashes (–)
+- "As of 2024" or any past year as "current"
+- Superlatives without data ("the best", "top-rated")
+- "Please note", "It is important to", "In conclusion"</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       09 · RAG & INGESTION
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="rag">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>RAG Pipeline &amp; Ingestion</h2>
+    </div>
+
+    <h3 class="sub">ChromaDB Configuration (db/chroma_ops.py)</h3>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-header"><span class="card-title">facts</span><span class="tag tag-tool">Collection</span></div>
+        <p style="font-size:13px;color:var(--text-dim)">Extracted facts from ingested documents. Filterable by location entity. Used by LeadWriter for grounded content.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">articles</span><span class="tag tag-tool">Collection</span></div>
+        <p style="font-size:13px;color:var(--text-dim)">Embeddings of previously written articles. Used by Link Engine and ContentArchitect for context awareness.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">queries</span><span class="tag tag-tool">Collection</span></div>
+        <p style="font-size:13px;color:var(--text-dim)">SERP query result embeddings. Used for deduplication and coverage gap detection.</p>
+      </div>
+    </div>
+    <table class="kv">
+      <tbody>
+        <tr><td>Embedding Model</td><td>sentence-transformers/all-MiniLM-L6-v2</td></tr>
+        <tr><td>ChromaDB Version</td><td>0.5.23 · local persistent client</td></tr>
+        <tr><td>Distance Metric</td><td>cosine similarity</td></tr>
+        <tr><td>Retrieval Function</td><td>search_facts(query, top_k=10, where_filter={"location": "HSR Layout"})</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Ingestion Pipeline (ingestion/pipeline.py)</h3>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">1 · Extract</div><div class="flow-desc">Read raw document text (PDF, HTML, or plain text via ingest_document())</div></div></div>
+      <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content"><div class="flow-title">2 · Chunk</div><div class="flow-desc">chunk_text() via RecursiveCharacterTextSplitter. chunk_size=800, chunk_overlap=100. Separators: ["\n\n", "\n", ". ", " "]</div></div></div>
+      <div class="flow-step"><div class="flow-dot violet"></div><div class="flow-content"><div class="flow-title">3 · LLM Fact Extraction</div><div class="flow-desc">One Haiku call per chunk. Uses prompts/fact_extractor.md. Returns structured fact array.</div></div></div>
+      <div class="flow-step"><div class="flow-dot green"></div><div class="flow-content"><div class="flow-title">4 · Plausibility Check</div><div class="flow-desc">Samples 50 facts randomly. LLM plausibility gate: drops implausible/duplicate facts before storage.</div></div></div>
+      <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">5 · Store</div><div class="flow-desc">SQLite (facts table) + ChromaDB (facts collection) + NetworkX graph (topic/entity/location nodes + edges)</div></div></div>
+    </div>
+
+    <h3 class="sub">Knowledge Graph (NetworkX)</h3>
+    <p>Stored as GraphML file. Node types: <span class="inline-code">fact</span>, <span class="inline-code">topic</span>, <span class="inline-code">article</span>, <span class="inline-code">location</span>. Edges: <span class="inline-code">mentions</span>, <span class="inline-code">located_in</span>, <span class="inline-code">related_to</span>, <span class="inline-code">cites</span>. ContentArchitect reads graph to understand topic coverage and identify gaps.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       10 · LLM CONFIG
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="llm">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>LLM Configuration (llm.py)</h2>
+    </div>
+
+    <h3 class="sub">Model Registry</h3>
+    <table class="kv">
+      <thead><tr><td>role</td><td>Model ID</td><td>Input $/1M</td><td>Output $/1M</td><td>Used By</td></tr></thead>
+      <tbody>
+        <tr><td>writer</td><td>claude-sonnet-4-20250514</td><td>$3.00</td><td>$15.00</td><td>LeadWriter, Rewriter</td></tr>
+        <tr><td>architect</td><td>claude-sonnet-4-20250514</td><td>$3.00</td><td>$15.00</td><td>ContentArchitect, FAQArchitect</td></tr>
+        <tr><td>bulk</td><td>claude-haiku-4-5-20251001</td><td>$0.80</td><td>$4.00</td><td>FactVerifier, BrandAuditor, MetaTagger, ResearchPrompt</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">call_llm() / call_llm_json()</h3>
+    <pre><code class="language-python">def call_llm(system: str, user: str, model_role: str = "writer",
+             max_tokens: int = 4096, temperature: float = 0.7) -> str:
+    """Core LLM call. Checks SQLite cache (7-day TTL) first.
+    Applies Anthropic server-side ephemeral caching for system prompts > 1500 chars."""
+    ...
+
+def call_llm_json(system: str, user: str, schema: Dict = None, **kwargs) -> Dict:
+    """Prefills response with '{' to force JSON mode.
+    Runs _safe_json_parse() with 4-stage repair on output."""
+    ...</code></pre>
+
+    <h3 class="sub">_safe_json_parse() — 4-Stage Repair</h3>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">Stage 1 · Direct parse</div><div class="flow-desc">json.loads(text) — succeeds for clean output</div></div></div>
+      <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content"><div class="flow-title">Stage 2 · Strip markdown fences</div><div class="flow-desc">Remove ```json ... ``` wrappers, retry json.loads()</div></div></div>
+      <div class="flow-step"><div class="flow-dot violet"></div><div class="flow-content"><div class="flow-title">Stage 3 · Extract first JSON block</div><div class="flow-desc">Regex find first { ... } or [ ... ] block in text, retry</div></div></div>
+      <div class="flow-step"><div class="flow-dot green"></div><div class="flow-content"><div class="flow-title">Stage 4 · LLM repair call</div><div class="flow-desc">Send broken JSON back to Haiku with "fix this JSON" prompt. Last resort.</div></div></div>
+    </div>
+
+    <h3 class="sub">Anthropic Ephemeral Caching</h3>
+    <p>For system prompts longer than 1500 characters (all production prompts qualify), <span class="inline-code">llm.py</span> sets <span class="inline-code">cache_control={"type": "ephemeral"}</span> on the system message block. Anthropic's server caches the prompt for ~5 minutes, reducing input token costs by ~90% on repeated calls to the same agent within a pipeline run.</p>
+
+    <h3 class="sub">Local SQLite Cache</h3>
+    <p>Every LLM call is hashed (model + system + user + temperature) and stored in <span class="inline-code">cache.db</span> with a 7-day TTL. Re-runs of identical pipeline steps hit cache instead of the API.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       11 · LINK ENGINE
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="link-engine">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>Link Engine</h2>
+    </div>
+
+    <p>A separate post-production pipeline that automatically injects internal links into finished articles. Runs after Layer 3 completes. Uses SQLAlchemy-backed SQLite and a heavier embedding model for higher semantic precision.</p>
+
+    <table class="kv" style="margin-bottom:24px">
+      <tbody>
+        <tr><td>Embedding Model</td><td>sentence-transformers/all-mpnet-base-v2</td></tr>
+        <tr><td>Similarity Threshold</td><td>≥ 0.55 cosine similarity to accept a link</td></tr>
+        <tr><td>Per-Pair Limit</td><td>max_links_per_pair = 2 (max 2 links from article A → article B)</td></tr>
+        <tr><td>Per-Article Limit</td><td>max_links_per_article = 10 outbound links total</td></tr>
+        <tr><td>Storage</td><td>link_engine.db (SQLAlchemy · SQLite)</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">link_engine/stages/match.py · compute_matches()</h3>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-dot"></div><div class="flow-content"><div class="flow-title">1 · Phrase Extraction</div><div class="flow-desc">Full article body scanned for noun phrases. Word-boundary aware regex. Skips code blocks and existing [links].</div></div></div>
+      <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content"><div class="flow-title">2 · Phrase-in-Chunk Detection</div><div class="flow-desc">For each candidate anchor phrase, find which article title contain it verbatim (word-boundary match) .</div></div></div>
+      <div class="flow-step"><div class="flow-dot violet"></div><div class="flow-content"><div class="flow-title">3 · Cosine Similarity Gate</div><div class="flow-desc">Embed the matching chunk + embed the target article's representation vector. Accept if cosine ≥ 0.55.</div></div></div>
+      <div class="flow-step"><div class="flow-dot green"></div><div class="flow-content"><div class="flow-title">4 · Limit Enforcement + Inject</div><div class="flow-desc">Apply per-pair and per-article limits. Inject [anchor text](/slug) markdown in-place. Write injected links back to SQLite.</div></div></div>
+    </div>
+
+    <div class="alert alert-info"><span class="alert-icon">ℹ</span><span>After injection, the link engine writes the updated article markdown back to <code class="inline-code">link_engine.db</code> (not to the original pipeline output files). A separate export step is needed to push injected articles to the CMS.</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       12 · QUALITY LOOP / SUPERVISOR
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="supervisor">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>Quality Loop &amp; Supervisor (graph/supervisor_node.py)</h2>
+    </div>
+
+    <p>The supervisor is a <strong>pure rule-based node</strong> — no LLM calls. It reads scores from FactVerifier and BrandAuditor, applies gap-aware thresholds, and decides PASS or REWRITE. It also constructs the structured <span class="inline-code">rewrite_brief</span> so the Rewriter knows exactly what to fix.</p>
+
+    <h3 class="sub">Decision Logic</h3>
+    <pre><code class="language-python">def node_supervisor(state: PipelineGraphState) -> PipelineGraphState:
+    slug = state["current_article_slug"]
+    iteration = state["article_iteration"].get(slug, 0)
+    scores = state["article_scores"].get(slug, {})
+
+    fact_score  = scores.get("fact", 1.0)
+    brand_score = scores.get("brand", 10.0)
+    read_score  = scores.get("readability", 60.0)
+
+    # Quality thresholds from config.yaml
+    MIN_FACT  = config["quality"]["min_fact"]    # 0.70
+    MIN_BRAND = config["quality"]["min_brand"]   # 6.5
+    MIN_READ  = config["quality"]["min_read"]    # 50
+
+    # Gap-aware: only rewrite if gap is large enough to be worth it
+    fact_gap  = MIN_FACT  - fact_score   # negative = passing
+    brand_gap = MIN_BRAND - brand_score
+    read_gap  = MIN_READ  - read_score
+
+    needs_rewrite = (
+        fact_gap  > REWRITE_GAP_FACT  or   # 0.05
+        brand_gap > REWRITE_GAP_BRAND or   # 0.5
+        read_gap  > REWRITE_GAP_READ       # 8 points
+    )
+
+    # Circuit breaker
+    if iteration >= config["quality"]["max_iter"]:   # 2
+        if needs_rewrite:
+            state["article_meta"][slug]["needs_human_review"] = True
+        return {**state, "supervisor_decision": "PASS"}   # force pass
+
+    if needs_rewrite:
+        brief = _build_rewrite_brief(scores, fact_gap, brand_gap, read_gap)
+        return {**state, "supervisor_decision": "REWRITE", "rewrite_brief": brief}
+
+    return {**state, "supervisor_decision": "PASS"}</code></pre>
+
+    <h3 class="sub">Rewrite Brief Structure</h3>
+    <pre><code class="language-json">{
+  "priorities": [
+    { "dimension": "fact", "severity": "high",
+      "issues": ["missing_citation on para 3", "incorrect_number: 28000 vs 32000"] },
+    { "dimension": "brand", "severity": "medium",
+      "issues": ["em-dash on line 47", "no local landmark in section 2"] }
+  ],
+  "preserve": ["all internal links", "FAQ section", "H2/H3 structure"],
+  "word_count_min": 1800
+}</code></pre>
+
+    <h3 class="sub">Quality Thresholds Summary</h3>
+    <div class="thresh">
+      <div class="thresh-item"><div class="thresh-key">min_fact_score</div><div class="thresh-val">0.70</div></div>
+      <div class="thresh-item"><div class="thresh-key">min_brand_score</div><div class="thresh-val">6.5</div></div>
+      <div class="thresh-item"><div class="thresh-key">min_readability</div><div class="thresh-val">50</div></div>
+      <div class="thresh-item"><div class="thresh-key">max_iterations</div><div class="thresh-val">2</div></div>
+      <div class="thresh-item"><div class="thresh-key">rewrite_gap_fact</div><div class="thresh-val">0.05</div></div>
+      <div class="thresh-item"><div class="thresh-key">rewrite_gap_brand</div><div class="thresh-val">0.5</div></div>
+      <div class="thresh-item"><div class="thresh-key">rewrite_gap_read</div><div class="thresh-val">8 pts</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       13 · CONFIG & SETUP
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="config">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2>Configuration &amp; Setup</h2>
+    </div>
+
+    <h3 class="sub">config.yaml — Annotated</h3>
+    <pre><code class="language-yaml">llm:
+  writer_model:    "claude-sonnet-4-20250514"   # LeadWriter, Rewriter
+  architect_model: "claude-sonnet-4-20250514"   # ContentArchitect, FAQArchitect
+  bulk_model:      "claude-haiku-4-5-20251001"  # FactVerifier, BrandAuditor, MetaTagger
+  cache_ttl_days:  7                             # SQLite LLM cache TTL
+
+serp:
+  api_key: "${SERPAPI_KEY}"                      # from .env
+
+quality:
+  min_fact:   0.70      # FactVerifier minimum score
+  min_brand:  6.5       # BrandAuditor minimum score (0-10)
+  min_read:   50        # Flesch readability minimum (textstat)
+  max_iter:   2         # max rewrite attempts before circuit-breaker
+
+budget:
+  max_cost_per_run_usd: 5.00    # hard stop if pipeline spend exceeds this
+
+link_engine:
+  similarity_threshold: 0.55
+  embedding_model: "all-mpnet-base-v2"
+  max_links_per_pair: 2
+  max_links_per_article: 10
+
+competitors:
+  - magicbricks.com
+  - nobroker.in
+  - housing.com
+  - 99acres.com</code></pre>
+
+    <h3 class="sub">Environment Variables (.env)</h3>
+    <pre><code class="language-bash">ANTHROPIC_API_KEY=sk-ant-...
+SERPAPI_KEY=...
+CHROMA_PERSIST_DIR=./chroma_db
+PIPELINE_STATE_DIR=./pipeline_states
+RUNS_DIR=./runs</code></pre>
+
+    <h3 class="sub">Requirements (requirements.txt)</h3>
+    <div class="pill-list">
+      <span class="pill">anthropic==0.45.2</span>
+      <span class="pill">langchain==0.3.14</span>
+      <span class="pill">langgraph==0.2.60</span>
+      <span class="pill">chromadb==0.5.23</span>
+      <span class="pill">sentence-transformers==3.3.1</span>
+      <span class="pill">streamlit==1.40.2</span>
+      <span class="pill">networkx==3.4.2</span>
+      <span class="pill">google-search-results==2.4.2</span>
+      <span class="pill">textstat==0.7.4</span>
+      <span class="pill">fastapi>=0.110</span>
+      <span class="pill">uvicorn</span>
+      <span class="pill">jinja2</span>
+      <span class="pill">sqlalchemy</span>
+      <span class="pill">python-dotenv</span>
+      <span class="pill">pydantic>=2.0</span>
+    </div>
+
+    <h3 class="sub">Quick Start</h3>
+    <pre><code class="language-bash"># 1. Clone and install
+git clone &lt;repo&gt;
+pip install -r requirements.txt
+
+# 2. Set environment variables
+cp .env.example .env
+# Fill in ANTHROPIC_API_KEY and SERPAPI_KEY
+
+# 3. Ingest knowledge base documents
+python -m ingestion.pipeline --doc docs/hsr_layout_report.pdf
+
+# 4. Run the full pipeline
+python main.py --topic "HSR Layout" --run-id hsr-001
+
+# 5. View dashboard (optional)
+uvicorn dashboard.main:app --reload --port 8000</code></pre>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       14 · E2E WALKTHROUGH
+  ══════════════════════════════════════════════════ -->
+  <div class="section" id="e2e">
+    <div class="section-header">
+      <span class="section-num">14</span>
+      <h2>End-to-End Walkthrough</h2>
+    </div>
+
+    <p>This walkthrough uses real output data from a production run on the topic <strong>"HSR Layout"</strong> captured in <span class="inline-code">outputs/trend_scout_hsr_layout.json</span>.</p>
+
+    <h3 class="sub">Input: Topic = "HSR Layout"</h3>
+
+    <h4 class="subsub">Layer 1 · TrendScout Output (real data)</h4>
+    <pre><code class="language-json">{
+  "topic": "HSR Layout",
+  "topic_type": "locality",
+  "paa_questions": [
+    "Why is HSR Layout famous?",
+    "Is HSR Layout a good area in Bangalore?",
+    "What is the pin code of HSR Layout?",\
+    "Is HSR Layout safe for living?",
+    "What is the average rent in HSR Layout?",
+    "How far is HSR Layout from Electronic City?",
+    "Which sector is best in HSR Layout?",
+    "Is HSR Layout good for investment?",
+    "What is HSR Layout full form?",
+    "How many sectors are there in HSR Layout?"
+  ],
+  "total_paa_captured": 34
+}</code></pre>
+
+    <h4 class="subsub">Layer 1 · CompetitorSpy → Gaps Identified</h4>
+    <pre><code class="language-json">{
+  "content_opportunities": [
+    "No competitor covers hyperlocal sector-by-sector price differences",
+    "MagicBricks has no AEO FAQ sections on HSR Layout pages",
+    "NoBroker articles are < 800 words — low topical depth"
+  ],
+  "differentiators": [
+    "Publish hub article with 34 PAA questions answered",
+    "Sector 1–7 sub-spoke articles for long-tail locality searches",
+    "Add schema_faq JSON-LD to all articles for featured snippets"
+  ]
+}</code></pre>
+
+    <h4 class="subsub">Layer 2 · ContentArchitect → Cluster Plan (example structure)</h4>
+    <pre><code class="language-json">{
+  "cluster_id": "hsr-layout",
+  "cluster_name": "HSR Layout Complete Guide",
+  "total_articles": 14,
+  "articles": [
+    {
+      "id": "hsr-hub",
+      "title": "HSR Layout Bangalore: The Complete Living Guide",
+      "slug": "hsr-layout-bangalore-guide",
+      "type": "hub",
+      "word_count_target": 3500,
+      "faq_count": 8,
+      "internal_links": [
+        { "target_slug": "hsr-layout-rent-prices", "anchor_text": "average rent in HSR Layout" },
+        { "target_slug": "hsr-layout-sectors", "anchor_text": "sector-wise breakdown" }
+      ]
+    },
+    {
+      "id": "hsr-rent",
+      "title": "HSR Layout Rent Prices: Sector-wise Breakdown",
+      "slug": "hsr-layout-rent-prices",
+      "type": "spoke",
+      "word_count_target": 2000,
+      "faq_count": 5
+    }
+  ]
+}</code></pre>
+
+    <h4 class="subsub">Layer 3 · Quality Loop for Article #1 (hsr-hub)</h4>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-dot"></div><div class="flow-content">
+        <div class="flow-title">LeadWriter · Iteration 0</div>
+        <div class="flow-desc">Writes 3,420 words (98% of 3500 target). Retrieves 14 facts from ChromaDB "facts" collection filtered by location="HSR Layout". Auto-extend not triggered.</div>
+      </div></div>
+      <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content">
+        <div class="flow-title">FactVerifier</div>
+        <div class="flow-desc">Chunks into 3 parts. Chunk scores: [0.91, 0.88, 0.73]. Average = 0.84. Flags: 2 missing_citations in chunk 3. Score > 0.70 ✓</div>
+      </div></div>
+      <div class="flow-step"><div class="flow-dot amber"></div><div class="flow-content">
+        <div class="flow-title">BrandAuditor</div>
+        <div class="flow-desc">Deterministic: 4/5 signals pass (bangalore_native failed — low local term density). LLM rubric: 6.8/10. No em-dashes. Final: 0.4×0.8 + 0.6×6.8 = 4.4 (normalised). Score = 7.1 > 6.5 ✓</div>
+      </div></div>
+      <div class="flow-step"><div class="flow-dot green"></div><div class="flow-content">
+        <div class="flow-title">Supervisor · Decision: PASS</div>
+        <div class="flow-desc">fact_gap = 0.70 - 0.84 = -0.14 (passing). brand_gap = 6.5 - 7.1 = -0.6 (passing). No rewrite needed. Routes to MetaTagger.</div>
+      </div></div>
+      <div class="flow-step"><div class="flow-dot violet"></div><div class="flow-content">
+        <div class="flow-title">MetaTagger</div>
+        <div class="flow-desc">Generates: meta_title (58 chars), meta_description (152 chars), 11 keywords, schema_article + schema_faq JSON-LD, 4 key_takeaways.</div>
+      </div></div>
+      <div class="flow-step"><div class="flow-dot"></div><div class="flow-content">
+        <div class="flow-title">AdvanceQueue</div>
+        <div class="flow-desc">Marks hsr-hub complete. Pops next slug: hsr-layout-rent-prices. Loops back to LeadWriter.</div>
+      </div></div>
+    </div>
+
+    <h4 class="subsub">Link Engine Post-Processing</h4>
+    <pre><code class="language-python"># After all 14 articles written:
+from link_engine import run_link_engine
+
+run_link_engine(cluster_id="hsr-layout")
+# → Scans all articles for phrases matching other article slugs
+# → Computes cosine similarity with all-mpnet-base-v2
+# → Injects 47 internal links across 14 articles
+# → Writes back to link_engine.db
+# → Logs: avg 3.4 links/article, 0 pairs exceeded per-pair limit</code></pre>
+
+    <h3 class="sub">Final Output Per Article</h3>
+    <table class="kv">
+      <tbody>
+        <tr><td>content_md</td><td>Clean markdown, no citation markers</td></tr>
+        <tr><td>content_md_with_citations</td><td>Full annotated markdown for audit trail</td></tr>
+        <tr><td>meta JSON</td><td>SEO tags, schema JSON-LD, keywords, key_takeaways</td></tr>
+        <tr><td>run artifact (SQLite)</td><td>input/output/tokens/cost/scores for every agent call</td></tr>
+        <tr><td>link_engine.db</td><td>Injected links map with similarity scores</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /#main -->
+
+<script>
+// === INTERSECTION OBSERVER FOR SECTION REVEAL ===
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
+sections.forEach(s => observer.observe(s));
+
+// === ACTIVE SIDEBAR LINK ===
+const navLinks = document.querySelectorAll('#sidebar nav a');
+const sectionEls = Array.from(document.querySelectorAll('.section'));
+
+function setActive() {
+  let current = '';
+  sectionEls.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', setActive, { passive: true });
+setActive();
+</script>
+
+</body>
+</html>

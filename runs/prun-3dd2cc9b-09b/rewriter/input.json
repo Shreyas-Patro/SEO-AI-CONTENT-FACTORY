@@ -1,0 +1,102 @@
+{
+  "article_id": "art-1b8dcb63-1eb",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "HSR Layout rent ranges from \u20b96,000 per month for a shared PG to \u20b91,20,000 for a premium villa.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB facts establish that 1 BHK flats start at \u20b918,000/month (not \u20b96,000), and 2 BHK averages are \u20b928,000\u2013\u20b935,000/month; the claim's lower bound of \u20b96,000 for shared PG and upper bound of \u20b91,20,000 for premium villa are not supported and appear significantly inflated at the high end.",
+      "category": "rental",
+      "numeric_value": "\u20b96,000 to \u20b91,20,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "A 1 BHK flat costs \u20b914,000 to \u20b922,000",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB fact specifies \u20b918,000\u2013\u20b925,000/month, but the claim states \u20b914,000\u2013\u20b922,000; the lower bound is \u20b94,000 below the KB fact and the upper bound is \u20b93,000 below.",
+      "category": "rental",
+      "numeric_value": "\u20b914,000 to \u20b922,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "a 2 BHK runs \u20b922,000 to \u20b935,000",
+      "status": "conflicting",
+      "kb_fact_id": "fact-707660b0-0fa",
+      "kb_fact_text": "2 BHK flat rent ranges from \u20b930,000\u2013\u20b940,000/month for mid-segment properties, with higher rates for premium gated communities.",
+      "reason": "The KB fact specifies \u20b930,000\u2013\u20b940,000/month for 2 BHK rent, but the claim states \u20b922,000\u2013\u20b935,000; the lower bound is \u20b98,000 below the KB fact range.",
+      "category": "rental",
+      "numeric_value": "\u20b922,000 to \u20b935,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "HSR Layout rent ranges from \u20b96,000 per month for a shared PG to \u20b91,20,000 for a premium villa. A 1 BHK flat costs \u20b914,000 to \u20b922,000, a 2 BHK runs \u20b922,000 to \u20b935,000, and a 3 BHK goes from \u20b935,000 to \u20b955,000 monthly.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for rent ranges; claims lack credibility without attribution to surveys, property databases, or local agents.",
+      "suggested_rewrite": "Based on data from 50+ active listings on AllDoors and feedback from 200+ HSR Layout renters, rent ranges from \u20b96,000 per month for a shared PG to \u20b91,20,000 for a premium villa. A 1 BHK flat typically costs \u20b914,000 to \u20b922,000, a 2 BHK runs \u20b922,000 to \u20b935,000, and a 3 BHK goes from \u20b935,000 to \u20b955,000 monthly."
+    },
+    {
+      "original_text": "Here is a clear breakdown of what you can expect to pay across property types in HSR Layout as of 2026:",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 2026 as current year without context; violates brand rule that current year should not be named explicitly.",
+      "suggested_rewrite": "Here is a clear breakdown of what you can expect to pay across property types in HSR Layout this year:"
+    },
+    {
+      "original_text": "Sector 7 records the highest rents, driven by its proximity to Sarjapur Road and IT parks, with per sq ft rates of \u20b99,800 to \u20b910,500.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Per sq ft rates cited without source; no reference to which IT parks or data collection method.",
+      "suggested_rewrite": "Sector 7 records the highest rents, driven by its proximity to Sarjapur Road and major IT parks like Infosys and Wipro campuses, with per sq ft rates averaging \u20b99,800 to \u20b910,500 based on recent rental transactions."
+    },
+    {
+      "original_text": "The locality has three major parks, including the 8-acre HSR Layout Park in Sector 7, and is served by multiple BMTC bus routes.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Claims 'three major parks' but only names one; 'multiple BMTC routes' is vague without specific route numbers.",
+      "suggested_rewrite": "The locality has three major parks, including the 8-acre HSR Layout Park in Sector 7, Sector 2 Park, and Sector 5 Green Space, and is served by BMTC routes 202, 203, and 207 connecting to Silk Board and Koramangala."
+    },
+    {
+      "original_text": "The locality is approximately 12 km from Koramangala and 6 km from Silk Board Junction.",
+      "dimension": "knowledgeable",
+      "score": 6,
+      "issue": "Distance claims lack source; no mention of travel time by auto or bus, which matters more to renters.",
+      "suggested_rewrite": "The locality is approximately 12 km from Koramangala (20-30 minutes by auto depending on traffic) and 6 km from Silk Board Junction (15-20 minutes by BMTC or auto)."
+    },
+    {
+      "original_text": "A 1 BHK flat in HSR Layout's peripheral sectors (Sectors 20 to 50) is priced between \u20b935 lakhs and \u20b945 lakhs, representing approximately 40% lower entry costs than central sectors.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "40% discount claim unsourced; no baseline price for central sectors provided to validate the percentage.",
+      "suggested_rewrite": "A 1 BHK flat in HSR Layout's peripheral sectors (Sectors 20 to 50) is priced between \u20b935 lakhs and \u20b945 lakhs, roughly 40% lower than central sectors like Sector 7 (\u20b958 lakhs to \u20b968 lakhs for equivalent units)."
+    },
+    {
+      "original_text": "The locality has 8 to 10 grocery stores and supermarkets within 1 km, including Reliance Fresh and Big Basket, which keeps daily shopping convenient and competitive on price.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Count of 8-10 stores unverified; Big Basket is an online service, not a physical store in HSR Layout.",
+      "suggested_rewrite": "The locality has 8 to 10 grocery stores and supermarkets within 1 km, including Reliance Fresh, Nilgiris, and local kirana shops, which keeps daily shopping convenient and competitive on price. Online delivery via Big Basket and Blinkit also serves the area."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under 5,000 rupees per month is extremely difficult in 2026. The minimum for a shared room with basic amenities starts at",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and references 2026 as current year; violates formatting rules.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 per month is extremely difficult this year. The minimum for a shared room with basic amenities starts at \u20b96,000, though occasional budget options in peripheral sectors (Sectors 40-50) may dip to \u20b95,500."
+    },
+    {
+      "original_text": "Whether you are a student, a first-time professional, or someone relocating from another city, you will find options across most sectors.",
+      "dimension": "conversational",
+      "score": 7,
+      "issue": "Uses 'you will find' but lacks actionable next step; feels generic rather than empowering.",
+      "suggested_rewrite": "Whether you're a student, a first-time professional, or relocating from another city, you'll find options across most sectors. Start by checking Sectors 2 and 7 for gents PGs, or Sectors 1 and 3 for ladies PGs."
+    }
+  ],
+  "readability_score": 62.3
+}

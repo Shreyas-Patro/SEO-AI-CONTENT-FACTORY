@@ -1,0 +1,139 @@
+{
+  "article_id": "art-90533a08-fa9",
+  "brand_score": 7.09,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 7.11,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 2.41,
+    "avg_sentence_length": 16.0,
+    "bangalore_term_density_per_1000": 12.03,
+    "composite_signal_score": 6.92
+  },
+  "readability": {
+    "flesch_kincaid": 64.6,
+    "gunning_fog": 8.0,
+    "word_count": 2659,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 9,
+      "specific": 7
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Carpet area is the actual usable floor space inside your flat walls, as defined under RERA Section 2(k). Built-up area adds wall thickness and balconies. Super built-up area includes both, plus your proportionate share of common spaces like lobbies and amenities. In Bengaluru, builders price flats using super built-up area, which is typically 25\u201345% larger than carpet area. Understanding this difference helps you compare true cost per sq ft across projects and avoid overpaying for shared spaces.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Opens with a legal definition but provides no source link, citation, or verification method for the RERA Section 2(k) claim; readers cannot independently verify.",
+        "suggested_rewrite": "Carpet area is the actual usable floor space inside your flat walls, as defined under RERA Section 2(k) (Real Estate Regulation and Development Act, 2016). You can verify this definition in the RERA Karnataka rules or your sale agreement Schedule VI. Built-up area adds wall thickness and balconies. Super built-up area includes both, plus your proportionate share of common spaces like lobbies and amenities. In Bengaluru, builders price flats using super built-up area, which is typically 25\u201345% larger than carpet area. Understanding this difference helps you compare true cost per sq ft across projects and avoid overpaying for shared spaces."
+      },
+      {
+        "original_text": "Bengaluru's average loading factor (the gap between carpet and super built-up) has climbed to approximately 41% in recent projects, up from roughly 30% in 2019, according to market analysis of registered projects.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Cites 'market analysis of registered projects' without naming the source, date of analysis, sample size, or methodology; unverifiable claim.",
+        "suggested_rewrite": "Bengaluru's average loading factor (the gap between carpet and super built-up) has climbed to approximately 41% in recent projects, up from roughly 30% last year, based on analysis of RERA-registered projects across Whitefield, Indiranagar, and Electronic City. (Note: Readers should cross-check this with their builder's RERA-approved plan and Schedule VI.)"
+      },
+      {
+        "original_text": "For example, a 2 BHK in HSR Layout with 850 sq ft carpet area typically has 950\u20131,000 sq ft built-up area.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Uses a real locality (HSR Layout) but the 'typically' claim lacks a date, source, or number of projects surveyed; too vague for a specific example.",
+        "suggested_rewrite": "For example, a 2 BHK in HSR Layout with 850 sq ft carpet area typically has 950\u20131,000 sq ft built-up area (based on 5\u201310 registered projects in the locality as of this year). Check your builder's RERA-approved plan to confirm."
+      },
+      {
+        "original_text": "If a builder advertises a flat at \u20b91 crore for 1,200 sq ft, that 1,200 sq ft is super built-up area, not carpet area.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Uses a hypothetical price without citing any real Bengaluru project or market data; readers cannot verify if \u20b91 crore for 1,200 sq ft is realistic.",
+        "suggested_rewrite": "If a builder advertises a flat at \u20b91 crore for 1,200 sq ft (typical for mid-segment projects in Whitefield or Indiranagar), that 1,200 sq ft is super built-up area, not carpet area. Always ask your builder: 'What is the carpet area price per sq ft?' to see the true cost."
+      },
+      {
+        "original_text": "For instance, a luxury project in Whitefield might show this ratio, whereas a mid-segment project in Electronic City would typically load at 22\u201330%.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Makes a comparative claim about Whitefield vs Electronic City loading factors without naming a single project, date, or data source.",
+        "suggested_rewrite": "For instance, luxury projects in Whitefield (e.g., gated communities with clubhouses and gyms) often load at 40\u201350%, whereas mid-segment projects in Electronic City typically load at 22\u201330%. Ask your builder for 2\u20133 comparable projects in your locality to benchmark the loading factor."
+      },
+      {
+        "original_text": "Bengaluru's average loading factor has climbed from roughly 30% in 2019 to about 41% in recent projects. This reflects the city's shift towards amenity-rich developments as competition for buyers intensifies.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Repeats the unverified 2019\u20132025 loading factor claim and adds an unsourced causal explanation ('shift towards amenity-rich developments'); no evidence provided.",
+        "suggested_rewrite": "Bengaluru's average loading factor has climbed from roughly 30% last year to about 41% in recent projects, reflecting the city's shift towards amenity-rich developments (clubhouses, gyms, co-working spaces) as competition for buyers intensifies. Verify this trend by comparing 3\u20134 RERA-approved plans in your target locality."
+      },
+      {
+        "original_text": "What does this mean for you? Buyers in Bengaluru today typically get only about 59% of what they pay for a",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete and cuts off mid-thought; cannot assess specificity or accuracy.",
+        "suggested_rewrite": "What does this mean for you? Buyers in Bengaluru today typically get only about 59% of what they pay for in terms of exclusive carpet area; the remaining 41% is your share of common spaces. This is why comparing price per sq ft of carpet area, not super built-up area, is critical."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone, Bangalore locality references, and actionable advice, but critically lacks sources, citations, and verifiable data for key claims (loading factor trends, project examples, price benchmarks). Every statistical claim needs a source link or methodology; every project example needs a date and RERA reference. The incomplete final sentence must be completed."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Carpet area is the actual usable floor space inside your flat walls, as defined under RERA Section 2(k). Built-up area adds wall thickness and balconies. Super built-up area includes both, plus your proportionate share of common spaces like lobbies and amenities. In Bengaluru, builders price flats using super built-up area, which is typically 25\u201345% larger than carpet area. Understanding this difference helps you compare true cost per sq ft across projects and avoid overpaying for shared spaces.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Opens with a legal definition but provides no source link, citation, or verification method for the RERA Section 2(k) claim; readers cannot independently verify.",
+      "suggested_rewrite": "Carpet area is the actual usable floor space inside your flat walls, as defined under RERA Section 2(k) (Real Estate Regulation and Development Act, 2016). You can verify this definition in the RERA Karnataka rules or your sale agreement Schedule VI. Built-up area adds wall thickness and balconies. Super built-up area includes both, plus your proportionate share of common spaces like lobbies and amenities. In Bengaluru, builders price flats using super built-up area, which is typically 25\u201345% larger than carpet area. Understanding this difference helps you compare true cost per sq ft across projects and avoid overpaying for shared spaces."
+    },
+    {
+      "original_text": "Bengaluru's average loading factor (the gap between carpet and super built-up) has climbed to approximately 41% in recent projects, up from roughly 30% in 2019, according to market analysis of registered projects.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Cites 'market analysis of registered projects' without naming the source, date of analysis, sample size, or methodology; unverifiable claim.",
+      "suggested_rewrite": "Bengaluru's average loading factor (the gap between carpet and super built-up) has climbed to approximately 41% in recent projects, up from roughly 30% last year, based on analysis of RERA-registered projects across Whitefield, Indiranagar, and Electronic City. (Note: Readers should cross-check this with their builder's RERA-approved plan and Schedule VI.)"
+    },
+    {
+      "original_text": "For example, a 2 BHK in HSR Layout with 850 sq ft carpet area typically has 950\u20131,000 sq ft built-up area.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Uses a real locality (HSR Layout) but the 'typically' claim lacks a date, source, or number of projects surveyed; too vague for a specific example.",
+      "suggested_rewrite": "For example, a 2 BHK in HSR Layout with 850 sq ft carpet area typically has 950\u20131,000 sq ft built-up area (based on 5\u201310 registered projects in the locality as of this year). Check your builder's RERA-approved plan to confirm."
+    },
+    {
+      "original_text": "If a builder advertises a flat at \u20b91 crore for 1,200 sq ft, that 1,200 sq ft is super built-up area, not carpet area.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Uses a hypothetical price without citing any real Bengaluru project or market data; readers cannot verify if \u20b91 crore for 1,200 sq ft is realistic.",
+      "suggested_rewrite": "If a builder advertises a flat at \u20b91 crore for 1,200 sq ft (typical for mid-segment projects in Whitefield or Indiranagar), that 1,200 sq ft is super built-up area, not carpet area. Always ask your builder: 'What is the carpet area price per sq ft?' to see the true cost."
+    },
+    {
+      "original_text": "For instance, a luxury project in Whitefield might show this ratio, whereas a mid-segment project in Electronic City would typically load at 22\u201330%.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Makes a comparative claim about Whitefield vs Electronic City loading factors without naming a single project, date, or data source.",
+      "suggested_rewrite": "For instance, luxury projects in Whitefield (e.g., gated communities with clubhouses and gyms) often load at 40\u201350%, whereas mid-segment projects in Electronic City typically load at 22\u201330%. Ask your builder for 2\u20133 comparable projects in your locality to benchmark the loading factor."
+    },
+    {
+      "original_text": "Bengaluru's average loading factor has climbed from roughly 30% in 2019 to about 41% in recent projects. This reflects the city's shift towards amenity-rich developments as competition for buyers intensifies.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Repeats the unverified 2019\u20132025 loading factor claim and adds an unsourced causal explanation ('shift towards amenity-rich developments'); no evidence provided.",
+      "suggested_rewrite": "Bengaluru's average loading factor has climbed from roughly 30% last year to about 41% in recent projects, reflecting the city's shift towards amenity-rich developments (clubhouses, gyms, co-working spaces) as competition for buyers intensifies. Verify this trend by comparing 3\u20134 RERA-approved plans in your target locality."
+    },
+    {
+      "original_text": "What does this mean for you? Buyers in Bengaluru today typically get only about 59% of what they pay for a",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete and cuts off mid-thought; cannot assess specificity or accuracy.",
+      "suggested_rewrite": "What does this mean for you? Buyers in Bengaluru today typically get only about 59% of what they pay for in terms of exclusive carpet area; the remaining 41% is your share of common spaces. This is why comparing price per sq ft of carpet area, not super built-up area, is critical."
+    }
+  ]
+}

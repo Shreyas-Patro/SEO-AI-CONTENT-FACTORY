@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Output Viewer Mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0d0f1a; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; font-size: 13px; }
+
+  /* Top bar */
+  .topbar { background: #111827; border-bottom: 1px solid #1f2937; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .topbar-label { color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+  .article-select { background: #1f2937; border: 1px solid #374151; border-radius: 6px; color: #e2e8f0; padding: 6px 10px; font-size: 13px; flex: 1; max-width: 420px; cursor: pointer; }
+  .spacer { flex: 1; }
+  .status-badge { font-size: 11px; padding: 3px 10px; border-radius: 10px; }
+  .status-saved { background: #052e16; color: #4ade80; border: 1px solid #166534; }
+  .status-unsaved { background: #431407; color: #fb923c; border: 1px solid #9a3412; }
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 500; border: none; cursor: pointer; transition: opacity 0.15s; white-space: nowrap; }
+  .btn:hover { opacity: 0.85; }
+  .btn-save { background: #1d4ed8; color: #fff; }
+  .btn-download { background: #065f46; color: #6ee7b7; }
+  .btn-icon { font-size: 13px; }
+
+  /* Frontmatter bar */
+  .fm-bar { background: #111827; border-bottom: 1px solid #1f2937; padding: 8px 16px; display: flex; gap: 24px; align-items: center; flex-shrink: 0; flex-wrap: wrap; }
+  .fm-field { display: flex; flex-direction: column; gap: 2px; }
+  .fm-label { color: #4b5563; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .fm-value { color: #e2e8f0; font-size: 12px; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fm-value.slug { color: #60a5fa; font-family: monospace; }
+  .fm-value.type { color: #a78bfa; }
+  .fm-value.wc { color: #34d399; }
+
+  /* Split pane */
+  .split-wrapper { display: flex; flex: 1; overflow: hidden; }
+  .pane { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .pane-header { background: #111827; padding: 6px 14px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid #1f2937; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pane-header.editor { color: #60a5fa; }
+  .pane-header.preview { color: #818cf8; }
+  .pane-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .dot-blue { background: #3b82f6; }
+  .dot-purple { background: #8b5cf6; }
+  .divider { width: 3px; background: #1f2937; flex-shrink: 0; cursor: col-resize; }
+  .divider:hover { background: #3b82f6; }
+
+  /* Editor pane */
+  .editor-area { flex: 1; overflow: auto; padding: 0; background: #0d1117; }
+  .cm-mock { font-family: 'Fira Code', 'Consolas', monospace; font-size: 13px; line-height: 1.75; padding: 16px; height: 100%; }
+  .cm-line { display: flex; }
+  .cm-gutter { color: #374151; width: 32px; text-align: right; padding-right: 12px; user-select: none; flex-shrink: 0; }
+  .cm-content { flex: 1; }
+  .tok-fm-delim { color: #374151; }
+  .tok-fm-key { color: #60a5fa; }
+  .tok-fm-val { color: #a3e635; }
+  .tok-h1 { color: #f472b6; font-weight: bold; }
+  .tok-h2 { color: #fb923c; font-weight: bold; }
+  .tok-body { color: #e2e8f0; }
+  .tok-bold { color: #fbbf24; font-weight: bold; }
+  .tok-link-bracket { color: #818cf8; }
+  .tok-link-text { color: #4ade80; }
+  .tok-link-paren { color: #818cf8; }
+  .tok-link-url { color: #60a5fa; text-decoration: underline; }
+  .tok-list { color: #a78bfa; }
+  .cursor { display: inline-block; width: 2px; height: 14px; background: #60a5fa; vertical-align: middle; animation: blink 1s step-end infinite; margin-left: 1px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Preview pane */
+  .preview-area { flex: 1; overflow: auto; padding: 20px 24px; background: #0f1117; }
+  .preview-area h1 { font-size: 20px; font-weight: 700; color: #f1f5f9; margin-bottom: 12px; line-height: 1.3; }
+  .preview-area h2 { font-size: 16px; font-weight: 600; color: #cbd5e1; margin: 16px 0 8px; }
+  .preview-area p { color: #94a3b8; line-height: 1.75; margin-bottom: 12px; font-size: 13px; }
+  .preview-area a { color: #60a5fa; text-decoration: underline; }
+  .preview-area strong { color: #f1f5f9; }
+  .preview-area ul { padding-left: 20px; color: #94a3b8; line-height: 1.75; font-size: 13px; }
+  .preview-area li { margin-bottom: 4px; }
+  .preview-area li a { color: #60a5fa; }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <span class="topbar-label">Article</span>
+  <select class="article-select">
+    <option>how-to-build-a-granny-flat.md</option>
+    <option>granny-flat-cost-guide.md</option>
+    <option>planning-permits-explained.md</option>
+    <option>council-approval-process.md</option>
+  </select>
+  <span class="spacer"></span>
+  <span class="status-badge status-unsaved">● Unsaved changes</span>
+  <button class="btn btn-save"><span class="btn-icon">💾</span> Save</button>
+  <button class="btn btn-download"><span class="btn-icon">↓</span> Download .md</button>
+</div>
+
+<!-- Frontmatter bar -->
+<div class="fm-bar">
+  <div class="fm-field">
+    <span class="fm-label">SEO Title</span>
+    <span class="fm-value" title="How to Build a Granny Flat in Australia — Complete 2024 Guide">How to Build a Granny Flat in Australia — Complete 2024 Guide</span>
+  </div>
+  <div class="fm-field">
+    <span class="fm-label">Meta Description</span>
+    <span class="fm-value" title="Step-by-step guide to building a granny flat, covering planning permits, council approval, costs, and construction.">Step-by-step guide to building a granny flat, covering planning…</span>
+  </div>
+  <div class="fm-field">
+    <span class="fm-label">Slug</span>
+    <span class="fm-value slug">/how-to-build-a-granny-flat</span>
+  </div>
+  <div class="fm-field">
+    <span class="fm-label">Type</span>
+    <span class="fm-value type">hub</span>
+  </div>
+  <div class="fm-field">
+    <span class="fm-label">Words</span>
+    <span class="fm-value wc">3,412</span>
+  </div>
+  <div class="fm-field">
+    <span class="fm-label">Links Injected</span>
+    <span class="fm-value wc">8</span>
+  </div>
+</div>
+
+<!-- Split pane -->
+<div class="split-wrapper">
+
+  <!-- Editor pane -->
+  <div class="pane">
+    <div class="pane-header editor"><span class="pane-dot dot-blue"></span> Markdown Editor</div>
+    <div class="editor-area">
+      <div class="cm-mock">
+        <div class="cm-line"><span class="cm-gutter">1</span><span class="cm-content tok-fm-delim">---</span></div>
+        <div class="cm-line"><span class="cm-gutter">2</span><span class="cm-content"><span class="tok-fm-key">title:</span> <span class="tok-fm-val">"How to Build a Granny Flat in Australia"</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">3</span><span class="cm-content"><span class="tok-fm-key">slug:</span> <span class="tok-fm-val">/how-to-build-a-granny-flat</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">4</span><span class="cm-content"><span class="tok-fm-key">seo_title:</span> <span class="tok-fm-val">"How to Build a Granny Flat in Australia — 2024"</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">5</span><span class="cm-content"><span class="tok-fm-key">meta_description:</span> <span class="tok-fm-val">"Step-by-step guide to building..."</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">6</span><span class="cm-content"><span class="tok-fm-key">article_type:</span> <span class="tok-fm-val">hub</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">7</span><span class="cm-content tok-fm-delim">---</span></div>
+        <div class="cm-line"><span class="cm-gutter">8</span><span class="cm-content">&nbsp;</span></div>
+        <div class="cm-line"><span class="cm-gutter">9</span><span class="cm-content tok-h1"># How to Build a Granny Flat in Australia</span></div>
+        <div class="cm-line"><span class="cm-gutter">10</span><span class="cm-content">&nbsp;</span></div>
+        <div class="cm-line"><span class="cm-gutter">11</span><span class="cm-content tok-body">A granny flat, also known as a <span class="tok-bold">**secondary dwelling**</span>, is a self-contained</span></div>
+        <div class="cm-line"><span class="cm-gutter">12</span><span class="cm-content tok-body">residential unit built on the same lot as a primary home. Before you begin,</span></div>
+        <div class="cm-line"><span class="cm-gutter">13</span><span class="cm-content tok-body">make sure to <span class="tok-link-bracket">[</span><span class="tok-link-text">check your planning permits</span><span class="tok-link-bracket">]</span><span class="tok-link-paren">(</span><span class="tok-link-url">/planning-permits-explained</span><span class="tok-link-paren">)</span> first.</span></div>
+        <div class="cm-line"><span class="cm-gutter">14</span><span class="cm-content">&nbsp;</span></div>
+        <div class="cm-line"><span class="cm-gutter">15</span><span class="cm-content tok-h2">## Planning &amp; Approval</span></div>
+        <div class="cm-line"><span class="cm-gutter">16</span><span class="cm-content">&nbsp;</span></div>
+        <div class="cm-line"><span class="cm-gutter">17</span><span class="cm-content tok-body">Council approval timelines vary by state. Understanding the</span></div>
+        <div class="cm-line"><span class="cm-gutter">18</span><span class="cm-content tok-body"><span class="tok-link-bracket">[</span><span class="tok-link-text">council approval process</span><span class="tok-link-bracket">]</span><span class="tok-link-paren">(</span><span class="tok-link-url">/council-approval-process</span><span class="tok-link-paren">)</span> early saves months.</span></div>
+        <div class="cm-line"><span class="cm-gutter">19</span><span class="cm-content">&nbsp;</span></div>
+        <div class="cm-line"><span class="cm-gutter">20</span><span class="cm-content tok-body">Key steps:<span class="cursor"></span></span></div>
+        <div class="cm-line"><span class="cm-gutter">21</span><span class="cm-content"><span class="tok-list">-</span> <span class="tok-body">Submit a Development Application (DA)</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">22</span><span class="cm-content"><span class="tok-list">-</span> <span class="tok-body">Get BASIX certificate (NSW)</span></span></div>
+        <div class="cm-line"><span class="cm-gutter">23</span><span class="cm-content"><span class="tok-list">-</span> <span class="tok-body">Engage a registered builder</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Preview pane -->
+  <div class="pane">
+    <div class="pane-header preview"><span class="pane-dot dot-purple"></span> Rendered Preview</div>
+    <div class="preview-area">
+      <h1>How to Build a Granny Flat in Australia</h1>
+      <p>A granny flat, also known as a <strong>secondary dwelling</strong>, is a self-contained residential unit built on the same lot as a primary home. Before you begin, make sure to <a href="#">check your planning permits</a> first.</p>
+      <h2>Planning &amp; Approval</h2>
+      <p>Council approval timelines vary by state. Understanding the <a href="#">council approval process</a> early saves months.</p>
+      <p>Key steps:</p>
+      <ul>
+        <li>Submit a Development Application (DA)</li>
+        <li>Get BASIX certificate (NSW)</li>
+        <li>Engage a registered builder</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

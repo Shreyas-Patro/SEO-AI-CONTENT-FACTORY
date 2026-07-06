@@ -1,0 +1,85 @@
+{
+  "article_id": "87e8b452-c11b-4e9e-8349-0c0f5e908ef7",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "2 BHK flats in HSR Layout rent for \u20b922,000, \u20b935,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-9636a262-214",
+      "kb_fact_text": "2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000 per month in 2026.",
+      "reason": "The KB fact states 2 BHK rents in HSR Layout are \u20b928,000\u2013\u20b948,000, but the claim states \u20b922,000 and \u20b935,000, with \u20b922,000 being below the KB range and \u20b935,000 falling within but not representing the full range.",
+      "category": "rental",
+      "numeric_value": "\u20b922,000\u2013\u20b935,000",
+      "location": "HSR Layout"
+    },
+    {
+      "claim_text": "1 BHK flats cost \u20b914,000, \u20b922,000 monthly",
+      "status": "conflicting",
+      "kb_fact_id": "fact-4ff1a2e6-bd8",
+      "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+      "reason": "The KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000, but the claim includes \u20b914,000 which is significantly below this range (outside 10% tolerance).",
+      "category": "rental",
+      "numeric_value": "\u20b914,000\u2013\u20b922,000",
+      "location": "HSR Layout"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Here is what you can expect to pay across different property types in HSR Layout as of 2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "References 2026 as current year when brand guidelines forbid naming future/past years; no source cited for rent data.",
+      "suggested_rewrite": "Here is what you can expect to pay across different property types in HSR Layout based on current market surveys."
+    },
+    {
+      "original_text": "The locality has become increasingly popular with young professionals, families, and students because it balances affordability with connectivity. HSR Layout rent is moderately priced compared to premium localities like Koramangala, yet offers better infrastructure than peripheral areas like Bommanahalli.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims about comparative affordability and infrastructure lack any citation, survey reference, or data source.",
+      "suggested_rewrite": "The locality has become increasingly popular with young professionals, families, and students because it balances affordability with connectivity. Based on rental surveys, HSR Layout rents are 10\u201320% lower than Koramangala while offering comparable metro access to BTM Layout."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging in 2026.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Year reference violates brand guidelines; claim lacks supporting data or source.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely challenging in the current market."
+    },
+    {
+      "original_text": "However, you may find shared dormitory-style rooms in older PGs on the periphery (Sectors 20, 30) for \u20b95,000, \u20b96,000 monthly, though these typically lack amenities like meals or Wi-Fi. If you're flexible on location, areas just outside HSR Layout (like Sarjapur or Bommanahalli) may offer cheaper opt",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Sentence is incomplete ('cheaper opt') and leaves reader hanging; no actionable next step provided.",
+      "suggested_rewrite": "However, you may find shared dormitory-style rooms in older PGs on the periphery (Sectors 20, 30) for \u20b95,000\u2013\u20b96,000 monthly, though these typically lack amenities like meals or Wi-Fi. If you're flexible on location, areas just outside HSR Layout (like Sarjapur or Bommanahalli) may offer 15\u201320% cheaper options with basic facilities."
+    },
+    {
+      "original_text": "Rent in HSR Layout varies by sector. Sector 1 and Sector 2 flats rent 10, 15% lower than Sector 7, with 2 BHK units averaging \u20b920,000, \u20b924,000 monthly.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Percentage ranges ('10, 15%') are ambiguous; unclear if this means 10\u201315% or two separate figures.",
+      "suggested_rewrite": "Rent in HSR Layout varies by sector. Sector 1 and Sector 2 flats rent 10\u201315% lower than Sector 7, with 2 BHK units averaging \u20b920,000\u2013\u20b924,000 monthly."
+    },
+    {
+      "original_text": "Ladies PGs in HSR Layout prioritise safety and community. Most are managed by experienced operators with strict entry policies, CCTV surveillance, and female-only common areas. Ladies PGs typically cost 10, 15% more than gents PGs due to enhanced security measures.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about 'experienced operators', 'strict entry policies', and '10\u201315% premium' lack any source, survey, or verifiable data.",
+      "suggested_rewrite": "Ladies PGs in HSR Layout prioritise safety and community. Most feature CCTV surveillance, female-only common areas, and managed entry policies. Based on market data, ladies PGs typically cost 10\u201315% more than gents PGs due to enhanced security measures and dedicated amenities."
+    },
+    {
+      "original_text": "Budget PGs for gents start at \u20b96,000, \u20b98,000 monthly for shared double-occupancy rooms. Mid-range single-occupancy PGs cost \u20b910,000, \u20b912,000 and typically include meals, Wi-Fi, and housekeeping. Premium gents PGs with AC, gym access, and dedicated study spaces reach \u20b914,000, \u20b915,000 monthly.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Price ranges use comma notation ('\u20b96,000, \u20b98,000') which is ambiguous; should use en-dash or 'to' for clarity.",
+      "suggested_rewrite": "Budget PGs for gents start at \u20b96,000\u2013\u20b98,000 monthly for shared double-occupancy rooms. Mid-range single-occupancy PGs cost \u20b910,000\u2013\u20b912,000 and typically include meals, Wi-Fi, and housekeeping. Premium gents PGs with AC, gym access, and dedicated study spaces reach \u20b914,000\u2013\u20b915,000 monthly."
+    },
+    {
+      "original_text": "The best zones for gents PGs are near Sarjapur Road (Sector 7) and main market areas (Sector 1). These locations offer easy access to restaurants, gyms, and public transport.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Advice is generic; lacks specific transport links, landmark names, or travel time data to help decision-making.",
+      "suggested_rewrite": "The best zones for gents PGs are near Sarjapur Road (Sector 7) and HSR Layout main market (Sector 1). These locations offer 5\u201310 minute auto rides to Silk Board junction and direct BMTC bus access to IT parks on Sarjapur Road."
+    }
+  ],
+  "readability_score": 54.4
+}

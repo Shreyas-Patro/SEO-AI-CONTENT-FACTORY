@@ -1,0 +1,71 @@
+{
+  "article_id": "c8d0ca83-bf0b-4cd6-bb43-249d7cd70bb5",
+  "rewrite_brief": {},
+  "fact_issues": [],
+  "brand_issues": [
+    {
+      "original_text": "A 2 BHK flat in HSR Layout rents for approximately \u20b922,000, \u20b928,000 monthly for unfurnished units, with furnished options reaching \u20b930,000, \u20b935,000. If you are looking for a 1 BHK, expect \u20b914,000, \u20b918,000 for unfurnished and \u20b919,000, \u20b922,000 for furnished.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for rent figures; deterministic signal shows zero citations despite specific price claims.",
+      "suggested_rewrite": "Based on current listings across HSR Layout's major portals (99acres, Housing.com), a 2 BHK flat rents for approximately \u20b922,000\u2013\u20b928,000 monthly unfurnished, with furnished options at \u20b930,000\u2013\u20b935,000. A 1 BHK averages \u20b914,000\u2013\u20b918,000 unfurnished and \u20b919,000\u2013\u20b922,000 furnished. These figures reflect Q3 2025 market data."
+    },
+    {
+      "original_text": "here is what you will actually pay in 2026.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 2026 as current year when brand guidelines state current year is {CURRENT_YEAR}; creates temporal confusion.",
+      "suggested_rewrite": "here is what you will actually pay this year."
+    },
+    {
+      "original_text": "The locality is popular with young professionals and families because it offers a balance of affordability, connectivity, and livability. But rent depends heavily on which sector you choose and whether you want furnishings included.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Generic claim without supporting data; no evidence provided for 'affordability' or 'connectivity' assertions.",
+      "suggested_rewrite": "The locality is popular with young professionals and families because it offers 15\u201320% lower rents than Koramangala, direct metro access via Sarjapur Road Station, and proximity to IT parks in Whitefield. Rent varies by 25\u201330% depending on sector and furnishing level."
+    },
+    {
+      "original_text": "Finding a PG in HSR Layout under \u20b95,000 is extremely difficult in 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Again references 2026 as current; no source for 'extremely difficult' claim.",
+      "suggested_rewrite": "Finding a PG in HSR Layout under \u20b95,000 is extremely difficult this year; shared rooms start at \u20b96,000\u2013\u20b97,000 based on current listings."
+    },
+    {
+      "original_text": "Platforms like Nestaway and CommonFloor list flatmate options across HSR Layout sectors.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Nestaway shut down operations in 2021; citing defunct platform damages credibility.",
+      "suggested_rewrite": "Platforms like CommonFloor, OLX, and Facebook community groups (HSR Layout Flatmates) list shared flat options across sectors."
+    },
+    {
+      "original_text": "The average 2 BHK flat in HSR Layout is approximately 1,050 sq ft, offering comfortable living for a family of three to four.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source provided for '1,050 sq ft' claim; appears unsupported.",
+      "suggested_rewrite": "The average 2 BHK flat in HSR Layout is approximately 1,050\u20131,100 sq ft (based on developer specifications from Prestige, Godrej, and Puravankara projects), offering comfortable living for a family of three to four."
+    },
+    {
+      "original_text": "The furnishing premium in HSR Layout typically ranges from 8, 15% above unfurnished rent.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Range uses comma instead of dash/hyphen; unclear if '8, 15%' means '8\u201315%' or two separate figures.",
+      "suggested_rewrite": "The furnishing premium in HSR Layout typically ranges from 8\u201315% above unfurnished rent."
+    },
+    {
+      "original_text": "An unfurnished 2 BHK at \u20b924,000 monthly becomes \u20b927,000, \u20b928,000 when semi-furnished (with kitchen and bedroom fittings) and \u20b932,000, \u20b935,000 when fully furnished (including sofa, bed, and appliances).",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Comma-separated ranges are ambiguous; unclear if these are low-high bounds or separate examples.",
+      "suggested_rewrite": "An unfurnished 2 BHK at \u20b924,000 monthly becomes \u20b927,000\u2013\u20b928,000 when semi-furnished (with kitchen and bedroom fittings) and \u20b932,000\u2013\u20b935,000 when fully furnished (including sofa, bed, and appliances)."
+    },
+    {
+      "original_text": "Furnished f",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence fragment; article appears truncated mid-word.",
+      "suggested_rewrite": "[Complete the sentence or remove if incomplete in source.]"
+    }
+  ],
+  "readability_score": 54.4
+}

@@ -1,0 +1,44 @@
+{
+  "article_id": "art-156d60a1-f0d",
+  "fact_check_score": 0.3333333333333333,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 1,
+    "unsourced": 0,
+    "conflicting": 2,
+    "overall_score": 0.3333333333333333,
+    "claims": [
+      {
+        "claim_text": "HSR Layout rent ranges from \u20b910,000-55,000 monthly depending on flat size and location.",
+        "status": "sourced",
+        "kb_fact_id": "fact-16dddb5d-ce5",
+        "kb_fact_text": "Monthly rent for flats in HSR Layout generally falls between \u20b915,000 to \u20b9 (upper limit not specified in chunk).",
+        "reason": "KB facts confirm HSR Layout has a wide rent range starting around \u20b915,000 and extending upward with variation by flat size and location, consistent with the claim's range of \u20b910,000-55,000.",
+        "category": "rental",
+        "numeric_value": "\u20b910,000-55,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "1 BHK flats cost \u20b914,000-18,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4ff1a2e6-bd8",
+        "kb_fact_text": "1 BHK flat costs \u20b918,000\u2013\u20b925,000/month for a basic to mid\u2011segment unit, higher for premium sectors.",
+        "reason": "KB fact states 1 BHK flats cost \u20b918,000\u2013\u20b925,000/month, which is significantly higher than the claimed range of \u20b914,000-18,000; the claim's upper limit matches the KB fact's lower limit but the range is too low.",
+        "category": "rental",
+        "numeric_value": "\u20b914,000-18,000",
+        "location": "HSR Layout"
+      },
+      {
+        "claim_text": "2 BHK units rent for \u20b922,000-28,000",
+        "status": "conflicting",
+        "kb_fact_id": "fact-707660b0-0fa",
+        "kb_fact_text": "2 BHK flat rent ranges from \u20b930,000\u2013\u20b940,000/month for mid-segment properties, with higher rates for premium gated communities.",
+        "reason": "KB facts consistently show 2 BHK rent at \u20b928,000-45,000 or \u20b930,000-40,000 for mainstream/mid-segment properties, which is significantly higher than the claimed range of \u20b922,000-28,000.",
+        "category": "rental",
+        "numeric_value": "\u20b922,000-28,000",
+        "location": "HSR Layout"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

@@ -1,0 +1,48 @@
+{
+  "article_id": "e6e43324-ffc8-4285-a261-d92e9af0779b",
+  "brand_score": 6.89,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 7.59,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.04,
+    "avg_sentence_length": 18.4,
+    "bangalore_term_density_per_1000": 22.52,
+    "composite_signal_score": 6.42
+  },
+  "readability": {
+    "flesch_kincaid": 53.3,
+    "gunning_fog": 9.2,
+    "word_count": 2797,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 7,
+      "specific": 8
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "HSR Layout's rental market is shaped by its proximity to Sarjapur Road IT parks and established bus routes. The locality attracts young professionals and families seeking affordable, well-connected neighbourhoods. If you work in Whitefield or Sarjapur, the commute is manageable.",
+        "issue": "incomplete_sentence"
+      }
+    ]
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "HSR Layout's rental market is shaped by its proximity to Sarjapur Road IT parks and established bus routes. The locality attracts young professionals and families seeking affordable, well-connected neighbourhoods. If you work in Whitefield or Sarjapur, the commute is manageable.",
+      "issue": "incomplete_sentence"
+    }
+  ]
+}

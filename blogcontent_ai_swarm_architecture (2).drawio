@@ -1,0 +1,495 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="bkRNiN8QOX84PT-P26-a" name="Page-1">
+    <mxGraphModel dx="2133" dy="1096" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1a1a1a;" value="BlogContent AI Agent Swarm — Master Architecture" vertex="1">
+          <mxGeometry height="40" width="1054" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;" value="3 LangGraph Subgraphs · 13 Agents · HTML UI · FastAPI Backend · SQLite + ChromaDB · MemorySaver Checkpointer" vertex="1">
+          <mxGeometry height="20" width="1054" x="300" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#d6b656;fontColor=#333333;arcSize=4;" value="" vertex="1">
+          <mxGeometry height="270" width="240" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=12;" value="Legend" vertex="1">
+          <mxGeometry height="20" width="220" x="30" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Layer 1 Agent" vertex="1">
+          <mxGeometry height="24" width="120" x="30" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Layer 2 Agent" vertex="1">
+          <mxGeometry height="24" width="120" x="30" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Layer 3 Agent" vertex="1">
+          <mxGeometry height="24" width="120" x="30" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Human Gate / Decision" vertex="1">
+          <mxGeometry height="30" width="120" x="30" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="External Service / DB" vertex="1">
+          <mxGeometry height="24" width="120" x="30" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="API Endpoint" vertex="1">
+          <mxGeometry height="24" width="120" x="30" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;fontSize=10;" value="Standalone Process" vertex="1">
+          <mxGeometry height="24" width="120" x="30" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="Conditional Edge" vertex="1">
+          <mxGeometry height="30" width="85" x="165" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="l8_line" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#d6b656;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="158" y="219" />
+              <mxPoint x="163" y="219" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ui_bg" parent="1" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="HTML UI Frontend" vertex="1">
+          <mxGeometry height="110" width="1054" x="300" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="html_file" parent="ui_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="&lt;b&gt;index.html / app.html&lt;/b&gt;&lt;br&gt;Main UI entry point" vertex="1">
+          <mxGeometry height="50" width="160" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_form" parent="ui_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="&lt;b&gt;Topic Input Form&lt;/b&gt;&lt;br&gt;topic, tenant_id, run settings" vertex="1">
+          <mxGeometry height="50" width="160" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_dashboard" parent="ui_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="&lt;b&gt;Run Dashboard&lt;/b&gt;&lt;br&gt;Status, progress, gate buttons" vertex="1">
+          <mxGeometry height="50" width="160" x="380" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_results" parent="ui_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="&lt;b&gt;Results Viewer&lt;/b&gt;&lt;br&gt;Articles, SEO data, outlines" vertex="1">
+          <mxGeometry height="50" width="160" x="560" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_upload" parent="ui_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="&lt;b&gt;Research Doc Upload&lt;/b&gt;&lt;br&gt;POST /runs/{run_id}/ingest" vertex="1">
+          <mxGeometry height="50" width="160" x="740" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_stream" parent="ui_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="&lt;b&gt;SSE / Streaming Display&lt;/b&gt;&lt;br&gt;Real-time agent output" vertex="1">
+          <mxGeometry height="50" width="114" x="920" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="api_bg" parent="1" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" value="FastAPI Backend  (api/server.py  or  main.py)" vertex="1">
+          <mxGeometry height="110" width="1054" x="300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_new" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/new&lt;/b&gt;&lt;br&gt;Create run, invoke L1 graph" vertex="1">
+          <mxGeometry height="50" width="160" x="20" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_l1" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/{id}/layer/l1&lt;/b&gt;&lt;br&gt;(Re-)invoke Layer 1 graph" vertex="1">
+          <mxGeometry height="50" width="160" x="200" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_gate" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/{id}/gate/approve&lt;/b&gt;&lt;br&gt;Set gate_status=approved" vertex="1">
+          <mxGeometry height="50" width="160" x="380" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_l2" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/{id}/layer/l2&lt;/b&gt;&lt;br&gt;Invoke Layer 2 graph" vertex="1">
+          <mxGeometry height="50" width="160" x="560" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_ingest" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/{id}/ingest&lt;/b&gt;&lt;br&gt;Upload research docs" vertex="1">
+          <mxGeometry height="50" width="160" x="740" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_gaps" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/{id}/analyze-gaps&lt;/b&gt;&lt;br&gt;Trigger gap analysis" vertex="1">
+          <mxGeometry height="50" width="160" x="560" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ep_l3" parent="api_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;POST /runs/{id}/layer/l3&lt;/b&gt;&lt;br&gt;Invoke Layer 3 graph" vertex="1">
+          <mxGeometry height="50" width="114" x="920" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_ui_new" edge="1" parent="1" source="ui_form" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="ep_new" value="topic, tenant_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_ui_gate" edge="1" parent="1" source="ui_dashboard" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="ep_gate" value="approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_ui_ingest" edge="1" parent="1" source="ui_upload" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="ep_ingest" value="file bytes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="orch_bg" parent="1" style="swimlane;startSize=30;fillColor=#f0f0f0;strokeColor=#666666;fontStyle=1;fontSize=13;" value="orchestrator.py — Sequential Invocation Controller" vertex="1">
+          <mxGeometry height="80" width="1054" x="300" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="orch" parent="orch_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;fontSize=10;" value="&lt;b&gt;Orchestrator&lt;/b&gt;&lt;br&gt;Checks gate_status before L2 and L3 invocation.&lt;br&gt;Passes run_id, topic, tenant_id as input state to each graph." vertex="1">
+          <mxGeometry height="34" width="1014" x="20" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_api_orch" edge="1" parent="1" source="ep_new" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="orch" value="invoke">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_bg" parent="1" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="Layer 1 Graph  —  build_layer1_graph()  |  Thread: {run_id}-l1  |  MemorySaver  |  LINEAR CHAIN" vertex="1">
+          <mxGeometry height="190" width="1054" x="300" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_start" parent="l1_bg" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a1a;fontColor=#ffffff;strokeColor=#1a1a1a;fontSize=10;fontStyle=1;" value="START" vertex="1">
+          <mxGeometry height="36" width="60" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_trend" parent="l1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_trend_scout&lt;/b&gt;&lt;br&gt;Agent: TrendScoutAgent&lt;br&gt;Reads: topic, tenant_id&lt;br&gt;Writes: trending_topics[], raw_trends&lt;br&gt;Tools: web_search, serp_api, trends_api&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="110" width="175" x="100" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_comp" parent="l1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_competitor_spy&lt;/b&gt;&lt;br&gt;Agent: CompetitorSpyAgent&lt;br&gt;Reads: trending_topics, topic&lt;br&gt;Writes: competitor_data{}, competitor_urls[]&lt;br&gt;Tools: web_scraper, serp_api&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="110" width="175" x="295" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_kw" parent="l1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_keyword_mapper&lt;/b&gt;&lt;br&gt;Agent: KeywordMapperAgent&lt;br&gt;Reads: trending_topics, competitor_data&lt;br&gt;Writes: keyword_clusters{}, primary_keywords[]&lt;br&gt;Tools: keyword_tool, semrush_api&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="110" width="175" x="490" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_seo" parent="l1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_seo_intelligence_engine&lt;/b&gt;&lt;br&gt;Agent: SEOIntelligenceAgent&lt;br&gt;Reads: keyword_clusters, competitor_data&lt;br&gt;Writes: seo_analysis{}, serp_data{}, search_intent&lt;br&gt;Tools: serp_api, seo_analyzer&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="110" width="185" x="685" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_end" parent="l1_bg" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a1a;fontColor=#ffffff;strokeColor=#1a1a1a;fontSize=10;fontStyle=1;" value="END" vertex="1">
+          <mxGeometry height="36" width="60" x="890" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_0" edge="1" parent="l1_bg" source="l1_start" style="edgeStyle=orthogonalEdgeStyle;" target="l1_trend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_1" edge="1" parent="l1_bg" source="l1_trend" style="edgeStyle=orthogonalEdgeStyle;" target="l1_comp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_2" edge="1" parent="l1_bg" source="l1_comp" style="edgeStyle=orthogonalEdgeStyle;" target="l1_kw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_3" edge="1" parent="l1_bg" source="l1_kw" style="edgeStyle=orthogonalEdgeStyle;" target="l1_seo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_4" edge="1" parent="l1_bg" source="l1_seo" style="edgeStyle=orthogonalEdgeStyle;" target="l1_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_orch_l1" edge="1" parent="1" source="orch" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="l1_bg" value="graph.invoke({run_id, topic, tenant_id})">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gate1_bg" parent="1" style="swimlane;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="Between-Layer Step 1 — Human Review Gate (NOT a graph node)" vertex="1">
+          <mxGeometry height="100" width="1054" x="300" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="gate1_dash" parent="gate1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Dashboard Review&lt;/b&gt;&lt;br&gt;User reviews L1 output:&lt;br&gt;trending topics, keywords, SEO analysis" vertex="1">
+          <mxGeometry height="50" width="220" x="20" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="gate1_decision" parent="gate1_bg" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" value="Approve?" vertex="1">
+          <mxGeometry height="56" width="120" x="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="gate1_approve" parent="gate1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;POST /gate/approve&lt;/b&gt;&lt;br&gt;Sets gate_status = approved&lt;br&gt;in run state / DB" vertex="1">
+          <mxGeometry height="50" width="200" x="527" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate1_dash_dec" edge="1" parent="gate1_bg" source="gate1_dash" style="edgeStyle=orthogonalEdgeStyle;" target="gate1_decision" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate1_yes" edge="1" parent="gate1_bg" source="gate1_decision" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="gate1_approve" value="YES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gate1_reject" parent="gate1_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Reject / Edit&lt;br&gt;(re-run or modify topic)" vertex="1">
+          <mxGeometry height="44" width="160" x="800" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_l1_gate1" edge="1" parent="1" source="l1_bg" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="gate1_bg" value="L1 complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_bg" parent="1" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" value="Layer 2 Graph  —  build_layer2_graph()  |  Thread: {run_id}-l2  |  MemorySaver  |  LINEAR CHAIN  |  Requires: gate_status == approved" vertex="1">
+          <mxGeometry height="190" width="1054" x="300" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_start" parent="l2_bg" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a1a;fontColor=#ffffff;strokeColor=#1a1a1a;fontSize=10;fontStyle=1;" value="START" vertex="1">
+          <mxGeometry height="36" width="60" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_arch" parent="l2_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_content_architect&lt;/b&gt;&lt;br&gt;Agent: ContentArchitectAgent&lt;br&gt;Reads: seo_analysis, keyword_clusters, topic&lt;br&gt;Writes: article_outlines[], cluster_id (SQLite)&lt;br&gt;content_plan{}, article_queue[]&lt;br&gt;Tools: outline_generator&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="130" width="195" x="100" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_faq" parent="l2_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_faq_architect&lt;/b&gt;&lt;br&gt;Agent: FAQArchitectAgent&lt;br&gt;Reads: article_outlines, keyword_clusters&lt;br&gt;Writes: faq_sets{}, paa_questions[]&lt;br&gt;(People Also Ask integration)&lt;br&gt;Tools: serp_paa_tool&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="130" width="195" x="315" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_rp" parent="l2_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_research_prompt&lt;/b&gt;&lt;br&gt;Agent: ResearchPromptAgent&lt;br&gt;Reads: article_outlines, faq_sets, seo_analysis&lt;br&gt;Writes: research_prompts[], research_brief&lt;br&gt;(Prompts for human researcher)&lt;br&gt;Tools: prompt_formatter&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="130" width="195" x="530" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_end" parent="l2_bg" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a1a;fontColor=#ffffff;strokeColor=#1a1a1a;fontSize=10;fontStyle=1;" value="END" vertex="1">
+          <mxGeometry height="36" width="60" x="750" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2_0" edge="1" parent="l2_bg" source="l2_start" style="edgeStyle=orthogonalEdgeStyle;" target="l2_arch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2_1" edge="1" parent="l2_bg" source="l2_arch" style="edgeStyle=orthogonalEdgeStyle;" target="l2_faq" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2_2" edge="1" parent="l2_bg" source="l2_faq" style="edgeStyle=orthogonalEdgeStyle;" target="l2_rp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2_3" edge="1" parent="l2_bg" source="l2_rp" style="edgeStyle=orthogonalEdgeStyle;" target="l2_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_gate1_l2" edge="1" parent="1" source="gate1_approve" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;dashed=1;" target="l2_bg" value="gate_status == approved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="interlude_bg" parent="1" style="swimlane;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="Between-Layer Steps 2 &amp; 3 — Research Ingestion + Gap Analysis (NOT graph nodes)" vertex="1">
+          <mxGeometry height="114" width="1054" x="300" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="inter_upload" parent="interlude_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Research Doc Upload&lt;/b&gt;&lt;br&gt;POST /runs/{id}/ingest&lt;br&gt;Human uploads PDF/DOCX research" vertex="1">
+          <mxGeometry height="54" width="190" x="20" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="inter_vectorize" parent="interlude_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Document Vectorization&lt;/b&gt;&lt;br&gt;Chunk + embed + store&lt;br&gt;into ChromaDB vector store" vertex="1">
+          <mxGeometry height="54" width="190" x="230" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="inter_gap" parent="interlude_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;fontSize=10;" value="&lt;b&gt;ClusterGapAnalysisAgent.run()&lt;/b&gt;&lt;br&gt;POST /runs/{id}/analyze-gaps&lt;br&gt;Standalone — not in graph&lt;br&gt;Writes: gap_analysis{} to state/DB" vertex="1">
+          <mxGeometry height="54" width="220" x="440" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="inter_gate2" parent="interlude_bg" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Human Gate 2&lt;/b&gt;&lt;br&gt;Review outlines + gap analysis&lt;br&gt;POST /gate/approve → L3" vertex="1">
+          <mxGeometry height="70" width="160" x="700" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inter_1" edge="1" parent="interlude_bg" source="inter_upload" style="edgeStyle=orthogonalEdgeStyle;" target="inter_vectorize" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inter_2" edge="1" parent="interlude_bg" source="inter_vectorize" style="edgeStyle=orthogonalEdgeStyle;" target="inter_gap" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inter_3" edge="1" parent="interlude_bg" source="inter_gap" style="edgeStyle=orthogonalEdgeStyle;" target="inter_gate2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_l2_inter" edge="1" parent="1" source="l2_bg" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="interlude_bg" value="L2 complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_bg" parent="1" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" value="Layer 3 Graph  —  build_layer3_graph()  |  Thread: {run_id}-l3  |  MemorySaver  |  recursion_limit=200  |  QUALITY LOOP" vertex="1">
+          <mxGeometry height="600" width="1054" x="300" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_start" parent="l3_bg" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a1a;fontColor=#ffffff;strokeColor=#1a1a1a;fontSize=10;fontStyle=1;" value="START" vertex="1">
+          <mxGeometry height="36" width="60" x="20" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_init" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_layer3_init&lt;/b&gt;&lt;br&gt;Reads: article_queue[], cluster_id&lt;br&gt;Writes: current_article_index=0&lt;br&gt;Sets: articles_written=[]&lt;br&gt;Initializes queue pointer" vertex="1">
+          <mxGeometry height="90" width="180" x="100" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_gate_check" parent="l3_bg" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" value="gate_check()&lt;br&gt;Conditional Edge&lt;br&gt;gate_status == approved?" vertex="1">
+          <mxGeometry height="76" width="150" x="320" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_lead" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_lead_writer&lt;/b&gt;&lt;br&gt;Agent: LeadWriterAgent&lt;br&gt;Reads: current article outline, faq_sets,&lt;br&gt;research_docs (ChromaDB RAG),&lt;br&gt;brand_guidelines, seo_analysis&lt;br&gt;Writes: draft_article{} (title, body,&lt;br&gt;sections[], word_count)&lt;br&gt;Tools: rag_retriever, outline_reader&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet&lt;br&gt;(Main content generation)" vertex="1">
+          <mxGeometry height="160" width="200" x="530" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_fact" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_fact_verifier&lt;/b&gt;&lt;br&gt;Agent: FactVerifierAgent&lt;br&gt;Reads: draft_article, research_docs&lt;br&gt;Writes: fact_check_report{}&lt;br&gt;(claims[], verified[], flagged[])&lt;br&gt;fact_score (0-100)&lt;br&gt;Tools: web_search, rag_retriever&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="160" width="200" x="750" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_brand" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_brand_auditor&lt;/b&gt;&lt;br&gt;Agent: BrandAuditorAgent&lt;br&gt;Reads: draft_article, brand_guidelines&lt;br&gt;Writes: brand_audit_report{}&lt;br&gt;(tone_score, style_issues[], brand_score)&lt;br&gt;Tools: brand_checker&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="140" width="200" x="530" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_super" parent="l3_bg" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=center;" value="&lt;b&gt;node_supervisor&lt;/b&gt;&lt;br&gt;Reads: fact_check_report, brand_audit_report,&lt;br&gt;draft_article, revision_count&lt;br&gt;Writes: supervisor_decision&lt;br&gt;supervisor_after_audit: &#39;rewriter&#39; | &#39;meta_tagger&#39;&lt;br&gt;Circuit breaker: max revisions reached?&lt;br&gt;LLM: gpt-4o for decision-making" vertex="1">
+          <mxGeometry height="150" width="200" x="750" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_rewriter" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_rewriter&lt;/b&gt;&lt;br&gt;Agent: RewriterAgent&lt;br&gt;Reads: draft_article, fact_check_report,&lt;br&gt;brand_audit_report, revision_notes&lt;br&gt;Writes: draft_article{} (updated),&lt;br&gt;revision_count++&lt;br&gt;Tools: rag_retriever&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="140" width="200" x="530" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_meta" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_meta_tagger&lt;/b&gt;&lt;br&gt;Agent: MetaTaggerAgent&lt;br&gt;Reads: draft_article (approved),&lt;br&gt;seo_analysis, keyword_clusters&lt;br&gt;Writes: meta_title, meta_description,&lt;br&gt;og_tags{}, schema_markup{},&lt;br&gt;slug, tags[]&lt;br&gt;LLM: gpt-4o / claude-3-5-sonnet" vertex="1">
+          <mxGeometry height="140" width="200" x="750" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_advance" parent="l3_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=6;" value="&lt;b&gt;node_advance_queue&lt;/b&gt;&lt;br&gt;Reads: articles_written[], article_queue[]&lt;br&gt;Writes: articles_written[] += current article&lt;br&gt;current_article_index++&lt;br&gt;Checks: more articles remaining?&lt;br&gt;supervisor_after_advance: &#39;lead_writer&#39; | &#39;END&#39;" vertex="1">
+          <mxGeometry height="110" width="230" x="530" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_end" parent="l3_bg" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a1a1a;fontColor=#ffffff;strokeColor=#1a1a1a;fontSize=10;fontStyle=1;" value="END" vertex="1">
+          <mxGeometry height="36" width="60" x="800" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_0" edge="1" parent="l3_bg" source="l3_start" style="edgeStyle=orthogonalEdgeStyle;" target="l3_init" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_1" edge="1" parent="l3_bg" source="l3_init" style="edgeStyle=orthogonalEdgeStyle;" target="l3_gate_check" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_2" edge="1" parent="l3_bg" source="l3_gate_check" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="l3_lead" value="approved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_3" edge="1" parent="l3_bg" source="l3_lead" style="edgeStyle=orthogonalEdgeStyle;" target="l3_fact" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_4" edge="1" parent="l3_bg" source="l3_fact" style="edgeStyle=orthogonalEdgeStyle;" target="l3_brand" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_5" edge="1" parent="l3_bg" source="l3_brand" style="edgeStyle=orthogonalEdgeStyle;" target="l3_super" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_6" edge="1" parent="l3_bg" source="l3_super" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;dashed=1;strokeColor=#b85450;" target="l3_rewriter" value="rewriter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_7" edge="1" parent="l3_bg" source="l3_super" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;dashed=1;strokeColor=#82b366;" target="l3_meta" value="meta_tagger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_8" edge="1" parent="l3_bg" source="l3_rewriter" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;strokeColor=#b85450;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="l3_fact" value="revision loop">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="500" />
+              <mxPoint x="480" y="135" />
+              <mxPoint x="720" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_l3_9" edge="1" parent="l3_bg" source="l3_meta" style="edgeStyle=orthogonalEdgeStyle;" target="l3_advance" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_10" edge="1" parent="l3_bg" source="l3_advance" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="l3_lead" value="more articles">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="595" />
+              <mxPoint x="460" y="135" />
+              <mxPoint x="530" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_l3_11" edge="1" parent="l3_bg" source="l3_advance" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="l3_end" value="queue empty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_inter_l3" edge="1" parent="1" source="inter_gate2" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;dashed=1;" target="l3_bg" value="gate_status == approved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="post_bg" parent="1" style="swimlane;startSize=26;fillColor=#f0f0f0;strokeColor=#666666;fontStyle=1;fontSize=11;" value="Post-Layer 3 Hook — _post_layer3_hook() — Auto-fires on L3 completion" vertex="1">
+          <mxGeometry height="100" width="1054" x="300" y="1740" as="geometry" />
+        </mxCell>
+        <mxCell id="post_export" parent="post_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;fontSize=10;" value="&lt;b&gt;Article Export&lt;/b&gt;&lt;br&gt;Export articles_written[]&lt;br&gt;to file / DB" vertex="1">
+          <mxGeometry height="50" width="180" x="20" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="post_link" parent="post_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;fontSize=10;" value="&lt;b&gt;Link Engine Ingest&lt;/b&gt;&lt;br&gt;Internal link graph update&lt;br&gt;across all articles" vertex="1">
+          <mxGeometry height="50" width="180" x="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="post_notify" parent="post_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;Run Complete&lt;/b&gt;&lt;br&gt;Status update → Dashboard&lt;br&gt;Results available in UI" vertex="1">
+          <mxGeometry height="50" width="180" x="420" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post1" edge="1" parent="post_bg" source="post_export" style="edgeStyle=orthogonalEdgeStyle;" target="post_link" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_post2" edge="1" parent="post_bg" source="post_link" style="edgeStyle=orthogonalEdgeStyle;" target="post_notify" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_l3_post" edge="1" parent="1" source="l3_bg" style="edgeStyle=orthogonalEdgeStyle;fontSize=9;" target="post_bg" value="L3 complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_bg" parent="1" style="swimlane;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" value="External Services &amp; Data Stores" vertex="1">
+          <mxGeometry height="1000" width="250" x="1380" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_anthropic" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Anthropic API&lt;/b&gt;&lt;br&gt;claude-3-5-sonnet&lt;br&gt;All agents (alt LLM)" vertex="1">
+          <mxGeometry height="54" width="220" x="15" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_serp" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;SERP API&lt;/b&gt;&lt;br&gt;Google search results&lt;br&gt;Used by: L1 agents" vertex="1">
+          <mxGeometry height="54" width="220" x="15" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_semrush" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Keyword Planner / Keyword API&lt;/b&gt;&lt;br&gt;Keyword volume, difficulty&lt;br&gt;Used by: keyword_mapper" vertex="1">
+          <mxGeometry height="54" width="220" x="15" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_trends" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Google Trends API&lt;/b&gt;&lt;br&gt;Trend data&lt;br&gt;Used by: trend_scout" vertex="1">
+          <mxGeometry height="54" width="220" x="15" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_sqlite" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;SQLite Database&lt;/b&gt;&lt;br&gt;run state, cluster_id,&lt;br&gt;gate_status, article records&lt;br&gt;Used by: orchestrator, all layers" vertex="1">
+          <mxGeometry height="64" width="220" x="15" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_chroma" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;ChromaDB Vector Store&lt;/b&gt;&lt;br&gt;Research doc embeddings&lt;br&gt;Used by: lead_writer,&lt;br&gt;fact_verifier (RAG)" vertex="1">
+          <mxGeometry height="64" width="220" x="15" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_memory" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;MemorySaver (x3)&lt;/b&gt;&lt;br&gt;LangGraph checkpointer&lt;br&gt;One per subgraph&lt;br&gt;In-memory state persistence" vertex="1">
+          <mxGeometry height="64" width="220" x="15" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_env" parent="ext_bg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Environment Variables&lt;/b&gt;&lt;br&gt;OPENAI_API_KEY&lt;br&gt;ANTHROPIC_API_KEY&lt;br&gt;SERP_API_KEY, SEMRUSH_API_KEY&lt;br&gt;TENANT_ID, DB_PATH" vertex="1">
+          <mxGeometry height="84" width="220" x="15" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="state_bg" parent="1" style="swimlane;startSize=26;fillColor=#f0f0f0;strokeColor=#666666;fontStyle=1;fontSize=12;" value="PipelineGraphState — TypedDict (graph/state.py)" vertex="1">
+          <mxGeometry height="1050" width="260" x="20" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="state_note" parent="state_bg" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;align=left;" value="This state object flows through&lt;br&gt;all 3 graphs. Each agent reads&lt;br&gt;specific fields and writes back." vertex="1">
+          <mxGeometry height="40" width="240" x="10" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;run_id&lt;/b&gt; : str | Written by: orchestrator" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;topic&lt;/b&gt; : str | Written by: orchestrator" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;tenant_id&lt;/b&gt; : str | alldoors | vault" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;cluster_id&lt;/b&gt; : Optional[str] | content_architect" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;current_stage&lt;/b&gt; : str | stage tracking" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;layer1_done&lt;/b&gt; : bool | after L1 complete" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;gate_status&lt;/b&gt; : str | pending | approved" vertex="1">
+          <mxGeometry height="26" width="240" x="10" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;trending_topics&lt;/b&gt; : List[str]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;raw_trends&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;competitor_data&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;competitor_urls&lt;/b&gt; : List[str]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;keyword_clusters&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="s13" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;primary_keywords&lt;/b&gt; : List[str]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="s14" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;seo_analysis&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="s15" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;serp_data&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="448" as="geometry" />
+        </mxCell>
+        <mxCell id="s16" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;search_intent&lt;/b&gt; : str" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="s17" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;article_outlines&lt;/b&gt; : List[dict]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="502" as="geometry" />
+        </mxCell>
+        <mxCell id="s18" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;content_plan&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="526" as="geometry" />
+        </mxCell>
+        <mxCell id="s19" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;article_queue&lt;/b&gt; : List[str]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="s20" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;faq_sets&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="s21" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;paa_questions&lt;/b&gt; : List[str]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="s22" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;research_prompts&lt;/b&gt; : List[str]" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="622" as="geometry" />
+        </mxCell>
+        <mxCell id="s23" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;gap_analysis&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="s24" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;current_article_index&lt;/b&gt; : int" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="676" as="geometry" />
+        </mxCell>
+        <mxCell id="s25" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;draft_article&lt;/b&gt; : dict (title, body, sections)" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="s26" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;fact_check_report&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="724" as="geometry" />
+        </mxCell>
+        <mxCell id="s27" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;fact_score&lt;/b&gt; : float (0-100)" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="748" as="geometry" />
+        </mxCell>
+        <mxCell id="s28" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;brand_audit_report&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="772" as="geometry" />
+        </mxCell>
+        <mxCell id="s29" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;brand_score&lt;/b&gt; : float" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="796" as="geometry" />
+        </mxCell>
+        <mxCell id="s30" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;supervisor_after_audit&lt;/b&gt; : str" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="s31" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;supervisor_after_advance&lt;/b&gt; : str" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="844" as="geometry" />
+        </mxCell>
+        <mxCell id="s32" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;revision_count&lt;/b&gt; : int (circuit breaker)" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="868" as="geometry" />
+        </mxCell>
+        <mxCell id="s33" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;articles_written&lt;/b&gt; : List[dict] (Annotated)" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="892" as="geometry" />
+        </mxCell>
+        <mxCell id="s34" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;meta_title&lt;/b&gt; : str" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="916" as="geometry" />
+        </mxCell>
+        <mxCell id="s35" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;meta_description&lt;/b&gt; : str" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="s36" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;og_tags&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="964" as="geometry" />
+        </mxCell>
+        <mxCell id="s37" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;schema_markup&lt;/b&gt; : dict" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="988" as="geometry" />
+        </mxCell>
+        <mxCell id="s38" parent="state_bg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=4;" value="&lt;b&gt;slug&lt;/b&gt; : str" vertex="1">
+          <mxGeometry height="22" width="240" x="10" y="1012" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

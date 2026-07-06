@@ -1,0 +1,89 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_focused_l1 args=('prun-8277ca98-77f',)
+[focused_intel_planner] Extracting core topic + query portfolio for: 'sobha dream acres'
+  core_topic: 'Sobha Dream Acres' | 12 queries planned | 6 competitor domains
+
+============================================================
+[Pipeline prun-8277ca98-77f] Focused L1 (LangGraph)
+============================================================
+
+------------------------------------------------------------
+[Trend Scout v2] Analyzing: Sobha Dream Acres
+------------------------------------------------------------
+  [1/6] Classifying topic...
+    Type: builder
+    Categories: ['builder']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Using 12 pre-planned queries (focused mode)
+  [3/6] Fetching Google Trends...
+    Direction: rising_fast
+    Rising queries: 0
+  [4/6] Running 12 SERP searches...
+    [1/12] (core) Sobha Dream Acres
+    [2/12] (core) Sobha Dream Acres Bangalore
+    [3/12] (core) Sobha Dream Acres 2026
+    [4/12] (faq_paa) is Sobha Dream Acres a good investment
+    [5/12] (faq_paa) what is the price of Sobha Dream Acres
+    [6/12] (faq_paa) how is the location of Sobha Dream Acres
+    [7/12] (long_tail) Sobha Dream Acres price per sqft 2026
+    [8/12] (long_tail) Sobha Dream Acres floor plan 1 BHK 2 BHK
+    [9/12] (long_tail) Sobha Dream Acres possession date latest
+    [10/12] (long_tail) Sobha Dream Acres resale price Panathur Road
+    [11/12] (long_tail) Sobha Dream Acres reviews pros and cons
+    [12/12] (long_tail) Sobha Dream Acres vs other Sobha projects Bangalore
+    Total PAA questions: 16
+    Total related searches: 51
+  [5/6] Skipping autocomplete (focused mode — article brief defines scope)
+  [6/6] Running LLM analysis...
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+
+  --------------------------------------------------
+  [ok] Trend Scout v2 complete
+     Topic type: builder
+     PAA questions: 16
+     Related searches: 51
+     Autocomplete: 0
+     High AEO opportunities: 10
+     Competitor coverage: {"99acres.com": 11, "nobroker.in": 10, "magicbricks.com": 10, "housing.com": 7}
+     SERP calls used: 12/15
+     Cost: $0.0014
+  --------------------------------------------------
+  [ok] trend_scout
+
++- [competitor_spy] starting (run=prun-8277ca98-77f)
+[competitor_spy] Analyzing: Sobha Dream Acres
+  Using 6 topic-specific competitor domains (focused mode)
+  Reusing 12 SERP result sets from trend_scout (focused mode, 0 additional calls)
+  Content depth: fetched 7 competitor pages
+  Running LLM intelligence synthesis...
+  'Sobha Dream Acres': magicbricks=10, housing=7, 99acres=11, sobha=9, squareyards=3, indiapropertyonline=0 | 0 uncovered | 13 URLs found | ~1,270 est. impressions/mo
++- [competitor_spy] complete in 107.6s ($0.0992, 0 SERP, 1 LLM)
+  [ok] competitor_spy
+
++- [keyword_mapper] starting (run=prun-8277ca98-77f)
+[keyword_mapper] Mapping keywords for: Sobha Dream Acres
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 16 PAA, 25 related, 0 autocomplete, 0 uncovered
+  Calling LLM (prompt: 5824 chars)
+  LLM: $0.0072 (2326→1345 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 8 keyword groups
+  [ok] 8 clean keyword groups produced
++- [keyword_mapper] complete in 9.88s ($0.0072, 0 SERP, 1 LLM)
+  [ok] keyword_mapper
+
++- [seo_intelligence_engine] starting (run=prun-8277ca98-77f)
+[seo_intelligence_engine] Processing: 'Sobha Dream Acres'
+  Signals loaded: 12 AEO scores | 16 PAA questions | 13 competitor URLs | 8 keyword groups
+  SERP ownership map: 12 queries
+  Snippet sniper: 0 targets (0 high-priority ≥70)
+  Schema vacuums: 3 found
+  AEO quick wins: 23 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  Content brief signals: 8 keyword groups enriched
+  Keyword plan: 8 groups | top keyword: sobha dream acres (90,500/mo)
+  'Sobha Dream Acres': 0 high-priority snippet targets | 3 schema vacuums | 23 AEO quick wins | volumes via Google Keyword Planner | top keyword: sobha dream acres (90,500/mo)
++- [seo_intelligence_engine] complete in 7.99s ($0.0000, 0 SERP, 0 LLM)
+  [ok] seo_intelligence_engine
+[bg] completed orchestrator.run_focused_l1

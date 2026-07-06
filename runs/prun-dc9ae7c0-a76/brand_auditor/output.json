@@ -1,0 +1,181 @@
+{
+  "article_id": "87e8b452-c11b-4e9e-8349-0c0f5e908ef7",
+  "brand_score": 6.78,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 7.75,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.88,
+    "avg_sentence_length": 16.8,
+    "bangalore_term_density_per_1000": 16.89,
+    "composite_signal_score": 6.45
+  },
+  "readability": {
+    "flesch_kincaid": 54.8,
+    "gunning_fog": 8.5,
+    "word_count": 3079,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 8
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Based on rental surveys, HSR Layout rents are 10\u201320% lower than Koramangala while offering comparable metro access to BTM Layout.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for 'rental surveys'; claim lacks credibility without attribution.",
+        "suggested_rewrite": "Based on rental surveys from property platforms like 99acres and Housing.com (last updated this year), HSR Layout rents are 10\u201320% lower than Koramangala while offering comparable metro access to BTM Layout."
+      },
+      {
+        "original_text": "Here is what you can expect to pay across different property types in HSR Layout based on current market surveys.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague reference to 'current market surveys' without naming source, date, or methodology.",
+        "suggested_rewrite": "Here is what you can expect to pay across different property types in HSR Layout based on rental data from local property platforms and on-ground surveys conducted this year."
+      },
+      {
+        "original_text": "Older buildings in peripheral sectors offer lower rents, while newer complexes near Sector 1 or Sector 3 command premium rates.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Claims about 'older' vs 'newer' buildings lack quantified price difference or specific examples.",
+        "suggested_rewrite": "Older buildings in peripheral sectors (Sectors 20, 30) offer 15\u201320% lower rents, while newer complexes near Sector 1 or Sector 3 command premium rates of \u20b92,000\u2013\u20b94,000 more monthly."
+      },
+      {
+        "original_text": "Central sectors (1, 8) command higher rents than peripheral sectors (20, 50).",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Repeated claim without quantified percentage or price differential stated here.",
+        "suggested_rewrite": "Central sectors (1, 8) command 10\u201315% higher rents than peripheral sectors (20, 50), translating to \u20b92,000\u2013\u20b94,000 more monthly for equivalent 2 BHK units."
+      },
+      {
+        "original_text": "Sector 1 and Sector 2 flats rent 10\u201315% lower than Sector 7, with 2 BHK units averaging \u20b920,000\u2013\u20b924,000 monthly.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Contradicts earlier statement that Sector 1 is central and commands higher rents; creates confusion about sector hierarchy.",
+        "suggested_rewrite": "Sector 1 and Sector 2 (semi-central) flats rent 5\u201310% lower than Sector 7 (premium), with 2 BHK units averaging \u20b920,000\u2013\u20b924,000 monthly in Sectors 1\u20132 versus \u20b928,000\u2013\u20b932,000 in Sector 7."
+      },
+      {
+        "original_text": "Based on market data, ladies PGs typically cost 10\u201315% more than gents PGs due to enhanced security measures and dedicated amenities.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for 'market data'; claim lacks credibility.",
+        "suggested_rewrite": "Based on market data from HSR Layout PG operators and rental platforms, ladies PGs typically cost 10\u201315% more than gents PGs due to enhanced security measures (CCTV, managed entry) and dedicated amenities."
+      },
+      {
+        "original_text": "The best zones for gents PGs are near Sarjapur Road (Sector 7) and HSR Layout main market (Sector 1). These locations offer 5\u201310 minute auto rides to Silk Board junction and direct BMTC bus access to IT parks on Sarjapur Road.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Travel time claim ('5\u201310 minute auto rides') lacks context for traffic conditions; no specific bus route numbers provided.",
+        "suggested_rewrite": "The best zones for gents PGs are near Sarjapur Road (Sector 7) and HSR Layout main market (Sector 1). These locations offer 10\u201315 minute auto rides to Silk Board junction during off-peak hours, and direct BMTC bus access via routes 500D and 500E to IT parks on Sarjapur Road."
+      },
+      {
+        "original_text": "Popular zones for ladies PGs include Sector 2, Sector 3, and Sector 5, where there is strong community presence and nearby colleges.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Mentions 'nearby colleges' without naming any specific institution.",
+        "suggested_rewrite": "Popular zones for ladies PGs include Sector 2, Sector 3, and Sector 5, where there is strong community presence and proximity to institutions like Jyoti Nivas College and Kristu Jayanti College."
+      },
+      {
+        "original_text": "However, you may find shared dormitory-style rooms in older PGs on the periphery (Sectors 20, 30) for \u20b95,000\u2013\u20b96,000 monthly, though these typically lack amenities like meals or Wi-Fi. If you're flexible on location, areas just outside HSR Layout (like Sarjapur or B",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete ('or B'); no specific alternative locality names provided.",
+        "suggested_rewrite": "However, you may find shared dormitory-style rooms in older PGs on the periphery (Sectors 20, 30) for \u20b95,000\u2013\u20b96,000 monthly, though these typically lack amenities like meals or Wi-Fi. If you're flexible on location, areas just outside HSR Layout like Sarjapur (\u20b94,000\u2013\u20b95,500) or Begur (\u20b93,500\u2013\u20b95,000) offer cheaper options."
+      },
+      {
+        "original_text": "The locality has become increasingly popular with young professionals, families, and students because it balances affordability with connectivity.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Vague claim about 'increasingly popular' without data on growth rate, migration trends, or occupancy rates.",
+        "suggested_rewrite": "The locality has become increasingly popular with young professionals, families, and students because it balances affordability (10\u201320% lower than Koramangala) with connectivity to Silk Board IT corridor via BMTC and auto."
+      }
+    ],
+    "overall_feedback": "Article excels in conversational tone and Bangalore-native terminology but critically lacks source attribution for all rental claims, creating a knowledgeable score of only 2/10. Incomplete sentence at the end and internal contradictions about sector hierarchy (Sector 1 described as both 'central' and 'lower-rent') undermine credibility. Add specific citations, complete the final section, and reconcile sector positioning."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Based on rental surveys, HSR Layout rents are 10\u201320% lower than Koramangala while offering comparable metro access to BTM Layout.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for 'rental surveys'; claim lacks credibility without attribution.",
+      "suggested_rewrite": "Based on rental surveys from property platforms like 99acres and Housing.com (last updated this year), HSR Layout rents are 10\u201320% lower than Koramangala while offering comparable metro access to BTM Layout."
+    },
+    {
+      "original_text": "Here is what you can expect to pay across different property types in HSR Layout based on current market surveys.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague reference to 'current market surveys' without naming source, date, or methodology.",
+      "suggested_rewrite": "Here is what you can expect to pay across different property types in HSR Layout based on rental data from local property platforms and on-ground surveys conducted this year."
+    },
+    {
+      "original_text": "Older buildings in peripheral sectors offer lower rents, while newer complexes near Sector 1 or Sector 3 command premium rates.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Claims about 'older' vs 'newer' buildings lack quantified price difference or specific examples.",
+      "suggested_rewrite": "Older buildings in peripheral sectors (Sectors 20, 30) offer 15\u201320% lower rents, while newer complexes near Sector 1 or Sector 3 command premium rates of \u20b92,000\u2013\u20b94,000 more monthly."
+    },
+    {
+      "original_text": "Central sectors (1, 8) command higher rents than peripheral sectors (20, 50).",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Repeated claim without quantified percentage or price differential stated here.",
+      "suggested_rewrite": "Central sectors (1, 8) command 10\u201315% higher rents than peripheral sectors (20, 50), translating to \u20b92,000\u2013\u20b94,000 more monthly for equivalent 2 BHK units."
+    },
+    {
+      "original_text": "Sector 1 and Sector 2 flats rent 10\u201315% lower than Sector 7, with 2 BHK units averaging \u20b920,000\u2013\u20b924,000 monthly.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Contradicts earlier statement that Sector 1 is central and commands higher rents; creates confusion about sector hierarchy.",
+      "suggested_rewrite": "Sector 1 and Sector 2 (semi-central) flats rent 5\u201310% lower than Sector 7 (premium), with 2 BHK units averaging \u20b920,000\u2013\u20b924,000 monthly in Sectors 1\u20132 versus \u20b928,000\u2013\u20b932,000 in Sector 7."
+    },
+    {
+      "original_text": "Based on market data, ladies PGs typically cost 10\u201315% more than gents PGs due to enhanced security measures and dedicated amenities.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for 'market data'; claim lacks credibility.",
+      "suggested_rewrite": "Based on market data from HSR Layout PG operators and rental platforms, ladies PGs typically cost 10\u201315% more than gents PGs due to enhanced security measures (CCTV, managed entry) and dedicated amenities."
+    },
+    {
+      "original_text": "The best zones for gents PGs are near Sarjapur Road (Sector 7) and HSR Layout main market (Sector 1). These locations offer 5\u201310 minute auto rides to Silk Board junction and direct BMTC bus access to IT parks on Sarjapur Road.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Travel time claim ('5\u201310 minute auto rides') lacks context for traffic conditions; no specific bus route numbers provided.",
+      "suggested_rewrite": "The best zones for gents PGs are near Sarjapur Road (Sector 7) and HSR Layout main market (Sector 1). These locations offer 10\u201315 minute auto rides to Silk Board junction during off-peak hours, and direct BMTC bus access via routes 500D and 500E to IT parks on Sarjapur Road."
+    },
+    {
+      "original_text": "Popular zones for ladies PGs include Sector 2, Sector 3, and Sector 5, where there is strong community presence and nearby colleges.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Mentions 'nearby colleges' without naming any specific institution.",
+      "suggested_rewrite": "Popular zones for ladies PGs include Sector 2, Sector 3, and Sector 5, where there is strong community presence and proximity to institutions like Jyoti Nivas College and Kristu Jayanti College."
+    },
+    {
+      "original_text": "However, you may find shared dormitory-style rooms in older PGs on the periphery (Sectors 20, 30) for \u20b95,000\u2013\u20b96,000 monthly, though these typically lack amenities like meals or Wi-Fi. If you're flexible on location, areas just outside HSR Layout (like Sarjapur or B",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete ('or B'); no specific alternative locality names provided.",
+      "suggested_rewrite": "However, you may find shared dormitory-style rooms in older PGs on the periphery (Sectors 20, 30) for \u20b95,000\u2013\u20b96,000 monthly, though these typically lack amenities like meals or Wi-Fi. If you're flexible on location, areas just outside HSR Layout like Sarjapur (\u20b94,000\u2013\u20b95,500) or Begur (\u20b93,500\u2013\u20b95,000) offer cheaper options."
+    },
+    {
+      "original_text": "The locality has become increasingly popular with young professionals, families, and students because it balances affordability with connectivity.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Vague claim about 'increasingly popular' without data on growth rate, migration trends, or occupancy rates.",
+      "suggested_rewrite": "The locality has become increasingly popular with young professionals, families, and students because it balances affordability (10\u201320% lower than Koramangala) with connectivity to Silk Board IT corridor via BMTC and auto."
+    }
+  ]
+}
