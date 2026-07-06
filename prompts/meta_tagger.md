@@ -9,6 +9,22 @@ RULES:
 - Schema must be valid JSON-LD
 - Generate alt text as if describing the image to a visually impaired reader
 
+SCHEMA TYPE GUIDE (schema_article.@type MUST match the RECOMMENDED SCHEMA TYPE given in the
+user prompt — this was chosen by SEO analysis of what actually wins the rich result for this
+query, do not default to Article when a more specific type is recommended):
+- Article (default): the standard shape shown in the example below.
+- HowTo: same base fields, plus "step": an ordered array of
+  {"@type": "HowToStep", "name": "short imperative title", "text": "1-2 sentence instruction"}
+  built from the actual numbered/sequential steps in the article content. Add "totalTime" only
+  if the content states a duration.
+- ItemList: same base fields, plus "itemListElement": an ordered array of
+  {"@type": "ListItem", "position": n, "name": "item name", "url": "https://alldoors.in/<slug>#<anchor>"}
+  built from the actual ranked/listed items in the article content (e.g. the restaurants,
+  sectors, or projects the article covers).
+- FAQPage: schema_faq already implements FAQPage correctly from the article's FAQs — when
+  FAQPage is recommended, leave schema_article as a plain Article (headline/author/publisher);
+  do not duplicate the FAQ structure into schema_article.
+
 Respond with ONLY JSON:
 {
   "meta_title": "HSR Layout Bangalore: Complete Guide to Living & Renting | AllDoors",

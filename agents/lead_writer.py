@@ -13,6 +13,7 @@ Improvements over v6:
 import json
 import re
 from agents.base import AgentBase
+from agents.seo_brief import pull_seo_brief
 from db.pipeline_state import StateKeys, PipelineState
 from db.sqlite_ops import (
     get_article, update_article, add_article_history, get_articles_by_cluster,
@@ -189,7 +190,7 @@ class LeadWriterAgent(AgentBase):
         outline = json.loads(article.get("outline", "[]") or "[]")
 
         # -- Pull SEO brief for this article (from research_prompt_generator v7) --
-        seo_brief = self._pull_seo_brief(state, article_id)
+        seo_brief = pull_seo_brief(state, article_id)
         if seo_brief:
             print(f"  SEO brief: schema={seo_brief.get('recommended_schema')} | "
                   f"format={seo_brief.get('snippet_format')} | "
@@ -424,18 +425,6 @@ Write the complete article now."""
             "semantic_coverage_pct": sem_coverage,
         }
     # --- SEO brief helpers ---------------------------------------------
-
-    def _pull_seo_brief(self, state: PipelineState, article_id: str) -> dict:
-        """
-        Retrieve the per-article SEO brief written by research_prompt_generator v7.
-        Returns {} if not available (graceful fallback for older runs).
-        """
-        research_data = state.get(StateKeys.RESEARCH_PROMPT, {}) or {}
-        briefs = research_data.get("article_seo_briefs") or []
-        for brief in briefs:
-            if isinstance(brief, dict) and brief.get("article_id") == article_id:
-                return brief
-        return {}
 
     def _build_seo_block(self, seo_brief: dict) -> str:
         """
