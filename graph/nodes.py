@@ -173,6 +173,31 @@ def node_research_prompt(graph_state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 # ─── LAYER 3 (per-article) ──────────────────────────────────────────────
+def _order_by_cluster_plan(run_id: str, queue: list) -> list:
+    """
+    Reorder the L3 write queue to match cluster_plan.articles — the SEO-priority
+    order content_architect explicitly asked the LLM for (UNCOVERED queries >
+    SCHEMA VACUUMS > AEO >= 80 > high volume, "the first article in your array
+    is written first"). Without this, get_articles_by_cluster's DB order
+    (article_type, created_at) wins instead, which sorts alphabetically by type
+    -- e.g. "faq" before "hub" before "spoke" -- silently discarding that
+    priority order and writing the FAQ compilation article (whose job is to
+    summarise the OTHER articles) before any of them exist.
+    Articles not found in the plan (e.g. added after planning) keep their
+    relative order and sort to the end.
+    """
+    try:
+        state = PipelineState.load(run_id)
+        cluster_plan = state.get(StateKeys.CLUSTER_PLAN, {}) or {}
+        planned_ids = [a.get("db_id") for a in cluster_plan.get("articles", []) if a.get("db_id")]
+        priority = {aid: i for i, aid in enumerate(planned_ids)}
+        if priority:
+            queue = sorted(queue, key=lambda aid: priority.get(aid, len(priority)))
+    except Exception as e:
+        print(f"[layer3_init] priority reorder skipped: {e}")
+    return queue
+
+
 def node_layer3_init(graph_state: Dict[str, Any]) -> Dict[str, Any]:
     """Builds the article queue. On re-run, includes ALL articles in the cluster,
     not just planned/draft, so the user can re-process completed work."""
@@ -202,6 +227,8 @@ def node_layer3_init(graph_state: Dict[str, Any]) -> Dict[str, Any]:
             print(f"[layer3_init] re-run mode: processing all {len(queue)} articles")
         else:
             print(f"[layer3_init] fresh-run: {len(queue)} planned/draft articles")
+
+        queue = _order_by_cluster_plan(run_id, queue)
 
     return {
         "articles_queue": queue,
