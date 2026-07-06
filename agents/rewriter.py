@@ -7,12 +7,13 @@ Two modes:
 """
 import json
 from agents.base import AgentBase
+from agents.lead_writer import GLOBAL_HARD_WORD_CAP, _truncate_to_word_cap
 from db.pipeline_state import PipelineState
 from db.sqlite_ops import get_article, update_article, add_article_history
 from llm import call_llm
 
 
-REWRITER_SYSTEM = """You are a surgical content editor for AllDoors (Bangalore real estate).
+REWRITER_SYSTEM = f"""You are a surgical content editor for AllDoors (Bangalore real estate).
 
 You will be given:
 1. The current article markdown
@@ -26,7 +27,9 @@ Rules:
 - Preserve all citations (the [Source: ...] format)
 - Preserve the FAQ section verbatim if present
 - Only change what the issues say to change
-- Do NOT shorten the article — keep word count ≥ original
+- Keep the article close to its original length — small additions to fix issues are fine,
+  but NEVER let the total exceed {GLOBAL_HARD_WORD_CAP} words. If a fix would push the
+  article over that limit, trim less-important detail elsewhere to make room.
 - Apply all fixes in one pass; return the FULL revised article
 
 Brand voice: knowledgeable, conversational ("you/your"), Bangalore-native, every paragraph has a number/date/name/source, short paragraphs (max 3 sentences)."""
@@ -94,9 +97,16 @@ ISSUES TO FIX ({len(issues_text)} total):
 
 Return the COMPLETE revised article. Preserve all structure, links, citations, and FAQ section."""
 
+        # Scale headroom to the article's current length instead of a flat
+        # 12000 tokens — the rewriter returns the FULL article, so it needs
+        # roughly the same budget as the original plus a small fix buffer.
+        original_word_count = len(content.split())
+        gen_cap = min(GLOBAL_HARD_WORD_CAP, int(original_word_count * 1.15))
+        max_gen_tokens = min(6000, max(3000, int(gen_cap * 3)))
+
         result = call_llm(
             prompt, system=REWRITER_SYSTEM, model_role="writer",
-            max_tokens=12000, temperature=0.3, use_cache=False, cache_system=True,
+            max_tokens=max_gen_tokens, temperature=0.3, use_cache=False, cache_system=True,
         )
         self._track_llm(result)
 
@@ -109,6 +119,16 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
 
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"from rewrite")
+
+        # -- Hard word cap: code-enforced, same absolute ceiling as lead_writer --
+        if new_word_count > GLOBAL_HARD_WORD_CAP:
+            print(f"  Hard cap: {new_word_count} words > {GLOBAL_HARD_WORD_CAP} — "
+                  f"truncating rewrite at paragraph boundary")
+            new_content_raw, new_content_clean = _truncate_to_word_cap(
+                new_content_raw, new_content_clean, GLOBAL_HARD_WORD_CAP
+            )
+            new_word_count = len(new_content_clean.split())
+            print(f"  Truncated to {new_word_count} words")
 
         update_article(
             article_id,

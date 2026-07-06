@@ -270,9 +270,9 @@ class ContentArchitectAgent(AgentBase):
         expected_articles = max(len(kw_groups), 8)
 
         _wc_table = {
-            "high":   {"hub": "1500-2000", "spoke": "1200-1500", "sub_spoke": "1000-1500", "faq": "1500-2000"},
-            "medium": {"hub": "1500-2000", "spoke": "1200-1500", "sub_spoke": "800-1200",  "faq": "1200-1800"},
-            "low":    {"hub": "1500-2000", "spoke": "1000-1500", "sub_spoke": "700-1000",  "faq": "1000-1500"},
+            "high":   {"hub": "1200-1500", "spoke": "1000-1200", "sub_spoke": "1000-1200", "faq": "1500-2000"},
+            "medium": {"hub": "1200-1500", "spoke": "1000-1200", "sub_spoke": "800-1200",  "faq": "1200-1800"},
+            "low":    {"hub": "1200-1500", "spoke": "1000-1200", "sub_spoke": "800-1000",  "faq": "1000-1500"},
         }
 
         # Build competition-aware word count guidance from keyword groups
@@ -287,23 +287,24 @@ class ContentArchitectAgent(AgentBase):
         word_count_guidance = _wc_table[dominant_competition]
 
         # Competitor depth floor: if a competitor's fetched page exceeds our table target,
-        # beat it by 20% — capped at 2000 per user requirement (hub max)
-        _MAX_WC = 2000
+        # beat it by 20% — but never past the hub hard cap (1500). The model already
+        # tends to overshoot hub articles; we must not hand it a higher ceiling to chase.
+        _HUB_MAX = 1500
         comp_max = max(
             (sig.get("competitor_max_word_count", 0)
              for sig in intel_brief.get("content_brief_signals", [])),
             default=0,
         )
         if comp_max > 1000:
-            depth_floor = min(_MAX_WC, int(comp_max * 1.2))
+            depth_floor = min(_HUB_MAX, int(comp_max * 1.2))
             # Override hub target if competitor depth exceeds our table guidance
             hub_upper = int(word_count_guidance["hub"].split("-")[-1])
             if depth_floor > hub_upper:
-                new_upper = min(_MAX_WC, depth_floor)
+                new_upper = min(_HUB_MAX, depth_floor)
                 new_lower = min(new_upper - 200, hub_upper)
                 word_count_guidance = dict(word_count_guidance)
                 word_count_guidance["hub"] = f"{new_lower}-{new_upper}"
-                print(f"  Competitor depth floor: {comp_max}w → hub target raised to {new_lower}-{new_upper}w")
+                print(f"  Competitor depth floor: {comp_max}w → hub target raised to {new_lower}-{new_upper}w (capped at {_HUB_MAX})")
 
         prompt = f"""Design a content cluster for "{topic}" in Bangalore.
 
@@ -346,11 +347,12 @@ Return the full cluster plan as JSON."""
         articles = cluster_plan.get("articles", [])
 
         # Hard ceiling (and hub floor) per article type — LLM sometimes exceeds the
-        # guidance range. These match the upper bounds of _wc_table and the _MAX_WC
-        # competitor depth cap. Hub also gets a floor so it stays in the 1500-2000 band.
-        _WC_CEILING = {"hub": 2000, "spoke": 1500, "sub_spoke": 1500, "faq": 2000}
-        _WC_FLOOR = {"hub": 1500}
-        _SECTION_CEILING = {"hub": 14, "spoke": 10, "sub_spoke": 10, "faq": 14}
+        # guidance range. These match the upper bounds of _wc_table and the _HUB_MAX
+        # competitor depth cap. Hub also gets a floor so it stays in the 1200-1500 band.
+        # Absolute safety net regardless of type: GLOBAL_HARD_WORD_CAP (see lead_writer.py).
+        _WC_CEILING = {"hub": 1500, "spoke": 1200, "sub_spoke": 1200, "faq": 2000}
+        _WC_FLOOR = {"hub": 1200}
+        _SECTION_CEILING = {"hub": 10, "spoke": 8, "sub_spoke": 8, "faq": 14}
         for art in articles:
             art_type = art.get("type", "spoke")
             wc_cap = _WC_CEILING.get(art_type, 1500)

@@ -47,11 +47,11 @@ def test_build_prompt_includes_paa():
 
 def test_word_count_target_high_volume():
     from agents.outline_generator import _derive_word_count_target
-    assert _derive_word_count_target(15000) == 1500
+    assert _derive_word_count_target(15000) == 1200
 
 def test_word_count_target_medium_volume():
     from agents.outline_generator import _derive_word_count_target
-    assert _derive_word_count_target(3000) == 1400
+    assert _derive_word_count_target(3000) == 1150
 
 def test_word_count_target_low_volume():
     from agents.outline_generator import _derive_word_count_target

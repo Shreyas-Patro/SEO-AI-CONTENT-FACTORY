@@ -32,7 +32,7 @@ Rules:
 - The first H2 must directly answer the primary question in the article title
 - Include at least 2 PAA questions from the intel as dedicated H2 headings
 - The final H2 must be "H2: Frequently Asked Questions"
-- word_count_target: integer between 1000 and 1500 — 1500 is a hard maximum, never exceed it
+- word_count_target: integer between 1000 and 1200 — 1200 is a hard maximum, never exceed it
 - article_type: one of "guide", "listicle", "faq", "comparison", "local"
 - Use British Indian English in heading text (e.g. "flat" not "apartment", "locality" not "neighborhood")
 - NO em-dashes in headings"""
@@ -47,11 +47,11 @@ def _slugify(text: str) -> str:
 
 def _derive_word_count_target(max_volume: int) -> int:
     if max_volume > 10_000:
-        return 1500
-    if max_volume > 2_000:
-        return 1400
-    if max_volume > 500:
         return 1200
+    if max_volume > 2_000:
+        return 1150
+    if max_volume > 500:
+        return 1100
     return 1000
 
 
@@ -129,10 +129,10 @@ class OutlineGeneratorAgent(AgentBase):
         word_count_target = int(parsed.get("word_count_target") or 1500)
         article_type = parsed.get("article_type") or "guide"
 
-        # Focused articles must not exceed 1500 words — cap target and trim sections
+        # Focused articles must not exceed 1200 words — cap target and trim sections
         # so the writer doesn't over-generate to fill an over-ambitious outline.
-        _MAX_WORDS = 1500
-        _MAX_SECTIONS = 10  # H2+H3 combined: ~150 words/section at 1500 words
+        _MAX_WORDS = 1200
+        _MAX_SECTIONS = 8  # H2+H3 combined: ~150 words/section at 1200 words
         if word_count_target > _MAX_WORDS:
             print(f"  Capping word_count_target {word_count_target} → {_MAX_WORDS} (focused mode max)")
             word_count_target = _MAX_WORDS

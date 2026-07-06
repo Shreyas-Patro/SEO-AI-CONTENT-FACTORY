@@ -43,6 +43,49 @@ def _mark_facts_used_in_article(fact_ids: list, article_id: str) -> None:
 GAP_FILL_ENABLED = False
 AEO_SCORE_THRESHOLD = 70
 
+# Absolute ceiling — no article, of any type, may exceed this many words.
+# Upstream planners (content_architect, outline_generator) already keep
+# word_count_target within tighter per-type bands (spoke/focused 1000-1200,
+# hub 1200-1500); this is the last-resort safety net enforced in code, not
+# just in the prompt, because "HARD MAXIMUM" instructions alone do not
+# reliably stop the model from overshooting.
+GLOBAL_HARD_WORD_CAP = 2000
+# How far over its target an article may run before we truncate it in code.
+_OVERSHOOT_BUFFER = 1.15
+
+
+def _truncate_to_word_cap(content_with_citations: str, content_clean: str, cap: int):
+    """
+    Hard-truncate an article to `cap` words, cutting only at paragraph
+    boundaries so we never chop a sentence (or a citation tag) in half.
+
+    Truncates content_with_citations and content_clean in lockstep by
+    paragraph index so the two persisted versions stay structurally
+    consistent (fact_verifier relies on content_with_citations, everything
+    else relies on content_clean).
+    """
+    clean_paras = content_clean.split("\n\n")
+    cited_paras = content_with_citations.split("\n\n")
+
+    if len(clean_paras) != len(cited_paras):
+        # Citation stripping changed paragraph count (shouldn't normally
+        # happen) — fall back to truncating the clean version only.
+        words = content_clean.split()
+        if len(words) <= cap:
+            return content_with_citations, content_clean
+        return content_with_citations, " ".join(words[:cap])
+
+    cum_words = 0
+    keep = 0
+    for i, para in enumerate(clean_paras):
+        para_words = len(para.split())
+        if cum_words + para_words > cap and keep > 0:
+            break
+        cum_words += para_words
+        keep = i + 1
+
+    return "\n\n".join(cited_paras[:keep]), "\n\n".join(clean_paras[:keep])
+
 
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for AllDoors (Bangalore real estate).
 
@@ -134,7 +177,8 @@ class LeadWriterAgent(AgentBase):
         # -- Article spec from cluster plan --
         cluster_plan = state.get(StateKeys.CLUSTER_PLAN, {}) or {}
         article_spec = self._find_spec(cluster_plan, article)
-        word_target = article_spec.get("word_count_target", 1500) if article_spec else 1500
+        word_target = article_spec.get("word_count_target", 1200) if article_spec else 1200
+        word_target = min(int(word_target), GLOBAL_HARD_WORD_CAP)
 
         keywords = json.loads(article.get("target_keywords", "{}") or "{}")
         primary_kw = (
@@ -256,9 +300,16 @@ CRITICAL RULES:
 
 Write the complete article now."""
 
+        # Scale generation headroom to the target instead of a flat 12000 tokens
+        # (~9000 words) — that much headroom is exactly how hub/spoke articles
+        # ended up 2-3x over target. ~3 tokens/word covers markdown, citation
+        # tags, and FAQ overhead with room for the _OVERSHOOT_BUFFER below.
+        gen_cap = min(GLOBAL_HARD_WORD_CAP, int(word_target * _OVERSHOOT_BUFFER))
+        max_gen_tokens = min(6000, max(3000, int(gen_cap * 3)))
+
         result = call_llm(
         prompt, system=system, model_role="writer",
-        max_tokens=12000, temperature=0.3, use_cache=False,
+        max_tokens=max_gen_tokens, temperature=0.3, use_cache=False,
         cache_system=True,  # brand_voice + writer prompt = ~5k tokens, cache it
 )
         self._track_llm(result)
@@ -299,6 +350,20 @@ Write the complete article now."""
 
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"({clean_word_count} clean words vs {word_count} raw)")
+
+        # -- Hard word cap: code-enforced, not just a prompt instruction --
+        # word_target is already ≤ GLOBAL_HARD_WORD_CAP; give a small buffer
+        # over the specific target before truncating so we don't chop a
+        # perfectly reasonable article for landing a few % over its target.
+        hard_cap = min(int(word_target * _OVERSHOOT_BUFFER), GLOBAL_HARD_WORD_CAP)
+        if clean_word_count > hard_cap:
+            print(f"  Hard cap: {clean_word_count} words > {hard_cap} "
+                  f"(target {word_target}) — truncating at paragraph boundary")
+            content_with_citations, content_clean = _truncate_to_word_cap(
+                content_with_citations, content_clean, word_target
+            )
+            clean_word_count = len(content_clean.split())
+            print(f"  Truncated to {clean_word_count} words")
 
         # -- Semantic coverage (logging only — no forced gap fill) --
         semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
