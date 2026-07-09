@@ -17,6 +17,8 @@ LLM rubric scores 5 dimensions on 1-10 scale and returns flagged passages.
 import json
 import re
 from agents.base import AgentBase
+from agents.seo_brief import pull_seo_brief
+from agents.engagement_scorer import score_engagement
 from db.pipeline_state import PipelineState
 from db.sqlite_ops import get_article, update_article, add_article_history
 from llm import call_llm_json
@@ -120,6 +122,55 @@ def _deterministic_signals(content_md: str) -> dict:
     }
 
 
+def _score_seo_compliance(content_md: str, keywords: dict, seo_brief: dict) -> dict:
+    """
+    Verify what the SEO brief asked for actually landed in the article.
+    Combines three independent 0-1 signals into one seo_score:
+      - semantic/LSI keyword coverage (from check_semantic_coverage)
+      - PAA-questions-answered as their own H2/H3
+      - primary keyword present in the title or opening paragraph
+    """
+    from agents.seo_brief import check_semantic_coverage
+    import re as _re
+
+    semantic = check_semantic_coverage(content_md, keywords or {})
+    semantic_pct = semantic["coverage_pct"]
+
+    paa = (seo_brief or {}).get("paa_questions_to_answer") or []
+    headings = _re.findall(r"^#{2,3}\s*(.+)$", content_md, _re.MULTILINE)
+    headings_lower = [h.lower().strip().rstrip("?") for h in headings]
+    if paa:
+        answered = sum(
+            1 for q in paa
+            if any(q.lower().strip().rstrip("?") in h or h in q.lower().strip().rstrip("?")
+                   for h in headings_lower)
+        )
+        paa_coverage_pct = round(answered / len(paa) * 100)
+    else:
+        paa_coverage_pct = 100  # nothing required, nothing missed
+
+    primary_kw = (keywords or {}).get("primary", "")
+    keyword_in_opening = False
+    if primary_kw:
+        paras = [p for p in content_md.split("\n\n") if p.strip()]
+        title_and_opening = " ".join(paras[:2]).lower()
+        keyword_in_opening = primary_kw.lower() in title_and_opening
+
+    seo_score = round(
+        (semantic_pct / 100) * 0.4
+        + (paa_coverage_pct / 100) * 0.4
+        + (1.0 if keyword_in_opening else 0.0) * 0.2,
+        2,
+    )
+
+    return {
+        "seo_score": seo_score,
+        "semantic_coverage_pct": semantic_pct,
+        "paa_coverage_pct": paa_coverage_pct,
+        "keyword_in_opening": keyword_in_opening,
+    }
+
+
 _SYSTEM_PROMPT_TEMPLATE = """You are the brand guardian for {company_name}.
 
 You are given:
@@ -179,6 +230,22 @@ class BrandAuditorAgent(AgentBase):
         print(f"  Readability: {readability.get('flesch_kincaid','?')}")
         print(f"  Signals: composite={signals['composite_signal_score']}, em_dashes={signals['em_dashes_found']}, cites={signals['citations_count']}")
 
+        # SEO compliance — does the final article match what the SEO brief asked for?
+        keywords = json.loads(article.get("target_keywords", "{}") or "{}")
+        seo_brief = pull_seo_brief(state, article_id)
+        seo_result = _score_seo_compliance(content, keywords, seo_brief)
+        print(f"  SEO compliance: {seo_result['seo_score']} "
+              f"(semantic={seo_result['semantic_coverage_pct']}%, "
+              f"PAA={seo_result['paa_coverage_pct']}%, "
+              f"keyword_in_opening={seo_result['keyword_in_opening']})")
+
+        # Engagement — is this actually interesting to read, not just compliant?
+        engagement_result = score_engagement(content, getattr(self, "company_name", "AllDoors"), call_llm_json)
+        self._track_llm(engagement_result.pop("_llm_result", {}))
+        print(f"  Engagement: {engagement_result['engagement_score']} "
+              f"(deterministic={engagement_result['deterministic_signals']['deterministic_score']}, "
+              f"llm={engagement_result['llm_score']})")
+
         # Part B: LLM editorial review (informed by signals)
         try:
             bv = getattr(self, "brand_voice", "") or open("prompts/brand_voice.md", encoding="utf-8").read()
@@ -217,6 +284,8 @@ Score all 5 dimensions and flag specific failing passages with suggested rewrite
             article_id,
             readability_score=readability.get("flesch_kincaid", 0),
             brand_tone_score=final_composite,
+            seo_compliance_score=seo_result["seo_score"],
+            engagement_score=engagement_result["engagement_score"],
             current_stage="brand_auditor",
         )
         add_article_history(
@@ -244,4 +313,8 @@ Score all 5 dimensions and flag specific failing passages with suggested rewrite
             "audit": audit,
             "needs_rewrite": needs_rewrite,
             "flagged_passages": audit.get("flagged_passages", []),
+            "seo_score": seo_result["seo_score"],
+            "seo_details": seo_result,
+            "engagement_score": engagement_result["engagement_score"],
+            "engagement_details": engagement_result,
         }

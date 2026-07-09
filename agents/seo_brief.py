@@ -23,3 +23,26 @@ def pull_seo_brief(state: PipelineState, article_id: str) -> dict:
         if isinstance(brief, dict) and brief.get("article_id") == article_id:
             return brief
     return {}
+
+
+def check_semantic_coverage(text: str, keywords: dict) -> dict:
+    """
+    What fraction of the article's target LSI/secondary keywords actually
+    appear in the final text. Shared by lead_writer (informational logging)
+    and brand_auditor (real seo_score gating) so there's one implementation.
+    """
+    text_lower = text.lower()
+    lsi_terms = keywords.get("lsi", keywords.get("supporting", [])) or []
+    secondary = keywords.get("secondary", []) or []
+    all_terms = list(dict.fromkeys(lsi_terms + secondary))
+    if not all_terms:
+        return {"coverage_pct": 100, "missing_terms": [], "present_terms": [], "total_expected": 0}
+    missing = [t for t in all_terms if t.lower() not in text_lower]
+    present = [t for t in all_terms if t.lower() in text_lower]
+    coverage_pct = round(len(present) / len(all_terms) * 100)
+    return {
+        "coverage_pct": coverage_pct,
+        "missing_terms": missing,
+        "present_terms": present,
+        "total_expected": len(all_terms),
+    }

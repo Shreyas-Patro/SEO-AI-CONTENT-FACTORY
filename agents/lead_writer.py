@@ -13,7 +13,7 @@ Improvements over v6:
 import json
 import re
 from agents.base import AgentBase
-from agents.seo_brief import pull_seo_brief
+from agents.seo_brief import pull_seo_brief, check_semantic_coverage
 from db.pipeline_state import StateKeys, PipelineState
 from db.sqlite_ops import (
     get_article, update_article, add_article_history, get_articles_by_cluster,
@@ -494,7 +494,7 @@ Write the complete article now."""
                   f"hard_cap math regression, check FAQ length")
 
         # -- Semantic coverage (logging only — no forced gap fill) --
-        semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
+        semantic = check_semantic_coverage(content_clean, keywords)
         sem_coverage = semantic["coverage_pct"]
         missing_terms = semantic["missing_terms"]
         print(f"  Semantic coverage: {sem_coverage}% ({semantic['total_expected']} terms, "
@@ -718,26 +718,6 @@ Write the complete article now."""
             "Reader clarity always comes first."
         )
         return "\n".join(lines)
-
-    _SEMANTIC_COVERAGE_THRESHOLD = 60  # % of LSI terms that must appear; below this triggers gap fill
-
-    def _check_semantic_coverage(self, text: str, keywords: dict, seo_brief: dict) -> dict:
-        text_lower = text.lower()
-        lsi_terms = keywords.get("lsi", keywords.get("supporting", [])) or []
-        secondary = keywords.get("secondary", []) or []
-        # Include secondary keywords in coverage check
-        all_terms = list(dict.fromkeys(lsi_terms + secondary))  # dedup, preserve order
-        if not all_terms:
-            return {"coverage_pct": 100, "missing_terms": [], "present_terms": [], "total_expected": 0}
-        missing = [t for t in all_terms if t.lower() not in text_lower]
-        present = [t for t in all_terms if t.lower() in text_lower]
-        coverage_pct = round(len(present) / len(all_terms) * 100)
-        return {
-            "coverage_pct": coverage_pct,
-            "missing_terms": missing,
-            "present_terms": present,
-            "total_expected": len(all_terms),
-        }
 
     # --- Helpers ------------------------------------------------------
     def _find_spec(self, cluster_plan, article):

@@ -53,13 +53,16 @@ _PAA_MIN_OVERLAP = 2        # min shared meaningful words to match PAA to a grou
 def _infer_schema_type(query: str) -> str:
     """Map a query to the most appropriate schema.org type."""
     q = query.lower()
-    if any(q.startswith(w) for w in ("how to ", "how do i ", "steps to ", "process of ")):
+    if any(q.startswith(w) for w in ("how to ", "how do i ", "steps to ", "process of ")) or "guide to " in q:
         return "HowTo"
-    if any(w in q for w in ("faq", "questions", "can i ", "should i ", "do i need")):
+    if any(w in q for w in (
+        "faq", "questions", "can i ", "should i ", "do i need",
+        "is it legal", "documents required", "what happens if",
+    )):
         return "FAQPage"
-    if any(w in q for w in ("best ", "top ", "list of ", "types of ")):
+    if any(w in q for w in ("best ", "top ", "list of ", "types of ", "areas in", "localities in")):
         return "ItemList"
-    if any(w in q for w in (" vs ", "compare ", "difference between ", "or ")):
+    if any(w in q for w in (" vs ", "compare ", "difference between ", " or ")):
         return "Article"  # Comparison content — Article + table beats ItemList here
     return "Article"
 
