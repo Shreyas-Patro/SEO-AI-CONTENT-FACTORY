@@ -28,10 +28,12 @@ faq_word_count = len(faq_md.split()) if faq_md else 0
 hard_cap = min(int(word_target * 1.15), GLOBAL_HARD_WORD_CAP) - faq_word_count
 hard_cap = max(hard_cap, 300)  # floor so body is never fully eliminated if FAQ alone is large
 ```
-Truncate the body to this reduced `hard_cap`, so the final published article (TL;DR + body + FAQ) respects the intended ceiling. Add a max-side check to `_validate_output` as a regression safety net (not a normal control path):
+Truncate the body to this reduced `hard_cap`, so the final published article (TL;DR + body + FAQ) respects the intended ceiling. **Correction made during implementation planning:** the original idea of adding this as a `_validate_output` problem was rejected — `LeadWriterAgent.MAX_VALIDATION_RETRIES = 1` (lead_writer.py:197), and `AgentBase.run()` raises `ValidationError` up through the graph node once retries are exhausted (base.py:328-337), which is unhandled at the `node_lead_writer` call site — this would crash the entire pipeline run on the exact regression it's meant to catch, and a retry can't fix a deterministic code bug anyway (it just re-runs the same truncation math against a fresh LLM generation). Use a warning log instead, matching the existing citation-validation pattern (lead_writer.py:448-452):
 ```python
-if word_count > GLOBAL_HARD_WORD_CAP * 1.1:
-    problems.append(f"word_count too high ({word_count}), hard cap not enforced correctly")
+final_word_count = len(content_clean.split())
+if final_word_count > GLOBAL_HARD_WORD_CAP * 1.1:
+    print(f"  [lead_writer] WARNING: final word count {final_word_count} exceeds "
+          f"{GLOBAL_HARD_WORD_CAP} cap by >10% — hard_cap math regression, check FAQ length")
 ```
 
 **3. Meta tag correction.** In `meta_tagger.py`, validate `meta_title` (55-65 chars), `meta_description` (155-160 chars), and primary-keyword presence in the title. Too long → truncate at a word boundary in code. Too short or missing keyword → one corrective re-prompt scoped to just the title/description fields (not the article body), reusing the existing `call_llm_json` call with corrective instructions appended. This runs *after* the supervisor loop has already passed the article — looping a full-article rewrite over a title being a few characters long is wasteful.
@@ -61,14 +63,20 @@ quality:
 ```
 `supervisor_node.py` gets `engagement_gap = min_engagement - engagement_score`, same rewrite-loop treatment.
 
-**6. Gate behavior — hard block on exhaustion.** The circuit breaker in `supervisor_node.py` currently force-accepts after 2 iterations with no progress ("MAX ITERATIONS, accepting"). Change: on exhaustion (iteration cap reached, or circuit breaker triggers with no score improvement) while `needs_fix` is still true, set the article to a new terminal state instead of advancing to `meta_tagger`:
+**6. Gate behavior — hard block on exhaustion.** **Correction made during implementation planning (2026-07-09):** the real graph node (`graph/supervisor_node.py::node_supervisor` — confirmed as the function actually wired into `graph/pipeline.py`'s conditional edge, not `graph/edges.py::supervisor_after_audit`, which is dead code imported but never called — see cleanup item below) already sets `status="needs_human_review"` on iteration-cap exhaustion (supervisor_node.py:95). So no new `needs_attention` boolean column is needed — reuse the existing `status` value. What's actually missing: (a) the `needs_fix` condition doesn't yet consider `seo_gap`/`engagement_gap`, (b) nothing records *why* an article was flagged, and (c) nothing surfaces this to the operator (confirmed: `app.py`'s `needs_human_review` count only feeds a per-run aggregate stat on the run-report page, never the Output Viewer's article list or content endpoints). Fix:
 ```python
-article.needs_attention = True
-article.blocked_reasons = json.dumps([dim for dim in ("fact_gap","brand_gap","readability_gap","seo_gap","engagement_gap") if gaps[dim] > 0])
+if iter_count >= max_iter:
+    reasons = [dim for dim, gap in (
+        ("fact", fact_gap), ("brand", brand_gap), ("readability", read_gap),
+        ("seo", seo_gap), ("engagement", engagement_gap),
+    ) if gap > 0]
+    update_article(article_id, status="needs_human_review", blocked_reasons=json.dumps(reasons))
 ```
-The article stops advancing through the graph and does not reach publish-ready state until a human resolves it (out of scope for this pass how resolution UI works beyond the minimal badge in fix #7 — that's the next project).
+The article still physically advances to `meta_tagger`/`advance_queue` (no graph-topology change — that stays out of scope, see non-goals), but the operator now has both the flag and the reason.
 
-**7. Minimal Output Viewer visibility.** Add a "Needs Attention" status badge and filter to the existing FastAPI Output Viewer article list (`templates/output_viewer.html` + its backing `GET /api/viewer/articles` route in `app.py`), showing `needs_attention` status and a human-readable rendering of `blocked_reasons`. This is not the full paragraph-level verification tab (that's a separate, subsequent project) — just enough that a hard-blocked article is never silently invisible.
+**7. Minimal Output Viewer visibility.** **Corrected to match actual UI** (the Output Viewer's article picker is a plain `<select>` dropdown of filenames, `templates/output_viewer.html:445`, not a card list): prefix the dropdown option text with a warning marker when `status == 'needs_human_review'`, and add a status chip to the existing frontmatter bar (`.vw-fm-fields`, alongside the existing Slug/Type/Words/Links chips) showing the blocked reasons when the loaded article is flagged. Backing routes `GET /api/viewer/runs/{run_id}/articles` and `GET /api/viewer/articles/{article_id}` (`app.py`) need `status` and `blocked_reasons` added to their SELECT and JSON response. This is not the full paragraph-level verification tab (that's a separate, subsequent project) — just enough that a hard-blocked article is never silently invisible.
+
+**Cleanup (discovered during planning, in scope because it's the exact function this fix touches):** `graph/edges.py::supervisor_after_audit` is a complete, never-called duplicate of `node_supervisor`'s decision logic (confirmed via repo-wide grep — imported in `graph/pipeline.py` but the import is unused there). Delete it so a future maintainer editing quality-gate logic doesn't edit the dead copy by mistake.
 
 **8. Prompt craft update.** Rewrite the relevant section of `prompts/brand_voice.md` (currently just "conversational... occasional rhetorical questions") to give the writer LLM the same rules it will be graded on:
 - The banned-phrase list (kept in sync with the engagement scorer's list — deliberately redundant, same pattern as the existing em-dash and superlative-stacking rules being stated in both the prompt and enforced in code).
@@ -81,10 +89,9 @@ The article stops advancing through the graph and does not reach publish-ready s
 ```sql
 ALTER TABLE articles ADD COLUMN seo_compliance_score REAL DEFAULT NULL;
 ALTER TABLE articles ADD COLUMN engagement_score REAL DEFAULT NULL;
-ALTER TABLE articles ADD COLUMN needs_attention BOOLEAN DEFAULT 0;
-ALTER TABLE articles ADD COLUMN blocked_reasons TEXT DEFAULT NULL;  -- JSON array, e.g. ["engagement_gap", "seo_gap"]
+ALTER TABLE articles ADD COLUMN blocked_reasons TEXT DEFAULT NULL;  -- JSON array, e.g. ["engagement", "seo"]
 ```
-`needs_attention` is a separate flag rather than a repurposed `current_stage` value, so an article can sit at `current_stage='meta_tagger'` *and* `needs_attention=1` simultaneously — distinguishing this from today's silent force-accept.
+No new status flag — reuses the existing `status='needs_human_review'` value already set by `node_supervisor` on iteration exhaustion (confirmed live in current code, just not surfaced anywhere the operator looks). `blocked_reasons` is the only new column, recording which gap dimensions were still failing when the loop gave up.
 
 `config.yaml` `quality:` block gains:
 ```yaml
@@ -95,24 +102,24 @@ quality:
 
 ## Control flow changes
 
-No new graph nodes. `brand_auditor`'s output grows two new fields (`seo_score`, `engagement_score`). `supervisor_node.py`'s `node_supervisor()` reads both alongside the existing `fact_score`/`brand_score`/`readability`, adds `seo_gap`/`engagement_gap` to the `needs_fix` condition and the rewrite brief's `priorities` list — same iteration cap and circuit-breaker mechanics, just two more dimensions. On exhaustion, the only behavior change is: instead of force-accepting, write `needs_attention=1` + `blocked_reasons` and stop advancing. `meta_tagger`'s length correction is a local inline retry inside its own `_execute()` — no loop-back edge needed, still a single node.
+No new graph nodes. `brand_auditor`'s output grows two new fields (`seo_score`, `engagement_score`). `supervisor_node.py`'s `node_supervisor()` reads both alongside the existing `fact_score`/`brand_score`/`readability`, adds `seo_gap`/`engagement_gap` to the `needs_fix` condition and the rewrite brief's `priorities` list — same iteration cap and circuit-breaker mechanics, just two more dimensions. On exhaustion, the only behavior change is: `status="needs_human_review"` (already happens today) now also gets a `blocked_reasons` JSON array alongside it. `meta_tagger`'s length correction is a local inline retry inside its own `_execute()` — no loop-back edge needed, still a single node. `graph/edges.py::supervisor_after_audit` and its now-unused import in `graph/pipeline.py` are deleted.
 
 ## Testing
 
 - `tests/test_lead_writer_tldr_survival.py` — TL;DR detection regex, splice-below-H1 behavior, survival through truncation. Mirrors the existing `test_lead_writer_faq_survival.py`.
-- `tests/test_word_cap_with_faq.py` — hard-cap math correctly subtracts FAQ word count; final combined total never exceeds `GLOBAL_HARD_WORD_CAP`; floor behavior when FAQ alone is large.
+- `tests/test_word_cap_with_faq.py` — hard-cap math correctly subtracts FAQ word count; final combined total never exceeds `GLOBAL_HARD_WORD_CAP`; floor behavior when FAQ alone is large; warning log fires (doesn't raise) if the cap is somehow still breached.
 - `tests/test_meta_tagger_length_correction.py` — title/description truncation and corrective re-prompt paths.
 - `tests/test_engagement_scorer.py` — banned-phrase detection, paragraph-opening-repetition detection, composite scoring.
 - `tests/test_seo_compliance_checks.py` — broadened schema classifier cases, PAA-coverage check, keyword-in-opening-paragraph check.
-- `tests/test_supervisor_needs_attention.py` — `needs_attention` triggers correctly only on genuine exhaustion with a real gap remaining; previously-passing articles are unaffected; `blocked_reasons` correctly lists the failing dimensions.
+- `tests/test_supervisor_blocked_reasons.py` — `blocked_reasons` populated correctly only on genuine exhaustion with a real gap remaining; previously-passing articles are unaffected; reasons list matches the actual failing dimensions.
 
 ## Rollout
 
-New articles only — no backfill or reprocessing of existing published content. The `needs_attention` state and badge apply from the first run generated after this ships.
+New articles only — no backfill or reprocessing of existing published content. The `blocked_reasons` column and Output Viewer indicator apply from the first run generated after this ships.
 
 ## Explicit non-goals (this pass)
 
 - The in-tool verification/Output Viewer upgrade (paragraph-by-paragraph review UI, live-web verification for unsourced claims) is a separate, subsequent design — deliberately sequenced after this one per user decision (2026-07-09).
-- No change to the ingestion pipeline or `fact_verifier` — both were found to already be substantially fixed from the prior (2026-06-06) audit; the one gap found (`needs_rewrite` computed but never read downstream) is addressed here via the `needs_attention` gate, which supersedes the dead `needs_rewrite` flag as the actual blocking signal.
+- No change to the ingestion pipeline or `fact_verifier` — both were found to already be substantially fixed from the prior (2026-06-06) audit; the one gap found (`needs_rewrite` computed but never read downstream) is superseded by `blocked_reasons` as the actual signal operators will see.
 - No wiring of `link_engine` (the disconnected internal-linking engine) — explicitly deferred to its own follow-up project given it's a separate DB/integration with its own risk profile.
 - No new LLM-judged dimension beyond `engagement_score` — five existing brand dimensions plus this one is treated as sufficient for now, not expanded further.
