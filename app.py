@@ -2728,6 +2728,79 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
     })
 
 
+def _write_article_content(article_id: str, content: str) -> dict:
+    """Shared disk-or-DB write path used by manual Save and Review Companion corrections."""
+    with db_conn() as conn:
+        cur = conn.execute("SELECT slug FROM articles WHERE id = ?", (article_id,))
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Article not found")
+        slug = row[0] or ""
+
+    file_path = None
+    if slug and _LINK_ENGINE_DB.exists():
+        try:
+            le = _le_conn()
+            cur = le.execute("SELECT file_path FROM articles WHERE slug = ?", (slug,))
+            le_row = cur.fetchone()
+            le.close()
+            if le_row and le_row[0]:
+                file_path = le_row[0]
+        except Exception:
+            pass
+
+    if not file_path:
+        wc = len(content.split())
+        with db_conn() as conn:
+            conn.execute(
+                "UPDATE articles SET content_md=?, word_count=?, updated_at=datetime('now') WHERE id=?",
+                (content, wc, article_id),
+            )
+            conn.commit()
+        return {"success": True, "saved_to": "db"}
+
+    fp = Path(file_path)
+    if not fp.exists():
+        wc = len(content.split())
+        with db_conn() as conn:
+            conn.execute(
+                "UPDATE articles SET content_md=?, word_count=?, updated_at=datetime('now') WHERE id=?",
+                (content, wc, article_id),
+            )
+            conn.commit()
+        return {"success": True, "saved_to": "db", "note": "file missing on disk"}
+
+    bak = fp.with_suffix(".md.bak")
+    if not bak.exists():
+        bak.write_text(fp.read_text(encoding="utf-8"), encoding="utf-8")
+    fp.write_text(content, encoding="utf-8")
+    return {"success": True, "saved_to": "file", "file_path": str(fp)}
+
+
+def _read_current_article_content(article_id: str) -> str:
+    """Same disk-vs-DB precedence as viewer_article_content, but content only."""
+    with db_conn() as conn:
+        row = conn.execute(
+            "SELECT slug, content_md FROM articles WHERE id = ?", (article_id,)
+        ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Article not found")
+    slug, content_md = row[0] or "", row[1] or ""
+    if slug and _LINK_ENGINE_DB.exists():
+        try:
+            le = _le_conn()
+            cur = le.execute("SELECT file_path FROM articles WHERE slug = ?", (slug,))
+            le_row = cur.fetchone()
+            le.close()
+            if le_row and le_row[0]:
+                fp = Path(le_row[0])
+                if fp.exists():
+                    return fp.read_text(encoding="utf-8")
+        except Exception:
+            pass
+    return content_md
+
+
 @app.post("/api/viewer/articles/{article_id}/save")
 async def viewer_save_article(
     article_id: str, request: Request, user=Depends(require_user)
@@ -2738,62 +2811,8 @@ async def viewer_save_article(
     except _ClientDisconnect:
         return JSONResponse({"ok": False, "error": "client_disconnected"}, status_code=499)
     content = body.get("content", "")
-
-    # Get slug from alldoors.db
-    with db_conn() as conn:
-        cur = conn.execute("SELECT slug FROM articles WHERE id = ?", (article_id,))
-        row = cur.fetchone()
-        if not row:
-            raise HTTPException(status_code=404, detail="Article not found")
-        slug = row[0] or ""
-
-    # Get file_path from link_engine.db
-    file_path = None
-    if slug and _LINK_ENGINE_DB.exists():
-        try:
-            le = _le_conn()
-            cur = le.execute(
-                "SELECT file_path FROM articles WHERE slug = ?", (slug,)
-            )
-            le_row = cur.fetchone()
-            le.close()
-            if le_row and le_row[0]:
-                file_path = le_row[0]
-        except Exception:
-            pass
-
-    # Fallback: no injected file → save to content_md in the DB
-    if not file_path:
-        import re as _re
-        wc = len(content.split())
-        with db_conn() as conn:
-            conn.execute(
-                "UPDATE articles SET content_md=?, word_count=?, updated_at=datetime('now') WHERE id=?",
-                (content, wc, article_id),
-            )
-            conn.commit()
-        return JSONResponse({"success": True, "saved_to": "db"})
-
-    fp = Path(file_path)
-    if not fp.exists():
-        # file_path recorded but file deleted — save to DB instead
-        import re as _re
-        wc = len(content.split())
-        with db_conn() as conn:
-            conn.execute(
-                "UPDATE articles SET content_md=?, word_count=?, updated_at=datetime('now') WHERE id=?",
-                (content, wc, article_id),
-            )
-            conn.commit()
-        return JSONResponse({"success": True, "saved_to": "db", "note": "file missing on disk"})
-
-    # Back up original on first save
-    bak = fp.with_suffix(".md.bak")
-    if not bak.exists():
-        bak.write_text(fp.read_text(encoding="utf-8"), encoding="utf-8")
-
-    fp.write_text(content, encoding="utf-8")
-    return JSONResponse({"success": True, "saved_to": "file", "file_path": str(fp)})
+    result = _write_article_content(article_id, content)
+    return JSONResponse(result)
 
 
 @app.get("/api/viewer/articles/{article_id}/facts")
