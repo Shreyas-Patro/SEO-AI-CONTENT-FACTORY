@@ -37,6 +37,7 @@
   .fv-slug  { color:#60a5fa; font-family:monospace; font-size:11px; }
   .fv-type  { color:#a78bfa; }
   .fv-count { color:#34d399; }
+  .fv-warn  { color:#fbbf24; }
   .vw-sep { width:1px; background:#1f2937; margin:0 18px; flex-shrink:0; }
 
   /* SERP card */
@@ -183,6 +184,7 @@
       <div class="vw-ff"><span class="vw-fl">Type</span>     <span id="fm-type"  class="vw-fv fv-type">—</span></div>
       <div class="vw-ff"><span class="vw-fl">Words</span>    <span id="fm-words" class="vw-fv fv-count">—</span></div>
       <div class="vw-ff"><span class="vw-fl">Links</span>    <span id="fm-links" class="vw-fv fv-count">—</span></div>
+      <div class="vw-ff" id="fm-status-wrap" style="display:none"><span class="vw-fl">Status</span> <span id="fm-status" class="vw-fv fv-warn">—</span></div>
     </div>
     <div class="vw-sep"></div>
     <div class="vw-serp">
@@ -442,7 +444,7 @@ async function loadArticles(runId, preselect) {
   const arts = await fetch(`/api/viewer/runs/${runId}/articles`).then(r => r.json());
   const sel  = el('vw-art');
   sel.innerHTML = arts.length
-    ? arts.map(a => `<option value="${a.article_id}">${a.filename}</option>`).join('')
+    ? arts.map(a => `<option value="${a.article_id}">${a.needs_attention ? '⚠ ' : ''}${a.filename}</option>`).join('')
     : '<option value="">No articles for this run</option>';
   updateCounter(sel);
   if (preselect && arts.find(a => a.article_id === preselect)) sel.value = preselect;
@@ -472,6 +474,12 @@ async function loadArticle(articleId) {
   txt('fm-links', `${data.injection_count || 0} injected`);
   el('fm-title').title = data.meta_title       || '';
   el('fm-desc').title  = data.meta_description || '';
+  if (data.needs_attention) {
+    el('fm-status-wrap').style.display = '';
+    txt('fm-status', `Needs Attention: ${(data.blocked_reasons || []).join(', ') || 'unknown'}`);
+  } else {
+    el('fm-status-wrap').style.display = 'none';
+  }
 
   syncSerp(data.content || '');
   setStatus('saved');

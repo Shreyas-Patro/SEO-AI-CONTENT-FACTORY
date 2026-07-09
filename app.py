@@ -2637,7 +2637,7 @@ async def viewer_articles_for_run(run_id: str, user=Depends(require_user)):
         cluster_id = row[0]
         cur = conn.execute(
             """
-            SELECT id, title, slug, article_type, word_count
+            SELECT id, title, slug, article_type, word_count, status, blocked_reasons
             FROM articles
             WHERE cluster_id = ?
             ORDER BY article_type, title
@@ -2654,6 +2654,8 @@ async def viewer_articles_for_run(run_id: str, user=Depends(require_user)):
             "filename":     f"{a['slug']}.md" if a["slug"] else "untitled.md",
             "article_type": a["article_type"] or "spoke",
             "word_count":   a["word_count"] or 0,
+            "needs_attention": a.get("status") == "needs_human_review",
+            "blocked_reasons": json.loads(a["blocked_reasons"]) if a.get("blocked_reasons") else [],
         }
         for a in articles
     ])
@@ -2666,7 +2668,7 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
         cur = conn.execute(
             """
             SELECT id, title, slug, article_type, word_count,
-                   meta_title, meta_description, content_md
+                   meta_title, meta_description, content_md, status, blocked_reasons
             FROM articles WHERE id = ?
             """,
             (article_id,),
@@ -2721,6 +2723,8 @@ async def viewer_article_content(article_id: str, user=Depends(require_user)):
         "injection_count":  injection_count,
         "file_path":        file_path or "",
         "content":          content,
+        "needs_attention":  article.get("status") == "needs_human_review",
+        "blocked_reasons":  json.loads(article["blocked_reasons"]) if article.get("blocked_reasons") else [],
     })
 
 
