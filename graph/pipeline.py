@@ -12,7 +12,7 @@ from graph.nodes import (
     node_layer3_init, node_lead_writer, node_fact_verifier,
     node_brand_auditor, node_rewriter, node_meta_tagger, node_advance_queue,
 )
-from graph.edges import supervisor_after_audit, supervisor_after_advance
+from graph.edges import supervisor_after_advance
 
 
 def build_layer1_graph():
