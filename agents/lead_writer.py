@@ -127,6 +127,64 @@ def _build_faq_markdown(faqs: list) -> str:
     return "\n".join(lines) if len(lines) > 1 else ""
 
 
+_TLDR_HEADING_RE = re.compile(r"^[#*\s]*tl;?dr[:\s*]*$", re.IGNORECASE)
+
+
+def _ensure_tldr(content: str, call_llm_fn, system: str) -> str:
+    """
+    Guarantee a TL;DR block sits directly under the H1.
+
+    - If a TL;DR heading is already positioned within the first 3
+      paragraphs after the H1, leave the article untouched.
+    - If a TL;DR heading exists but is positioned elsewhere, cut it out
+      and splice it back in directly below the H1 (dedup, don't call the LLM).
+    - If no TL;DR heading exists anywhere, ask for just the bullets (cheap —
+      passes the existing body as context, not a full regeneration) and
+      splice the result below the H1.
+    """
+    if not content or not content.strip():
+        return content
+
+    paras = content.split("\n\n")
+    if not paras or not paras[0].strip().startswith("#"):
+        return content  # no H1 found — leave alone, nothing safe to anchor to
+
+    h1 = paras[0]
+
+    # Is there already a TL;DR heading, and if so, where?
+    tldr_idx = None
+    for i, para in enumerate(paras):
+        first_line = para.strip().splitlines()[0] if para.strip() else ""
+        if _TLDR_HEADING_RE.match(first_line.strip()):
+            tldr_idx = i
+            break
+
+    if tldr_idx is not None:
+        if tldr_idx <= 3:
+            return content  # already correctly positioned near the top
+        # Misplaced — cut it out and move it directly under the H1.
+        # tldr_idx > 3 guarantees index 0 (the H1) is untouched by this slice.
+        tldr_block = paras[tldr_idx]
+        remaining = paras[:tldr_idx] + paras[tldr_idx + 1:]
+        new_paras = [remaining[0], tldr_block] + remaining[1:]
+        return "\n\n".join(new_paras)
+
+    # No TL;DR anywhere — generate just the bullets from the existing body
+    body_preview = "\n\n".join(paras[1:6])  # enough context, not the whole article
+    result = call_llm_fn(
+        f"Read this article opening and write a TL;DR summary in 3-5 bullet points. "
+        f"Focus only on the key facts and takeaways. Keep it skimmable, no repetition, "
+        f"no filler. Return ONLY the bullets, no heading.\n\n{body_preview}",
+        system=system, model_role="bulk", max_tokens=400, temperature=0.3, use_cache=False,
+    )
+    bullets = (result.get("text") or "").strip()
+    if not bullets:
+        return content  # generation failed — don't block the article on this
+    tldr_block = f"**TL;DR**\n{bullets}"
+    new_paras = [h1, tldr_block] + paras[1:]
+    return "\n\n".join(new_paras)
+
+
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for AllDoors (Bangalore real estate).
 
 You are given a list of outline sections that need supporting facts. For EACH section,
@@ -360,6 +418,7 @@ Write the complete article now."""
         # -- Post-processing --
         content = _strip_em_dashes(content)
         content = _enforce_british_indian_english(content)
+        content = _ensure_tldr(content, call_llm, system=system)
 
         word_count = len(content.split())
 

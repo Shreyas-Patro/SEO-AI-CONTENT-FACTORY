@@ -29,6 +29,7 @@ Rules:
 - Preserve every internal link (the [anchor](/slug) format)
 - Preserve all citations (the [Source: ...] format)
 - Preserve the FAQ section verbatim if present
+- Preserve the TL;DR block directly under the H1 if present; if the article has no TL;DR, add one there (3-5 bullets, key facts only)
 - Only change what the issues say to change
 - Keep the article close to its original length — small additions to fix issues are fine,
   but NEVER let the total exceed {GLOBAL_HARD_WORD_CAP} words. If a fix would push the
