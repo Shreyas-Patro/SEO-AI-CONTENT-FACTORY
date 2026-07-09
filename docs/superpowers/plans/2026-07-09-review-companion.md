@@ -18,6 +18,20 @@
 - Version cap is exactly 4 per article; hitting the cap on save returns `409` with the existing versions listed — never silently drops the oldest.
 - Full design detail lives in `docs/superpowers/specs/2026-07-09-review-companion-design.md` — consult it for the "why" behind any of the above.
 
+## Running Tests In This Repo — Read Before Any Test Step
+
+**Never run bare `pytest tests/` or `pytest tests/ --ignore=<one file>`.** This repo mixes real pytest modules with ~30 legacy standalone scripts named `test_fix_*.py`, `test_phase*.py`, `test_local_kb_*.py`, etc. that call `sys.exit()` at module import time — pytest tries to collect every `test_*.py` file by default, and importing one of these crashes pytest itself with `INTERNALERROR` (not a normal test failure). Separately, `tests/test_auth.py` does `from conftest import ...` and only works if run with a different rootdir, so it also fails to collect from the repo root. Both are pre-existing conditions, not something this plan fixes.
+
+**The baseline regression command** (verified before this plan's implementation started — 99 passed, 17 pre-existing failures unrelated to this feature, 3 skipped):
+
+```bash
+python -m pytest tests/test_admin.py tests/test_benchmark_judge.py tests/test_engagement_scorer.py tests/test_faq_architect_paa.py tests/test_focused_feature_flag.py tests/test_focused_graph.py tests/test_focused_orchestrator.py tests/test_focused_routes.py tests/test_focused_state.py tests/test_focused_ui.py tests/test_interlink.py tests/test_journey.py tests/test_layer3_queue_order.py tests/test_lead_writer_faq_survival.py tests/test_lead_writer_tldr_survival.py tests/test_meta_tagger_length_correction.py tests/test_outline_generator.py tests/test_output_viewer.py tests/test_report.py tests/test_research_prompt_generator.py tests/test_run_manager.py tests/test_seo_compliance_checks.py tests/test_seo_intel_density.py tests/test_supervisor_blocked_reasons.py tests/test_word_cap_with_faq.py -q
+```
+
+The 17 pre-existing failures are in `test_admin.py::test_queue_page_renders`, `test_focused_graph.py` (3 tests), `test_focused_orchestrator.py::test_run_focused_l2_raises_if_gate_not_approved`, `test_interlink.py` (5 tests), `test_research_prompt_generator.py` (4 tests), and `test_seo_intel_density.py` (3 tests) — none of these files are touched by this plan. **When any task's instructions say "run the full backend test suite," use this exact command and this exact baseline** — a task is only a regression if it changes this 99/17/3 split (fewer passes, or a failure in a file this plan *does* touch). When a task adds new test files (Tasks 1-3), append their paths to this command.
+
+For any single task's own new/modified test file, just run that file directly (e.g. `pytest tests/test_claim_matcher.py -v`) — no need to invoke the baseline command for every step, only when a task's instructions explicitly ask for a fuller regression check.
+
 ---
 
 ### Task 1: `agents/claim_matcher.py` — markdown stripping + claim span location
@@ -991,11 +1005,13 @@ async def viewer_save_article(
 
 - [ ] **Step 3: Run the existing test suite to confirm nothing broke**
 
-Run: `python -m pytest tests/ -v -k "not test_fix_f11_traceability"`
+Run `tests/test_output_viewer.py` (it covers the save endpoint you just refactored) plus the project's baseline regression command — see "Running Tests In This Repo" near the top of this plan for why a bare `pytest tests/` is unsafe here:
 
-(That one file is a standalone script, not a pytest module — run it separately if desired: `python tests/test_fix_f11_traceability.py`)
+```bash
+python -m pytest tests/test_output_viewer.py -v
+```
 
-Expected: All existing tests still PASS — this step is a pure refactor with no behavior change.
+Expected: all PASS (this file has no pre-existing failures) — this step is a pure refactor with no behavior change, so nothing here should differ from before your edit.
 
 - [ ] **Step 4: Manual smoke check**
 
@@ -1498,8 +1514,13 @@ Expected: PASS (14 tests total in this file)
 
 - [ ] **Step 4: Run the full backend test suite**
 
-Run: `python -m pytest tests/ -v --ignore=tests/test_fix_f11_traceability.py`
-Expected: all PASS, no regressions from Tasks 1-7.
+Use the baseline regression command from "Running Tests In This Repo" near the top of this plan, with this task's new files appended:
+
+```bash
+python -m pytest tests/test_admin.py tests/test_benchmark_judge.py tests/test_engagement_scorer.py tests/test_faq_architect_paa.py tests/test_focused_feature_flag.py tests/test_focused_graph.py tests/test_focused_orchestrator.py tests/test_focused_routes.py tests/test_focused_state.py tests/test_focused_ui.py tests/test_interlink.py tests/test_journey.py tests/test_layer3_queue_order.py tests/test_lead_writer_faq_survival.py tests/test_lead_writer_tldr_survival.py tests/test_meta_tagger_length_correction.py tests/test_outline_generator.py tests/test_output_viewer.py tests/test_report.py tests/test_research_prompt_generator.py tests/test_run_manager.py tests/test_seo_compliance_checks.py tests/test_seo_intel_density.py tests/test_supervisor_blocked_reasons.py tests/test_word_cap_with_faq.py tests/test_claim_matcher.py tests/test_web_verifier.py tests/test_review_companion_db.py tests/test_review_companion_api.py -q
+```
+
+Expected: 99 pre-existing passes + all new tests from Tasks 1-7 pass, same 17 pre-existing failures as the documented baseline (all in files this plan doesn't touch) — no *new* failures.
 
 - [ ] **Step 5: Commit**
 
@@ -2053,8 +2074,13 @@ git commit -m "feat: add versions modal (save/list/restore/diff/delete)"
 
 - [ ] **Step 1: Run the full automated test suite**
 
-Run: `python -m pytest tests/ -v --ignore=tests/test_fix_f11_traceability.py`
-Expected: all PASS, including every test added in Tasks 1-7.
+Same command as Task 7 Step 4 (baseline regression command + this plan's new test files — see "Running Tests In This Repo" near the top of this plan):
+
+```bash
+python -m pytest tests/test_admin.py tests/test_benchmark_judge.py tests/test_engagement_scorer.py tests/test_faq_architect_paa.py tests/test_focused_feature_flag.py tests/test_focused_graph.py tests/test_focused_orchestrator.py tests/test_focused_routes.py tests/test_focused_state.py tests/test_focused_ui.py tests/test_interlink.py tests/test_journey.py tests/test_layer3_queue_order.py tests/test_lead_writer_faq_survival.py tests/test_lead_writer_tldr_survival.py tests/test_meta_tagger_length_correction.py tests/test_outline_generator.py tests/test_output_viewer.py tests/test_report.py tests/test_research_prompt_generator.py tests/test_run_manager.py tests/test_seo_compliance_checks.py tests/test_seo_intel_density.py tests/test_supervisor_blocked_reasons.py tests/test_word_cap_with_faq.py tests/test_claim_matcher.py tests/test_web_verifier.py tests/test_review_companion_db.py tests/test_review_companion_api.py -q
+```
+
+Expected: 99 pre-existing passes + every test added in Tasks 1-7, same 17 pre-existing failures as the documented baseline, no new failures.
 
 - [ ] **Step 2: Run the standalone legacy test scripts**
 
