@@ -15,6 +15,7 @@ import sqlite3
 import json
 import uuid
 import os
+import hashlib
 from contextlib import contextmanager
 from datetime import datetime
 from config_loader import get_path
@@ -267,6 +268,53 @@ CREATE INDEX IF NOT EXISTS idx_topic_queue_status ON topic_queue(status);
             conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_fact_citations_article "
                 "ON fact_citations(article_id)"
+            )
+        except Exception:
+            pass
+        # Review Companion migration — web_verifications + article_versions
+        try:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS web_verifications (
+                    id            TEXT PRIMARY KEY,
+                    article_id    TEXT NOT NULL,
+                    claim_key     TEXT NOT NULL,
+                    claim_text    TEXT,
+                    status        TEXT,
+                    source_url    TEXT,
+                    source_title  TEXT,
+                    matched_quote TEXT,
+                    checked_at    TEXT,
+                    tenant_id     TEXT NOT NULL DEFAULT 'alldoors',
+                    UNIQUE(article_id, claim_key)
+                )
+            """)
+        except Exception:
+            pass
+        try:
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_web_verifications_article "
+                "ON web_verifications(article_id)"
+            )
+        except Exception:
+            pass
+        try:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS article_versions (
+                    id            TEXT PRIMARY KEY,
+                    article_id    TEXT NOT NULL,
+                    version_label TEXT,
+                    content_md   TEXT NOT NULL,
+                    created_at    TEXT,
+                    created_by    TEXT,
+                    tenant_id     TEXT NOT NULL DEFAULT 'alldoors'
+                )
+            """)
+        except Exception:
+            pass
+        try:
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_article_versions_article "
+                "ON article_versions(article_id)"
             )
         except Exception:
             pass
@@ -692,6 +740,136 @@ def get_articles_citing_fact(fact_id: str) -> list:
             (fact_id,)
         ).fetchall()
     return [r[0] for r in rows]
+
+
+# ─── REVIEW COMPANION: WEB VERIFICATIONS ──────────────────────────────────
+
+def compute_claim_key(article_id: str, claim_text: str) -> str:
+    """Stable, one-way join key for a claim within an article."""
+    raw = f"{article_id}:{claim_text}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def upsert_web_verification(article_id: str, claim_text: str, status: str,
+                             source_url: str = "", source_title: str = "",
+                             matched_quote: str = "", tenant_id: str = "alldoors") -> None:
+    """Store the latest live-web verdict for a claim, overwriting any prior one."""
+    claim_key = compute_claim_key(article_id, claim_text)
+    with db_conn() as conn:
+        existing = conn.execute(
+            "SELECT id FROM web_verifications WHERE article_id = ? AND claim_key = ?",
+            (article_id, claim_key),
+        ).fetchone()
+        if existing:
+            conn.execute("""
+                UPDATE web_verifications
+                SET claim_text=?, status=?, source_url=?, source_title=?, matched_quote=?, checked_at=?
+                WHERE id=?
+            """, (claim_text, status, source_url, source_title, matched_quote, _now(), existing[0]))
+        else:
+            conn.execute("""
+                INSERT INTO web_verifications
+                    (id, article_id, claim_key, claim_text, status,
+                     source_url, source_title, matched_quote, checked_at, tenant_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (f"wv-{_uuid()}", article_id, claim_key, claim_text, status,
+                  source_url, source_title, matched_quote, _now(), tenant_id))
+        conn.commit()
+
+
+def get_web_verifications_for_article(article_id: str) -> dict:
+    """Return {claim_text: verification_row_dict} for the article's latest web checks."""
+    with db_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM web_verifications WHERE article_id = ?", (article_id,)
+        ).fetchall()
+    return {r["claim_text"]: dict(r) for r in rows}
+
+
+def mark_claim_verified(article_id: str, claim_text: str, resolved_by: str = "human_viewer") -> None:
+    """
+    Record a human 'this claim is fine as-is' decision. Reuses verification_queue
+    (rather than a new table) so it's durable across future Review Companion
+    runs — see the color rule in the Review Companion design spec.
+    """
+    with db_conn() as conn:
+        row = conn.execute(
+            "SELECT id FROM verification_queue WHERE article_id = ? AND claim_text = ?",
+            (article_id, claim_text),
+        ).fetchone()
+        if row:
+            conn.execute(
+                "UPDATE verification_queue SET status='resolved', resolved_by=?, resolved_at=? WHERE id=?",
+                (resolved_by, _now(), row[0]),
+            )
+        else:
+            conn.execute("""
+                INSERT INTO verification_queue
+                    (id, article_id, claim_text, issue_type, status, resolved_by, resolved_at, created_at)
+                VALUES (?, ?, ?, 'operator_confirmed', 'resolved', ?, ?, ?)
+            """, (f"vq-{_uuid()}", article_id, claim_text, resolved_by, _now(), _now()))
+        conn.commit()
+
+
+def is_claim_verified(article_id: str, claim_text: str) -> bool:
+    """True if a human has already confirmed this exact claim via mark_claim_verified()."""
+    with db_conn() as conn:
+        row = conn.execute(
+            "SELECT 1 FROM verification_queue WHERE article_id = ? AND claim_text = ? AND status = 'resolved'",
+            (article_id, claim_text),
+        ).fetchone()
+    return row is not None
+
+
+# ─── REVIEW COMPANION: ARTICLE VERSIONS ───────────────────────────────────
+
+MAX_ARTICLE_VERSIONS = 4
+
+
+def list_article_versions(article_id: str) -> list:
+    with db_conn() as conn:
+        rows = conn.execute(
+            "SELECT id, article_id, version_label, created_at, created_by "
+            "FROM article_versions WHERE article_id = ? ORDER BY created_at ASC",
+            (article_id,),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def save_article_version(article_id: str, content_md: str, version_label: str = "",
+                          created_by: str = "", tenant_id: str = "alldoors") -> dict:
+    """
+    Save a new checkpoint. Returns {"ok": True, "id": ...} on success, or
+    {"ok": False, "versions": [...]} if already at MAX_ARTICLE_VERSIONS —
+    caller must delete one before retrying.
+    """
+    existing = list_article_versions(article_id)
+    if len(existing) >= MAX_ARTICLE_VERSIONS:
+        return {"ok": False, "versions": existing}
+    version_id = f"ver-{_uuid()}"
+    label = version_label or f"v{len(existing) + 1}"
+    with db_conn() as conn:
+        conn.execute("""
+            INSERT INTO article_versions
+                (id, article_id, version_label, content_md, created_at, created_by, tenant_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (version_id, article_id, label, content_md, _now(), created_by, tenant_id))
+        conn.commit()
+    return {"ok": True, "id": version_id}
+
+
+def get_article_version(version_id: str):
+    with db_conn() as conn:
+        row = conn.execute(
+            "SELECT * FROM article_versions WHERE id = ?", (version_id,)
+        ).fetchone()
+    return dict(row) if row else None
+
+
+def delete_article_version(version_id: str) -> None:
+    with db_conn() as conn:
+        conn.execute("DELETE FROM article_versions WHERE id = ?", (version_id,))
+        conn.commit()
 
 
 # ─── API CACHE ────────────────────────────────────────────────────────────
