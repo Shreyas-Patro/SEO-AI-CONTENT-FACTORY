@@ -30,6 +30,17 @@
 - **No superlative-stacking** — words like "world-class", "unparalleled", "iconic", "best-in-class" may
   appear at most once in the whole article, if at all. Prefer a concrete fact over a superlative every time
   ("18-hole golf course" beats "world-class amenities").
+- **No AI-cliche phrasing** — never write any of: "in today's fast-paced world", "when it comes to",
+  "unlock the potential", "navigate the landscape", "in conclusion", "it's important to note",
+  "at the end of the day", "in the world of", "whether you're a", "look no further". If a sentence
+  reads like it could open any article about anything, rewrite it to say something only true of this
+  specific topic.
+- **Vary paragraph openers** — across consecutive paragraphs, mix a fact-led opener ("Rents in HSR
+  Layout rose 8% last year..."), a question ("Worth the premium over Koramangala?"), and a direct
+  statement. If more than 2-3 paragraphs in a row start with the same word or sentence shape, rewrite one.
+- **Concrete over generic** — a specific detail always beats a vague claim: "the flyover cuts commute
+  to Whitefield by 12 minutes" beats "great connectivity". If a sentence could be true of any locality
+  in Bangalore, it needs a specific number, name, or landmark added, or it should be cut.
 
 ## READABILITY
 -Write in a clear Grade 9 (G9) readability style. Keep sentences concise, natural, and easy to follow. Use simple but -professional vocabulary. Avoid jargon, overly academic phrasing, long sentences, filler words, and complex sentence structures.-Maintain a conversational yet intelligent tone. Aim for readability similar to high-quality news articles or modern business -blogs. Use active voice, short paragraphs, and smooth transitions. Prioritize clarity and engagement over sounding sophisticated.   WRITE IN SIMPLE LANGUAGE.
