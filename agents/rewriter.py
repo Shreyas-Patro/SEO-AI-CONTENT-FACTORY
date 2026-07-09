@@ -7,7 +7,10 @@ Two modes:
 """
 import json
 from agents.base import AgentBase
-from agents.lead_writer import GLOBAL_HARD_WORD_CAP, _truncate_to_word_cap
+from agents.lead_writer import (
+    GLOBAL_HARD_WORD_CAP, _truncate_to_word_cap,
+    _split_faq_section, _build_faq_markdown,
+)
 from db.pipeline_state import PipelineState
 from db.sqlite_ops import get_article, update_article, add_article_history
 from llm import call_llm
@@ -120,15 +123,35 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"from rewrite")
 
+        # -- Split off the FAQ section before capping the body --
+        # Same issue as lead_writer: the rewrite keeps the FAQ section last,
+        # so capping the whole article truncates the tail first and silently
+        # drops it. Cap the body only, then always reattach a FAQ section
+        # rebuilt from the article's persisted faq_json (source of truth),
+        # not whatever the rewrite LLM echoed back.
+        body_raw, _ = _split_faq_section(new_content_raw)
+        body_clean, _ = _split_faq_section(new_content_clean)
+        body_word_count = len(body_clean.split())
+
         # -- Hard word cap: code-enforced, same absolute ceiling as lead_writer --
-        if new_word_count > GLOBAL_HARD_WORD_CAP:
-            print(f"  Hard cap: {new_word_count} words > {GLOBAL_HARD_WORD_CAP} — "
-                  f"truncating rewrite at paragraph boundary")
-            new_content_raw, new_content_clean = _truncate_to_word_cap(
-                new_content_raw, new_content_clean, GLOBAL_HARD_WORD_CAP
+        if body_word_count > GLOBAL_HARD_WORD_CAP:
+            print(f"  Hard cap: {body_word_count} body words > {GLOBAL_HARD_WORD_CAP} — "
+                  f"truncating rewrite body at paragraph boundary")
+            body_raw, body_clean = _truncate_to_word_cap(
+                body_raw, body_clean, GLOBAL_HARD_WORD_CAP
             )
-            new_word_count = len(new_content_clean.split())
-            print(f"  Truncated to {new_word_count} words")
+            body_word_count = len(body_clean.split())
+            print(f"  Truncated body to {body_word_count} words")
+
+        faqs = json.loads(article.get("faq_json", "[]") or "[]")
+        faq_md = _build_faq_markdown(faqs)
+        if faq_md:
+            new_content_clean = body_clean.rstrip() + "\n\n" + faq_md
+            new_content_raw = body_raw.rstrip() + "\n\n" + faq_md
+        else:
+            new_content_clean = body_clean
+            new_content_raw = body_raw
+        new_word_count = len(new_content_clean.split())
 
         update_article(
             article_id,

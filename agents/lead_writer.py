@@ -88,6 +88,45 @@ def _truncate_to_word_cap(content_with_citations: str, content_clean: str, cap: 
     return "\n\n".join(cited_paras[:keep]), "\n\n".join(clean_paras[:keep])
 
 
+_FAQ_HEADING_RE = re.compile(r"^#{1,6}\s*(frequently asked questions|faqs?)\s*$", re.IGNORECASE)
+
+
+def _split_faq_section(content: str):
+    """
+    Split article content into (body, faq_section) at the FAQ heading, if
+    present. faq_section includes the heading itself. Returns (content, "")
+    when no FAQ heading is found.
+    """
+    if not content:
+        return content, ""
+    paras = content.split("\n\n")
+    for i, para in enumerate(paras):
+        stripped = para.strip()
+        first_line = stripped.splitlines()[0] if stripped else ""
+        if _FAQ_HEADING_RE.match(first_line.strip()):
+            return "\n\n".join(paras[:i]).rstrip(), "\n\n".join(paras[i:]).strip()
+    return content, ""
+
+
+def _build_faq_markdown(faqs: list) -> str:
+    """
+    Render the FAQ section from the structured faqs list (the trusted,
+    already-persisted data faq_architect generated) rather than from
+    whatever the writer LLM produced inline. This is what lets the FAQ
+    section survive word-cap truncation and LLM omission without fail.
+    """
+    if not faqs:
+        return ""
+    lines = ["## Frequently Asked Questions"]
+    for f in faqs:
+        q = (f.get("question") or "").strip()
+        a = (f.get("answer") or "").strip()
+        if not q or not a:
+            continue
+        lines.append(f"\n### {q}\n\n{a}")
+    return "\n".join(lines) if len(lines) > 1 else ""
+
+
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for AllDoors (Bangalore real estate).
 
 You are given a list of outline sections that need supporting facts. For EACH section,
@@ -354,19 +393,39 @@ Write the complete article now."""
         print(f"  Citation stripper: removed {strip_stats.get('total_removed', 0)} markers "
               f"({clean_word_count} clean words vs {word_count} raw)")
 
+        # -- Split off the FAQ section before capping the body --
+        # The writer puts FAQs last, so capping the *whole* article by word
+        # count truncates the tail first — silently deleting the FAQ section
+        # on any article that ran long. Cap only the body, then always
+        # reattach a FAQ section rebuilt from the trusted faq_json data
+        # (below) so FAQs are never lost to truncation or LLM omission.
+        body_with_citations, _ = _split_faq_section(content_with_citations)
+        body_clean, _ = _split_faq_section(content_clean)
+        body_word_count = len(body_clean.split())
+
         # -- Hard word cap: code-enforced, not just a prompt instruction --
         # word_target is already ≤ GLOBAL_HARD_WORD_CAP; give a small buffer
         # over the specific target before truncating so we don't chop a
         # perfectly reasonable article for landing a few % over its target.
         hard_cap = min(int(word_target * _OVERSHOOT_BUFFER), GLOBAL_HARD_WORD_CAP)
-        if clean_word_count > hard_cap:
-            print(f"  Hard cap: {clean_word_count} words > {hard_cap} "
-                  f"(target {word_target}) — truncating at paragraph boundary")
-            content_with_citations, content_clean = _truncate_to_word_cap(
-                content_with_citations, content_clean, word_target
+        if body_word_count > hard_cap:
+            print(f"  Hard cap: {body_word_count} body words > {hard_cap} "
+                  f"(target {word_target}) — truncating body at paragraph boundary")
+            body_with_citations, body_clean = _truncate_to_word_cap(
+                body_with_citations, body_clean, word_target
             )
-            clean_word_count = len(content_clean.split())
-            print(f"  Truncated to {clean_word_count} words")
+            body_word_count = len(body_clean.split())
+            print(f"  Truncated body to {body_word_count} words")
+
+        # -- Reattach FAQs unconditionally, from faq_json, not the LLM's prose --
+        faq_md = _build_faq_markdown(faqs)
+        if faq_md:
+            content_clean = body_clean.rstrip() + "\n\n" + faq_md
+            content_with_citations = body_with_citations.rstrip() + "\n\n" + faq_md
+        else:
+            content_clean = body_clean
+            content_with_citations = body_with_citations
+        clean_word_count = len(content_clean.split())
 
         # -- Semantic coverage (logging only — no forced gap fill) --
         semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
