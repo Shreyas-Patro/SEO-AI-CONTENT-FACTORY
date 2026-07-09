@@ -134,17 +134,19 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
         body_clean, _ = _split_faq_section(new_content_clean)
         body_word_count = len(body_clean.split())
 
-        # -- Hard word cap: code-enforced, same absolute ceiling as lead_writer --
-        if body_word_count > GLOBAL_HARD_WORD_CAP:
-            print(f"  Hard cap: {body_word_count} body words > {GLOBAL_HARD_WORD_CAP} — "
-                  f"truncating rewrite body at paragraph boundary")
+        # -- Hard word cap: code-enforced, accounting for the FAQ section --
+        faqs = json.loads(article.get("faq_json", "[]") or "[]")
+        faq_word_count = len(_build_faq_markdown(faqs).split()) if faqs else 0
+        hard_cap = max(GLOBAL_HARD_WORD_CAP - faq_word_count, 300)
+        if body_word_count > hard_cap:
+            print(f"  Hard cap: {body_word_count} body words > {hard_cap} "
+                  f"(reserving {faq_word_count} for FAQ) -- truncating rewrite body")
             body_raw, body_clean = _truncate_to_word_cap(
-                body_raw, body_clean, GLOBAL_HARD_WORD_CAP
+                body_raw, body_clean, hard_cap
             )
             body_word_count = len(body_clean.split())
             print(f"  Truncated body to {body_word_count} words")
 
-        faqs = json.loads(article.get("faq_json", "[]") or "[]")
         faq_md = _build_faq_markdown(faqs)
         if faq_md:
             new_content_clean = body_clean.rstrip() + "\n\n" + faq_md
@@ -153,6 +155,10 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
             new_content_clean = body_clean
             new_content_raw = body_raw
         new_word_count = len(new_content_clean.split())
+        if new_word_count > GLOBAL_HARD_WORD_CAP * 1.1:
+            print(f"  [rewriter] WARNING: final word count {new_word_count} exceeds "
+                  f"{GLOBAL_HARD_WORD_CAP} cap by >10% after FAQ reattachment — "
+                  f"hard_cap math regression, investigate before next run")
 
         update_article(
             article_id,

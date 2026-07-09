@@ -462,16 +462,19 @@ Write the complete article now."""
         body_clean, _ = _split_faq_section(content_clean)
         body_word_count = len(body_clean.split())
 
-        # -- Hard word cap: code-enforced, not just a prompt instruction --
-        # word_target is already ≤ GLOBAL_HARD_WORD_CAP; give a small buffer
-        # over the specific target before truncating so we don't chop a
-        # perfectly reasonable article for landing a few % over its target.
-        hard_cap = min(int(word_target * _OVERSHOOT_BUFFER), GLOBAL_HARD_WORD_CAP)
+        # -- Hard word cap: code-enforced, accounting for the FAQ section --
+        # Bug fixed here: FAQ is reattached AFTER this cap check (below), so
+        # the cap must reserve room for it now, or the final total blows past
+        # GLOBAL_HARD_WORD_CAP even though the body alone looked fine.
+        faq_md_preview = _build_faq_markdown(faqs)
+        faq_word_count = len(faq_md_preview.split()) if faq_md_preview else 0
+        hard_cap = min(int(word_target * _OVERSHOOT_BUFFER), GLOBAL_HARD_WORD_CAP) - faq_word_count
+        hard_cap = max(hard_cap, 300)  # never eliminate the body even if FAQ alone is huge
         if body_word_count > hard_cap:
             print(f"  Hard cap: {body_word_count} body words > {hard_cap} "
-                  f"(target {word_target}) — truncating body at paragraph boundary")
+                  f"(target {word_target}, reserving {faq_word_count} for FAQ) — truncating body")
             body_with_citations, body_clean = _truncate_to_word_cap(
-                body_with_citations, body_clean, word_target
+                body_with_citations, body_clean, hard_cap
             )
             body_word_count = len(body_clean.split())
             print(f"  Truncated body to {body_word_count} words")
@@ -485,6 +488,10 @@ Write the complete article now."""
             content_clean = body_clean
             content_with_citations = body_with_citations
         clean_word_count = len(content_clean.split())
+        if clean_word_count > GLOBAL_HARD_WORD_CAP * 1.1:
+            print(f"  [lead_writer] WARNING: final word count {clean_word_count} exceeds "
+                  f"{GLOBAL_HARD_WORD_CAP} cap by >10% after FAQ reattachment — "
+                  f"hard_cap math regression, check FAQ length")
 
         # -- Semantic coverage (logging only — no forced gap fill) --
         semantic = self._check_semantic_coverage(content_clean, keywords, seo_brief)
