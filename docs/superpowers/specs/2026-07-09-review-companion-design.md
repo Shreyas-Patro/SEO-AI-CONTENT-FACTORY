@@ -51,11 +51,13 @@ Three new pieces layered on the existing FastAPI Output Viewer (`app.py` + `temp
 
 1. **`agents/web_verifier.py`** (new module, plain callable — not a pipeline `AgentBase` stage, since it's human-triggered, not part of the graph). For a batch of claims: SerpAPI search each claim (reusing the existing per-tenant `serpapi_api_key` from `config.yaml`, same pattern as `agents/competitor_spy.py`) → fetch full text of the top 2-3 organic results via `httpx` → strip HTML to plain text → one LLM call per claim, judging `confirmed` / `contradicted` / `unclear` against the fetched text (falls back to SerpAPI snippets alone if every fetch fails, so one dead link doesn't kill the check) → returns verdict + source URL + supporting quote.
 
-2. **Highlight overlay** (viewer-side, JS + one new backend endpoint). "Run Review Companion" calls the backend, which combines KB status (`flagged_claims`, already computed by the pipeline) with a fresh `web_verifier` pass on every claim, and returns each claim with its span-matched location in the rendered text and a combined color. The JS wraps matching spans in the existing preview pane in colored `<span>` highlights.
+2. **`agents/claim_matcher.py`** (new module). Locates each claim's exact text span inside the article body so it can be highlighted and, later, replaced. Converts the markdown body to plain text with a small regex stripper (headers, `**bold**`, `_italic_`, `[text](url)` links, inline code — mirrors what `marked.js` renders, so the result reads the same as the rendered preview's text), then fuzzy-matches each claim against that plain text (same word-overlap heuristic already used for `prelinked_fids` in `fact_verifier.py`) to find the best-matching contiguous substring. Returns the literal `matched_text` found (or `None` if no confident match) — not offsets, since offsets in the Python-side plain text don't correspond to DOM positions in the browser-rendered HTML anyway. Because `matched_text` is real text that survived markdown-stripping, it reads the same way marked.js will render it, so it can be located again client-side with a plain (non-fuzzy) substring search.
 
-3. **Docked review sidebar** (new fixed-position column in `output_viewer.html`, appears once Review Companion has run). Clicking a highlighted span fills the sidebar with that claim's status, source, and suggested correction, with "Apply correction" and "Mark as verified" actions.
+3. **Highlight overlay** (viewer-side JS + one new backend endpoint). "Run Review Companion" calls the backend, which combines KB status (`flagged_claims`, already computed by the pipeline) with a fresh `web_verifier` pass on every claim and `claim_matcher` span lookup, and returns each claim with its `matched_text` and a combined color. The JS does a plain substring search for each claim's `matched_text` inside the preview pane's rendered text nodes and wraps the match in a colored `<span>` highlight — no fuzzy matching needed client-side, since `matched_text` is guaranteed (by `claim_matcher`) to be literal text drawn from the article body.
 
-4. **Version checkpoints** (new table + toolbar control). Explicit "Save as version" button; up to 4 stored `content_md` snapshots per article with restore/diff.
+4. **Docked review sidebar** (new fixed-position column in `output_viewer.html`, appears once Review Companion has run). Clicking a highlighted span fills the sidebar with that claim's status, source, and suggested correction, with "Apply correction" and "Mark as verified" actions.
+
+5. **Version checkpoints** (new table + toolbar control). Explicit "Save as version" button; up to 4 stored `content_md` snapshots per article with restore/diff.
 
 ---
 
@@ -125,7 +127,7 @@ def verify_claims_on_web(claims: list[dict], tenant_id: str) -> list[dict]:
 Per claim:
 1. SerpAPI search (`google-search-results`, already a dependency) using the tenant's configured key.
 2. Take top 3 organic results; fetch each with `httpx` (5s timeout each, skip failures — one dead link shouldn't sink the claim).
-3. Strip fetched HTML to plain text (new lightweight extractor, or add `beautifulsoup4` — small, common dependency).
+3. Strip fetched HTML to plain text — reuse the httpx + regex extraction already in `agents/competitor_spy.py::_fetch_competitor_content` (strip `<script>`/`<style>` blocks, strip tags, collapse whitespace). No new dependency.
 4. One LLM call: claim + up to 3 fetched texts (truncated) → judge `confirmed`/`contradicted`/`unclear`, cite which source, extract the supporting/contradicting quote.
 5. If every fetch failed, judge against SerpAPI snippets alone instead — same three statuses, no separate "degraded" state (keeps the UI simple), but the LLM is instructed to note lower confidence in its reasoning (surfaced in `matched_quote`/reason text, not a new field).
 
@@ -136,7 +138,7 @@ This always runs fresh (no cache short-circuit) — every "Run Review Companion"
 ## API Endpoints (new, added to `app.py`)
 
 ### `POST /api/viewer/articles/{id}/review`
-Runs the full pass. Reads current claims from `articles.flagged_claims` (KB status), calls `verify_claims_on_web` for all of them, upserts `web_verifications`, computes each claim's combined color and its best-match span location in the current rendered text, and returns:
+Runs the full pass. Reads current claims from `articles.flagged_claims` (KB status), calls `verify_claims_on_web` for all of them, upserts `web_verifications`, runs `claim_matcher` to locate each claim's span, computes each claim's combined color, and returns:
 
 ```json
 {
@@ -144,27 +146,27 @@ Runs the full pass. Reads current claims from `articles.flagged_claims` (KB stat
     {
       "claim_key": "a1b2...",
       "claim_text": "can be built up to 90m² in all NSW council areas without any approval process",
+      "matched_text": "90m² in all NSW council areas without any approval process",
       "kb_status": "conflicting",
       "web_status": "contradicted",
       "color": "red",
       "source_url": "https://planning.nsw.gov.au/granny-flats",
       "source_title": "NSW Planning — Granny Flats",
       "matched_quote": "...complying development still requires a CDC for secondary dwellings over 60m² in most LGAs...",
-      "suggested_correction": "can be built up to 60m² under complying development in most council areas — larger flats up to 90m² may need a full DA",
-      "match_offset": { "start": 812, "end": 883 }
+      "suggested_correction": "60m² under complying development in most council areas — larger flats up to 90m² may need a full DA"
     }
   ],
   "unmatched_count": 0,
   "summary": { "verified": 3, "needs_check": 2, "flagged": 1 }
 }
 ```
-Color rule, checked in this order: (1) if a **resolved** `verification_queue` row exists for this `(article_id, claim_text)` — i.e. the operator already clicked "Mark as verified" for this claim — color is **green**, full stop, regardless of what a fresh KB/web check says. This makes a human confirmation durable across repeated Review Companion runs instead of being silently overwritten by the next automated pass. Otherwise: (2) **red** if `kb_status == "conflicting"` or `web_status == "contradicted"`; (3) **yellow** if either status is `unsourced`/`unclear`/not-yet-checked and not already red; (4) **green** otherwise. `suggested_correction` is generated by a follow-up LLM call only for red/yellow claims that have a usable source quote (KB verbatim quote or web `matched_quote`) — a rewrite of that span in the source's terms, preserving surrounding sentence structure. Claims that couldn't be span-matched in the current text are counted in `unmatched_count` and still included in the array (with `match_offset: null`) so the sidebar can list them even though nothing highlights inline.
+Color rule, checked in this order: (1) if a **resolved** `verification_queue` row exists for this `(article_id, claim_text)` — i.e. the operator already clicked "Mark as verified" for this claim — color is **green**, full stop, regardless of what a fresh KB/web check says. This makes a human confirmation durable across repeated Review Companion runs instead of being silently overwritten by the next automated pass. Otherwise: (2) **red** if `kb_status == "conflicting"` or `web_status == "contradicted"`; (3) **yellow** if either status is `unsourced`/`unclear`/not-yet-checked and not already red; (4) **green** otherwise. `suggested_correction` is generated by a follow-up LLM call only for red/yellow claims that have a usable source quote (KB verbatim quote or web `matched_quote`) — a rewrite of `matched_text` in the source's terms, sized to drop into the sentence in place of the original span. Claims `claim_matcher` couldn't confidently locate are counted in `unmatched_count` and still included in the array (with `matched_text: null`) so the sidebar can list them even though nothing highlights inline.
 
 ### `POST /api/viewer/articles/{id}/claims/{claim_key}/verify`
 Mark-as-verified. Not every claim has an existing `verification_queue` row (only claims the KB pass flagged as unsourced/conflicting get queued today — a claim that's yellow purely because of an `unclear` web verdict never was). So this endpoint upserts a `verification_queue` row for `(article_id, claim_text)` if none exists, then sets it `status='resolved', resolved_by='human_viewer'` — unifying "mark as verified" as always going through `verification_queue` regardless of why the claim was originally flagged. No text change; the claim renders green on the next `/review` call per the color rule above.
 
 ### `POST /api/viewer/articles/{id}/claims/{claim_key}/correct`
-Body: `{ "corrected_text": "..." }`. Does a targeted find-and-replace of the claim's matched span inside `content_md` (using the same `match_offset` returned by `/review` for that claim, re-validated against current content before replacing — if the underlying text moved/changed since the last `/review`, returns `409` rather than corrupting the file), then saves via the existing save path (`viewer_save_article`'s logic) so autosave/dirty-state behavior is unchanged. Returns the updated `content`.
+Body: `{ "matched_text": "...", "corrected_text": "..." }` — the client sends back the exact `matched_text` it got from `/review` (and highlighted) so the backend can verify nothing has drifted. Does `content_md.replace(matched_text, corrected_text, 1)` on the article body — but only after confirming `matched_text` still occurs exactly once in the current `content_md`; if it's missing (article edited since the last `/review`) or occurs more than once (ambiguous — refuse rather than guess which occurrence), returns `409` rather than corrupting the file. On success, saves via the existing save path (`viewer_save_article`'s logic) so autosave/dirty-state behavior is unchanged, and returns the updated `content`.
 
 ### `GET /api/viewer/articles/{id}/versions`
 Returns up to 4 stored versions, newest first, plus a `current` marker (unsaved-as-version state).
@@ -186,7 +188,7 @@ Returns a line-level diff between the given version and current content (unified
 One new button next to the existing Save/Download controls: `🔎 Run Review Companion`. While running, it shows a spinner/disabled state (`Reviewing… (4/14 claims)` if progress can be streamed, otherwise a plain spinner) — this can take a while since every claim gets a fresh web check. A new `🕘 Versions (n/4)` button opens the version list.
 
 ### Highlight overlay
-Before Review Companion runs, the right-hand preview pane is pixel-identical to today — no highlights, no layout change. After it runs, the JS locates each claim's span in the pane's rendered text (fuzzy substring match on normalized whitespace, same word-overlap heuristic already used for `prelinked_fids` in `fact_verifier.py`) and wraps matches in a colored `<span>` (green/yellow/red per the API's `color` field) with a `title` attribute for the hover tooltip (one-line verdict) and a click handler that opens the sidebar.
+Before Review Companion runs, the right-hand preview pane is pixel-identical to today — no highlights, no layout change. After it runs, for each claim with a non-null `matched_text` the JS walks the pane's rendered text nodes doing a plain (exact, non-fuzzy) substring search for `matched_text` — reliable because `claim_matcher` already guaranteed that text is literal article content — and wraps the first match in a colored `<span>` (green/yellow/red per the API's `color` field) with a `title` attribute for the hover tooltip (one-line verdict) and a click handler that opens the sidebar.
 
 **Any edit to the article (typing, or an Apply-correction) clears the highlight overlay back to plain preview** until Review Companion is run again — this is a deliberate reliability rule: a highlight glued to text that has since shifted would be actively misleading, so it's removed rather than left stale. Exception: applying a correction removes only that one span's highlight immediately (it's now been fixed) without clearing the others, since the API knows exactly what changed.
 
@@ -211,8 +213,8 @@ Opened from the toolbar button: shows "Current (unsaved as version)" with a "Sav
 |---|---|
 | SerpAPI key missing/invalid for tenant | `/review` returns claims with `web_status: "unclear"` for all, reason noting web check unavailable; KB status still shown. Toast: "Web verification unavailable — check SerpAPI key". |
 | All page fetches fail for a claim | Falls back to snippet-only judging (still one of the 3 statuses), not a separate error state. |
-| Claim can't be span-matched in text | Included in response with `match_offset: null`, counted in `unmatched_count`, listed in sidebar footer. |
-| `/correct` called after text moved since last `/review` | Returns `409`; UI toasts "Article changed since last review — re-run Review Companion" rather than corrupting the file. |
+| Claim can't be span-matched in text | Included in response with `matched_text: null`, counted in `unmatched_count`, listed in sidebar footer. |
+| `/correct` called after text moved, or `matched_text` now occurs more than once, since last `/review` | Returns `409`; UI toasts "Article changed since last review — re-run Review Companion" rather than corrupting the file or guessing which occurrence to replace. |
 | Saving a 5th version | Returns `409` with the 4 existing versions; UI shows the version list with a delete prompt instead of the save silently failing. |
 | Review Companion run on an article with 0 claims | Returns empty `claims: []`, sidebar shows "No factual claims to verify". |
 
@@ -221,7 +223,7 @@ Opened from the toolbar button: shows "Current (unsaved as version)" with a "Sav
 ## Testing Plan
 
 - Unit tests for `agents/web_verifier.py`: mock SerpAPI + httpx responses, verify status classification (confirmed/contradicted/unclear) and the snippet-only fallback path.
-- Unit tests for claim→span matching: known claim text against rendered HTML fixtures, including a deliberately-unmatchable claim (paraphrased beyond the overlap threshold) to verify it lands in `unmatched_count` rather than crashing or mismatching.
+- Unit tests for `agents/claim_matcher.py`: markdown-to-plaintext stripping (headers, bold, italic, links, inline code) against fixture bodies, and span location for a known claim, including a deliberately-unmatchable claim (paraphrased beyond the overlap threshold) to verify it returns `None`/lands in `unmatched_count` rather than crashing or mismatching.
 - API tests for `/review`, `/correct` (including the stale-offset 409 case), `/versions` (including the cap-at-4 409 case), `/versions/{id}/restore`, `/versions/{id}/diff`.
 - Manual verification in-browser: run Review Companion on a real article with at least one deliberately wrong fact, confirm red highlight + correct source + sane suggested correction, apply it, confirm the highlight clears and the text is actually correct in both panes.
 
