@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-09
 **Status:** Approved by Shreyas 2026-07-09, ready for implementation plan
-**Scope:** Layer 3 writing pipeline (`agents/lead_writer.py`, `agents/rewriter.py`, `agents/brand_auditor.py`, `agents/meta_tagger.py`, `graph/supervisor_node.py`, `prompts/lead_writer.md`, `prompts/brand_voice.md`, `config.yaml`, `db/sqlite_ops.py`)
+**Scope:** Layer 3 writing pipeline (`agents/lead_writer.py`, `agents/rewriter.py`, `agents/brand_auditor.py`, `agents/meta_tagger.py`, `agents/seo_intelligence_engine.py`, `graph/supervisor_node.py`, `graph/edges.py`, `graph/pipeline.py`, `prompts/lead_writer.md`, `config.yaml`, `db/sqlite_ops.py`, `app.py`, `templates/output_viewer.html`)
 
 ## Problem
 
@@ -78,7 +78,7 @@ The article still physically advances to `meta_tagger`/`advance_queue` (no graph
 
 **Cleanup (discovered during planning, in scope because it's the exact function this fix touches):** `graph/edges.py::supervisor_after_audit` is a complete, never-called duplicate of `node_supervisor`'s decision logic (confirmed via repo-wide grep — imported in `graph/pipeline.py` but the import is unused there). Delete it so a future maintainer editing quality-gate logic doesn't edit the dead copy by mistake.
 
-**8. Prompt craft update.** Rewrite the relevant section of `prompts/brand_voice.md` (currently just "conversational... occasional rhetorical questions") to give the writer LLM the same rules it will be graded on:
+**8. Prompt craft update.** **Corrected target:** the vague "conversational... occasional rhetorical questions" line (spec originally said `brand_voice.md`) is actually in the shared `prompts/lead_writer.md`'s "YOUR BRAND VOICE" section (lines 24-32) — this file is loaded for every article regardless of tenant, unlike `brand_voice_alldoors.md`/`brand_voice_vault.md`, which are short formatting/identity blurbs with no craft guidance to begin with. Rewrite that section to give the writer LLM the same rules it will be graded on:
 - The banned-phrase list (kept in sync with the engagement scorer's list — deliberately redundant, same pattern as the existing em-dash and superlative-stacking rules being stated in both the prompt and enforced in code).
 - An instruction against uniform paragraph-opening structure (vary between a fact-led opener, a question, and a direct statement across consecutive paragraphs).
 - A concrete-over-generic rule with a worked example: "the flyover cuts commute to Whitefield by 12 minutes" beats "great connectivity" — one paired example, not an abstract rule alone.
