@@ -60,3 +60,26 @@ def test_generate_correction_returns_corrected_text(mock_llm):
 
 def test_generate_correction_returns_empty_without_source_quote():
     assert generate_correction("claim", "matched", "") == ""
+
+
+@patch("agents.web_verifier.call_llm_json")
+def test_generate_correction_returns_empty_when_llm_call_raises(mock_llm):
+    """An LLM failure (rate limit, billing, network) must degrade to '', not raise."""
+    mock_llm.side_effect = RuntimeError("simulated LLM failure")
+    result = generate_correction("claim", "matched", "a real source quote")
+    assert result == ""
+
+
+@patch("agents.web_verifier.call_llm_json")
+@patch("agents.web_verifier._fetch_page_text")
+@patch("agents.web_verifier._search_web_for_claim")
+def test_verify_claims_on_web_degrades_to_unclear_when_judge_llm_call_raises(mock_search, mock_fetch, mock_llm):
+    """An LLM failure while judging one claim must not crash the whole batch."""
+    mock_search.return_value = [{"link": "https://example.com/a", "title": "Example", "snippet": "some snippet"}]
+    mock_fetch.return_value = "some fetched page text"
+    mock_llm.side_effect = RuntimeError("simulated LLM failure")
+
+    result = verify_claims_on_web(["claim one", "claim two"], tenant_id="alldoors")
+
+    assert [r["status"] for r in result] == ["unclear", "unclear"]
+    assert [r["claim_text"] for r in result] == ["claim one", "claim two"]

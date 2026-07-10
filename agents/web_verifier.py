@@ -16,6 +16,19 @@ _FETCH_TIMEOUT_SECONDS = 5
 _FETCH_TEXT_TRUNCATE = 2000
 
 
+def _safe_print(msg: str) -> None:
+    """
+    print() that never raises. Claim text in this content domain routinely
+    contains non-ASCII characters (e.g. the rupee sign, ₹) which crash a
+    plain print() on a Windows console using a legacy code page — that
+    would turn a graceful "log and continue" error path into a hard crash.
+    """
+    try:
+        print(msg)
+    except UnicodeEncodeError:
+        print(msg.encode("ascii", "backslashreplace").decode("ascii"))
+
+
 def _search_web_for_claim(claim_text: str, tenant_id: str) -> list:
     """SerpAPI organic results for a claim. Returns [] on any failure."""
     try:
@@ -34,7 +47,7 @@ def _search_web_for_claim(claim_text: str, tenant_id: str) -> list:
             return []
         return (result.get("organic_results") or [])[:_MAX_RESULTS_PER_CLAIM]
     except Exception as e:
-        print(f"  [web_verifier] search failed for {claim_text[:60]!r}: {e}")
+        _safe_print(f"  [web_verifier] search failed for {claim_text[:60]!r}: {e}")
         return []
 
 
@@ -56,7 +69,7 @@ def _fetch_page_text(url: str) -> str:
         text = re.sub(r"\s+", " ", text).strip()
         return text[:_FETCH_TEXT_TRUNCATE]
     except Exception as e:
-        print(f"  [web_verifier] fetch failed for {url[:60]}: {e}")
+        _safe_print(f"  [web_verifier] fetch failed for {url[:60]}: {e}")
         return ""
 
 
@@ -65,6 +78,10 @@ def _judge_claim(claim_text: str, evidence: list, judge_system: str) -> dict:
     evidence: list of {"url", "title", "text"} — page text if fetched, else
     the SerpAPI snippet. One LLM call. Returns
     {"status", "source_index", "matched_quote"}.
+
+    Never raises — an LLM failure (rate limit, network blip, billing issue,
+    etc.) for one claim must degrade to "unclear" rather than crash the
+    whole batch of claims being reviewed.
     """
     if not evidence:
         return {"status": "unclear", "source_index": None, "matched_quote": ""}
@@ -74,10 +91,14 @@ def _judge_claim(claim_text: str, evidence: list, judge_system: str) -> dict:
         for i, e in enumerate(evidence)
     )
     prompt = f"CLAIM: {claim_text}\n\n{blocks}"
-    result = call_llm_json(
-        prompt, system=judge_system, model_role="bulk", max_tokens=500,
-        cache_namespace=f"web_verify:{claim_text[:40]}",
-    )
+    try:
+        result = call_llm_json(
+            prompt, system=judge_system, model_role="bulk", max_tokens=500,
+            cache_namespace=f"web_verify:{claim_text[:40]}",
+        )
+    except Exception as e:
+        _safe_print(f"  [web_verifier] judge LLM call failed for {claim_text[:60]!r}: {e}")
+        return {"status": "unclear", "source_index": None, "matched_quote": ""}
     parsed = result.get("parsed", {}) or {}
     return {
         "status": parsed.get("status", "unclear"),
@@ -134,8 +155,10 @@ def verify_claims_on_web(claim_texts: list, tenant_id: str = "alldoors") -> list
 def generate_correction(claim_text: str, matched_text: str, source_quote: str) -> str:
     """
     Rewrite matched_text using source_quote's facts, sized to drop back into
-    the original sentence. Returns "" if no source quote is available or the
-    LLM call fails to give anything usable.
+    the original sentence. Returns "" if no source quote is available, or if
+    the LLM call fails (rate limit, network blip, billing issue, etc.) or
+    gives nothing usable — a correction failure for one claim must not
+    crash the whole batch of claims being reviewed.
     """
     if not source_quote:
         return ""
@@ -151,9 +174,13 @@ def generate_correction(claim_text: str, matched_text: str, source_quote: str) -
         f"FLAGGED PHRASE: {matched_text}\n"
         f"SOURCE QUOTE: {source_quote}"
     )
-    result = call_llm_json(
-        prompt, system=writer_system, model_role="bulk", max_tokens=300,
-        cache_namespace=f"correction:{matched_text[:40]}",
-    )
+    try:
+        result = call_llm_json(
+            prompt, system=writer_system, model_role="bulk", max_tokens=300,
+            cache_namespace=f"correction:{matched_text[:40]}",
+        )
+    except Exception as e:
+        _safe_print(f"  [web_verifier] correction LLM call failed for {matched_text[:60]!r}: {e}")
+        return ""
     parsed = result.get("parsed", {}) or {}
     return parsed.get("corrected_text", "") or ""
