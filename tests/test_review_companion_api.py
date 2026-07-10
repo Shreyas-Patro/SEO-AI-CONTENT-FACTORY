@@ -134,3 +134,55 @@ def test_correct_endpoint_replaces_matched_text_once(admin_client):
     assert r.status_code == 200
     assert r.json()["content"] == "The price is 60 lakhs for this flat."
     mock_write.assert_called_once_with("fake-id", "The price is 60 lakhs for this flat.")
+
+
+def test_save_version_returns_409_when_capped(admin_client):
+    import app as app_module
+    with patch.object(app_module, "_read_current_article_content", return_value="content"), \
+         patch("db.sqlite_ops.save_article_version", return_value={"ok": False, "versions": [{"id": "v1"}] * 4}):
+        r = admin_client.post("/api/viewer/articles/fake-id/versions", json={"label": "v5"})
+    assert r.status_code == 409
+    assert len(r.json()["versions"]) == 4
+
+
+def test_save_version_succeeds_under_cap(admin_client):
+    import app as app_module
+    with patch.object(app_module, "_read_current_article_content", return_value="content"), \
+         patch("db.sqlite_ops.save_article_version", return_value={"ok": True, "id": "ver-abc"}):
+        r = admin_client.post("/api/viewer/articles/fake-id/versions", json={"label": "v1"})
+    assert r.status_code == 200
+    assert r.json()["id"] == "ver-abc"
+
+
+def test_restore_version_404_for_wrong_article(admin_client):
+    with patch("db.sqlite_ops.get_article_version", return_value={"article_id": "other-article", "content_md": "x"}):
+        r = admin_client.post("/api/viewer/articles/fake-id/versions/ver-abc/restore")
+    assert r.status_code == 404
+
+
+def test_restore_version_writes_content(admin_client):
+    import app as app_module
+    with patch("db.sqlite_ops.get_article_version", return_value={"article_id": "fake-id", "content_md": "restored body"}), \
+         patch.object(app_module, "_write_article_content") as mock_write:
+        r = admin_client.post("/api/viewer/articles/fake-id/versions/ver-abc/restore")
+    assert r.status_code == 200
+    assert r.json()["content"] == "restored body"
+    mock_write.assert_called_once_with("fake-id", "restored body")
+
+
+def test_version_diff_returns_unified_diff(admin_client):
+    import app as app_module
+    with patch("db.sqlite_ops.get_article_version",
+               return_value={"article_id": "fake-id", "content_md": "line one\nline two\n", "version_label": "v1"}), \
+         patch.object(app_module, "_read_current_article_content", return_value="line one\nline TWO\n"):
+        r = admin_client.get("/api/viewer/articles/fake-id/versions/ver-abc/diff")
+    assert r.status_code == 200
+    assert "line TWO" in r.json()["diff"]
+
+
+def test_delete_version_removes_it(admin_client):
+    with patch("db.sqlite_ops.get_article_version", return_value={"article_id": "fake-id"}), \
+         patch("db.sqlite_ops.delete_article_version") as mock_delete:
+        r = admin_client.delete("/api/viewer/articles/fake-id/versions/ver-abc")
+    assert r.status_code == 200
+    mock_delete.assert_called_once_with("ver-abc")

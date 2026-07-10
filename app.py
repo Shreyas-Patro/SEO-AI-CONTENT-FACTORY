@@ -3048,6 +3048,68 @@ async def viewer_correct_claim(article_id: str, claim_key: str, request: Request
     return JSONResponse({"success": True, "content": new_content})
 
 
+@app.get("/api/viewer/articles/{article_id}/versions")
+async def viewer_list_versions(article_id: str, user=Depends(require_user)):
+    from db.sqlite_ops import list_article_versions
+    return JSONResponse({"versions": list_article_versions(article_id)})
+
+
+@app.post("/api/viewer/articles/{article_id}/versions")
+async def viewer_save_version(article_id: str, request: Request, user=Depends(require_user)):
+    from db.sqlite_ops import save_article_version
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    label = body.get("label", "")
+    content = _read_current_article_content(article_id)
+    result = save_article_version(
+        article_id, content, version_label=label,
+        created_by=user.get("username", ""),
+        tenant_id=getattr(request.state, "tenant_id", "alldoors"),
+    )
+    if not result["ok"]:
+        return JSONResponse({"versions": result["versions"]}, status_code=409)
+    return JSONResponse({"success": True, "id": result["id"]})
+
+
+@app.post("/api/viewer/articles/{article_id}/versions/{version_id}/restore")
+async def viewer_restore_version(article_id: str, version_id: str, user=Depends(require_user)):
+    from db.sqlite_ops import get_article_version
+    version = get_article_version(version_id)
+    if not version or version["article_id"] != article_id:
+        raise HTTPException(status_code=404, detail="Version not found")
+    _write_article_content(article_id, version["content_md"])
+    return JSONResponse({"success": True, "content": version["content_md"]})
+
+
+@app.get("/api/viewer/articles/{article_id}/versions/{version_id}/diff")
+async def viewer_version_diff(article_id: str, version_id: str, user=Depends(require_user)):
+    import difflib
+    from db.sqlite_ops import get_article_version
+    version = get_article_version(version_id)
+    if not version or version["article_id"] != article_id:
+        raise HTTPException(status_code=404, detail="Version not found")
+    current = _read_current_article_content(article_id)
+    diff_lines = difflib.unified_diff(
+        version["content_md"].splitlines(keepends=True),
+        current.splitlines(keepends=True),
+        fromfile=version.get("version_label") or version_id,
+        tofile="current",
+    )
+    return JSONResponse({"diff": "".join(diff_lines)})
+
+
+@app.delete("/api/viewer/articles/{article_id}/versions/{version_id}")
+async def viewer_delete_version(article_id: str, version_id: str, user=Depends(require_user)):
+    from db.sqlite_ops import get_article_version, delete_article_version
+    version = get_article_version(version_id)
+    if not version or version["article_id"] != article_id:
+        raise HTTPException(status_code=404, detail="Version not found")
+    delete_article_version(version_id)
+    return JSONResponse({"success": True})
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=False)
