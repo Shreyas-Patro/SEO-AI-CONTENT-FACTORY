@@ -1036,6 +1036,113 @@ window.cmsCopy = function(fieldId, btn) {
   document.addEventListener('mouseup', () => { dragging = false; });
 })();
 
+// ── Versions ─────────────────────────────────────────────────────────────────
+window.openVersionsModal = async function() {
+  if (!currentArticleId) return;
+  document.getElementById('versions-modal').classList.add('open');
+  await loadVersions();
+};
+window.closeVersionsModal = function() {
+  document.getElementById('versions-modal').classList.remove('open');
+};
+
+async function loadVersions() {
+  el('versions-body').innerHTML = '<div style="color:#6b7280;font-size:12px;text-align:center;padding-top:20px">Loading…</div>';
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/versions`);
+    const data = await r.json();
+    renderVersions(data.versions || []);
+  } catch (err) {
+    el('versions-body').innerHTML = `<div style="color:#f87171;font-size:12px">Failed to load versions: ${esc(err.message)}</div>`;
+  }
+}
+
+function renderVersions(versions) {
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #1d4ed855;border-radius:8px;background:#0d1a2e;margin-bottom:8px">
+    <div>
+      <div style="font-size:12px;color:#e5e7eb;font-weight:600">Current</div>
+      <div style="font-size:11px;color:#6b7280">Unsaved as a version (${versions.length}/4 used)</div>
+    </div>
+    <button class="rc-btn rc-btn-verify" style="flex:none" onclick="saveVersion()">Save as version</button>
+  </div>`;
+
+  versions.forEach(v => {
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #1f2937;border-radius:8px;background:#0f1520;margin-bottom:8px">
+      <div>
+        <div style="font-size:12px;color:#e5e7eb">${esc(v.version_label || v.id)}</div>
+        <div style="font-size:11px;color:#6b7280">${esc((v.created_at||'').slice(0,16))} · ${esc(v.created_by||'')}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="rc-btn rc-btn-secondary" style="flex:none" onclick="viewVersionDiff('${v.id}')">View diff</button>
+        <button class="rc-btn rc-btn-secondary" style="flex:none" onclick="restoreVersion('${v.id}')">Restore</button>
+        <button class="rc-btn rc-btn-danger" style="flex:none" onclick="deleteVersion('${v.id}')">Delete</button>
+      </div>
+    </div>`;
+  });
+
+  el('versions-body').innerHTML = html;
+}
+
+window.saveVersion = async function() {
+  const label = window.prompt('Version label (optional):', '') || '';
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/versions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ label }),
+    });
+    if (r.status === 409) {
+      const data = await r.json();
+      showToast('Version cap reached (4/4) — delete one first');
+      renderVersions(data.versions || []);
+      return;
+    }
+    if (!r.ok) { showToast('Save version failed'); return; }
+    await loadVersions();
+  } catch (err) {
+    showToast('Save version failed — ' + err.message);
+  }
+};
+
+window.restoreVersion = async function(versionId) {
+  if (!window.confirm('Restore this version? Current unsaved content will be replaced.')) return;
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/versions/${versionId}/restore`, { method: 'POST' });
+    if (!r.ok) { showToast('Restore failed'); return; }
+    const data = await r.json();
+    setEditorContent(data.content);
+    syncPreview(data.content);
+    syncFmBar(data.content);
+    syncSerp(data.content);
+    setStatus('saved');
+    closeVersionsModal();
+  } catch (err) {
+    showToast('Restore failed — ' + err.message);
+  }
+};
+
+window.viewVersionDiff = async function(versionId) {
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/versions/${versionId}/diff`);
+    const data = await r.json();
+    el('versions-body').innerHTML = `
+      <pre style="white-space:pre-wrap;font-size:11px;color:#cbd5e1;background:#0a0e13;border-radius:6px;padding:10px;max-height:400px;overflow:auto">${esc(data.diff || 'No differences')}</pre>
+      <button class="rc-btn rc-btn-secondary" style="margin-top:10px;flex:none" onclick="loadVersions()">← Back</button>`;
+  } catch (err) {
+    showToast('Diff failed — ' + err.message);
+  }
+};
+
+window.deleteVersion = async function(versionId) {
+  if (!window.confirm('Delete this version? This cannot be undone.')) return;
+  try {
+    await fetch(`/api/viewer/articles/${currentArticleId}/versions/${versionId}`, { method: 'DELETE' });
+    await loadVersions();
+  } catch (err) {
+    showToast('Delete failed — ' + err.message);
+  }
+};
+
 // ── Boot ───────────────────────────────────────────────────────────────────
 loadRuns();
 </script>
