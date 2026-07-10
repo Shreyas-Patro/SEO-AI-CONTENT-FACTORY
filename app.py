@@ -3005,6 +3005,49 @@ async def viewer_run_review(article_id: str, request: Request, user=Depends(requ
     })
 
 
+@app.post("/api/viewer/articles/{article_id}/claims/{claim_key}/verify")
+async def viewer_verify_claim(article_id: str, claim_key: str, request: Request, user=Depends(require_user)):
+    """Operator confirms a flagged claim is fine as-is — no text change."""
+    from db.sqlite_ops import compute_claim_key, mark_claim_verified
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    claim_text = body.get("claim_text", "")
+    if not claim_text or compute_claim_key(article_id, claim_text) != claim_key:
+        raise HTTPException(status_code=400, detail="claim_text does not match claim_key")
+    mark_claim_verified(article_id, claim_text, resolved_by=user.get("username", "human_viewer"))
+    return JSONResponse({"success": True})
+
+
+@app.post("/api/viewer/articles/{article_id}/claims/{claim_key}/correct")
+async def viewer_correct_claim(article_id: str, claim_key: str, request: Request, user=Depends(require_user)):
+    """Rewrite a claim's matched span in place, verifying nothing drifted since /review."""
+    from db.sqlite_ops import compute_claim_key
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    claim_text     = body.get("claim_text", "")
+    matched_text   = body.get("matched_text", "")
+    corrected_text = body.get("corrected_text", "")
+    if not claim_text or compute_claim_key(article_id, claim_text) != claim_key:
+        raise HTTPException(status_code=400, detail="claim_text does not match claim_key")
+    if not matched_text or not corrected_text:
+        raise HTTPException(status_code=400, detail="matched_text and corrected_text are required")
+
+    current_content = _read_current_article_content(article_id)
+    if current_content.count(matched_text) != 1:
+        raise HTTPException(
+            status_code=409,
+            detail="Article changed since last review — re-run Review Companion",
+        )
+
+    new_content = current_content.replace(matched_text, corrected_text, 1)
+    _write_article_content(article_id, new_content)
+    return JSONResponse({"success": True, "content": new_content})
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=False)

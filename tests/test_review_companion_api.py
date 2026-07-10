@@ -73,3 +73,64 @@ def test_review_endpoint_forces_green_for_operator_verified_claim(admin_client, 
         r = admin_client.post("/api/viewer/articles/fake-id/review")
 
     assert r.json()["claims"][0]["color"] == "green"
+
+
+def test_verify_endpoint_rejects_mismatched_claim_key(admin_client):
+    r = admin_client.post(
+        "/api/viewer/articles/fake-id/claims/wrong-key/verify",
+        json={"claim_text": "some claim"},
+    )
+    assert r.status_code == 400
+
+
+def test_verify_endpoint_marks_claim_verified(admin_client):
+    from db.sqlite_ops import compute_claim_key
+    with patch("db.sqlite_ops.mark_claim_verified") as mock_mark:
+        key = compute_claim_key("fake-id", "some claim")
+        r = admin_client.post(
+            f"/api/viewer/articles/fake-id/claims/{key}/verify",
+            json={"claim_text": "some claim"},
+        )
+    assert r.status_code == 200
+    assert mock_mark.called
+
+
+def test_correct_endpoint_returns_409_when_matched_text_not_found(admin_client):
+    from db.sqlite_ops import compute_claim_key
+    import app as app_module
+    key = compute_claim_key("fake-id", "some claim")
+    with patch.object(app_module, "_read_current_article_content", return_value="totally different body text"):
+        r = admin_client.post(
+            f"/api/viewer/articles/fake-id/claims/{key}/correct",
+            json={"claim_text": "some claim", "matched_text": "90 lakhs", "corrected_text": "60 lakhs"},
+        )
+    assert r.status_code == 409
+
+
+def test_correct_endpoint_returns_409_when_matched_text_appears_twice(admin_client):
+    from db.sqlite_ops import compute_claim_key
+    import app as app_module
+    key = compute_claim_key("fake-id", "some claim")
+    body = "The price is 90 lakhs here and again 90 lakhs elsewhere."
+    with patch.object(app_module, "_read_current_article_content", return_value=body):
+        r = admin_client.post(
+            f"/api/viewer/articles/fake-id/claims/{key}/correct",
+            json={"claim_text": "some claim", "matched_text": "90 lakhs", "corrected_text": "60 lakhs"},
+        )
+    assert r.status_code == 409
+
+
+def test_correct_endpoint_replaces_matched_text_once(admin_client):
+    from db.sqlite_ops import compute_claim_key
+    import app as app_module
+    key = compute_claim_key("fake-id", "some claim")
+    body = "The price is 90 lakhs for this flat."
+    with patch.object(app_module, "_read_current_article_content", return_value=body), \
+         patch.object(app_module, "_write_article_content") as mock_write:
+        r = admin_client.post(
+            f"/api/viewer/articles/fake-id/claims/{key}/correct",
+            json={"claim_text": "some claim", "matched_text": "90 lakhs", "corrected_text": "60 lakhs"},
+        )
+    assert r.status_code == 200
+    assert r.json()["content"] == "The price is 60 lakhs for this flat."
+    mock_write.assert_called_once_with("fake-id", "The price is 60 lakhs for this flat.")
