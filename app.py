@@ -2911,11 +2911,29 @@ async def viewer_resolve_verification(item_id: str, user=Depends(require_user)):
     return JSONResponse({"success": True, "item_id": item_id})
 
 
+_WEB_VERIFICATION_FRESHNESS_HOURS = 24
+
+
 @app.post("/api/viewer/articles/{article_id}/review")
 async def viewer_run_review(article_id: str, request: Request, user=Depends(require_user)):
-    """Run the Review Companion: KB status + fresh live-web check for every claim."""
+    """
+    Run the Review Companion: KB status + live web check for every claim
+    that actually needs one.
+
+    Two cost-control rules, both to avoid needlessly re-paying for SerpAPI
+    searches and LLM judge calls:
+    - Claims the local KB already sourced with a citation skip the web
+      check entirely — a KB-backed claim doesn't need a redundant live
+      check, and it renders green without one (see the color rule below).
+    - A claim that already has a web_verifications row checked within the
+      last _WEB_VERIFICATION_FRESHNESS_HOURS reuses that result instead of
+      searching again, so repeated clicks on an unedited article are
+      nearly free.
+    """
+    from datetime import datetime, timedelta
     from db.sqlite_ops import (
         compute_claim_key, upsert_web_verification, is_claim_verified,
+        get_web_verifications_for_article,
     )
     from agents.claim_matcher import locate_claim_span, strip_frontmatter
     from agents.web_verifier import verify_claims_on_web, generate_correction
@@ -2950,16 +2968,35 @@ async def viewer_run_review(article_id: str, request: Request, user=Depends(requ
     current_content = _strip_citations(current_content)
     body_md = strip_frontmatter(current_content)
 
-    claim_texts = [c.get("claim_text", "") for c in flagged if c.get("claim_text")]
-    web_results = verify_claims_on_web(claim_texts, tenant_id=tenant_id)
-    web_by_text = {r["claim_text"]: r for r in web_results}
+    existing_verifications = get_web_verifications_for_article(article_id)
+    freshness_cutoff = datetime.utcnow() - timedelta(hours=_WEB_VERIFICATION_FRESHNESS_HOURS)
 
-    for r in web_results:
-        upsert_web_verification(
-            article_id, r["claim_text"], r["status"],
-            source_url=r.get("source_url", ""), source_title=r.get("source_title", ""),
-            matched_quote=r.get("matched_quote", ""), tenant_id=tenant_id,
-        )
+    web_by_text = {}
+    claims_needing_fresh_check = []
+    for c in flagged:
+        claim_text = c.get("claim_text", "")
+        if not claim_text or c.get("status") == "sourced":
+            continue  # KB already sourced this — no web check needed
+        cached = existing_verifications.get(claim_text)
+        if cached and cached.get("checked_at"):
+            try:
+                checked_at = datetime.fromisoformat(cached["checked_at"])
+            except ValueError:
+                checked_at = None
+            if checked_at and checked_at >= freshness_cutoff:
+                web_by_text[claim_text] = cached
+                continue
+        claims_needing_fresh_check.append(claim_text)
+
+    if claims_needing_fresh_check:
+        web_results = verify_claims_on_web(claims_needing_fresh_check, tenant_id=tenant_id)
+        for r in web_results:
+            web_by_text[r["claim_text"]] = r
+            upsert_web_verification(
+                article_id, r["claim_text"], r["status"],
+                source_url=r.get("source_url", ""), source_title=r.get("source_title", ""),
+                matched_quote=r.get("matched_quote", ""), tenant_id=tenant_id,
+            )
 
     out_claims = []
     unmatched = 0
@@ -2971,7 +3008,11 @@ async def viewer_run_review(article_id: str, request: Request, user=Depends(requ
             continue
         kb_status = c.get("status", "unsourced")
         web = web_by_text.get(claim_text, {})
-        web_status = web.get("status", "unclear")
+        # No default here (unlike source_url/source_title below): None means
+        # "no web check was attempted" (KB-sourced, skipped) — distinct from
+        # "unclear" (checked, inconclusive). Only the latter should push a
+        # claim to yellow; see the color rule just below.
+        web_status = web.get("status")
 
         if is_claim_verified(article_id, claim_text):
             color = "green"

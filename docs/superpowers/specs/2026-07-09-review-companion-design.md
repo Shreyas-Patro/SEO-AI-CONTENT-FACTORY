@@ -67,7 +67,7 @@ Two new tables, added via the existing inline-migration pattern in `db/sqlite_op
 
 ### `web_verifications`
 
-Latest live-web verdict per claim. Overwritten on re-verify (no history kept — matches the "always fresh" trigger model).
+Latest live-web verdict per claim. Overwritten on re-verify (no history kept). Also serves as the 24-hour freshness cache `/review` checks before re-searching a claim — see the cost controls note under Web Verifier Module.
 
 ```sql
 CREATE TABLE IF NOT EXISTS web_verifications (
@@ -124,14 +124,18 @@ def verify_claims_on_web(claims: list[dict], tenant_id: str) -> list[dict]:
     """
 ```
 
-Per claim:
+Per claim that actually gets a web check (see cost controls below):
 1. SerpAPI search (`google-search-results`, already a dependency) using the tenant's configured key.
 2. Take top 3 organic results; fetch each with `httpx` (5s timeout each, skip failures — one dead link shouldn't sink the claim).
 3. Strip fetched HTML to plain text — reuse the httpx + regex extraction already in `agents/competitor_spy.py::_fetch_competitor_content` (strip `<script>`/`<style>` blocks, strip tags, collapse whitespace). No new dependency.
-4. One LLM call: claim + up to 3 fetched texts (truncated) → judge `confirmed`/`contradicted`/`unclear`, cite which source, extract the supporting/contradicting quote.
+4. Judge: claim + up to 3 fetched texts (truncated) → `confirmed`/`contradicted`/`unclear`, cite which source, extract the supporting/contradicting quote. **Batched**: up to 5 claims' evidence packed into one LLM call (`_JUDGE_BATCH_SIZE` in `agents/web_verifier.py`), mirroring `agents/fact_verifier.py`'s existing `BATCH_SIZE=5` pattern — cuts LLM call count ~5x relative to one call per claim.
 5. If every fetch failed, judge against SerpAPI snippets alone instead — same three statuses, no separate "degraded" state (keeps the UI simple), but the LLM is instructed to note lower confidence in its reasoning (surfaced in `matched_quote`/reason text, not a new field).
 
-This always runs fresh (no cache short-circuit) — every "Run Review Companion" click re-verifies every claim, matching "thoroughly checks everything" from the brainstorm. Cost/latency scales with claim count; the UI must show a clear in-progress state (see below).
+**Cost controls (revised after initial real-world use surfaced actual SerpAPI/Anthropic spend as a concern):** the original "always fresh, re-verify everything" design was too expensive in practice. `/review` now applies two rules before calling `verify_claims_on_web` at all:
+- **Skip claims the local KB already sourced.** A claim with `kb_status == "sourced"` never gets a web check — no SerpAPI search, no judge call. It renders green on the KB citation alone (a KB-sourced claim doesn't need a redundant live check). Only `unsourced`/`conflicting` claims — the ones a web check can actually add value for — get searched.
+- **Reuse a still-fresh cached result.** Before searching a claim, `/review` checks `web_verifications` for an existing row less than 24 hours old (`_WEB_VERIFICATION_FRESHNESS_HOURS` in `app.py`) and reuses it instead of re-searching. Repeated clicks on an unedited article within the same day cost nothing extra for claims already checked.
+
+Only claims that clear both filters (KB-unsourced/conflicting AND no fresh cached result) get a real SerpAPI search + judge call. Cost/latency now scales with the number of claims actually needing a fresh check, not the article's total claim count; the UI must still show a clear in-progress state (see below) since a fully-cold review of an article with many unsourced claims can still take a while.
 
 ---
 

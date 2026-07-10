@@ -4,8 +4,11 @@ agents/web_verifier.py
 On-demand live-web fact verification for the Output Viewer's Review
 Companion. Not a pipeline AgentBase stage — this is only ever invoked by a
 human clicking "Run Review Companion" in the viewer, never during a
-pipeline run. Always runs fresh (no cache short-circuit on the search or
-fetch steps) so results reflect the current state of the web every time.
+pipeline run. The caller (app.py's /review endpoint) decides which claims
+actually need a fresh web check — this module always executes whatever
+claims it's given (no cache short-circuit of its own), but the judge step
+batches multiple claims into one LLM call to cut cost, mirroring the
+batching pattern already used by agents/fact_verifier.py.
 """
 import re
 from config_loader import get_serpapi_key
@@ -14,6 +17,7 @@ from llm import call_llm_json
 _MAX_RESULTS_PER_CLAIM = 3
 _FETCH_TIMEOUT_SECONDS = 5
 _FETCH_TEXT_TRUNCATE = 2000
+_JUDGE_BATCH_SIZE = 5  # claims per judge LLM call — same batch size fact_verifier.py uses
 
 
 def _safe_print(msg: str) -> None:
@@ -73,44 +77,72 @@ def _fetch_page_text(url: str) -> str:
         return ""
 
 
-def _judge_claim(claim_text: str, evidence: list, judge_system: str) -> dict:
+def _judge_claims_batch(claims_with_evidence: list, judge_system: str) -> list:
     """
-    evidence: list of {"url", "title", "text"} — page text if fetched, else
-    the SerpAPI snippet. One LLM call. Returns
-    {"status", "source_index", "matched_quote"}.
+    claims_with_evidence: list of (claim_text, evidence) tuples, where
+    evidence is a list of {"url", "title", "text"} (page text if fetched,
+    else the SerpAPI snippet). Up to _JUDGE_BATCH_SIZE claims per LLM call.
+
+    Returns one dict per input claim (same order):
+        {"status", "source_index", "matched_quote"}
 
     Never raises — an LLM failure (rate limit, network blip, billing issue,
-    etc.) for one claim must degrade to "unclear" rather than crash the
-    whole batch of claims being reviewed.
+    etc.) for one batch must degrade every claim in it to "unclear" rather
+    than crash the whole review.
     """
-    if not evidence:
-        return {"status": "unclear", "source_index": None, "matched_quote": ""}
+    n = len(claims_with_evidence)
+    if n == 0:
+        return []
 
-    blocks = "\n\n".join(
-        f"SOURCE {i}: {e['title']} ({e['url']})\n{e['text'][:_FETCH_TEXT_TRUNCATE]}"
-        for i, e in enumerate(evidence)
+    default = {"status": "unclear", "source_index": None, "matched_quote": ""}
+
+    # Claims with no evidence at all never need an LLM call.
+    needs_judging = [i for i, (_, ev) in enumerate(claims_with_evidence) if ev]
+    results = [dict(default) for _ in range(n)]
+    if not needs_judging:
+        return results
+
+    prompt_parts = []
+    for slot, i in enumerate(needs_judging):
+        claim_text, evidence = claims_with_evidence[i]
+        blocks = "\n".join(
+            f"  SOURCE {j}: {e['title']} ({e['url']})\n  {e['text'][:_FETCH_TEXT_TRUNCATE]}"
+            for j, e in enumerate(evidence)
+        )
+        prompt_parts.append(f"CLAIM {slot}: {claim_text}\nSOURCES:\n{blocks}")
+
+    prompt = (
+        "Judge each claim against ONLY the sources given for it — do not use "
+        "your training knowledge.\n\n" + "\n\n---\n\n".join(prompt_parts)
     )
-    prompt = f"CLAIM: {claim_text}\n\n{blocks}"
     try:
         result = call_llm_json(
-            prompt, system=judge_system, model_role="bulk", max_tokens=500,
-            cache_namespace=f"web_verify:{claim_text[:40]}",
+            prompt, system=judge_system, model_role="bulk", max_tokens=400 * len(needs_judging),
+            cache_namespace=f"web_verify_batch:{n}:{claims_with_evidence[needs_judging[0]][0][:40]}",
         )
     except Exception as e:
-        _safe_print(f"  [web_verifier] judge LLM call failed for {claim_text[:60]!r}: {e}")
-        return {"status": "unclear", "source_index": None, "matched_quote": ""}
+        _safe_print(f"  [web_verifier] batch judge LLM call failed ({len(needs_judging)} claims): {e}")
+        return results
+
     parsed = result.get("parsed", {}) or {}
-    return {
-        "status": parsed.get("status", "unclear"),
-        "source_index": parsed.get("source_index"),
-        "matched_quote": parsed.get("matched_quote", ""),
-    }
+    batch_results = parsed.get("results", [])
+    for slot, i in enumerate(needs_judging):
+        if slot < len(batch_results):
+            r = batch_results[slot] or {}
+            results[i] = {
+                "status": r.get("status", "unclear"),
+                "source_index": r.get("source_index"),
+                "matched_quote": r.get("matched_quote", ""),
+            }
+    return results
 
 
 def verify_claims_on_web(claim_texts: list, tenant_id: str = "alldoors") -> list:
     """
-    For each claim in claim_texts, search the web, fetch the top results,
-    and have an LLM judge the claim against that evidence.
+    For each claim in claim_texts, search the web and fetch the top results
+    (one search per claim — SerpAPI has no multi-query batching), then have
+    an LLM judge groups of up to _JUDGE_BATCH_SIZE claims per call against
+    their evidence, to cut LLM cost relative to one call per claim.
 
     Returns one dict per input claim (same order):
         {"claim_text", "status": "confirmed"|"contradicted"|"unclear",
@@ -120,12 +152,12 @@ def verify_claims_on_web(claim_texts: list, tenant_id: str = "alldoors") -> list
         judge_system = open("prompts/web_verifier_judge.md", encoding="utf-8").read()
     except FileNotFoundError:
         judge_system = (
-            'Judge the claim against the sources only, not training knowledge. '
-            'Return ONLY JSON: {"status": "confirmed|contradicted|unclear", '
-            '"source_index": 0, "matched_quote": ""}'
+            'Judge each claim against ONLY the sources given for it, not training '
+            'knowledge. Return ONLY JSON: {"results": [{"status": '
+            '"confirmed|contradicted|unclear", "source_index": 0, "matched_quote": ""}]}'
         )
 
-    out = []
+    claims_with_evidence = []
     for claim_text in claim_texts:
         results = _search_web_for_claim(claim_text, tenant_id)
         evidence = []
@@ -137,18 +169,22 @@ def verify_claims_on_web(claim_texts: list, tenant_id: str = "alldoors") -> list
                 text = r.get("snippet", "")
             if text:
                 evidence.append({"url": url, "title": title, "text": text})
+        claims_with_evidence.append((claim_text, evidence))
 
-        verdict = _judge_claim(claim_text, evidence, judge_system)
-        idx = verdict.get("source_index")
-        source = evidence[idx] if isinstance(idx, int) and 0 <= idx < len(evidence) else None
-
-        out.append({
-            "claim_text": claim_text,
-            "status": verdict.get("status", "unclear"),
-            "source_url": source["url"] if source else "",
-            "source_title": source["title"] if source else "",
-            "matched_quote": verdict.get("matched_quote", ""),
-        })
+    out = []
+    for batch_start in range(0, len(claims_with_evidence), _JUDGE_BATCH_SIZE):
+        batch = claims_with_evidence[batch_start:batch_start + _JUDGE_BATCH_SIZE]
+        verdicts = _judge_claims_batch(batch, judge_system)
+        for (claim_text, evidence), verdict in zip(batch, verdicts):
+            idx = verdict.get("source_index")
+            source = evidence[idx] if isinstance(idx, int) and 0 <= idx < len(evidence) else None
+            out.append({
+                "claim_text": claim_text,
+                "status": verdict.get("status", "unclear"),
+                "source_url": source["url"] if source else "",
+                "source_title": source["title"] if source else "",
+                "matched_quote": verdict.get("matched_quote", ""),
+            })
     return out
 
 
