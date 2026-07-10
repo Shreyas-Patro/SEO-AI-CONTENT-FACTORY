@@ -464,6 +464,13 @@ editor = new EditorView({
       syncPreview(c);
       syncFmBar(c);
       syncSerp(c);
+      if (_pendingReapplyClaims) {
+        applyHighlights(_pendingReapplyClaims);
+        _pendingReapplyClaims = null;
+      } else if (_reviewClaims.length) {
+        _reviewClaims = [];
+        closeReviewSidebar();
+      }
       if (!isDirty) { isDirty = true; setStatus('unsaved'); }
       scheduleAutoSave();
     }),
@@ -508,6 +515,10 @@ async function loadArticle(articleId) {
   el('vw-download').disabled = false;
   el('vw-verify').disabled   = false;
   el('vw-cms').disabled      = false;
+  el('vw-review').disabled   = false;
+  el('vw-versions').disabled = false;
+  _reviewClaims = [];
+  closeReviewSidebar();
 
   const data = await fetch(`/api/viewer/articles/${articleId}`).then(r => r.json());
   _articleData = data;
@@ -770,6 +781,183 @@ function renderKbTab(citations) {
 
   document.getElementById('rp-kb').innerHTML = html;
 }
+
+// ── Review Companion ────────────────────────────────────────────────────────
+let _reviewClaims = [];
+let _pendingReapplyClaims = null;
+
+const RC_COLOR = { green: '#10b981', yellow: '#f59e0b', red: '#ef4444' };
+const RC_LABEL = {
+  green:  '✅ Verified',
+  yellow: '⚠️ Needs manual check',
+  red:    '❌ Flagged',
+};
+
+function findReviewClaim(claimKey) {
+  return _reviewClaims.find(c => c.claim_key === claimKey);
+}
+
+window.runReviewCompanion = async function() {
+  if (!currentArticleId) return;
+  const btn = el('vw-review');
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '🔎 Reviewing…';
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/review`, { method: 'POST' });
+    if (!r.ok) { showToast(`Review failed (${r.status})`); return; }
+    const data = await r.json();
+    _reviewClaims = data.claims || [];
+    clearHighlights();
+    applyHighlights(_reviewClaims);
+    renderReviewFooter(data.summary || {}, data.unmatched_count || 0);
+    el('vw-review-sidebar').style.display = 'flex';
+  } catch (err) {
+    showToast('Review failed — ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origLabel;
+  }
+};
+
+function clearHighlights() {
+  const pv = el('vw-pv');
+  pv.querySelectorAll('.rc-hl').forEach(span => {
+    span.replaceWith(document.createTextNode(span.textContent));
+  });
+}
+
+function applyHighlights(claims) {
+  const pv = el('vw-pv');
+  claims.forEach(claim => {
+    if (claim.matched_text) highlightTextInNode(pv, claim);
+  });
+}
+
+function highlightTextInNode(root, claim) {
+  const text = claim.matched_text;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const idx = node.nodeValue.indexOf(text);
+    if (idx === -1) continue;
+    const range = document.createRange();
+    range.setStart(node, idx);
+    range.setEnd(node, idx + text.length);
+    const span = document.createElement('span');
+    span.className = 'rc-hl';
+    span.style.background     = RC_COLOR[claim.color] + '33';
+    span.style.borderBottom   = `2px solid ${RC_COLOR[claim.color]}`;
+    span.title = RC_LABEL[claim.color] + ' — click for details';
+    span.onclick = () => openReviewSidebar(claim.claim_key);
+    range.surroundContents(span);
+    return;
+  }
+}
+
+function renderReviewFooter(summary, unmatchedCount) {
+  let html = `🟩 ${summary.verified||0} verified &nbsp; 🟨 ${summary.needs_check||0} needs check &nbsp; 🟥 ${summary.flagged||0} flagged`;
+  if (unmatchedCount > 0) {
+    html += `<div style="color:#f59e0b;margin-top:6px">⚠️ ${unmatchedCount} claim(s) flagged but not shown inline (couldn't locate their exact text) — see below.</div>`;
+    _reviewClaims.filter(c => !c.matched_text).forEach(c => {
+      html += `<div style="margin-top:6px;padding:6px 8px;background:#111827;border-radius:6px;cursor:pointer" onclick="openReviewSidebar('${c.claim_key}')">${esc(c.claim_text)}</div>`;
+    });
+  }
+  el('rc-sidebar-footer').innerHTML = html;
+}
+
+window.closeReviewSidebar = function() {
+  el('vw-review-sidebar').style.display = 'none';
+};
+
+window.openReviewSidebar = function(claimKey) {
+  const claim = findReviewClaim(claimKey);
+  if (!claim) return;
+  let html = `<div style="font-size:11px;font-weight:600;color:${RC_COLOR[claim.color]};margin-bottom:6px">${RC_LABEL[claim.color]}</div>`;
+  html += `<div style="font-size:12px;color:#e5e7eb;margin-bottom:10px">${esc(claim.claim_text)}</div>`;
+
+  if (claim.source_title || claim.source_url || claim.matched_quote) {
+    html += `<div style="font-size:10px;color:#6b7280;margin-bottom:2px">SOURCE</div>`;
+    if (claim.source_url) {
+      html += `<div style="font-size:11px;margin-bottom:2px"><a href="${esc(claim.source_url)}" target="_blank" style="color:#93c5fd">${esc(claim.source_title||claim.source_url)}</a></div>`;
+    } else if (claim.source_title) {
+      html += `<div style="font-size:11px;color:#93c5fd;margin-bottom:2px">${esc(claim.source_title)}</div>`;
+    }
+    if (claim.matched_quote) {
+      html += `<div style="font-size:11px;color:#9ca3af;font-style:italic;margin-bottom:10px">"${esc(claim.matched_quote)}"</div>`;
+    }
+  }
+
+  if (claim.suggested_correction) {
+    html += `<div style="font-size:10px;color:#6b7280;margin-bottom:2px">SUGGESTED CORRECTION</div>`;
+    html += `<div style="font-size:12px;color:#e5e7eb;background:#0d1f14;border:1px solid #10b98144;border-radius:6px;padding:8px;margin-bottom:10px">${esc(claim.suggested_correction)}</div>`;
+  }
+
+  html += `<div style="display:flex;gap:8px">`;
+  if (claim.suggested_correction) {
+    html += `<button class="rc-btn rc-btn-apply" onclick="applyCorrection('${claim.claim_key}')">✓ Apply correction</button>`;
+  }
+  html += `<button class="rc-btn rc-btn-verify" onclick="markClaimVerified('${claim.claim_key}')">Mark as verified</button>`;
+  html += `</div>`;
+
+  el('rc-sidebar-body').innerHTML = html;
+  el('vw-review-sidebar').style.display = 'flex';
+};
+
+window.applyCorrection = async function(claimKey) {
+  const claim = findReviewClaim(claimKey);
+  if (!claim || !currentArticleId) return;
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/claims/${claimKey}/correct`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        claim_text: claim.claim_text,
+        matched_text: claim.matched_text,
+        corrected_text: claim.suggested_correction,
+      }),
+    });
+    if (!r.ok) {
+      showToast(r.status === 409
+        ? 'Article changed since last review — re-run Review Companion'
+        : 'Correction failed');
+      return;
+    }
+    const data = await r.json();
+    _reviewClaims = _reviewClaims.filter(c => c.claim_key !== claimKey);
+    _pendingReapplyClaims = _reviewClaims;
+    setEditorContent(data.content);
+    setStatus('saved');
+    renderReviewFooter(
+      { verified: _reviewClaims.filter(c=>c.color==='green').length,
+        needs_check: _reviewClaims.filter(c=>c.color==='yellow').length,
+        flagged: _reviewClaims.filter(c=>c.color==='red').length },
+      _reviewClaims.filter(c => !c.matched_text).length
+    );
+    closeReviewSidebar();
+  } catch (err) {
+    showToast('Correction failed — ' + err.message);
+  }
+};
+
+window.markClaimVerified = async function(claimKey) {
+  const claim = findReviewClaim(claimKey);
+  if (!claim || !currentArticleId) return;
+  try {
+    const r = await fetch(`/api/viewer/articles/${currentArticleId}/claims/${claimKey}/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ claim_text: claim.claim_text }),
+    });
+    if (!r.ok) { showToast('Mark-as-verified failed'); return; }
+    claim.color = 'green';
+    clearHighlights();
+    applyHighlights(_reviewClaims);
+    closeReviewSidebar();
+  } catch (err) {
+    showToast('Mark-as-verified failed — ' + err.message);
+  }
+};
 
 // ── Global data cache (for CMS modal) ─────────────────────────────────────
 let _articleData = {};
