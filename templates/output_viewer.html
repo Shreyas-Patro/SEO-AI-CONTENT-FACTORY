@@ -150,6 +150,31 @@
   .cms-open-btn { display:block; width:100%; padding:10px; background:#1d4ed8; color:#fff; border:none; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; text-align:center; text-decoration:none; margin-top:4px; }
   .cms-open-btn:hover { background:#2563eb; }
   .btn-cms { background:#4c1d95; color:#c4b5fd; border:1px solid #6d28d9; }
+
+  .btn-review   { background:#7c3aed; color:#e9d5ff; }
+  .btn-versions { background:#1f2937; color:#9ca3af; }
+
+  /* Docked review sidebar (third column) */
+  #vw-review-sidebar {
+    display: none; width: 300px; flex-shrink: 0; flex-direction: column;
+    border-left: 1px solid #1f2937; background: #0d0f1a; overflow-y: auto;
+  }
+  .rc-sidebar-hdr {
+    padding: 9px 14px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em;
+    color: #a78bfa; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center;
+  }
+  .rc-sidebar-close { background: none; border: none; color: #6b7280; cursor: pointer; font-size: 14px; }
+  .rc-sidebar-body { padding: 14px; flex: 1; overflow-y: auto; }
+  .rc-sidebar-footer { padding: 10px 14px; border-top: 1px solid #1f2937; font-size: 11px; color: #9ca3af; }
+  .rc-btn {
+    flex: 1; border: none; border-radius: 6px; padding: 7px 10px; font-size: 12px;
+    cursor: pointer; font-weight: 500;
+  }
+  .rc-btn-apply     { background: #065f46; color: #6ee7b7; }
+  .rc-btn-verify    { background: #1e3a5f; color: #93c5fd; }
+  .rc-btn-secondary { background: #1f2937; color: #9ca3af; }
+  .rc-btn-danger    { background: #450a0a; color: #fca5a5; }
+  .rc-hl { cursor: pointer; }
 </style>
 {% endblock %}
 
@@ -165,6 +190,8 @@
       <span id="vw-status" class="vw-badge badge-saved">● All saved</span>
       <button id="vw-cms"      class="vw-btn btn-cms"      disabled onclick="openCmsModal()">📋 CMS</button>
       <button id="vw-verify"   class="vw-btn btn-verify"   disabled onclick="openVerifyModal()">🔍 Verify</button>
+      <button id="vw-review"   class="vw-btn btn-review"   disabled onclick="runReviewCompanion()">🔎 Run Review Companion</button>
+      <button id="vw-versions" class="vw-btn btn-versions" disabled onclick="openVersionsModal()">🕘 Versions</button>
       <button id="vw-save"     class="vw-btn btn-save"     disabled>💾 Save</button>
       <button id="vw-download" class="vw-btn btn-download" disabled>↓ Download .md</button>
     </div>
@@ -209,6 +236,16 @@
     <div class="vw-pane">
       <div class="vw-ph ph-preview"><span class="vw-dot dot-p"></span> Rendered Preview</div>
       <div id="vw-pv"><div class="vw-empty">Select a run and article to begin</div></div>
+    </div>
+    <div id="vw-review-sidebar">
+      <div class="rc-sidebar-hdr">
+        <span>Review Companion</span>
+        <button class="rc-sidebar-close" onclick="closeReviewSidebar()">✕</button>
+      </div>
+      <div class="rc-sidebar-body" id="rc-sidebar-body">
+        <div style="color:#6b7280;font-size:12px;text-align:center;padding-top:20px">Click a highlighted phrase to see details</div>
+      </div>
+      <div class="rc-sidebar-footer" id="rc-sidebar-footer"></div>
     </div>
   </div>
 
@@ -272,6 +309,19 @@
     </div>
     <div class="vw-modal-body" id="rp-kb"   style="display:none">
       <div style="color:#6b7280;font-size:12px;text-align:center;padding-top:30px">Load an article first</div>
+    </div>
+  </div>
+</div>
+
+<!-- Versions modal -->
+<div class="vw-modal-bg" id="versions-modal" onclick="if(event.target===this)closeVersionsModal()">
+  <div class="vw-modal" style="width:480px">
+    <div class="vw-modal-hdr">
+      <h3>🕘 Versions</h3>
+      <button class="vw-modal-close" onclick="closeVersionsModal()">✕</button>
+    </div>
+    <div class="vw-modal-body" id="versions-body">
+      <div style="color:#6b7280;font-size:12px;text-align:center;padding-top:30px">Loading…</div>
     </div>
   </div>
 </div>
