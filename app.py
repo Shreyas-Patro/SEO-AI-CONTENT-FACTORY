@@ -2911,6 +2911,100 @@ async def viewer_resolve_verification(item_id: str, user=Depends(require_user)):
     return JSONResponse({"success": True, "item_id": item_id})
 
 
+@app.post("/api/viewer/articles/{article_id}/review")
+async def viewer_run_review(article_id: str, request: Request, user=Depends(require_user)):
+    """Run the Review Companion: KB status + fresh live-web check for every claim."""
+    from db.sqlite_ops import (
+        compute_claim_key, upsert_web_verification, is_claim_verified,
+    )
+    from agents.claim_matcher import locate_claim_span, strip_frontmatter
+    from agents.web_verifier import verify_claims_on_web, generate_correction
+
+    with db_conn() as conn:
+        row = conn.execute(
+            "SELECT content_md, flagged_claims FROM articles WHERE id = ?", (article_id,)
+        ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Article not found")
+    content_md, flagged_json = row[0] or "", row[1] or "[]"
+
+    try:
+        flagged = json.loads(flagged_json)
+    except Exception:
+        flagged = []
+
+    if not flagged:
+        return JSONResponse({
+            "claims": [], "unmatched_count": 0,
+            "summary": {"verified": 0, "needs_check": 0, "flagged": 0},
+        })
+
+    tenant_id = getattr(request.state, "tenant_id", "alldoors")
+    body_md = strip_frontmatter(content_md)
+
+    claim_texts = [c.get("claim_text", "") for c in flagged if c.get("claim_text")]
+    web_results = verify_claims_on_web(claim_texts, tenant_id=tenant_id)
+    web_by_text = {r["claim_text"]: r for r in web_results}
+
+    for r in web_results:
+        upsert_web_verification(
+            article_id, r["claim_text"], r["status"],
+            source_url=r.get("source_url", ""), source_title=r.get("source_title", ""),
+            matched_quote=r.get("matched_quote", ""), tenant_id=tenant_id,
+        )
+
+    out_claims = []
+    unmatched = 0
+    counts = {"verified": 0, "needs_check": 0, "flagged": 0}
+
+    for c in flagged:
+        claim_text = c.get("claim_text", "")
+        if not claim_text:
+            continue
+        kb_status = c.get("status", "unsourced")
+        web = web_by_text.get(claim_text, {})
+        web_status = web.get("status", "unclear")
+
+        if is_claim_verified(article_id, claim_text):
+            color = "green"
+        elif kb_status == "conflicting" or web_status == "contradicted":
+            color = "red"
+        elif kb_status == "unsourced" or web_status == "unclear":
+            color = "yellow"
+        else:
+            color = "green"
+
+        counts["flagged" if color == "red" else "needs_check" if color == "yellow" else "verified"] += 1
+
+        matched_text = locate_claim_span(claim_text, body_md)
+        if not matched_text:
+            unmatched += 1
+
+        source_quote = web.get("matched_quote") or c.get("kb_fact_text") or ""
+        suggested_correction = ""
+        if color in ("red", "yellow") and matched_text and source_quote:
+            suggested_correction = generate_correction(claim_text, matched_text, source_quote)
+
+        out_claims.append({
+            "claim_key": compute_claim_key(article_id, claim_text),
+            "claim_text": claim_text,
+            "matched_text": matched_text,
+            "kb_status": kb_status,
+            "web_status": web_status,
+            "color": color,
+            "source_url": web.get("source_url", ""),
+            "source_title": web.get("source_title", ""),
+            "matched_quote": source_quote,
+            "suggested_correction": suggested_correction,
+        })
+
+    return JSONResponse({
+        "claims": out_claims,
+        "unmatched_count": unmatched,
+        "summary": counts,
+    })
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=False)
