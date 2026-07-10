@@ -2919,14 +2919,15 @@ async def viewer_run_review(article_id: str, request: Request, user=Depends(requ
     )
     from agents.claim_matcher import locate_claim_span, strip_frontmatter
     from agents.web_verifier import verify_claims_on_web, generate_correction
+    from citation_stripper import strip_citations as _strip_citations
 
     with db_conn() as conn:
         row = conn.execute(
-            "SELECT content_md, flagged_claims FROM articles WHERE id = ?", (article_id,)
+            "SELECT flagged_claims FROM articles WHERE id = ?", (article_id,)
         ).fetchone()
     if not row:
         raise HTTPException(status_code=404, detail="Article not found")
-    content_md, flagged_json = row[0] or "", row[1] or "[]"
+    flagged_json = row[0] or "[]"
 
     try:
         flagged = json.loads(flagged_json)
@@ -2940,7 +2941,14 @@ async def viewer_run_review(article_id: str, request: Request, user=Depends(requ
         })
 
     tenant_id = getattr(request.state, "tenant_id", "alldoors")
-    body_md = strip_frontmatter(content_md)
+    # Must match the same content the preview pane renders and /correct edits:
+    # disk-first (via link_engine.db), citation markers stripped — not the raw
+    # DB content_md column, which goes stale once an injected article's file
+    # diverges from it. Otherwise matched_text is drawn from a different
+    # representation than what gets highlighted/replaced.
+    current_content = _read_current_article_content(article_id)
+    current_content = _strip_citations(current_content)
+    body_md = strip_frontmatter(current_content)
 
     claim_texts = [c.get("claim_text", "") for c in flagged if c.get("claim_text")]
     web_results = verify_claims_on_web(claim_texts, tenant_id=tenant_id)

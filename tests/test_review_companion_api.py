@@ -4,8 +4,12 @@ from unittest.mock import patch
 
 def _seed_article_with_claims(monkeypatch, flagged_claims, content_md="Body text here."):
     """
-    Patches db_conn so the /review endpoint sees a fixed article row without
-    touching the real database.
+    Patches db_conn (for flagged_claims) and _read_current_article_content
+    (for the article body) so the /review endpoint sees fixed data without
+    touching the real database or disk. /review reads its body via
+    _read_current_article_content — the same disk-first path the preview
+    pane and /correct use — rather than the raw DB content_md column, so
+    matched_text stays valid against what actually gets highlighted/edited.
     """
     import app as app_module
 
@@ -18,7 +22,7 @@ def _seed_article_with_claims(monkeypatch, flagged_claims, content_md="Body text
     class _FakeConn:
         def execute(self, sql, params=None):
             if "flagged_claims" in sql:
-                return _FakeCursor((content_md, json.dumps(flagged_claims)))
+                return _FakeCursor((json.dumps(flagged_claims),))
             return _FakeCursor(None)
         def commit(self):
             pass
@@ -30,6 +34,7 @@ def _seed_article_with_claims(monkeypatch, flagged_claims, content_md="Body text
             return False
 
     monkeypatch.setattr(app_module, "db_conn", lambda: _FakeCtx())
+    monkeypatch.setattr(app_module, "_read_current_article_content", lambda article_id: content_md)
 
 
 def test_review_endpoint_returns_empty_for_article_with_no_claims(admin_client, monkeypatch):
@@ -73,6 +78,60 @@ def test_review_endpoint_forces_green_for_operator_verified_claim(admin_client, 
         r = admin_client.post("/api/viewer/articles/fake-id/review")
 
     assert r.json()["claims"][0]["color"] == "green"
+
+
+def test_review_endpoint_locates_claims_against_disk_content_not_db_content_md(admin_client, monkeypatch):
+    """
+    Regression test: for a file-backed (injected) article, the DB's
+    content_md column can go stale relative to the on-disk file — the same
+    disk-first content the preview pane renders and /correct edits.
+    /review must locate matched_text against that disk content, not the
+    stale DB column, or highlights/corrections silently break for exactly
+    the articles this feature targets.
+    """
+    import app as app_module
+
+    class _FakeCursor:
+        def __init__(self, row):
+            self._row = row
+        def fetchone(self):
+            return self._row
+
+    class _FakeConn:
+        def execute(self, sql, params=None):
+            if "flagged_claims" in sql:
+                return _FakeCursor((json.dumps([
+                    {"claim_text": "the price is 90 lakhs", "status": "unsourced"},
+                ]),))
+            return _FakeCursor(None)
+        def commit(self):
+            pass
+
+    class _FakeCtx:
+        def __enter__(self):
+            return _FakeConn()
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(app_module, "db_conn", lambda: _FakeCtx())
+    # DB content_md is stale ("60 lakhs"); disk content (what /correct and the
+    # preview actually use) has been updated to "90 lakhs" — the claim only
+    # matches the disk version.
+    monkeypatch.setattr(
+        app_module, "_read_current_article_content",
+        lambda article_id: "Body says the price is 90 lakhs for this flat.",
+    )
+
+    with patch("agents.web_verifier.verify_claims_on_web", return_value=[
+        {"claim_text": "the price is 90 lakhs", "status": "unclear", "source_url": "", "source_title": "", "matched_quote": ""},
+    ]), patch("db.sqlite_ops.upsert_web_verification"), \
+         patch("db.sqlite_ops.is_claim_verified", return_value=False):
+        r = admin_client.post("/api/viewer/articles/fake-id/review")
+
+    assert r.status_code == 200
+    data = r.json()
+    assert data["unmatched_count"] == 0
+    assert data["claims"][0]["matched_text"] == "the price is 90 lakhs"
 
 
 def test_verify_endpoint_rejects_mismatched_claim_key(admin_client):
