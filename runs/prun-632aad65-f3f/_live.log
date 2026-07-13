@@ -1,0 +1,172 @@
+[bg] starting orchestrator.run_layer3 args=('prun-632aad65-f3f',)
+
+============================================================
+[Pipeline prun-632aad65-f3f] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 1 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-49d27251-981 iter=0
+
++- [lead_writer] starting (run=prun-632aad65-f3f)
+[lead_writer] Writing: Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed
+  SEO brief: schema=FAQPage | format=paragraph | PAA questions=8
+  FAQs to embed: 8
+  [run-scoped] 351 facts -- 351 from doc, 0 supplementary
+  KB facts retrieved: 351
+  Citation stripper: removed 40 markers (1955 clean words vs 2035 raw)
+  Hard cap: 1535 body words > 878 (target 1200, reserving 502 for FAQ) — truncating body
+  Truncated body to 864 words
+  Semantic coverage: 0% (3 terms, 3 missing: ['home loan pre-approval eligibility criteria Bangalore', 'how to get home loan pre-approval in Bangalore', 'why is home loan pre-approval rejected'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1366 clean words (target: 1200, raw was 2035)
++- [lead_writer] complete in 53.02s ($0.0227, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-632aad65-f3f)
+[fact_verifier] Checking: Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 18 unsourced / 0 conflicting (0% sourced)
++- [fact_verifier] complete in 37.07s ($0.0250, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-632aad65-f3f)
+[brand_auditor] Auditing: Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed
+  Readability: 53.0
+  Signals: composite=4.28, em_dashes=0, cites=0
+  SEO compliance: 0.3 (semantic=0%, PAA=75%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 4.71 (signals: 4.28, LLM: 5.0)
++- [brand_auditor] complete in 36.33s ($0.0211, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-632aad65-f3f)
+[rewriter] Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed — 18 fact issues, 17 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1585 words
++- [rewriter] complete in 27.26s ($0.0149, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-632aad65-f3f)
+[fact_verifier] Checking: Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed
+  Extracted 23 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 23 unsourced / 0 conflicting (0% sourced)
++- [fact_verifier] complete in 35.94s ($0.0266, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-632aad65-f3f)
+[brand_auditor] Auditing: Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed
+  Readability: 44.5
+  Signals: composite=4.85, em_dashes=0, cites=0
+  SEO compliance: 0.3 (semantic=0%, PAA=75%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.3 (signals: 4.85, LLM: 5.6)
++- [brand_auditor] complete in 29.39s ($0.0174, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-632aad65-f3f)
+[meta_tagger] Tagging: Home Loan Pre-Approval in Bangalore: Eligibility, Documents & Common Rejection Reasons Stage: focused_l1_failed Gate: pending Status: failed
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 19.26s ($0.0142, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-632aad65-f3f] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 1 articles to data\published_articles\cl-3c01e8ab-259
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 1 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 1 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=1 changed=0 unchanged=0 matches=1 anchors_passed=1
+[post-L3] Cluster cl-3c01e8ab-259 ready for interlink review.
+[bg] completed orchestrator.run_layer3

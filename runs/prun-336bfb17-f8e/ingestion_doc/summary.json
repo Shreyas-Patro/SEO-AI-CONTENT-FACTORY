@@ -1,0 +1,24 @@
+{
+  "source_name": "cornerstone_utopia.txt",
+  "total_facts": 119,
+  "stages": {
+    "extract": {
+      "char_count": 13628,
+      "word_count": 1937
+    },
+    "chunk": {
+      "chunk_count": 27,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 119,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.1002
+    },
+    "plausibility": {
+      "checked": 119,
+      "flagged": 12,
+      "cost_usd": 0.0351
+    }
+  }
+}

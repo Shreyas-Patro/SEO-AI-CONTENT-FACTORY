@@ -1,0 +1,153 @@
+[bg] starting orchestrator.run_layer3 args=('prun-e488fedd-88d',)
+
+============================================================
+[Pipeline prun-e488fedd-88d] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 1 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-7f7ce889-7be iter=0
+
++- [lead_writer] starting (run=prun-e488fedd-88d)
+[lead_writer] Writing: Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 8
+  [run-scoped] 233 facts -- 230 from doc, 3 supplementary
+  KB facts retrieved: 233
+  Citation stripper: removed 25 markers (2213 clean words vs 2263 raw)
+  Hard cap: 1645 body words > 894 (target 1200, reserving 486 for FAQ) — truncating body
+  Truncated body to 890 words
+  Semantic coverage: 0% (3 terms, 3 missing: ['what documents to verify before booking flat in Bengaluru', 'how to check RERA registration of builder in Karnataka', 'how to evaluate neighbourhood before buying flat in Bengaluru'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1376 clean words (target: 1200, raw was 2263)
++- [lead_writer] complete in 52.58s ($0.0222, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-e488fedd-88d)
+[fact_verifier] Checking: Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru
+  Extracted 17 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  5 sourced / 8 unsourced / 3 conflicting (29% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 45.59s ($0.0240, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-e488fedd-88d)
+[brand_auditor] Auditing: Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru
+  Readability: 46.7
+  Signals: composite=5.38, em_dashes=1, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Final brand score: 5.75 (signals: 5.38, LLM: 6.0)
++- [brand_auditor] complete in 46.42s ($0.0039, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-e488fedd-88d)
+[rewriter] Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru — 11 fact issues, 1 brand issues
+  Citation stripper: removed 2 markers from rewrite
+  [ok] Rewrite complete — 1235 words
++- [rewriter] complete in 25.74s ($0.0101, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-e488fedd-88d)
+[fact_verifier] Checking: Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru
+  Extracted 13 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  7 sourced / 3 unsourced / 2 conflicting (54% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 32.93s ($0.0204, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-e488fedd-88d)
+[brand_auditor] Auditing: Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru
+  Readability: 47.8
+  Signals: composite=5.0, em_dashes=1, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 5.48 (signals: 5.0, LLM: 5.8)
++- [brand_auditor] complete in 44.14s ($0.0210, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-e488fedd-88d)
+[meta_tagger] Tagging: Site Visit Checklist: 25 Things to Inspect Before You Book a Property in Bengaluru
+  [meta_tagger] title/description need correction: {'title_too_long': True, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': False, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 22.13s ($0.0138, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-e488fedd-88d] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 1 articles to data\published_articles\cl-5d407baf-48d
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 1 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 21 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=1 changed=0 unchanged=0 matches=21 anchors_passed=16
+[post-L3] Cluster cl-5d407baf-48d ready for interlink review.
+[bg] completed orchestrator.run_layer3

@@ -1,0 +1,89 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_focused_l1 args=('prun-f68c0f3c-188',)
+[focused_intel_planner] Extracting core topic + query portfolio for: 'What is FAR in real estate?'
+  core_topic: 'FAR in real estate' | 12 queries planned | 6 competitor domains
+
+============================================================
+[Pipeline prun-f68c0f3c-188] Focused L1 (LangGraph)
+============================================================
+
+------------------------------------------------------------
+[Trend Scout v2] Analyzing: FAR in real estate
+------------------------------------------------------------
+  [1/6] Classifying topic...
+    Type: locality
+    Categories: ['locality']
+    Localities: ['FAR in real estate']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Using 12 pre-planned queries (focused mode)
+  [3/6] Fetching Google Trends...
+    Trends: no timeline data returned
+    Trends unavailable: no_data
+  [4/6] Running 12 SERP searches...
+    [1/12] (core) FAR in real estate
+    [2/12] (core) floor area ratio real estate
+    [3/12] (core) floor area ratio 2026
+    [4/12] (faq_paa) what is FAR in real estate
+    [5/12] (faq_paa) how is floor area ratio calculated
+    [6/12] (faq_paa) what is the difference between FAR and FSI
+    [7/12] (how_to) FAR calculation formula with example
+    [8/12] (long_tail) FAR vs FSI in India
+    [9/12] (long_tail) floor area ratio limits India
+    [10/12] (long_tail) how does FAR affect property value
+    [11/12] (long_tail) FAR for residential property India
+    [12/12] (faq_paa) what happens if FAR is exceeded
+    Total PAA questions: 24
+    Total related searches: 70
+    Enriching trend data with SERP proxy signals...
+  [5/6] Skipping autocomplete (focused mode — article brief defines scope)
+  [6/6] Running LLM analysis...
+
+  --------------------------------------------------
+  [ok] Trend Scout v2 complete
+     Topic type: locality
+     PAA questions: 24
+     Related searches: 70
+     Autocomplete: 0
+     High AEO opportunities: 12
+     Competitor coverage: {"99acres.com": 5}
+     SERP calls used: 12/15
+     Cost: $0.0181
+  --------------------------------------------------
+  [ok] trend_scout
+
++- [competitor_spy] starting (run=prun-f68c0f3c-188)
+[competitor_spy] Analyzing: FAR in real estate
+  Using 6 topic-specific competitor domains (focused mode)
+  Reusing 12 SERP result sets from trend_scout (focused mode, 0 additional calls)
+  Running LLM intelligence synthesis...
+  'FAR in real estate': investopedia=3, bankbazaar=0, 99acres=5, housing=0, magicbricks=0, nobroker=0 | 4 uncovered | 2 URLs found | ~182 est. impressions/mo
++- [competitor_spy] complete in 72.71s ($0.0692, 0 SERP, 1 LLM)
+  [ok] competitor_spy
+
++- [keyword_mapper] starting (run=prun-f68c0f3c-188)
+[keyword_mapper] Mapping keywords for: FAR in real estate
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 23 PAA, 25 related, 0 autocomplete, 4 uncovered
+  Calling LLM (prompt: 10182 chars)
+  LLM: $0.0081 (3548→1315 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 9 keyword groups
+  [ok] 9 clean keyword groups produced
++- [keyword_mapper] complete in 8.64s ($0.0081, 0 SERP, 1 LLM)
+  [ok] keyword_mapper
+
++- [seo_intelligence_engine] starting (run=prun-f68c0f3c-188)
+[seo_intelligence_engine] Processing: 'FAR in real estate'
+  Signals loaded: 12 AEO scores | 24 PAA questions | 2 competitor URLs | 9 keyword groups
+  SERP ownership map: 12 queries
+  Snippet sniper: 0 targets (0 high-priority ≥70)
+  Schema vacuums: 0 found
+  AEO quick wins: 25 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  Content brief signals: 9 keyword groups enriched
+  Keyword plan: 9 groups | top keyword: floor space index calculation (1,600/mo)
+  'FAR in real estate': 0 high-priority snippet targets | 0 schema vacuums | 25 AEO quick wins | volumes via Google Keyword Planner | top keyword: floor space index calculation (1,600/mo)
++- [seo_intelligence_engine] complete in 7.13s ($0.0000, 0 SERP, 0 LLM)
+  [ok] seo_intelligence_engine
+[bg] completed orchestrator.run_focused_l1

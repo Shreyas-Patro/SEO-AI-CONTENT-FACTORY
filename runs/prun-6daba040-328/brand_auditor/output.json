@@ -1,0 +1,255 @@
+{
+  "article_id": "art-03543d7f-d73",
+  "brand_score": 6.05,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 6.92,
+    "em_dashes_found": 1,
+    "citations_count": 0,
+    "you_density_per_100": 0.59,
+    "avg_sentence_length": 16.1,
+    "bangalore_term_density_per_1000": 33.18,
+    "composite_signal_score": 5.53
+  },
+  "readability": {
+    "flesch_kincaid": 47.5,
+    "gunning_fog": 8.7,
+    "word_count": 1688,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 7
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, home to 50+ IT offices and 100+ apartment complexes with 10,000+ residential units.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No sources cited for the '50+ offices', '100+ complexes', or '10,000+ units' claims; these are unverified assertions presented as fact.",
+        "suggested_rewrite": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, with a significant concentration of IT offices and apartment complexes serving the tech workforce."
+      },
+      {
+        "original_text": "If you work in nearby tech parks like Embassy TechVillage or RMZ Ecospace, you'll save 20-40 minutes daily on commute time.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "The '20-40 minutes saved' claim lacks any source or methodology; commute savings depend on origin/destination and traffic conditions not specified.",
+        "suggested_rewrite": "If you work in nearby tech parks like Embassy TechVillage or RMZ Ecospace, you'll be within 5-10 minutes by auto, reducing your daily commute compared to living further from East Bangalore."
+      },
+      {
+        "original_text": "Ready-to-move flat prices in Marathahalli and nearby ORR localities typically range from \u20b97,500-\u20b99,000/sq ft for mainstream projects, with better ORR-facing or gated projects often priced at \u20b98,500-\u20b99,500/sq ft or higher.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Price ranges presented without date, source, or market survey reference; 'typically' and 'often' are vague qualifiers masking lack of evidence.",
+        "suggested_rewrite": "Ready-to-move flat prices in Marathahalli typically range from \u20b97,500-\u20b99,000/sq ft for mainstream projects. Verify current quarter pricing with local agents before committing, as rates fluctuate based on market conditions."
+      },
+      {
+        "original_text": "It is roughly 45 km from Kempegowda International Airport.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Distance claim lacks source; 'roughly' is imprecise and the figure is not verified against official airport or transport authority data.",
+        "suggested_rewrite": "The airport is approximately 45-50 km away, with travel time typically 60-90 minutes depending on traffic and your exact location within Marathahalli."
+      },
+      {
+        "original_text": "Marathahalli is in East Bangalore's BBMP East zone, positioned on the ORR IT corridor connecting Whitefield, Bellandur, KR Puram, and Electronic City. The area hosts 50+ IT offices and tech parks, making it a major employment hub for software professionals.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Describes what Marathahalli is but doesn't help the reader decide if it's right for them; no actionable guidance on who should consider it or why.",
+        "suggested_rewrite": "Marathahalli is in East Bangalore's BBMP East zone, positioned on the ORR IT corridor connecting Whitefield, Bellandur, KR Puram, and Electronic City. If you work in tech parks across this corridor, Marathahalli offers shorter commutes and lower rents than central localities like Koramangala."
+      },
+      {
+        "original_text": "Compared to central premium localities like Koramangala and Indiranagar, Marathahalli typically offers better rental yields because property prices are lower relative to monthly rents.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Comparative yield claim ('better rental yields') presented without specific numbers, rental data, or investment analysis to back it up.",
+        "suggested_rewrite": "Compared to central premium localities like Koramangala and Indiranagar, Marathahalli offers lower property prices relative to monthly rents, which can translate to stronger rental yields for investors\u2014though you should calculate returns based on current market rates in your chosen sub-locality."
+      },
+      {
+        "original_text": "You won't find a metro station in Marathahalli yet, but a metro line is planned for the ORR corridor. Until then, you'll rely on autos (\u20b950-80 to ORR tech parks), buses, or your own vehicle. Most residents commute 15-30 minutes to nearby offices.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Metro line 'planned' is vague (no timeline, phase, or official source); auto fares and commute times lack verification or date context.",
+        "suggested_rewrite": "You won't find a metro station in Marathahalli yet. Auto fares to ORR tech parks typically range \u20b950-80, and most residents commute 15-30 minutes to nearby offices by auto or personal vehicle. Check the latest BMRCL announcements for metro corridor timelines."
+      },
+      {
+        "original_text": "The nearest railway stations are Whitefield Railway Station (east) and Bellandur area stations (south), both roughly 8-12 km away.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Distance range is vague ('roughly 8-12 km'); no specific station names for Bellandur or travel time estimates provided.",
+        "suggested_rewrite": "The nearest railway stations are Whitefield Railway Station (approximately 10 km east) and Bellandur Railway Station (approximately 12 km south). Travel time by auto is typically 20-30 minutes depending on traffic."
+      },
+      {
+        "original_text": "Marathahalli is known as a major IT and residential hub in East Bangalore, home to numerous tech companies, startups, and p",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; cannot assess specificity of an unfinished thought.",
+        "suggested_rewrite": "Marathahalli is known as a major IT and residential hub in East Bangalore, home to numerous tech companies, startups, and apartment complexes serving the software professional workforce."
+      },
+      {
+        "original_text": "Always verify the specific sub-locality pincode when sending mail or using delivery services, as some adjacent areas may fall under different codes.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Generic advice that doesn't empower decision-making about living in Marathahalli; reads like a disclaimer rather than actionable guidance.",
+        "suggested_rewrite": "When flat hunting, confirm the exact pincode with your builder or agent, as sub-localities like Marathahalli Bridge, Sarjapur Road, and HAL Airport Road may have different postal codes\u2014this matters for delivery services and official documentation."
+      },
+      {
+        "original_text": "Marathahalli offers somewhat lower prices but strong tenant demand from nearby IT corridors, making it a balanced choice for renters and investors.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "'Balanced choice' is vague and doesn't help readers understand their specific use case (owner-occupier vs. investor, budget constraints, commute needs).",
+        "suggested_rewrite": "If you're an IT professional earning \u20b95-12 lakh annually, Marathahalli offers affordable rents (\u20b922,000-\u20b936,000 for 2BHK) with short commutes to nearby tech parks. If you're an investor, the strong tenant demand from IT professionals can deliver steady rental returns."
+      },
+      {
+        "original_text": "For detailed options and current listings, check the [detailed property price guide for Marathahalli](/marathahalli-property-prices).",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Redirects reader away from the article without providing actionable next steps or decision criteria within this piece.",
+        "suggested_rewrite": "For detailed options and current listings, check the [detailed property price guide for Marathahalli](/marathahalli-property-prices). Before you visit, decide your budget (\u20b975-95 lakh for purchase, or \u20b922,000-\u20b936,000/month for rent) and priority (proximity to ORR, amenities, or building age)."
+      },
+      {
+        "original_text": "For detailed connectivity options, refer to the [Marathahalli metro and transport guide](/marathahalli-metro-connectivity).",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Redirects without providing immediate actionable guidance; reader doesn't know what to expect or how to evaluate transport options.",
+        "suggested_rewrite": "For detailed connectivity options, refer to the [Marathahalli metro and transport guide](/marathahalli-metro-connectivity). In the meantime, budget 20-30 minutes for auto commutes to ORR tech parks and confirm your workplace location before committing to a flat."
+      },
+      {
+        "original_text": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, home to 50+ IT offices and 100+ apartment complexes with 10,000+ residential units. It sits roughly 12-15 km from MG Road.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Opening paragraph stacks unverified statistics ('50+ offices', '100+ complexes', '10,000+ units') without any source attribution or methodology.",
+        "suggested_rewrite": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, roughly 12-15 km from MG Road. The area hosts a significant concentration of IT offices and apartment complexes, making it a popular choice for tech professionals seeking affordable housing with short commutes."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically lacks knowledgeable sourcing\u2014statistics are presented without citations, price ranges lack dates, and commute claims are unverified. The incomplete final sentence and vague 'balanced choice' language further weaken helpfulness; rewrite to include specific decision criteria and remove unsubstantiated claims."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, home to 50+ IT offices and 100+ apartment complexes with 10,000+ residential units.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No sources cited for the '50+ offices', '100+ complexes', or '10,000+ units' claims; these are unverified assertions presented as fact.",
+      "suggested_rewrite": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, with a significant concentration of IT offices and apartment complexes serving the tech workforce."
+    },
+    {
+      "original_text": "If you work in nearby tech parks like Embassy TechVillage or RMZ Ecospace, you'll save 20-40 minutes daily on commute time.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "The '20-40 minutes saved' claim lacks any source or methodology; commute savings depend on origin/destination and traffic conditions not specified.",
+      "suggested_rewrite": "If you work in nearby tech parks like Embassy TechVillage or RMZ Ecospace, you'll be within 5-10 minutes by auto, reducing your daily commute compared to living further from East Bangalore."
+    },
+    {
+      "original_text": "Ready-to-move flat prices in Marathahalli and nearby ORR localities typically range from \u20b97,500-\u20b99,000/sq ft for mainstream projects, with better ORR-facing or gated projects often priced at \u20b98,500-\u20b99,500/sq ft or higher.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Price ranges presented without date, source, or market survey reference; 'typically' and 'often' are vague qualifiers masking lack of evidence.",
+      "suggested_rewrite": "Ready-to-move flat prices in Marathahalli typically range from \u20b97,500-\u20b99,000/sq ft for mainstream projects. Verify current quarter pricing with local agents before committing, as rates fluctuate based on market conditions."
+    },
+    {
+      "original_text": "It is roughly 45 km from Kempegowda International Airport.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Distance claim lacks source; 'roughly' is imprecise and the figure is not verified against official airport or transport authority data.",
+      "suggested_rewrite": "The airport is approximately 45-50 km away, with travel time typically 60-90 minutes depending on traffic and your exact location within Marathahalli."
+    },
+    {
+      "original_text": "Marathahalli is in East Bangalore's BBMP East zone, positioned on the ORR IT corridor connecting Whitefield, Bellandur, KR Puram, and Electronic City. The area hosts 50+ IT offices and tech parks, making it a major employment hub for software professionals.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Describes what Marathahalli is but doesn't help the reader decide if it's right for them; no actionable guidance on who should consider it or why.",
+      "suggested_rewrite": "Marathahalli is in East Bangalore's BBMP East zone, positioned on the ORR IT corridor connecting Whitefield, Bellandur, KR Puram, and Electronic City. If you work in tech parks across this corridor, Marathahalli offers shorter commutes and lower rents than central localities like Koramangala."
+    },
+    {
+      "original_text": "Compared to central premium localities like Koramangala and Indiranagar, Marathahalli typically offers better rental yields because property prices are lower relative to monthly rents.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Comparative yield claim ('better rental yields') presented without specific numbers, rental data, or investment analysis to back it up.",
+      "suggested_rewrite": "Compared to central premium localities like Koramangala and Indiranagar, Marathahalli offers lower property prices relative to monthly rents, which can translate to stronger rental yields for investors\u2014though you should calculate returns based on current market rates in your chosen sub-locality."
+    },
+    {
+      "original_text": "You won't find a metro station in Marathahalli yet, but a metro line is planned for the ORR corridor. Until then, you'll rely on autos (\u20b950-80 to ORR tech parks), buses, or your own vehicle. Most residents commute 15-30 minutes to nearby offices.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Metro line 'planned' is vague (no timeline, phase, or official source); auto fares and commute times lack verification or date context.",
+      "suggested_rewrite": "You won't find a metro station in Marathahalli yet. Auto fares to ORR tech parks typically range \u20b950-80, and most residents commute 15-30 minutes to nearby offices by auto or personal vehicle. Check the latest BMRCL announcements for metro corridor timelines."
+    },
+    {
+      "original_text": "The nearest railway stations are Whitefield Railway Station (east) and Bellandur area stations (south), both roughly 8-12 km away.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Distance range is vague ('roughly 8-12 km'); no specific station names for Bellandur or travel time estimates provided.",
+      "suggested_rewrite": "The nearest railway stations are Whitefield Railway Station (approximately 10 km east) and Bellandur Railway Station (approximately 12 km south). Travel time by auto is typically 20-30 minutes depending on traffic."
+    },
+    {
+      "original_text": "Marathahalli is known as a major IT and residential hub in East Bangalore, home to numerous tech companies, startups, and p",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; cannot assess specificity of an unfinished thought.",
+      "suggested_rewrite": "Marathahalli is known as a major IT and residential hub in East Bangalore, home to numerous tech companies, startups, and apartment complexes serving the software professional workforce."
+    },
+    {
+      "original_text": "Always verify the specific sub-locality pincode when sending mail or using delivery services, as some adjacent areas may fall under different codes.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Generic advice that doesn't empower decision-making about living in Marathahalli; reads like a disclaimer rather than actionable guidance.",
+      "suggested_rewrite": "When flat hunting, confirm the exact pincode with your builder or agent, as sub-localities like Marathahalli Bridge, Sarjapur Road, and HAL Airport Road may have different postal codes\u2014this matters for delivery services and official documentation."
+    },
+    {
+      "original_text": "Marathahalli offers somewhat lower prices but strong tenant demand from nearby IT corridors, making it a balanced choice for renters and investors.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "'Balanced choice' is vague and doesn't help readers understand their specific use case (owner-occupier vs. investor, budget constraints, commute needs).",
+      "suggested_rewrite": "If you're an IT professional earning \u20b95-12 lakh annually, Marathahalli offers affordable rents (\u20b922,000-\u20b936,000 for 2BHK) with short commutes to nearby tech parks. If you're an investor, the strong tenant demand from IT professionals can deliver steady rental returns."
+    },
+    {
+      "original_text": "For detailed options and current listings, check the [detailed property price guide for Marathahalli](/marathahalli-property-prices).",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Redirects reader away from the article without providing actionable next steps or decision criteria within this piece.",
+      "suggested_rewrite": "For detailed options and current listings, check the [detailed property price guide for Marathahalli](/marathahalli-property-prices). Before you visit, decide your budget (\u20b975-95 lakh for purchase, or \u20b922,000-\u20b936,000/month for rent) and priority (proximity to ORR, amenities, or building age)."
+    },
+    {
+      "original_text": "For detailed connectivity options, refer to the [Marathahalli metro and transport guide](/marathahalli-metro-connectivity).",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Redirects without providing immediate actionable guidance; reader doesn't know what to expect or how to evaluate transport options.",
+      "suggested_rewrite": "For detailed connectivity options, refer to the [Marathahalli metro and transport guide](/marathahalli-metro-connectivity). In the meantime, budget 20-30 minutes for auto commutes to ORR tech parks and confirm your workplace location before committing to a flat."
+    },
+    {
+      "original_text": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, home to 50+ IT offices and 100+ apartment complexes with 10,000+ residential units. It sits roughly 12-15 km from MG Road.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Opening paragraph stacks unverified statistics ('50+ offices', '100+ complexes', '10,000+ units') without any source attribution or methodology.",
+      "suggested_rewrite": "Marathahalli is a major IT hub in East Bangalore along the ORR near Old HAL Airport Road, roughly 12-15 km from MG Road. The area hosts a significant concentration of IT offices and apartment complexes, making it a popular choice for tech professionals seeking affordable housing with short commutes."
+    }
+  ],
+  "seo_score": 0.6,
+  "seo_details": {
+    "seo_score": 0.6,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": true
+  },
+  "engagement_score": 5.6,
+  "engagement_details": {
+    "engagement_score": 5.6,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 7.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": true
+    },
+    "hook_feedback": "The opening is pure data dump\u2014no narrative tension or reader benefit beyond 'here's what you asked.' Vary sentence length dramatically (try 3-word sentences between 20-word ones) to create momentum and prevent the FAQ format from feeling like a spreadsheet."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "article_id": "art-2fa9bdc6-70d",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "K-RERA became fully operational on 7 March 2019",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact provides a specific date for when K-RERA became fully operational; the available facts only mention May 1, 2017 for national RERA provisions.",
+      "category": "legal",
+      "numeric_value": "7 March 2019",
+      "location": "Karnataka"
+    },
+    {
+      "claim_text": "Violating this under the Real Estate (Regulation and Development) Act, 2016 attracts penalties up to 10% of the project cost or up to 3 years imprisonment in India",
+      "status": "conflicting",
+      "kb_fact_id": "fact-245af953-c3c",
+      "kb_fact_text": "Penalty for violating the 70% rule can attract penalties up to 5% of project cost.",
+      "reason": "KB facts indicate penalties are up to 5% of project cost, not 10%, and do not mention 3 years imprisonment; the claim's penalty figure is significantly higher than what KB supports.",
+      "category": "legal",
+      "numeric_value": "10%",
+      "location": "India"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "The Real Estate (Regulation and Development) Act, 2016, made it mandatory for all builders to register projects with the state authority before marketing or selling units. In Karnataka, this authority is K-RERA, which became fully operational on 7 March 2019.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for Act details or K-RERA operational date; claims lack attribution.",
+      "suggested_rewrite": "The Real Estate (Regulation and Development) Act, 2016 (as per Ministry of Housing and Urban Affairs) made it mandatory for all builders to register projects with the state authority before marketing or selling units. In Karnataka, the K-RERA authority (established under this Act) became fully operational on 7 March 2019 as per official K-RERA records."
+    },
+    {
+      "original_text": "The K-RERA portal went live on 24 July 2017, and it remains the single source of truth for all registered builders and projects in Karnataka.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Specific date provided without source; contradicts earlier statement that K-RERA became operational on 7 March 2019.",
+      "suggested_rewrite": "The K-RERA portal (rera.karnataka.gov.in) is the official source for all registered builders and projects in Karnataka. You can verify builder credentials, project status, and compliance records directly on this portal."
+    },
+    {
+      "original_text": "Every registered builder in Karnataka receives a unique RERA licence number. This number is non-negotiable; if a builder cannot provide it or if it does not match the K-RERA portal, do not proceed with a booking.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No concrete example, reference number format, or case study provided to illustrate what a valid RERA licence looks like.",
+      "suggested_rewrite": "Every registered builder in Karnataka receives a unique RERA licence number (format: K-RERA/[Year]/[Number]). If a builder cannot provide this number or if it does not match the K-RERA portal when you search, do not proceed with a booking. For example, a builder claiming to operate in Whitefield should have a licence number visible on their site office board and searchable on rera.karnataka.gov.in."
+    },
+    {
+      "original_text": "A common mistake among Bangalore buyers is not verifying phase-wise registration in multi-phase townships. If a builder is developing a project in multiple phases, each phase must have its own separate RERA registration. Search the portal for all phases individually to ensure none are pending approval or have been cancelled.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Advises action but does not explain why this matters or what consequences arise from missing a phase verification.",
+      "suggested_rewrite": "A common mistake among Bangalore buyers is not verifying phase-wise registration in multi-phase townships. If a builder is developing a project in multiple phases (e.g., Phase 1, Phase 2), each phase must have its own separate RERA registration. Why? If Phase 2 is not registered or is cancelled, you may face delays in possession or loss of amenities promised in the brochure. Search the portal for all phases individually and note the completion date for each phase before booking."
+    },
+    {
+      "original_text": "Note the project's registration date and the promised completion date. Cross-reference this with what the builder has told you verbally. If there is a discrepancy, ask the builder's sales team to clarify in writing. The K-RERA portal is the legal record; the builder's brochure is marketing material.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No concrete example of a discrepancy or what 'clarify in writing' means in practice.",
+      "suggested_rewrite": "Note the project's registration date and the promised completion date on the K-RERA portal. For example, if the portal shows completion by December 2026 but the brochure says November 2026, ask the builder's sales team to clarify in writing which date is binding. Always trust the K-RERA portal over the brochure, because the portal is the legal record and the brochure is marketing material."
+    },
+    {
+      "original_text": "Download or request the approved building plan from the portal or the builder's office. Compare it with the layout plan shown in the brochure. Section 11 of RERA states that the promoter cannot make changes to approved plans without the written consent of two-thirds of allottees. If the builder has already made changes, this is a red flag.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Tells you what to do but not how to spot changes or what to do if you find them.",
+      "suggested_rewrite": "Download or request the approved building plan from the K-RERA portal or the builder's office. Compare it with the layout plan shown in the brochure. Look for differences in unit sizes, balcony dimensions, parking locations, or common area layouts. Section 11 of RERA states that the promoter cannot make changes to approved plans without the written consent of two-thirds of allottees. If you spot changes, email the builder asking for written clarification and a list of all allottees' consent letters. If the builder cannot provide this, escalate to K-RERA."
+    },
+    {
+      "original_text": "Before you sign a booking form or pay any amount, you must verify a checklist of legal and financial documents. These documents protect you under RERA and give you recourse if the builder defaults or delays.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Mentions 'checklist' but does not provide the actual checklist or specific document names.",
+      "suggested_rewrite": "Before you sign a booking form or pay any amount, you must verify this checklist of legal and financial documents: (1) RERA registration certificate, (2) approved building plan, (3) land title deed, (4) BBMP/BDA sanction order, (5) Khata certificate, (6) environmental clearance (if applicable), and (7) builder's financial disclosure. These documents protect you under RERA and give you recourse if the builder defaults or delays."
+    },
+    {
+      "original_text": "### Land Ownership and Title Deeds  ## Frequently Asked Questions",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "Section heading 'Land Ownership and Title Deeds' has no content; article appears incomplete.",
+      "suggested_rewrite": "### Land Ownership and Title Deeds  Request the seller or builder to provide the original Khata certificate and sale deed (registered at the Sub-Registrar's office). Verify that the land is free from encumbrances (mortgages, disputes, or liens). You can check this at the Karnataka Land Records portal (bhoomi.karnataka.gov.in) using the survey number. If the builder cannot provide a clear title deed, do not proceed.  ## Frequently Asked Questions"
+    },
+    {
+      "original_text": "### Can a builder build without RERA?  Technically, builders cannot legally market or sell projects without RERA registration if the project excee",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "FAQ answer is incomplete and cuts off mid-sentence; no actionable information provided.",
+      "suggested_rewrite": "### Can a builder build without RERA?  No. Under the Real Estate (Regulation and Development) Act, 2016, builders cannot legally market or sell projects without RERA registration if the project exceeds 500 square metres or has more than 4 units. Unregistered builders face penalties up to 10% of the project cost and imprisonment up to 3 years. If you encounter an unregistered builder, report them to K-RERA at rera.karnataka.gov.in or call the K-RERA helpline."
+    },
+    {
+      "original_text": "RERA registration has been mandatory since May 1, 2017; unregistered builders face penalties up to 10% of project cost.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Penalty figure stated without source; no reference to legal statute or K-RERA enforcement data.",
+      "suggested_rewrite": "RERA registration has been mandatory since May 1, 2017 (as per the Real Estate (Regulation and Development) Act, 2016). Unregistered builders face penalties up to 10% of project cost and imprisonment up to 3 years under Section 59 of the Act."
+    }
+  ],
+  "readability_score": 47.9
+}

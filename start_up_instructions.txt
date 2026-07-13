@@ -1,0 +1,15 @@
+Two steps, in order:
+  
+  1. Start the app (double-click, or run from a terminal in the project folder):
+  start_server.bat
+  Leave that window open.
+
+  2. Open a second terminal and start the tunnel:
+  cloudflared tunnel --url http://localhost:8000
+  After a real reboot, PATH should be refreshed system-wide, so cloudflared should work directly without the full-path workaround. If it still
+  doesn't resolve, fall back to:
+  & "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel --url http://localhost:8000
+
+  Important: this is the quick-tunnel version, so you'll get a brand new random URL every time you start it (it won't be
+  pump-pens-news-contain.trycloudflare.com again). You'll need to copy the new URL from the terminal output and re-send it to Prachi/Meenakshi
+  each time you restart.

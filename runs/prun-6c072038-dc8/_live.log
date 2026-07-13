@@ -1,0 +1,55 @@
+[bg] starting orchestrator.run_layer2 args=('prun-6c072038-dc8',)
+
+============================================================
+[Pipeline prun-6c072038-dc8] Layer 2 (LangGraph)
+============================================================
+
++- [content_architect] starting (run=prun-6c072038-dc8)
+  Enriched 9 keyword groups with real volume data
+
+[content_architect] Designing cluster for: Home Loan Disbursement Process Explained: What Happens After Loan Approval
+  9 keyword groups, expecting ≥5 articles
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Inserted 1/1 articles
+   [content_architect] retry 2/2 — problems: ['no hub article in plan', 'only 1 articles inserted (need ≥5)']
+  Enriched 9 keyword groups with real volume data
+
+[content_architect] Designing cluster for: Home Loan Disbursement Process Explained: What Happens After Loan Approval
+  9 keyword groups, expecting ≥5 articles
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Inserted 1/1 articles
++- [content_architect] FAILED validation: ['only 1 articles inserted (need ≥5)']
+
+[CRASH] ValidationError: content_architect output validation failed: ['only 1 articles inserted (need ≥5)']
+Traceback (most recent call last):
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\jobs.py", line 51, in _bootstrap_and_run
+    result = fn(*args)
+             ^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\orchestrator.py", line 140, in run_layer2
+    for event in graph.stream(init_state, config=config):
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1656, in stream
+    for _ in runner.tick(
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\pregel\runner.py", line 167, in tick
+    run_with_retry(
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\pregel\retry.py", line 40, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\utils\runnable.py", line 408, in invoke
+    input = step.invoke(input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\venv\Lib\site-packages\langgraph\utils\runnable.py", line 184, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\graph\nodes.py", line 122, in node_content_architect
+    result = agent.run({"topic": graph_state["topic"]})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\OneDrive\Desktop\BlogContent-AI-Agent-Swarm\agents\base.py", line 335, in run
+    raise ValidationError(
+agents.base.ValidationError: content_architect output validation failed: ['only 1 articles inserted (need ≥5)']
+During task with name 'content_architect' and id '03c8f437-edb1-6ec6-ed2c-bd0346cfa22c'
+

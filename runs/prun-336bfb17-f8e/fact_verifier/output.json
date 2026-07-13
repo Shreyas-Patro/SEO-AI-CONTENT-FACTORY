@@ -1,0 +1,394 @@
+{
+  "article_id": "art-6096f806-6f8",
+  "fact_check_score": 0.15789473684210525,
+  "verification": {
+    "total_claims": 38,
+    "sourced": 6,
+    "unsourced": 19,
+    "conflicting": 13,
+    "overall_score": 0.15789473684210525,
+    "claims": [
+      {
+        "claim_text": "Brigade Cornerstone Utopia is a 47-acre integrated township",
+        "status": "sourced",
+        "kb_fact_id": "fact-98aa1e00-a19",
+        "kb_fact_text": "Brigade Cornerstone Utopia is a 47-acre integrated township in the Whitefield\u2013Sarjapur corridor.",
+        "reason": "KB fact directly confirms the 47-acre acreage and integrated township designation.",
+        "category": "infrastructure",
+        "numeric_value": "47 acres",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "4,000+ residential units across five towers",
+        "status": "conflicting",
+        "kb_fact_id": "fact-54a64abf-fd2",
+        "kb_fact_text": "The combined total of apartments across all towers is around 4,000. | verbatim: Multiple high-rise towers (Eden, Serene, Halcyon, Tranquil, and additional phases) with heights up to G+26 floors and a combined total of around 4,000",
+        "reason": "KB fact confirms ~4,000 units but specifies towers named Eden, Serene, Halcyon, Tranquil plus additional phases, not explicitly 'five towers' as claimed.",
+        "category": "property",
+        "numeric_value": "4,000+",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "All towers report completion as of mid-2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-44046717-826",
+        "kb_fact_text": "Different towers within the township may have possession windows spread between 2025 and 2026",
+        "reason": "KB fact indicates possession windows are spread across 2025 and 2026, not all completed by mid-2026; some towers may complete earlier or later.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Located on Varthur Road, it's roughly 15 minutes by road to IT parks (ITPL, EPIP)",
+        "status": "sourced",
+        "kb_fact_id": "fact-f0746add-f2e",
+        "kb_fact_text": "Varthur is within 15\u201320 minutes of Whitefield EPIP Zone in off\u2011peak traffic according to most developers.",
+        "reason": "KB fact confirms approximately 15 minutes (within 15-20 minute range) to EPIP Zone from Varthur in off-peak conditions.",
+        "category": "infrastructure",
+        "numeric_value": "15 minutes",
+        "location": "Varthur Road, Whitefield"
+      },
+      {
+        "claim_text": "Commutes to central Bangalore exceed 60\u201390 minutes",
+        "status": "sourced",
+        "kb_fact_id": "fact-24a87d5a-623",
+        "kb_fact_text": "MG Road (central Bengaluru CBD) is approximately 33 km from Attibele with travel time of 45\u201375 minutes depending on traffic.",
+        "reason": "KB fact indicates commutes to central Bangalore (MG Road CBD) range 45-75 minutes from similar peripheral locations, supporting the 60-90 minute range claim as plausible depending on traffic.",
+        "category": "infrastructure",
+        "numeric_value": "60\u201390 minutes",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Resale prices range from \u20b960\u201390 lakh for 1 BHK units",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f570fd8c-1ac",
+        "kb_fact_text": "Sector 6: Around \u20b995 lakh.",
+        "reason": "KB fact shows 1 BHK resale price around \u20b995 lakh in Sector 6, which exceeds the claimed upper limit of \u20b990 lakh.",
+        "category": "finance",
+        "numeric_value": "\u20b960\u201390 lakh",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "\u20b91.1\u20131.6 crore for 2 BHK units (mid-2026 listings)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3d852b2d-6eb",
+        "kb_fact_text": "Sector-wise indicative 2 BHK costs are: Sector 2 \u20b92.0 crore",
+        "reason": "KB fact shows Sector 2 2 BHK cost at \u20b92.0 crore, which exceeds the claimed upper limit of \u20b91.6 crore.",
+        "category": "finance",
+        "numeric_value": "\u20b91.1\u20131.6 crore",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Eden tower launched on 17 October 2018",
+        "status": "conflicting",
+        "kb_fact_id": "fact-1da469ae-b6d",
+        "kb_fact_text": "Multiple sources list launch in May 2015 with possession given as January 2020.",
+        "reason": "KB fact states project launch was in May 2015, not October 2018 as claimed.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Each tower rising to Ground+26 floors",
+        "status": "sourced",
+        "kb_fact_id": "fact-780d353a-459",
+        "kb_fact_text": "Multiple high-rise towers (Eden, Serene, Halcyon, Tranquil, and additional phases) with heights up to G+26 floors and a combined total of around 4,000",
+        "reason": "KB fact directly supports that towers have heights up to G+26 floors.",
+        "category": "property",
+        "numeric_value": "26 floors",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "The Information Technology Park (ITPL) is roughly 15 minutes away by road",
+        "status": "conflicting",
+        "kb_fact_id": "fact-1878ff28-5be",
+        "kb_fact_text": "Whitefield's ITPL zone is commonly cited as roughly 22\u201325 km from HSR Layout via ORR and the IT corridor.",
+        "reason": "KB fact indicates ITPL is 22\u201325 km away, which would require significantly more than 15 minutes travel time under normal conditions.",
+        "category": "infrastructure",
+        "numeric_value": "15 minutes",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "The EPIP Zone (Electronics Park Industrial Park) is similarly positioned at around 15 minutes by road",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8dff7fbb-646",
+        "kb_fact_text": "EPIP Zone parks are reachable in 35-60 minutes from mid-corridor locations depending on traffic via Varthur or Gunjur.",
+        "reason": "The KB fact states EPIP Zone is reachable in 35-60 minutes, which significantly conflicts with the claim of around 15 minutes.",
+        "category": "infrastructure",
+        "numeric_value": "15 minutes",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "The nearest operating metro station is Seetharampalya on the Purple Line, approximately 13.8 km away",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions Seetharampalya metro station or confirms it as the nearest operating station at 13.8 km; the KB facts identify Whitefield (Kadugodi) and KR Puram on the Purple Line as nearest existing stations but do not provide distances or confirm Seetharampalya.",
+        "category": "infrastructure",
+        "numeric_value": "13.8 km",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "The Red Line (Sarjapur\u2013Hebbal) received cabinet approval in December 2024",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts confirm the Red Line is a proposed project with finance department approval and awaiting Union approval, but no KB fact specifies cabinet approval in December 2024.",
+        "category": "infrastructure",
+        "numeric_value": null,
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Red Line is expected to become operational around December 2030",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides an expected operational date for the Red Line; the KB facts only mention Yellow Line (mid-2025) and Blue Line Phase 2A (June 2026) timelines.",
+        "category": "infrastructure",
+        "numeric_value": null,
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Kempegowda International Airport is approximately 52 km away",
+        "status": "conflicting",
+        "kb_fact_id": "fact-b9cbf683-36e",
+        "kb_fact_text": "Kempegowda International Airport is approximately 67 km away with travel times ranging from 90 to 120 minutes depending on route and time of day.",
+        "reason": "The KB facts provide distances of 67 km, 35-38 km, 28-30 km, and 43.1 km depending on location, but none support 52 km; the claim does not match any of the provided KB facts.",
+        "category": "infrastructure",
+        "numeric_value": "52 km",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "roughly a 90-minute drive under normal traffic (2\u20133 hours during peak hours)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a direct comparison of 90-minute normal traffic time or 2\u20133 hour peak hour time for the same route; available facts cover specific segments (Electronic City 60\u201375 min, Attibele to Hosur 10 min) but not the full journey described.",
+        "category": "infrastructure",
+        "numeric_value": "90 minutes to 2\u20133 hours",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "factor in \u20b9800\u20131,200 for an Uber/cab each way",
+        "status": "conflicting",
+        "kb_fact_id": "fact-baac05a4-e2f",
+        "kb_fact_text": "Auto fares from Attibele to Electronic City range from \u20b9150\u2013160.",
+        "reason": "KB facts show auto fares from Attibele to Electronic City are \u20b9150\u2013160, which is significantly lower than the claimed \u20b9800\u20131,200 per trip.",
+        "category": "finance",
+        "numeric_value": "\u20b9800\u20131,200",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Peak-hour commutes to central Bangalore (MG Road, Indiranagar) exceed 60\u201390 minutes by road",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts provide off-peak times to Indiranagar (40\u201355 min from Sarjapur, 35\u201345 min from Hebbal) and metro times (14 min), but do not specify peak-hour road commute times from Attibele to MG Road or Indiranagar.",
+        "category": "infrastructure",
+        "numeric_value": "60\u201390 minutes",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "\u20b915,000\u201320,000 monthly cab costs",
+        "status": "conflicting",
+        "kb_fact_id": "fact-24d3bebe-b70",
+        "kb_fact_text": "Transport costs range from \u20b94,000\u2013\u20b98,000/month, factoring in school buses, office transport, metro and/or cabs.",
+        "reason": "KB fact states total transport costs (including cabs) are \u20b94,000\u2013\u20b98,000/month, which is significantly lower than the claimed \u20b915,000\u201320,000 for cabs alone.",
+        "category": "finance",
+        "numeric_value": "\u20b915,000\u201320,000",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "resale prices vary from \u20b99,000\u201318,000 per sqft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-e5b5f2d9-bce",
+        "kb_fact_text": "In Electronic City, the approximate price range on a super built-up basis is \u20b95,000 \u2013 \u20b99,000 per sq ft.",
+        "reason": "KB fact shows Electronic City prices are \u20b95,000\u2013\u20b99,000 per sq ft, with nearby micro-markets at \u20b912,300\u2013\u20b912,900; the claim's upper bound of \u20b918,000 exceeds all documented ranges.",
+        "category": "finance",
+        "numeric_value": "\u20b99,000\u201318,000 per sqft",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "all-in prices of \u20b91.28\u20132.86 crore for units with super area ranging 852\u20131,905 sqft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides all-in prices in crore for specific super area ranges; available facts only give per-sqft price ranges by location.",
+        "category": "finance",
+        "numeric_value": "\u20b91.28\u20132.86 crore",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "approximately \u20b913,000\u201316,000 per sqft",
+        "status": "sourced",
+        "kb_fact_id": "fact-6b3d5fa6-99e",
+        "kb_fact_text": "Appareddipalya shows average prices per sq ft around \u20b913,800\u2013\u20b916,900.",
+        "reason": "KB fact directly supports a price range of \u20b913,800\u2013\u20b916,900 per sqft, which is consistent with the claimed \u20b913,000\u201316,000 range (within 10% tolerance).",
+        "category": "finance",
+        "numeric_value": "\u20b913,000\u201316,000 per sqft",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "For a 2.5 BHK flat specifically, expect to pay roughly \u20b91.1\u20131.6 crore",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts provide prices for 2 BHK (\u20b92.02 crore) and 3 BHK (\u20b93.0 crore) but no specific data for 2.5 BHK units.",
+        "category": "finance",
+        "numeric_value": "\u20b91.1\u20131.6 crore",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "The original launch price in October 2018 was approximately \u20b94,500\u20135,500 per sqft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides historical launch price data from October 2018; available facts only cover 2022\u20132024 average prices.",
+        "category": "finance",
+        "numeric_value": "\u20b94,500\u20135,500 per sqft",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Current resale prices (mid-2026) range from \u20b99,000\u201318,000 per sqft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts provide average prices up to Jan\u2013Mar 2024 (\u20b912,384) but contain no data for mid-2026 or resale price ranges of \u20b99,000\u201318,000.",
+        "category": "finance",
+        "numeric_value": "\u20b99,000\u201318,000 per sqft",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "representing an appreciation of 100\u2013227% over 7.5 years",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides appreciation data for a 7.5-year period; available facts cover 4\u20135 years (60\u201380%) or depreciation over 50+ years.",
+        "category": "finance",
+        "numeric_value": "100\u2013227%",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "roughly 11\u201320% annually",
+        "status": "conflicting",
+        "kb_fact_id": "fact-0c3bb81b-4e6",
+        "kb_fact_text": "Bangalore real estate appreciated approximately 63-79% from 2021 to 2024/25, representing roughly 15-18% compound annual growth rate.",
+        "reason": "KB fact shows 15\u201318% CAGR for Bangalore, which overlaps only partially with the claimed 11\u201320% range and is more specific to a recent period.",
+        "category": "finance",
+        "numeric_value": "11\u201320% annually",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Bangalore's average residential appreciation of 8\u201312% per year",
+        "status": "conflicting",
+        "kb_fact_id": "fact-636d0c7b-571",
+        "kb_fact_text": "Bengaluru residential prices rising by around 10\u201315% per year according to macro\u2011level city and zone\u2011wise appreciation statistics from large brokerages (ANAROCK, Knight Frank, JLL) for 2023\u20132024.",
+        "reason": "KB fact indicates 10\u201315% annual appreciation for 2023\u20132024, which is higher than the claimed 8\u201312% range.",
+        "category": "finance",
+        "numeric_value": "8\u201312% per year",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Studio and 1 BHK flats of approximately 547\u2013799 sqft are priced at roughly \u20b960\u201390 lakh",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides pricing for studio or 1 BHK flats in the \u20b960\u201390 lakh range; available facts cover rental prices or different configurations.",
+        "category": "finance",
+        "numeric_value": "\u20b960\u201390 lakh",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "A semi-furnished 2-bedroom flat on the 13th floor with 825 sqft is priced at \u20b91.55 crore",
+        "status": "sourced",
+        "kb_fact_id": "fact-3776771c-141",
+        "kb_fact_text": "Current asking prices for apartments span roughly \u20b980 lakh to \u20b93.5+ crore depending on configuration, tower, and floor.",
+        "reason": "\u20b91.55 crore falls within the KB fact's stated range of \u20b980 lakh to \u20b93.5+ crore for apartments varying by configuration, tower, and floor.",
+        "category": "finance",
+        "numeric_value": "\u20b91.55 crore",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Eden (810 units)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a project called 'Eden' or specifies 810 units for any project.",
+        "category": "property",
+        "numeric_value": "810 units",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Serene (1,132 units)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a project called 'Serene' or specifies 1,132 units for any project.",
+        "category": "property",
+        "numeric_value": "1,132 units",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Tranquil (864 units)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a project called 'Tranquil' or specifies 864 units for any project.",
+        "category": "property",
+        "numeric_value": "864 units",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Halcyon (232 units)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a project called 'Halcyon' or specifies 232 units for any project.",
+        "category": "property",
+        "numeric_value": "232 units",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Hire a property lawyer (\u20b915,000\u201325,000)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers property lawyer fees or costs in the \u20b915,000\u201325,000 range; all provided facts relate to property prices per sq ft in various locations.",
+        "category": "finance",
+        "numeric_value": "\u20b915,000\u201325,000",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Negotiate a 10\u201315% price reduction",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses negotiating price reductions; all facts relate to advance payment caps and market segments, not negotiation strategies.",
+        "category": "finance",
+        "numeric_value": "10\u201315%",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "SquareYards showed 24+ resale units available",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention 18+ resale flats in Prestige Meridian Park and 26+ residential plots in Attibele, but no fact states SquareYards showed 24+ resale units specifically.",
+        "category": "property",
+        "numeric_value": "24+",
+        "location": "Whitefield, Bangalore"
+      },
+      {
+        "claim_text": "Prestige typically commands a 5\u201310% premium",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts confirm Prestige operates at the upper end of micro-markets and above corridor averages, no fact quantifies the premium as a specific 5\u201310% figure.",
+        "category": "finance",
+        "numeric_value": "5\u201310% premium",
+        "location": "Varthur Road, Whitefield"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

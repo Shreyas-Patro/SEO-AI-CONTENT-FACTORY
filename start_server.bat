@@ -28,8 +28,30 @@ if errorlevel 1 (
 
 if not exist logs mkdir logs
 
+echo Checking firewall rule...
+powershell -NoProfile -Command ^
+    "if (-not (netsh advfirewall firewall show rule name='SEO Pipeline' | Select-String 'No rules')) { } else { " ^
+    "Write-Host 'WARNING: Firewall rule not found. Teammates on the LAN may not be able to connect.' -ForegroundColor Yellow; " ^
+    "Write-Host 'Right-click open_firewall.bat and Run as administrator, once, to fix this.' -ForegroundColor Yellow }"
+
+for /f "usebackq delims=" %%A in (`powershell -NoProfile -Command ^
+    "(Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' } | Select-Object -First 1 -ExpandProperty IPv4Address).IPAddress"`) do set LAN_IP=%%A
+
 echo.
-echo Starting SEO Pipeline on http://0.0.0.0:8000
+echo ================================================================
+if defined LAN_IP (
+    echo   Share this URL with your team ^(same WiFi required^):
+    echo.
+    echo       http://%LAN_IP%:8000
+    echo.
+    echo   They will need a login from auth.py to sign in.
+) else (
+    echo   Could not detect a LAN IP automatically.
+    echo   Run "ipconfig" and look for the IPv4 Address on your WiFi
+    echo   adapter, then share http://^<that-IP^>:8000
+)
+echo ================================================================
+echo.
 echo Full output (including any crash tracebacks) is also saved to logs\server.log
 echo Press Ctrl+C to stop.
 echo.

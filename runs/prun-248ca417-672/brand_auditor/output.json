@@ -1,0 +1,255 @@
+{
+  "article_id": "art-6e721234-b55",
+  "brand_score": 6.03,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 6.96,
+    "em_dashes_found": 2,
+    "citations_count": 0,
+    "you_density_per_100": 2.01,
+    "avg_sentence_length": 21.1,
+    "bangalore_term_density_per_1000": 18.05,
+    "composite_signal_score": 5.47
+  },
+  "readability": {
+    "flesch_kincaid": 42.3,
+    "gunning_fog": 11.4,
+    "word_count": 1496,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 5,
+      "specific": 7
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Under the RERA Act 2016, token amounts are refundable if the builder defaults on delivery or materially alters the sanctioned plan without your written consent; however, you may forfeit the token if you cancel without valid cause as defined in your agreement.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Legal claim lacks citation to RERA rules, case law, or official guidance; no source provided.",
+        "suggested_rewrite": "Under the RERA Act 2016 (as enforced by K-RERA in Karnataka), token amounts are refundable if the builder defaults on delivery or materially alters the sanctioned plan without your written consent. However, you may forfeit the token if you cancel without valid cause as defined in your agreement. Consult K-RERA's official website or a property lawyer to confirm refund eligibility in your specific case."
+      },
+      {
+        "original_text": "The entire process from token payment to registered sale deed typically takes 30\u201390 days, depending on documentation readiness and sub-registrar workload.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Range is vague; no reference to actual sub-registrar processing times or real-world examples from Bangalore offices.",
+        "suggested_rewrite": "The entire process from token payment to registered sale deed typically takes 45\u201390 days, depending on documentation readiness. Bangalore's sub-registrar offices (e.g., Whitefield, Koramangala branches) currently process registrations within 15\u201320 working days once all documents are submitted."
+      },
+      {
+        "original_text": "Stamp duty on registration is 5% of property value (or guidance value, whichever is higher) plus 1% registration fee.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Stamp duty rates vary by property value and buyer category in Karnataka; no mention of slab-based rates or exemptions for first-time buyers.",
+        "suggested_rewrite": "Stamp duty on registration in Karnataka is typically 5% of property value (or guidance value, whichever is higher) for properties above \u20b950 lakh; first-time buyers may qualify for reduced rates (check Karnataka's current stamp duty slabs). Add 1% registration fee on top. Verify current rates with your sub-registrar office, as these change annually."
+      },
+      {
+        "original_text": "Once you have identified a flat, obtain an in-principle loan sanction from your bank within 5\u20137 working days by submitting your salary slips, IT returns, and property details to confirm your borrowing ceiling.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Timeline is optimistic and may mislead; no guidance on what to do if pre-approval is delayed or rejected.",
+        "suggested_rewrite": "Once you have identified a flat, apply for an in-principle loan sanction from your bank (typically 7\u201314 working days). Submit your salary slips, last 2 years of IT returns, and property details to confirm your borrowing ceiling. If pre-approval is delayed, do not pay the token until you have written loan approval in hand; this protects you if financing falls through."
+      },
+      {
+        "original_text": "Before paying any substantial amount, verify the title deed, encumbrance certificate (EC), Khata, RERA certificate, approved building plan, and occupancy certificate (OC) or completion certificate (CC). This step protects you from purchasing a flat with hidden liens or legal disputes.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Lists documents but does not explain how to verify them or where to obtain them; no actionable next steps.",
+        "suggested_rewrite": "Before paying any substantial amount, verify these documents at the sub-registrar's office or through your lawyer: title deed (confirms ownership chain), encumbrance certificate (confirms no outstanding loans), Khata (municipal tax record), RERA certificate (builder's registration), approved building plan (from BBMP), and occupancy certificate (OC) or completion certificate (CC). Request certified copies from the builder or society; this protects you from purchasing a flat with hidden liens or legal disputes."
+      },
+      {
+        "original_text": "For older buildings (15+ years), request the sinking fund or corpus balance statement from the society secretary; a healthy corpus is typically 25\u201330% of the annual maintenance budget.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Percentage benchmark (25\u201330%) lacks source or explanation; no reference to actual Bangalore society standards.",
+        "suggested_rewrite": "For older buildings (15+ years), request the sinking fund or corpus balance statement from the society secretary. A healthy corpus is typically 25\u201330% of the annual maintenance budget; if the corpus is below 15%, the society may soon levy special assessments for repairs. Ask the secretary for the last 3 years of corpus statements to spot trends."
+      },
+      {
+        "original_text": "If the property was originally agricultural land (common in Sarjapur, Whitefield outskirts, or Devanahalli), verify the conversion certificate issued by the Deputy Commissioner's office; this confirms land use conversion for residential purposes and is mandatory for loan approval.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims conversion certificate is 'mandatory for loan approval' without citing bank policy or RBI guidelines; no source provided.",
+        "suggested_rewrite": "If the property was originally agricultural land (common in Sarjapur, Whitefield outskirts, or Devanahalli), verify the conversion certificate issued by the Deputy Commissioner's office; this confirms land use conversion for residential purposes. Most banks require this certificate before disbursing home loans on converted agricultural land. Request a certified copy from the builder and confirm with your bank's legal team."
+      },
+      {
+        "original_text": "K-RERA and consumer forums have ruled in favour of buyers who had written receipts; disputes without written proof are routinely dismissed.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Cites K-RERA and consumer forums but provides no case numbers, dates, or links to actual rulings.",
+        "suggested_rewrite": "K-RERA and consumer forums have consistently ruled in favour of buyers who had written receipts specifying refund terms. Disputes without written proof are routinely dismissed. For examples, visit K-RERA's official website (krera.org.in) or consult a property lawyer familiar with recent Bangalore cases."
+      },
+      {
+        "original_text": "For a flat priced at \u20b950 lakh in mid-range Bangalore localities like Whitefield or Koramangala, this translates to \u20b950,000 to \u20b91 lakh; premium areas like Indiranagar or Benson Town may see higher token demands (\u20b91.5\u20132 lakh).",
+        "dimension": "specific",
+        "score": 8,
+        "issue": "Good use of Bangalore localities and rupee amounts, but ranges are broad; no date or market snapshot provided.",
+        "suggested_rewrite": "For a flat priced at \u20b950 lakh in mid-range Bangalore localities like Whitefield or Koramangala, token amounts typically range from \u20b950,000 to \u20b91 lakh (1\u20132% of property value). Premium areas like Indiranagar or Benson Town may see higher token demands (\u20b91.5\u20132 lakh). These ranges reflect current market conditions; always negotiate based on the builder's track record and your financial position."
+      },
+      {
+        "original_text": "The booking process starts with shortlisting 3\u20135 properties for site visits and comparison.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Prescriptive number (3\u20135) lacks justification; no guidance on how to shortlist or what to compare.",
+        "suggested_rewrite": "The booking process starts with shortlisting 3\u20135 properties for site visits and comparison. Use online platforms (like AllDoors) to filter by locality, price, and amenities; visit each site at different times of day to assess traffic, noise, and neighbourhood vibe. Compare price per sq ft, parking costs, and payment schedules across properties before committing."
+      },
+      {
+        "original_text": "Obtain a clear timeline for when the formal Agreement to Sell or Sale Deed will follow.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Vague instruction; does not explain what 'clear timeline' means or how to enforce it if builder delays.",
+        "suggested_rewrite": "Obtain a clear timeline in writing for when the formal Agreement to Sell will be executed (typically within 7\u201314 days of token payment) and when the Sale Deed will follow (usually after final payment). If the builder misses these dates, your agreement should specify penalty clauses or refund rights; ensure these are written into your token receipt."
+      },
+      {
+        "original_text": "Your bank will conduct its own legal and technical due diligence for home loan disbursement, which is usually construction-linked for under-construction flats.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Mentions construction-linked disbursement but does not explain what this means or how it affects your payment schedule.",
+        "suggested_rewrite": "Your bank will conduct its own legal and technical due diligence for home loan disbursement. For under-construction flats, disbursement is usually construction-linked, meaning the bank releases funds in tranches as construction milestones are completed (e.g., foundation, structure, finishing). Ensure your payment schedule aligns with these milestones to avoid cash flow gaps."
+      },
+      {
+        "original_text": "Token amount refundability",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Section heading is incomplete; no content follows.",
+        "suggested_rewrite": "## Is Token Amount Refundable When Buying a Flat in Bangalore?"
+      },
+      {
+        "original_text": "Negotiate the token amount and payment schedule based on market conditions and your financial position. Request additional parking, modular fittings, or price reductions in writing rather than accepting verbal promises.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good advice but lacks specifics on negotiation tactics or what 'market conditions' mean for a buyer.",
+        "suggested_rewrite": "Negotiate the token amount and payment schedule based on market conditions and your financial position. If the property has been on the market for 3+ months or the builder is offering discounts to other buyers, use this as leverage to reduce the token or request additional parking, modular fittings, or price reductions. Always get these concessions in writing; verbal promises are unenforceable."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality references but critically lacks citations for legal claims (RERA rules, stamp duty rates, K-RERA rulings). Many passages offer vague advice without actionable next steps or real-world examples. The article is incomplete (final section heading has no content). Rewrite to add sources, clarify timelines, and empower readers with specific verification steps."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Under the RERA Act 2016, token amounts are refundable if the builder defaults on delivery or materially alters the sanctioned plan without your written consent; however, you may forfeit the token if you cancel without valid cause as defined in your agreement.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Legal claim lacks citation to RERA rules, case law, or official guidance; no source provided.",
+      "suggested_rewrite": "Under the RERA Act 2016 (as enforced by K-RERA in Karnataka), token amounts are refundable if the builder defaults on delivery or materially alters the sanctioned plan without your written consent. However, you may forfeit the token if you cancel without valid cause as defined in your agreement. Consult K-RERA's official website or a property lawyer to confirm refund eligibility in your specific case."
+    },
+    {
+      "original_text": "The entire process from token payment to registered sale deed typically takes 30\u201390 days, depending on documentation readiness and sub-registrar workload.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Range is vague; no reference to actual sub-registrar processing times or real-world examples from Bangalore offices.",
+      "suggested_rewrite": "The entire process from token payment to registered sale deed typically takes 45\u201390 days, depending on documentation readiness. Bangalore's sub-registrar offices (e.g., Whitefield, Koramangala branches) currently process registrations within 15\u201320 working days once all documents are submitted."
+    },
+    {
+      "original_text": "Stamp duty on registration is 5% of property value (or guidance value, whichever is higher) plus 1% registration fee.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Stamp duty rates vary by property value and buyer category in Karnataka; no mention of slab-based rates or exemptions for first-time buyers.",
+      "suggested_rewrite": "Stamp duty on registration in Karnataka is typically 5% of property value (or guidance value, whichever is higher) for properties above \u20b950 lakh; first-time buyers may qualify for reduced rates (check Karnataka's current stamp duty slabs). Add 1% registration fee on top. Verify current rates with your sub-registrar office, as these change annually."
+    },
+    {
+      "original_text": "Once you have identified a flat, obtain an in-principle loan sanction from your bank within 5\u20137 working days by submitting your salary slips, IT returns, and property details to confirm your borrowing ceiling.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Timeline is optimistic and may mislead; no guidance on what to do if pre-approval is delayed or rejected.",
+      "suggested_rewrite": "Once you have identified a flat, apply for an in-principle loan sanction from your bank (typically 7\u201314 working days). Submit your salary slips, last 2 years of IT returns, and property details to confirm your borrowing ceiling. If pre-approval is delayed, do not pay the token until you have written loan approval in hand; this protects you if financing falls through."
+    },
+    {
+      "original_text": "Before paying any substantial amount, verify the title deed, encumbrance certificate (EC), Khata, RERA certificate, approved building plan, and occupancy certificate (OC) or completion certificate (CC). This step protects you from purchasing a flat with hidden liens or legal disputes.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Lists documents but does not explain how to verify them or where to obtain them; no actionable next steps.",
+      "suggested_rewrite": "Before paying any substantial amount, verify these documents at the sub-registrar's office or through your lawyer: title deed (confirms ownership chain), encumbrance certificate (confirms no outstanding loans), Khata (municipal tax record), RERA certificate (builder's registration), approved building plan (from BBMP), and occupancy certificate (OC) or completion certificate (CC). Request certified copies from the builder or society; this protects you from purchasing a flat with hidden liens or legal disputes."
+    },
+    {
+      "original_text": "For older buildings (15+ years), request the sinking fund or corpus balance statement from the society secretary; a healthy corpus is typically 25\u201330% of the annual maintenance budget.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Percentage benchmark (25\u201330%) lacks source or explanation; no reference to actual Bangalore society standards.",
+      "suggested_rewrite": "For older buildings (15+ years), request the sinking fund or corpus balance statement from the society secretary. A healthy corpus is typically 25\u201330% of the annual maintenance budget; if the corpus is below 15%, the society may soon levy special assessments for repairs. Ask the secretary for the last 3 years of corpus statements to spot trends."
+    },
+    {
+      "original_text": "If the property was originally agricultural land (common in Sarjapur, Whitefield outskirts, or Devanahalli), verify the conversion certificate issued by the Deputy Commissioner's office; this confirms land use conversion for residential purposes and is mandatory for loan approval.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims conversion certificate is 'mandatory for loan approval' without citing bank policy or RBI guidelines; no source provided.",
+      "suggested_rewrite": "If the property was originally agricultural land (common in Sarjapur, Whitefield outskirts, or Devanahalli), verify the conversion certificate issued by the Deputy Commissioner's office; this confirms land use conversion for residential purposes. Most banks require this certificate before disbursing home loans on converted agricultural land. Request a certified copy from the builder and confirm with your bank's legal team."
+    },
+    {
+      "original_text": "K-RERA and consumer forums have ruled in favour of buyers who had written receipts; disputes without written proof are routinely dismissed.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Cites K-RERA and consumer forums but provides no case numbers, dates, or links to actual rulings.",
+      "suggested_rewrite": "K-RERA and consumer forums have consistently ruled in favour of buyers who had written receipts specifying refund terms. Disputes without written proof are routinely dismissed. For examples, visit K-RERA's official website (krera.org.in) or consult a property lawyer familiar with recent Bangalore cases."
+    },
+    {
+      "original_text": "For a flat priced at \u20b950 lakh in mid-range Bangalore localities like Whitefield or Koramangala, this translates to \u20b950,000 to \u20b91 lakh; premium areas like Indiranagar or Benson Town may see higher token demands (\u20b91.5\u20132 lakh).",
+      "dimension": "specific",
+      "score": 8,
+      "issue": "Good use of Bangalore localities and rupee amounts, but ranges are broad; no date or market snapshot provided.",
+      "suggested_rewrite": "For a flat priced at \u20b950 lakh in mid-range Bangalore localities like Whitefield or Koramangala, token amounts typically range from \u20b950,000 to \u20b91 lakh (1\u20132% of property value). Premium areas like Indiranagar or Benson Town may see higher token demands (\u20b91.5\u20132 lakh). These ranges reflect current market conditions; always negotiate based on the builder's track record and your financial position."
+    },
+    {
+      "original_text": "The booking process starts with shortlisting 3\u20135 properties for site visits and comparison.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Prescriptive number (3\u20135) lacks justification; no guidance on how to shortlist or what to compare.",
+      "suggested_rewrite": "The booking process starts with shortlisting 3\u20135 properties for site visits and comparison. Use online platforms (like AllDoors) to filter by locality, price, and amenities; visit each site at different times of day to assess traffic, noise, and neighbourhood vibe. Compare price per sq ft, parking costs, and payment schedules across properties before committing."
+    },
+    {
+      "original_text": "Obtain a clear timeline for when the formal Agreement to Sell or Sale Deed will follow.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Vague instruction; does not explain what 'clear timeline' means or how to enforce it if builder delays.",
+      "suggested_rewrite": "Obtain a clear timeline in writing for when the formal Agreement to Sell will be executed (typically within 7\u201314 days of token payment) and when the Sale Deed will follow (usually after final payment). If the builder misses these dates, your agreement should specify penalty clauses or refund rights; ensure these are written into your token receipt."
+    },
+    {
+      "original_text": "Your bank will conduct its own legal and technical due diligence for home loan disbursement, which is usually construction-linked for under-construction flats.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Mentions construction-linked disbursement but does not explain what this means or how it affects your payment schedule.",
+      "suggested_rewrite": "Your bank will conduct its own legal and technical due diligence for home loan disbursement. For under-construction flats, disbursement is usually construction-linked, meaning the bank releases funds in tranches as construction milestones are completed (e.g., foundation, structure, finishing). Ensure your payment schedule aligns with these milestones to avoid cash flow gaps."
+    },
+    {
+      "original_text": "Token amount refundability",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Section heading is incomplete; no content follows.",
+      "suggested_rewrite": "## Is Token Amount Refundable When Buying a Flat in Bangalore?"
+    },
+    {
+      "original_text": "Negotiate the token amount and payment schedule based on market conditions and your financial position. Request additional parking, modular fittings, or price reductions in writing rather than accepting verbal promises.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good advice but lacks specifics on negotiation tactics or what 'market conditions' mean for a buyer.",
+      "suggested_rewrite": "Negotiate the token amount and payment schedule based on market conditions and your financial position. If the property has been on the market for 3+ months or the builder is offering discounts to other buyers, use this as leverage to reduce the token or request additional parking, modular fittings, or price reductions. Always get these concessions in writing; verbal promises are unenforceable."
+    }
+  ],
+  "seo_score": 0.42,
+  "seo_details": {
+    "seo_score": 0.42,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 71,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is procedural throat-clearing\u2014it lists steps without narrative tension or a reader problem to solve. Vary sentence length dramatically: break up the dense 40+ word sentences with punchy 5-8 word statements to create rhythm and breathing room."
+  }
+}

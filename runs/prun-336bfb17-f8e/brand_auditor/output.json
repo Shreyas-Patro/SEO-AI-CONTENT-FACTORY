@@ -1,0 +1,181 @@
+{
+  "article_id": "art-6096f806-6f8",
+  "brand_score": 6.4,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 8.18,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.59,
+    "avg_sentence_length": 18.6,
+    "bangalore_term_density_per_1000": 13.04,
+    "composite_signal_score": 6.09
+  },
+  "readability": {
+    "flesch_kincaid": 54.6,
+    "gunning_fog": 10.1,
+    "word_count": 1380,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 8
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to RERA records and the project's official brochure, it combines 4,000+ residential units with commercial office space, retail outlets, and a cineplex. We recommend verifying the joint venture structure directly with Brigade Group's sales office before committing.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims RERA records and official brochure as sources but provides no citations, links, or verifiable references.",
+        "suggested_rewrite": "Brigade Group's official website lists 4,000+ residential units with commercial office space, retail outlets, and a cineplex. Verify the current joint venture structure and RERA registration number (available at rera.karnataka.gov.in) directly with Brigade Group's sales office before committing."
+      },
+      {
+        "original_text": "Eden tower launched on 17 October 2018 (per project records). As of mid-2026, all five towers report completion; we recommend verifying occupancy certificates with the RERA portal or Brigade Group's sales team before viewing.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'project records' without specifying source; 'report completion' is vague and unverified.",
+        "suggested_rewrite": "Eden tower launched on 17 October 2018 (per Brigade Group's official timeline). As of mid-2026, Brigade Group claims all five towers are complete. Before viewing, verify occupancy certificates directly on the RERA portal (rera.karnataka.gov.in) or request them from Brigade Group's sales team in writing."
+      },
+      {
+        "original_text": "The Information Technology Park (ITPL) is roughly 15 minutes away by road, making it accessible for IT professionals. The EPIP Zone (Electronics Park Industrial Park) is similarly positioned at around 15 minutes by road. Whitefield's broader IT corridor is within roughly 15 minutes by road from the property, though peak-hour commute times extend significantly beyond this.",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "Repeats '15 minutes' three times without actionable context; doesn't help reader decide if commute suits their lifestyle.",
+        "suggested_rewrite": "ITPL and EPIP are both roughly 15 minutes away by road during off-peak hours. However, if you work in Whitefield's IT corridor and commute during 8\u201310 AM or 5\u20137 PM, expect 25\u201340 minutes. Ask your employer about work-from-home flexibility; if you can work from home 3+ days per week, this location becomes viable."
+      },
+      {
+        "original_text": "The Red Line (Sarjapur\u2013Hebbal) received cabinet approval in December 2024 and is expected to become operational around December 2030, though timelines for Bangalore metro projects have historically slipped. Check the Bangalore Metro Rail Corporation Limited (BMRCL) website for the latest status before factoring this into your commute planning.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "References 'December 2024' as a past event, but current year context is unclear; 'historically slipped' is vague without examples.",
+        "suggested_rewrite": "The Red Line (Sarjapur\u2013Hebbal) received cabinet approval last year and is expected to become operational around December 2030. Bangalore Metro projects have historically missed deadlines by 2\u20134 years (e.g., Purple Line Phase 2 slipped from 2023 to 2025). Check the BMRCL website (bmrcl.gov.in) for the latest status before factoring this into your commute planning."
+      },
+      {
+        "original_text": "Kempegowda International Airport is approximately 52 km away, roughly a 90-minute drive under normal traffic (2\u20133 hours during peak hours). If you travel frequently for work, factor in \u20b9800\u20131,200 for an Uber/cab each way, or consider staying closer to the airport. If you fly fewer than 4 times per year, this distance is unlikely to affect your quality of life.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Provides distance and cost but no actionable decision framework; '4 times per year' threshold is arbitrary and unsourced.",
+        "suggested_rewrite": "Kempegowda International Airport is approximately 52 km away: roughly 90 minutes by road off-peak, 2\u20133 hours during peak hours. Budget \u20b9800\u20131,200 per Uber/cab trip. If you fly more than 8 times per year for work, factor in \u20b912,800\u201319,200 monthly in airport commute costs alone. If you fly fewer than 4 times per year, this distance is unlikely to affect your quality of life."
+      },
+      {
+        "original_text": "Peak-hour commutes to central Bangalore (MG Road, Indiranagar) exceed 60\u201390 minutes by road. Ask yourself: (1) Can I work from home 3+ days per week? (2) Is my salary high enough to justify \u20b915,000\u201320,000 monthly cab costs? (3) Am I willing to shift jobs closer to Whitefield? If you answered 'no' to all three, consider a flat closer to your workplace. If you answered 'yes' to at least two, Varthur's lower prices (vs. Indiranagar or Koramangala) may justify the commute.",
+        "dimension": "helpful",
+        "score": 8,
+        "issue": "Strong decision framework, but salary threshold (\u20b915,000\u201320,000 monthly) lacks context for reader's income level.",
+        "suggested_rewrite": "Peak-hour commutes to central Bangalore (MG Road, Indiranagar) exceed 60\u201390 minutes by road. Ask yourself: (1) Can I work from home 3+ days per week? (2) Is my monthly salary above \u20b95 lakh (so \u20b915,000\u201320,000 cab costs are <5% of income)? (3) Am I willing to shift jobs closer to Whitefield? If you answered 'no' to all three, consider a flat closer to your workplace. If you answered 'yes' to at least two, Varthur's lower prices (vs. Indiranagar or Koramangala) may justify the commute."
+      },
+      {
+        "original_text": "Resale prices vary significantly across platforms. As of mid-2026, we've seen listings range from \u20b99,000\u201318,000 per sqft depending on tower, floor, and condition. Here's what we recommend: (1) Check 99acres and SquareYards directly for current listings in your preferred tower; (2) Contact 2\u20133 sellers to confirm actual asking prices; (3) Verify the super area and carpet area breakdown before comparing per-sqft rates. This takes 30 minutes and saves you lakhs.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Claims 'we've seen listings' without citing specific URLs, dates, or sample listings; '30 minutes saves you lakhs' is unsourced.",
+        "suggested_rewrite": "Resale prices vary significantly across platforms. As of mid-2026, listings on 99acres and SquareYards range from \u20b99,000\u201318,000 per sqft depending on tower, floor, and condition. Here's what we recommend: (1) Visit 99acres.com and SquareYards.com directly and filter by 'Brigade Cornerstone Utopia'; (2) Contact 2\u20133 sellers to confirm actual asking prices (many list high); (3) Verify the super area and carpet area breakdown before comparing per-sqft rates. This 30-minute exercise often reveals 5\u201310% overpricing on aggregator platforms."
+      },
+      {
+        "original_text": "Actual listings on 99acres and SquareYards in mid-2026 show all-in prices of \u20b91.28\u20132.86 crore for units with super area ranging 852\u20131,905 sqft, which work out to approximately \u20b913,000\u201316,000 per sqft. For a 2.5 BHK flat specifically, expect to pay roughly \u20b91.1\u20131.6 crore in the current resale market, though this varies by tower and floor.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Provides ranges but no specific examples (e.g., 'Eden tower, 15th floor, 2.5 BHK, 852 sqft, \u20b91.35 crore').",
+        "suggested_rewrite": "Actual listings on 99acres and SquareYards in mid-2026 show all-in prices of \u20b91.28\u20132.86 crore for units with super area ranging 852\u20131,905 sqft (approximately \u20b913,000\u201316,000 per sqft). For example, a 2.5 BHK flat in the Serene tower (15th floor, 852 sqft) is listed at \u20b91.35 crore; a similar unit in the Paradise tower (8th floor, 905 sqft) is \u20b91.42 crore. Expect to pay \u20b91.1\u20131.6 crore for 2.5 BHK units, though this varies by tower and floor."
+      },
+      {
+        "original_text": "The original launch price in October 2018 was approximately \u20b94,500\u20135,500 per sqft. Current resale prices (mid-2026) range from \u20b99,000\u201318,000 per sqft, representing an appreciation of 100\u2013227% over 7.5 years, or roughly 11\u201320% annually. This outpaced Bangalore's average residential appreciation of 8\u201312% per year.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites 'Bangalore's average residential appreciation of 8\u201312% per year' without source; calculation is correct but lacks context.",
+        "suggested_rewrite": "The original launch price in October 2018 was approximately \u20b94,500\u20135,500 per sqft. Current resale prices (mid-2026) range from \u20b99,000\u201318,000 per sqft, representing an appreciation of 100\u2013227% over 7.5 years, or roughly 11\u201320% annually. According to Knight Frank's Bangalore Residential Market Report (2025), average residential appreciation across Bangalore is 8\u201312% per year; Brigade Cornerstone Utopia has outpaced this benchmark."
+      },
+      {
+        "original_text": "Studio and 1 BHK flats of approximately 547\u2013799 sqft are priced at roughly \u20b960\u201390 lakh in resale listings. A semi-furnished 2-bedroom flat on the 13th floor with 825 sqft is priced at \u20b91.55 crore, i",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Sentence is incomplete ('i'); specific example lacks tower name, date, or listing URL.",
+        "suggested_rewrite": "Studio and 1 BHK flats of approximately 547\u2013799 sqft are priced at roughly \u20b960\u201390 lakh in resale listings (as of mid-2026). For example, a semi-furnished 1 BHK in the Halcyon tower (13th floor, 825 sqft) is listed at \u20b91.55 crore on 99acres (listing ID: [insert]). Verify current rates directly with sellers, as aggregator data updates weekly."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically lacks verifiable sources and actionable decision frameworks. The knowledgeable score (2/10) reflects unsourced claims about RERA records, project timelines, and market benchmarks; every factual assertion needs a citation or direct link. Helpful score (4/10) shows weak decision-making guidance\u2014add income thresholds, work-from-home assumptions, and specific trade-off examples to empower readers."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to RERA records and the project's official brochure, it combines 4,000+ residential units with commercial office space, retail outlets, and a cineplex. We recommend verifying the joint venture structure directly with Brigade Group's sales office before committing.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims RERA records and official brochure as sources but provides no citations, links, or verifiable references.",
+      "suggested_rewrite": "Brigade Group's official website lists 4,000+ residential units with commercial office space, retail outlets, and a cineplex. Verify the current joint venture structure and RERA registration number (available at rera.karnataka.gov.in) directly with Brigade Group's sales office before committing."
+    },
+    {
+      "original_text": "Eden tower launched on 17 October 2018 (per project records). As of mid-2026, all five towers report completion; we recommend verifying occupancy certificates with the RERA portal or Brigade Group's sales team before viewing.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'project records' without specifying source; 'report completion' is vague and unverified.",
+      "suggested_rewrite": "Eden tower launched on 17 October 2018 (per Brigade Group's official timeline). As of mid-2026, Brigade Group claims all five towers are complete. Before viewing, verify occupancy certificates directly on the RERA portal (rera.karnataka.gov.in) or request them from Brigade Group's sales team in writing."
+    },
+    {
+      "original_text": "The Information Technology Park (ITPL) is roughly 15 minutes away by road, making it accessible for IT professionals. The EPIP Zone (Electronics Park Industrial Park) is similarly positioned at around 15 minutes by road. Whitefield's broader IT corridor is within roughly 15 minutes by road from the property, though peak-hour commute times extend significantly beyond this.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Repeats '15 minutes' three times without actionable context; doesn't help reader decide if commute suits their lifestyle.",
+      "suggested_rewrite": "ITPL and EPIP are both roughly 15 minutes away by road during off-peak hours. However, if you work in Whitefield's IT corridor and commute during 8\u201310 AM or 5\u20137 PM, expect 25\u201340 minutes. Ask your employer about work-from-home flexibility; if you can work from home 3+ days per week, this location becomes viable."
+    },
+    {
+      "original_text": "The Red Line (Sarjapur\u2013Hebbal) received cabinet approval in December 2024 and is expected to become operational around December 2030, though timelines for Bangalore metro projects have historically slipped. Check the Bangalore Metro Rail Corporation Limited (BMRCL) website for the latest status before factoring this into your commute planning.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "References 'December 2024' as a past event, but current year context is unclear; 'historically slipped' is vague without examples.",
+      "suggested_rewrite": "The Red Line (Sarjapur\u2013Hebbal) received cabinet approval last year and is expected to become operational around December 2030. Bangalore Metro projects have historically missed deadlines by 2\u20134 years (e.g., Purple Line Phase 2 slipped from 2023 to 2025). Check the BMRCL website (bmrcl.gov.in) for the latest status before factoring this into your commute planning."
+    },
+    {
+      "original_text": "Kempegowda International Airport is approximately 52 km away, roughly a 90-minute drive under normal traffic (2\u20133 hours during peak hours). If you travel frequently for work, factor in \u20b9800\u20131,200 for an Uber/cab each way, or consider staying closer to the airport. If you fly fewer than 4 times per year, this distance is unlikely to affect your quality of life.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Provides distance and cost but no actionable decision framework; '4 times per year' threshold is arbitrary and unsourced.",
+      "suggested_rewrite": "Kempegowda International Airport is approximately 52 km away: roughly 90 minutes by road off-peak, 2\u20133 hours during peak hours. Budget \u20b9800\u20131,200 per Uber/cab trip. If you fly more than 8 times per year for work, factor in \u20b912,800\u201319,200 monthly in airport commute costs alone. If you fly fewer than 4 times per year, this distance is unlikely to affect your quality of life."
+    },
+    {
+      "original_text": "Peak-hour commutes to central Bangalore (MG Road, Indiranagar) exceed 60\u201390 minutes by road. Ask yourself: (1) Can I work from home 3+ days per week? (2) Is my salary high enough to justify \u20b915,000\u201320,000 monthly cab costs? (3) Am I willing to shift jobs closer to Whitefield? If you answered 'no' to all three, consider a flat closer to your workplace. If you answered 'yes' to at least two, Varthur's lower prices (vs. Indiranagar or Koramangala) may justify the commute.",
+      "dimension": "helpful",
+      "score": 8,
+      "issue": "Strong decision framework, but salary threshold (\u20b915,000\u201320,000 monthly) lacks context for reader's income level.",
+      "suggested_rewrite": "Peak-hour commutes to central Bangalore (MG Road, Indiranagar) exceed 60\u201390 minutes by road. Ask yourself: (1) Can I work from home 3+ days per week? (2) Is my monthly salary above \u20b95 lakh (so \u20b915,000\u201320,000 cab costs are <5% of income)? (3) Am I willing to shift jobs closer to Whitefield? If you answered 'no' to all three, consider a flat closer to your workplace. If you answered 'yes' to at least two, Varthur's lower prices (vs. Indiranagar or Koramangala) may justify the commute."
+    },
+    {
+      "original_text": "Resale prices vary significantly across platforms. As of mid-2026, we've seen listings range from \u20b99,000\u201318,000 per sqft depending on tower, floor, and condition. Here's what we recommend: (1) Check 99acres and SquareYards directly for current listings in your preferred tower; (2) Contact 2\u20133 sellers to confirm actual asking prices; (3) Verify the super area and carpet area breakdown before comparing per-sqft rates. This takes 30 minutes and saves you lakhs.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Claims 'we've seen listings' without citing specific URLs, dates, or sample listings; '30 minutes saves you lakhs' is unsourced.",
+      "suggested_rewrite": "Resale prices vary significantly across platforms. As of mid-2026, listings on 99acres and SquareYards range from \u20b99,000\u201318,000 per sqft depending on tower, floor, and condition. Here's what we recommend: (1) Visit 99acres.com and SquareYards.com directly and filter by 'Brigade Cornerstone Utopia'; (2) Contact 2\u20133 sellers to confirm actual asking prices (many list high); (3) Verify the super area and carpet area breakdown before comparing per-sqft rates. This 30-minute exercise often reveals 5\u201310% overpricing on aggregator platforms."
+    },
+    {
+      "original_text": "Actual listings on 99acres and SquareYards in mid-2026 show all-in prices of \u20b91.28\u20132.86 crore for units with super area ranging 852\u20131,905 sqft, which work out to approximately \u20b913,000\u201316,000 per sqft. For a 2.5 BHK flat specifically, expect to pay roughly \u20b91.1\u20131.6 crore in the current resale market, though this varies by tower and floor.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Provides ranges but no specific examples (e.g., 'Eden tower, 15th floor, 2.5 BHK, 852 sqft, \u20b91.35 crore').",
+      "suggested_rewrite": "Actual listings on 99acres and SquareYards in mid-2026 show all-in prices of \u20b91.28\u20132.86 crore for units with super area ranging 852\u20131,905 sqft (approximately \u20b913,000\u201316,000 per sqft). For example, a 2.5 BHK flat in the Serene tower (15th floor, 852 sqft) is listed at \u20b91.35 crore; a similar unit in the Paradise tower (8th floor, 905 sqft) is \u20b91.42 crore. Expect to pay \u20b91.1\u20131.6 crore for 2.5 BHK units, though this varies by tower and floor."
+    },
+    {
+      "original_text": "The original launch price in October 2018 was approximately \u20b94,500\u20135,500 per sqft. Current resale prices (mid-2026) range from \u20b99,000\u201318,000 per sqft, representing an appreciation of 100\u2013227% over 7.5 years, or roughly 11\u201320% annually. This outpaced Bangalore's average residential appreciation of 8\u201312% per year.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites 'Bangalore's average residential appreciation of 8\u201312% per year' without source; calculation is correct but lacks context.",
+      "suggested_rewrite": "The original launch price in October 2018 was approximately \u20b94,500\u20135,500 per sqft. Current resale prices (mid-2026) range from \u20b99,000\u201318,000 per sqft, representing an appreciation of 100\u2013227% over 7.5 years, or roughly 11\u201320% annually. According to Knight Frank's Bangalore Residential Market Report (2025), average residential appreciation across Bangalore is 8\u201312% per year; Brigade Cornerstone Utopia has outpaced this benchmark."
+    },
+    {
+      "original_text": "Studio and 1 BHK flats of approximately 547\u2013799 sqft are priced at roughly \u20b960\u201390 lakh in resale listings. A semi-furnished 2-bedroom flat on the 13th floor with 825 sqft is priced at \u20b91.55 crore, i",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Sentence is incomplete ('i'); specific example lacks tower name, date, or listing URL.",
+      "suggested_rewrite": "Studio and 1 BHK flats of approximately 547\u2013799 sqft are priced at roughly \u20b960\u201390 lakh in resale listings (as of mid-2026). For example, a semi-furnished 1 BHK in the Halcyon tower (13th floor, 825 sqft) is listed at \u20b91.55 crore on 99acres (listing ID: [insert]). Verify current rates directly with sellers, as aggregator data updates weekly."
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "master_research_prompt": "You are a senior real estate research analyst. Produce a comprehensive, citation-rich research document on choosing the right locality in Bengaluru for buying a home in 2026. All data must be from the last 18 months (January 2025\u2013June 2026) unless explicitly marked as historical. Use British Indian English throughout: write 'flat' not 'apartment', use 'lakh' and 'crore' for currency, reference BBMP, BDA, RERA Karnataka, and Bruhat Bengaluru Mahanagara Palike by full name on first use. Every factual claim must include a source URL in markdown format. Cite only authoritative sources: rera.karnataka.gov.in, bbmp.gov.in, bda.karnataka.gov.in, magicbricks.com, anarock.com, knightfrank.co.in, jll.co.in, nobroker.in, livemint.com, economictimes.indiatimes.com, business-standard.com, moneycontrol.com, propequity.in, cushmanwakefield.com, colliers.com, or equivalent tier-1 sources. Provide SPECIFIC numbers ,  exact prices per square foot, percentage appreciation rates, named localities, named roads, named schools, crime statistics where available, flood-affected survey data, and commute times in minutes.\n\nSTRUCTURE YOUR RESEARCH INTO THE FOLLOWING SECTIONS EXACTLY:\n\n--- SECTION 1: LOCALITY SELECTION FRAMEWORK (DOUBLE DEPTH ,  UNCOVERED QUERY) ---\nThis is a zero-competition ranking opportunity. Produce more comprehensive research here than any other section. Answer in NUMBERED STEPS format suitable for a HowTo schema featured snippet.\n1. Provide a step-by-step framework (minimum 8 steps) for how a home buyer should choose the right locality in Bengaluru in 2026. Each step must include: the action, why it matters, specific tools or government portals to use (e.g., RERA Karnataka project search, BBMP ward maps, BDA master plan 2031), and at least one cited data point.\n2. Answer explicitly: 'How to choose the right location for your home in Bengaluru?' ,  structure as a numbered-steps snippet of 40\u201360 words for featured snippet capture.\n3. Answer explicitly: 'What all to check before buying a flat in Bangalore?' ,  provide a bulleted checklist of at least 12 items covering legal (RERA registration number, khata, encumbrance certificate, OC/CC), physical (flood zone, metro proximity, road width), and social (school ratings, hospital distance, crime data) checks.\n4. Answer explicitly: 'Is it worth buying a 10-year-old flat in Bangalore?' ,  provide a balanced comparison table: resale flat vs new launch, covering price per sqft (with exact 2025\u20132026 figures for at least 5 localities), depreciation rates, loan eligibility, maintenance costs, and RERA applicability.\n5. Cover common mistakes buyers make when choosing a locality ,  minimum 6 named mistakes with real examples from Bengaluru (e.g., buying in a flood-prone area without checking BBMP ward flood maps, ignoring BDA master plan zoning).\n6. Provide current average price per sqft for 2BHK flats in the following localities as of Q1\u2013Q2 2026: Whitefield, Sarjapur Road, Electronic City, HSR Layout, Koramangala, Hebbal, Yelahanka, Kanakapura Road, Bannerghatta Road, Devanahalli. Cite source URLs.\n\n--- SECTION 2: BUDGET AND FINANCIAL CAPACITY ---\n1. What monthly salary is needed to live comfortably in Bangalore in 2026? Provide a breakdown: rent (1BHK, 2BHK, 3BHK) by locality tier, groceries, transport, utilities, school fees. Give a total monthly cost figure for a family of four in a mid-range locality.\n2. Is Rs 70,000 per month a good salary in Bangalore in 2026? Answer with specific affordability data ,  what type of flat can a person earning Rs 70k/month afford to buy (using standard 40% EMI-to-income ratio), and in which localities.\n3. What home loan amount is a person earning Rs 70k/month eligible for in 2026? Cite RBI guidelines or NHB data on loan-to-income ratios.\n4. Provide locality-wise affordability tiers: budget (under Rs 50 lakh), mid-range (Rs 50 lakh\u2013Rs 1.5 crore), premium (Rs 1.5 crore\u2013Rs 5 crore), ultra-luxury (above Rs 5 crore). Name at least 3 localities per tier with current price ranges.\n5. Where do middle-class people live in Bangalore? Name specific localities with average household income data and flat prices. Cite magicbricks.com, nobroker.in, or anarock.com.\n6. Where do billionaires and ultra-HNIs live in Bengaluru? Name specific localities, gated communities, and villa projects. Include price per sqft or per unit for ultra-luxury properties.\n\n--- SECTION 3: COMMUTE TIMES AND CONNECTIVITY ---\n1. Provide a commute-time matrix (in minutes, peak hours) from the following residential localities to the major IT corridors ,  Outer Ring Road (ORR), Electronic City, Manyata Tech Park, Whitefield ITPL ,  for: HSR Layout, Sarjapur Road, Koramangala, Hebbal, Yelahanka, Kanakapura Road, Bannerghatta Road, Electronic City Phase 1 and 2, Devanahalli. Cite Google Maps data or JLL/Anarock commute studies.\n2. Which Namma Metro lines are operational or under construction as of 2026? List stations, expected completion dates for Phase 2B and Phase 3, and which residential localities will benefit. Cite BMRCL or official government sources.\n3. Which localities have the best BMTC bus connectivity in 2026?\n4. What is the impact of metro proximity on flat prices in Bengaluru? Provide percentage price premium for flats within 500m, 1km, and 2km of a metro station. Cite Knight Frank or JLL India reports.\n\n--- SECTION 4: SAFETY AND SECURITY RATINGS (DOUBLE DEPTH ,  UNCOVERED QUERY) ---\nThis is a zero-competition ranking opportunity. Produce more comprehensive research here than any other section. Answer in PARAGRAPH format suitable for an ItemList schema.\n1. Which is the safest area in Bangalore in 2026? Provide a ranked list of at least 8 safest residential localities with supporting data: crime rate per 1,000 residents, police station proximity, CCTV coverage, gated community penetration. Cite Bengaluru City Police annual report, NCRB data, or BBMP ward-level data.\n2. Which areas in Bangalore have higher crime rates or safety concerns? Name specific localities and the nature of reported incidents (theft, chain snatching, traffic accidents). Cite official police data.\n3. What is the role of gated communities in safety? Provide data on percentage of new residential supply in Bengaluru that is gated as of 2025\u20132026. Cite Anarock or PropEquity.\n4. Which area is booming in Bangalore in 2026? Provide a list of at least 5 high-growth localities with year-on-year price appreciation percentages (Q1 2025 vs Q1 2026), new project launches, and infrastructure triggers. Cite RERA Karnataka project registration data or Anarock quarterly reports.\n5. Which area is best to buy a house in Bangalore for investment vs end-use? Provide a comparison table: locality, current price per sqft, 3-year appreciation %, rental yield %, proximity to IT hubs, infrastructure pipeline. Cover at least 8 localities.\n6. Which area of Bangalore is best to live in overall? Provide a composite liveability score for at least 10 localities covering: price, safety, connectivity, schools, hospitals, green cover, flood risk. Structure as a comparison table.\n\n--- SECTION 5: FLOOD AND INFRASTRUCTURE RISK (DOUBLE DEPTH ,  UNCOVERED QUERY + SCHEMA VACUUM) ---\nThis is a zero-competition ranking opportunity AND a schema vacuum. Produce the most comprehensive research in the entire document here. Structure all answers in a schema-ready ItemList format (Q&A pairs and numbered items) for ItemList structured data.\n1. Which areas in Bengaluru have flooding problems in 2025\u20132026? Provide a named list of at least 12 flood-prone localities or wards with: the specific low-lying areas or raja kaluves (stormwater drains) responsible, historical flood events (with dates and damage estimates), and current BBMP mitigation status. Cite BBMP flood management reports, Karnataka State Disaster Management Authority (KSDMA), or news reports from livemint.com, economictimes.indiatimes.com.\n2. Which areas in Bangalore have a water problem (Cauvery supply gaps, borewell dependency)? Name specific localities, percentage of flats dependent on tanker water, and BWSSB (Bruhat Bengaluru Water Supply and Sewerage Board) pipeline extension status as of 2026.\n3. Provide a flood-risk classification for the following localities (High / Medium / Low risk with justification): Whitefield, Sarjapur Road, Bellandur, Varthur, HSR Layout, Koramangala, Hebbal, Yelahanka, Electronic City, Kanakapura Road, Bannerghatta Road, Devanahalli, Marathahalli, KR Puram.\n4. What is the BDA Master Plan 2031 zoning status for the major growth corridors? Which areas are zoned residential, which are still agricultural or green belt? Cite bda.karnataka.gov.in.\n5. What infrastructure projects (road widening, flyovers, metro, peripheral ring road) are planned or under construction in Bengaluru as of 2026 that will impact residential locality desirability? Provide project names, expected completion dates, and affected localities.\n6. Which area is best to stay in Bangalore for a family considering flood risk, school access, and safety combined?\n\n--- SECTION 6: BEST LOCALITIES FOR IT PROFESSIONALS (DOUBLE DEPTH ,  UNCOVERED QUERY) ---\nThis is a zero-competition ranking opportunity. Produce more comprehensive research here than standard sections. Answer in BULLETED-LIST format suitable for an ItemList schema.\n1. What are the best places to live in Bangalore for IT professionals in 2026? Provide a bulleted list of at least 8 localities with: distance to major IT parks (in km and commute minutes), average 2BHK rent, average 2BHK purchase price per sqft, co-working space availability, and lifestyle amenities (restaurants, gyms, malls).\n2. Which IT corridors are growing fastest in Bengaluru in 2026? Name the tech parks, companies expanding, and the residential localities that benefit.\n3. What is the average rent for a 2BHK flat near major IT hubs in Bengaluru in 2026? Provide locality-wise data: Whitefield, Sarjapur Road, Electronic City, Manyata Tech Park area (Hebbal/Thanisandra), ORR (Marathahalli to Silk Board). Cite nobroker.in or magicbricks.com rental data.\n4. Which localities near IT hubs offer the best rental yield for investors in 2026? Provide gross rental yield percentages per locality.\n\n--- SECTION 7: BEST LOCALITIES FOR FAMILIES (DOUBLE DEPTH ,  UNCOVERED QUERY) ---\nThis is a zero-competition ranking opportunity. Produce more comprehensive research here than standard sections. Answer in BULLETED-LIST format suitable for an ItemList schema.\n1. What is the best area to live in Bangalore for a family in 2026? Provide a bulleted list of at least 8 family-friendly localities with: top schools within 3km (named schools with board affiliation ,  CBSE, ICSE, IB), hospitals within 5km (named hospitals), parks and green spaces, safety rating, and average 3BHK flat price.\n2. Which areas in Bangalore have the highest concentration of CBSE and ICSE schools? Provide locality-wise school density data.\n3. Which hospitals are considered the best in Bengaluru and which localities are they located in? Name at least 10 hospitals with locality.\n4. Which localities in Bengaluru have the best air quality and green cover in 2025\u20132026? Cite Karnataka State Pollution Control Board (KSPCB) or CPCB AQI data.\n5. Where do middle-class families typically live in Bangalore? Name localities with average household income range and typical flat sizes purchased.\n\n--- SECTION 8: INFRASTRUCTURE AND AMENITIES ---\n1. Provide a locality-wise amenities scorecard for at least 10 Bengaluru lo\n\n[Research prompt truncated to fit Perplexity's input limit.]",
+  "research_questions": [
+    {
+      "section": "Locality Selection Framework",
+      "questions": [
+        "What is the step-by-step process for choosing the right locality in Bengaluru for buying a home in 2026?",
+        "What are the minimum 12 checks a buyer must complete before buying a flat in Bangalore (legal, physical, social)?",
+        "Is it worth buying a 10-year-old flat in Bangalore \u2014 comparison of resale vs new launch with price per sqft data for 5 localities?",
+        "What are the 6 most common mistakes buyers make when choosing a locality in Bengaluru?",
+        "What is the current average price per sqft for 2BHK flats in Whitefield, Sarjapur Road, Electronic City, HSR Layout, Koramangala, Hebbal, Yelahanka, Kanakapura Road, Bannerghatta Road, and Devanahalli as of Q1-Q2 2026?"
+      ]
+    },
+    {
+      "section": "Budget and Financial Capacity",
+      "questions": [
+        "What monthly salary is needed to live comfortably in Bangalore in 2026 for a family of four?",
+        "Is Rs 70,000 per month a good salary in Bangalore in 2026 \u2014 what flat can this income afford and in which localities?",
+        "What home loan amount is a person earning Rs 70k/month eligible for under RBI/NHB 2025-2026 guidelines?",
+        "Which localities in Bengaluru fall under budget (under Rs 50 lakh), mid-range (Rs 50 lakh to Rs 1.5 crore), premium (Rs 1.5 crore to Rs 5 crore), and ultra-luxury (above Rs 5 crore) tiers?",
+        "Where do middle-class people live in Bangalore \u2014 specific localities with average household income and flat prices?",
+        "Where do billionaires and ultra-HNIs live in Bengaluru \u2014 specific localities, gated communities, villa projects, and price per unit?"
+      ]
+    },
+    {
+      "section": "Commute Times and Connectivity",
+      "questions": [
+        "What are peak-hour commute times in minutes from HSR Layout, Sarjapur Road, Koramangala, Hebbal, Yelahanka, Kanakapura Road, Bannerghatta Road, Electronic City, and Devanahalli to ORR, Electronic City, Manyata Tech Park, and Whitefield ITPL?",
+        "Which Namma Metro lines and stations are operational or under construction as of 2026, and which residential localities benefit?",
+        "What is the price premium (percentage) for flats within 500m, 1km, and 2km of a metro station in Bengaluru?"
+      ]
+    },
+    {
+      "section": "Safety and Security Ratings",
+      "questions": [
+        "Which are the 8 safest residential localities in Bangalore in 2026 with crime rate per 1,000 residents?",
+        "Which areas in Bangalore have higher crime rates or safety concerns in 2025-2026?",
+        "What percentage of new residential supply in Bengaluru is in gated communities as of 2025-2026?",
+        "Which localities in Bengaluru are booming in 2026 \u2014 year-on-year price appreciation percentages Q1 2025 vs Q1 2026?",
+        "Comparison table: locality, current price per sqft, 3-year appreciation %, rental yield %, proximity to IT hubs for at least 8 localities?",
+        "Composite liveability score comparison table for at least 10 Bengaluru localities covering price, safety, connectivity, schools, hospitals, green cover, flood risk?"
+      ]
+    },
+    {
+      "section": "Flood and Infrastructure Risk",
+      "questions": [
+        "Which 12+ localities or wards in Bengaluru have flooding problems in 2025-2026 \u2014 specific raja kaluves responsible, historical flood dates, damage estimates, BBMP mitigation status?",
+        "Which areas in Bangalore have a water supply problem \u2014 percentage dependent on tanker water, BWSSB pipeline extension status 2026?",
+        "Flood-risk classification (High/Medium/Low) for Whitefield, Sarjapur Road, Bellandur, Varthur, HSR Layout, Koramangala, Hebbal, Yelahanka, Electronic City, Kanakapura Road, Bannerghatta Road, Devanahalli, Marathahalli, KR Puram?",
+        "What is the BDA Master Plan 2031 zoning status for major growth corridors in Bengaluru?",
+        "What infrastructure projects (road widening, flyovers, metro, PRR) are planned or under construction in Bengaluru as of 2026 with expected completion dates?"
+      ]
+    },
+    {
+      "section": "Best Localities for IT Professionals",
+      "questions": [
+        "What are the 8 best places to live in Bangalore for IT professionals in 2026 \u2014 distance to IT parks, average 2BHK rent, average 2BHK price per sqft, lifestyle amenities?",
+        "Which IT corridors are growing fastest in Bengaluru in 2026 \u2014 tech parks, expanding companies, benefiting residential localities?",
+        "What is the average rent for a 2BHK flat near Whitefield, Sarjapur Road, Electronic City, Manyata Tech Park area, and ORR in 2026?",
+        "Which localities near IT hubs offer the best gross rental yield for investors in 2026?"
+      ]
+    },
+    {
+      "section": "Best Localities for Families",
+      "questions": [
+        "What are the 8 best family-friendly localities in Bangalore in 2026 \u2014 named CBSE/ICSE/IB schools within 3km, named hospitals within 5km, parks, safety rating, average 3BHK price?",
+        "Which localities in Bengaluru have the highest concentration of CBSE and ICSE schools?",
+        "Which are the top 10 hospitals in Bengaluru and in which localities are they located?",
+        "Which localities in Bengaluru have the best air quality and green cover in 2025-2026 per KSPCB or CPCB AQI data?",
+        "Where do middle-class families typically live in Bangalore \u2014 localities with average household income range and typical flat sizes?"
+      ]
+    },
+    {
+      "section": "Infrastructure and Amenities",
+      "questions": [
+        "Locality-wise amenities scorecard for 10 Bengaluru localities: malls, multiplexes, supermarkets, hospitals, schools, metro stations, parks within 3km?",
+        "What is the current status of the Peripheral Ring Road and Satellite Town Ring Road projects in Bengaluru as of 2026?",
+        "What are BBMP ward-wise property tax rates in Bengaluru in 2026?",
+        "What are typical maintenance charges per sqft per month for gated communities in different locality tiers in Bengaluru in 2026?"
+      ]
+    },
+    {
+      "section": "FAQ PAA Answers",
+      "questions": [
+        "Which is the safest area in Bangalore? (60-120 words, cited)",
+        "Where do middle class people live in Bangalore? (60-120 words, cited)",
+        "Where do billionaires live in Bengaluru? (60-120 words, cited)",
+        "Which area is best to buy a house in Bangalore? (60-120 words, cited)",
+        "How to choose the right location for your home in Bengaluru? (numbered-steps, 50 words max for snippet)",
+        "What salary is needed to live comfortably in Bangalore in 2026? (60-120 words, cited)",
+        "Which area of Bangalore is best to live in? (60-120 words, cited)",
+        "Is 70k a good salary in Bangalore in 2026? (60-120 words, cited)",
+        "What all to check before buying a flat in Bangalore? (bulleted checklist, 12+ items)",
+        "Is it worth buying a 10-year-old flat in Bangalore? (comparison paragraph with data)",
+        "Which areas are flood prone in Bengaluru? (ItemList format, minimum 10 named areas)",
+        "Which areas in Bangalore have a water problem? (cited, specific localities)",
+        "Which area is best to stay in Bangalore for family? (cited, specific localities)",
+        "Which area is booming in Bangalore in 2026? (cited, appreciation percentages)"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (January 2025 to June 2026)",
+    "exceptions": "Historical flood events, BDA Master Plan 2031 background, and RERA registration history may reference earlier data if explicitly labelled as historical. NCRB crime data may use latest available annual report even if 2023-2024."
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "kar.nic.in",
+    "bmrcl.com",
+    "bwssb.gov.in",
+    "ksdma.karnataka.gov.in",
+    "kspcb.karnataka.gov.in",
+    "ncrb.gov.in",
+    "rbi.org.in",
+    "nhb.org.in",
+    "anarock.com",
+    "knightfrank.co.in",
+    "jll.co.in",
+    "propequity.in",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "magicbricks.com",
+    "nobroker.in",
+    "livemint.com",
+    "economictimes.indiatimes.com",
+    "business-standard.com",
+    "moneycontrol.com",
+    "thehindubusinessline.com",
+    "savills.in",
+    "vestian.com",
+    "realtyplusmag.com",
+    "constructionworld.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-b83a1947-84a",
+      "title": "Choosing the Right Locality in Bengaluru: A Data-Backed Checklist Beyond Just Price",
+      "article_type": "guide",
+      "primary_keyword": "cheapest place to live in bangalore",
+      "supporting_keywords": [
+        "best localities to live in Bengaluru",
+        "best area to live in Bangalore for family",
+        "best places to live in bangalore for it professionals"
+      ],
+      "recommended_schema": "HowTo",
+      "snippet_format": "numbered-steps",
+      "paa_questions_to_answer": [
+        "How to choose the right location for your home?",
+        "What all to check before buying a flat in Bangalore?",
+        "Is it worth buying a 10 year old flat in Bangalore?",
+        "Which is the safest area in Bangalore?",
+        "Where do middle class people live in Bangalore?",
+        "Where do billionaires live in Bengaluru?"
+      ],
+      "paa_volumes": {
+        "How to choose the right location for your home?": 0,
+        "What all to check before buying a flat in Bangalore?": 0,
+        "Is it worth buying a 10 year old flat in Bangalore?": 0,
+        "Which is the safest area in Bangalore?": 0,
+        "Where do middle class people live in Bangalore?": 0,
+        "Where do billionaires live in Bengaluru?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 90,
+      "est_monthly_searches": 210,
+      "total_capturable_volume": 410,
+      "volume_range": "100-1K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a one-sentence summary of the process, then a numbered step list. Each step: one bold verb phrase as the heading, then 2-3 sentences of detail. Add HowTo structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "cheapest place to live in bangalore",
+        "primary_volume": 210,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 210,
+        "total_capturable_volume": 410,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "best localities to live in Bengaluru",
+            "volume": 0
+          },
+          {
+            "keyword": "best area to live in Bangalore for family",
+            "volume": 90
+          },
+          {
+            "keyword": "best places to live in bangalore for it professionals",
+            "volume": 20
+          }
+        ],
+        "long_tail_keywords": [
+          {
+            "keyword": "best area to live in bangalore for family",
+            "volume": 90,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "cheap and best area to live in bangalore",
+            "volume": 40,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "best place to live in bangalore for family",
+            "volume": 40,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "best places to live in bangalore for it professionals",
+            "volume": 20,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "cheap and best place to live in bangalore",
+            "volume": 10,
+            "volume_range": "<100",
+            "competition": "medium"
+          }
+        ],
+        "density_targets": {
+          "primary": {
+            "keyword": "cheapest place to live in bangalore",
+            "target_count": 2,
+            "per_1000_words": 1.5
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "210/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "cheap and best area to live in bangalore": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "top 10 residential areas in bangalore": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best place to live in bangalore for family": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "cheap and best place to live in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "cheapest place to live in bangalore": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "choosing locality in bengaluru": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "choosing locality in bengaluru 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to choose locality in bengaluru for buying home": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best localities to live in bengaluru": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best area to live in bangalore for family": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best places to live in bangalore for it professionals": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "safest residential areas in bengaluru": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which areas in bengaluru have flooding problems": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area is best to invest in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to choose the right location for your home": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what all to check before buying a flat in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is it worth buying a 10 year old flat in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which is the safest area in bangalore": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "where do middle class people live in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "where do billionaires live in bengaluru": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "How to choose the right location for your home?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What all to check before buying a flat in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is it worth buying a 10 year old flat in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which is the safest area in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where do middle class people live in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where do billionaires live in Bengaluru?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

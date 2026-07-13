@@ -1,0 +1,130 @@
+{
+  "article_id": "art-2cc3d799-151",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "flat associations must be registered under the Karnataka Flat Ownership Act, 1972",
+      "status": "conflicting",
+      "kb_fact_id": "fact-3787461d-a8a",
+      "kb_fact_text": "The Karnataka Apartment Ownership Act, 1972 requires apartment associations to register formally under this Act (not the Societies Registration Act) in order to legally hold common property and enforce",
+      "reason": "The claim refers to the 'Karnataka Flat Ownership Act, 1972' but the KB fact specifies the 'Karnataka Apartment Ownership Act, 1972'\u2014these are different act names.",
+      "category": "legal",
+      "numeric_value": "1972",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "The Karnataka flat Ownership Act, 1972 requires flat associations to register formally",
+      "status": "conflicting",
+      "kb_fact_id": "fact-3787461d-a8a",
+      "kb_fact_text": "The Karnataka Apartment Ownership Act, 1972 requires apartment associations to register formally under this Act.",
+      "reason": "KB fact refers to the \"Karnataka Apartment Ownership Act, 1972\" not \"Karnataka flat Ownership Act, 1972\" \u2014 the correct statutory name is Apartment Ownership Act.",
+      "category": "legal",
+      "numeric_value": "1972",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "Registration fees are typically 1% of property value, with stamp duty at 5.6%",
+      "status": "conflicting",
+      "kb_fact_id": "fact-5a00514d-bf4",
+      "kb_fact_text": "Registration fee is 2 per cent of property value and is paid online via payment gateway.",
+      "reason": "KB fact states registration fee is 2% of property value, not 1% as claimed; stamp duty rate of 5.6% is not mentioned in any KB fact.",
+      "category": "finance",
+      "numeric_value": "1%, 5.6%",
+      "location": "Bangalore"
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Since September 2, 2025, BBMP was formally dissolved and replaced by the Greater Bengaluru Authority (GBA), with day-to-day civic functions now handled by five new city corporations. File migration between old BBMP records and the new corporations is causing delays in several transactions through mid-2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Critical factual error: BBMP dissolution date and GBA structure are unverified; no source cited for 'mid-2026' delay claim or 'five new city corporations' assertion.",
+      "suggested_rewrite": "Bangalore's municipal administration underwent restructuring recently. If you're buying now, confirm whether your property falls under BBMP or the new authority structure, as record migration can cause delays. Contact your local corporation office for current jurisdiction details."
+    },
+    {
+      "original_text": "Registration fee in Bangalore is now 2% of property value (revised August 2025); combined with stamp duty, total cost is approximately 7.6%.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source provided for 'August 2025' revision claim; stamp duty rates vary by buyer type and property value\u2014blanket 7.6% figure is misleading without context.",
+      "suggested_rewrite": "Registration fee is typically 2% of property value, but stamp duty varies based on your buyer category and property value. For a \u20b950 lakh flat, expect total registration costs around \u20b93.5-4 lakh; confirm exact rates with your sub-registrar's office before signing."
+    },
+    {
+      "original_text": "A Form 16 'Nil' EC only covers registered transactions and should not be treated as absolute proof of clean title; it cannot capture unregistered agreements, oral mortgages, or pending court cases.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Technical claim about Form 16 limitations lacks citation; 'oral mortgages' and 'pending court cases' scope is unclear without legal reference.",
+      "suggested_rewrite": "A Form 16 'Nil' EC shows no registered encumbrances, but it doesn't reveal unregistered agreements or court disputes. Always pair your EC with a lawyer's title review and a court case search (available free via district court websites) to catch hidden liabilities."
+    },
+    {
+      "original_text": "Building plan approval and OC can be verified via the GBA Town Planning portal or K-RERA project documentation section, where developers are required to upload the OC once obtained.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Portal names and upload requirements stated without verification; no URL or step-by-step guidance provided.",
+      "suggested_rewrite": "For new projects, check the K-RERA portal (rera.karnataka.gov.in) under your project's registered details\u2014developers must upload the OC there. For resale flats, ask the seller for the original OC issued by BDA or the municipal corporation; if missing, your bank will likely reject the loan."
+    },
+    {
+      "original_text": "The Khata Certificate and Extract are required, with A-Khata preferred; e-Khata is now mandatory for registration. Cross-check the Khata extract against the sale deed, ensuring owner name, survey number, dimensions, and address match exactly.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Instruction to 'cross-check' is vague; no guidance on what to do if mismatches are found or how to correct them.",
+      "suggested_rewrite": "Get the latest Khata extract from your local revenue office (\u20b950-100). Compare the owner name, survey number, and address against your sale deed word-for-word. If anything doesn't match, ask the seller to file a correction application (Khata correction takes 2-4 weeks) before you sign the agreement\u2014mismatches will block registration."
+    },
+    {
+      "original_text": "The OC must be obtained from the GBA corporation or BDA. Building plan approval and OC can be verified via the GBA Town Planning portal or K-RERA project documentation section, where developers are required to upload the OC once obtained.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No timeline given for OC issuance; no clarity on who obtains it (developer vs. buyer) or what to do if it's missing.",
+      "suggested_rewrite": "For new flats, the developer must obtain the OC from the GBA corporation before handing over possession; this typically takes 6-12 months after construction completion. For resale flats, the seller must provide the original OC. If the OC is missing, your bank will refuse the loan and registration will stall\u2014do not proceed without it."
+    },
+    {
+      "original_text": "Buyers of resale flats should verify the flat association's registration status under the 1972 Act as part of due diligence.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "No actionable steps provided; doesn't explain how to verify or what to do if association is unregistered.",
+      "suggested_rewrite": "Ask the flat association secretary for proof of registration under the Karnataka Flat Ownership Act, 1972 (a certificate from the sub-registrar). If the association is registered under the Societies Act instead, it cannot legally hold common property or enforce maintenance\u2014this is a red flag; consult a lawyer before buying."
+    },
+    {
+      "original_text": "Document verification protects you from title disputes, hidden liabilities, and regulatory penalties. A mismatch between Khata records and the Sale Deed, for example, can trigger rejection at the municipal level and delay registration by months.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Generic claim about 'months' delay; no concrete example or timeline provided.",
+      "suggested_rewrite": "A mismatch between Khata records and your sale deed can delay registration by 2-6 months while the municipality investigates. For example, if the Khata shows the owner as 'Rajesh Kumar' but the deed says 'R. Kumar', the sub-registrar will reject the application until the seller corrects the Khata record."
+    },
+    {
+      "original_text": "The Title Deed is a broad term for any document establishing ownership, which could be a sale deed, gift deed, partition deed, or a Mother Deed tracing original ownership. You must trace the ownership chain back approximately 30 years to confirm no gaps or disputes.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Instruction to 'trace back 30 years' is vague; no guidance on how to do this or what constitutes a 'gap'.",
+      "suggested_rewrite": "Get all sale deeds, gift deeds, or partition deeds from the current owner going back 30 years (available from the sub-registrar for \u20b9100-200 per document). Each deed should show a clear chain: Seller A to Seller B to Seller C to current owner, with no gaps in dates. If there's a 2-year gap between deeds, ask why\u2014it could indicate a hidden transaction or dispute."
+    },
+    {
+      "original_text": "RERA registration can be verified by going to rera.karnataka.gov.in, accessing the Services menu, selecting 'Registered Projects', and searching by project name, promoter name, district, or registration number.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Steps are clear but lack context on what to look for or what to do if RERA registration is missing.",
+      "suggested_rewrite": "Visit rera.karnataka.gov.in, click 'Registered Projects', and search by project name. Confirm the registration status shows 'Active' and the project completion date matches the developer's claim. If the project is not listed or shows 'Suspended', do not buy\u2014unregistered projects have no buyer protection."
+    },
+    {
+      "original_text": "Property Tax Receipts for the last 3 to 5 years are required.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "No explanation of why these are needed or what to do if they're missing.",
+      "suggested_rewrite": "Ask the seller for Property Tax receipts for the last 3-5 years (available from BBMP or the new corporation). These prove the seller has paid municipal dues and no arrears exist. If receipts are missing, the seller must clear all pending dues before registration, or your bank will refuse the loan."
+    },
+    {
+      "original_text": "flat associations must be registered under the Karnataka flat Ownership Act, 1972, not the Societies Registration Act.",
+      "dimension": "bangalore_native",
+      "score": 8,
+      "issue": "Minor: 'flat' should be capitalised as 'Flat' in formal context (Act name).",
+      "suggested_rewrite": "Flat associations must be registered under the Karnataka Flat Ownership Act, 1972, not the Societies Registration Act."
+    },
+    {
+      "original_text": "Before buying a flat in Bangalore, verify the Title Deed, Encumbrance Certificate, Khata Certificate, Occupancy Certificate, Approved Building Plan, and RERA registration. Missing or mismatched documents can delay registration, block home loans, or expose you to legal disputes and demolition risk.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "'Demolition risk' is vague and unsubstantiated; no context or example provided.",
+      "suggested_rewrite": "Before buying a flat in Bangalore, verify the Title Deed, Encumbrance Certificate, Khata Certificate, Occupancy Certificate, Approved Building Plan, and RERA registration. Missing documents will block your home loan and registration. Mismatched documents (e.g., Khata vs. deed) can delay registration by 2-6 months and expose you to title disputes."
+    }
+  ],
+  "readability_score": 37.0
+}

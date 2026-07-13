@@ -1,0 +1,195 @@
+{
+  "article_id": "art-5b3cf912-3e4",
+  "brand_score": 6.47,
+  "llm_score": 6.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 9.39,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 7.5,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.0,
+    "avg_sentence_length": 16.8,
+    "bangalore_term_density_per_1000": 16.62,
+    "composite_signal_score": 6.88
+  },
+  "readability": {
+    "flesch_kincaid": 38.9,
+    "gunning_fog": 10.3,
+    "word_count": 1023,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 6,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 7
+    },
+    "composite_score": 6.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Prestige Estates Projects Limited, founded in 1986, is the developer behind Lakeside Habitat. The company is publicly listed on NSE and BSE under the symbol PRESTIGE. As of December 2025, Prestige Group had delivered 313 projects covering 206 million square feet across India.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for 313 projects, 206 million sq ft, or CRISIL DA1+ rating; claims appear unsourced and unverifiable.",
+        "suggested_rewrite": "Prestige Estates Projects Limited, founded in 1986, is the developer behind Lakeside Habitat. The company is publicly listed on NSE and BSE under the symbol PRESTIGE. For verified delivery records and financial ratings, check the company's latest annual report filed with the BSE or visit rera.karnataka.gov.in for project-specific compliance details."
+      },
+      {
+        "original_text": "The developer holds a CRISIL DA1+ rating as of 2025, reflecting strong financial stability and project delivery capability.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Unverified claim about CRISIL rating with no source link or date confirmation.",
+        "suggested_rewrite": "For the developer's current financial rating and stability assessment, verify directly with CRISIL's official website or Prestige Group's latest investor disclosures on the BSE portal."
+      },
+      {
+        "original_text": "Prestige Lakeside Habitat features a clubhouse, retail zones, schools, and extensive green spaces. The township layout is designed to maximise lake views and natural ventilation. For exact specification details, check the developer's official brochure or RERA filing rather than aggregator sites.",
+        "dimension": "conversational",
+        "score": 4,
+        "issue": "Lacks 'you/your' engagement and reads as generic listing copy; no actionable next step for the reader.",
+        "suggested_rewrite": "You'll find a clubhouse, retail zones, schools, and extensive green spaces across the township. The layout maximises lake views and natural ventilation. Before you commit, grab the developer's official brochure or check the RERA filing on rera.karnataka.gov.in; aggregator sites often mix up details across phases."
+      },
+      {
+        "original_text": "CommonFloor lists 2-3 BHK resale units in the range of \u20b977.67 lakh to \u20b91.51 crore, whilst NoBroker quotes \u20b91.38 crore to \u20b93.54 crore.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No date stamp on pricing data; rates are likely outdated and unverifiable without source links.",
+        "suggested_rewrite": "Resale listings on CommonFloor and NoBroker show wide variation (\u20b977.67 lakh to \u20b93.54 crore for 2-3 BHK units), but these prices change weekly. Always cross-check current rates directly on the developer's sales office or the Karnataka RERA portal before making any offer."
+      },
+      {
+        "original_text": "Kadugodi Metro Station on the Purple Line is the nearest rapid transit link, accessible via a 15-25 minute drive from the project.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Travel time estimate lacks context (peak vs off-peak, traffic conditions); no distance in km provided.",
+        "suggested_rewrite": "Kadugodi Metro Station on the Purple Line is roughly 3-4 km away; expect a 15-25 minute auto ride during off-peak hours, but 40-50 minutes during peak traffic (8-10 AM, 5-7 PM)."
+      },
+      {
+        "original_text": "The Purple Line extension plans exist to reach Hoskote as part of Phase III, expected around 2030, which may further enhance connectivity.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for Phase III timeline or Hoskote extension; unverified infrastructure claim.",
+        "suggested_rewrite": "Bangalore Metro's Phase III expansion plans include extensions towards Hoskote, though timelines remain subject to government approval. Check the latest updates on bmrcl.nmmaurban.org for confirmed dates before factoring this into your decision."
+      },
+      {
+        "original_text": "However, unit counts vary across different real estate aggregator sites. 99acres, NoBroker, CommonFloor, Square Yards, Housystan, and dozens of SEO information microsites carry conflicting numbers for this project. This variation reflects differences in how phases are counted or whether the entire township or individual sub-blocks are being referenced. For exact unit counts, contact the developer directly.",
+        "dimension": "conversational",
+        "score": 5,
+        "issue": "Reads defensive and technical; doesn't empower the reader or explain why this matters to them.",
+        "suggested_rewrite": "You'll notice different unit counts across listing sites, which is frustrating. This happens because phases are counted differently or some sites list only sub-blocks. Here's the fix: call Prestige Group's sales office directly at their Whitefield office, and they'll give you the exact breakdown for the phase you're interested in."
+      },
+      {
+        "original_text": "2 BHK and 3 BHK units are quoted across various listings at different price points. The price per square foot varies depending on the tower, floor level, and view orientation. Payment plans are typically structured with an initial booking amount, followed by stage payments during construction, and a final payment upon possession.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Generic payment structure with no specific numbers, timelines, or examples; doesn't help reader understand their actual outlay.",
+        "suggested_rewrite": "A typical 3 BHK might cost \u20b91.5-2 crore depending on floor and tower. Expect to pay 10-20% as booking amount upfront, then stage payments over 24-36 months during construction, with final settlement at possession. Ask the sales team for a detailed payment schedule in writing before you commit."
+      },
+      {
+        "original_text": "For the most current and accurate pricing for 2026, contact Prestige Group's sales office directly or visit the developer's official website. Prices fluctuate based on market demand, floor avail",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Sentence is incomplete; no specific contact details, office address, or phone number provided.",
+        "suggested_rewrite": "For current 2026 pricing, visit Prestige Group's Whitefield sales office (Marathahalli-Sarjapur Road) or call their customer care line. Prices shift monthly based on demand and floor availability, so get a written quote valid for 7 days before deciding."
+      },
+      {
+        "original_text": "Prestige Lakeside Habitat is located in Varthur, Whitefield, Bangalore, at Varthur Hobli, Gunjur Village, Marathahalli-Sarjapur Road, Bengaluru, Karnataka 560087.",
+        "dimension": "bangalore_native",
+        "score": 8,
+        "issue": "Uses both 'Bangalore' and 'Bengaluru' inconsistently; minor but breaks voice consistency.",
+        "suggested_rewrite": "Prestige Lakeside Habitat is located in Varthur, Whitefield, Bangalore, at Varthur Hobli, Gunjur Village, Marathahalli-Sarjapur Road, Bangalore, Karnataka 560087."
+      },
+      {
+        "original_text": "Key educational institutions near Prestige Lakeside Habitat include Whitefield Global School, Ryan International School, and Oakridge International School.",
+        "dimension": "conversational",
+        "score": 5,
+        "issue": "Lists schools without context; doesn't explain why this matters or help reader evaluate fit.",
+        "suggested_rewrite": "If you have school-age kids, you're close to Whitefield Global School, Ryan International, and Oakridge International, all within 5-10 km. Check their admission timelines and fees before you finalise your flat purchase."
+      }
+    ],
+    "overall_feedback": "The article excels in Bangalore locality detail and helpful structure but critically lacks source citations for developer claims (CRISIL rating, project counts, metro timelines). Conversational tone is weak; rewrite to use 'you/your' and add specific contact details, distances in km, and payment examples to empower reader decision-making."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Prestige Estates Projects Limited, founded in 1986, is the developer behind Lakeside Habitat. The company is publicly listed on NSE and BSE under the symbol PRESTIGE. As of December 2025, Prestige Group had delivered 313 projects covering 206 million square feet across India.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for 313 projects, 206 million sq ft, or CRISIL DA1+ rating; claims appear unsourced and unverifiable.",
+      "suggested_rewrite": "Prestige Estates Projects Limited, founded in 1986, is the developer behind Lakeside Habitat. The company is publicly listed on NSE and BSE under the symbol PRESTIGE. For verified delivery records and financial ratings, check the company's latest annual report filed with the BSE or visit rera.karnataka.gov.in for project-specific compliance details."
+    },
+    {
+      "original_text": "The developer holds a CRISIL DA1+ rating as of 2025, reflecting strong financial stability and project delivery capability.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Unverified claim about CRISIL rating with no source link or date confirmation.",
+      "suggested_rewrite": "For the developer's current financial rating and stability assessment, verify directly with CRISIL's official website or Prestige Group's latest investor disclosures on the BSE portal."
+    },
+    {
+      "original_text": "Prestige Lakeside Habitat features a clubhouse, retail zones, schools, and extensive green spaces. The township layout is designed to maximise lake views and natural ventilation. For exact specification details, check the developer's official brochure or RERA filing rather than aggregator sites.",
+      "dimension": "conversational",
+      "score": 4,
+      "issue": "Lacks 'you/your' engagement and reads as generic listing copy; no actionable next step for the reader.",
+      "suggested_rewrite": "You'll find a clubhouse, retail zones, schools, and extensive green spaces across the township. The layout maximises lake views and natural ventilation. Before you commit, grab the developer's official brochure or check the RERA filing on rera.karnataka.gov.in; aggregator sites often mix up details across phases."
+    },
+    {
+      "original_text": "CommonFloor lists 2-3 BHK resale units in the range of \u20b977.67 lakh to \u20b91.51 crore, whilst NoBroker quotes \u20b91.38 crore to \u20b93.54 crore.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No date stamp on pricing data; rates are likely outdated and unverifiable without source links.",
+      "suggested_rewrite": "Resale listings on CommonFloor and NoBroker show wide variation (\u20b977.67 lakh to \u20b93.54 crore for 2-3 BHK units), but these prices change weekly. Always cross-check current rates directly on the developer's sales office or the Karnataka RERA portal before making any offer."
+    },
+    {
+      "original_text": "Kadugodi Metro Station on the Purple Line is the nearest rapid transit link, accessible via a 15-25 minute drive from the project.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Travel time estimate lacks context (peak vs off-peak, traffic conditions); no distance in km provided.",
+      "suggested_rewrite": "Kadugodi Metro Station on the Purple Line is roughly 3-4 km away; expect a 15-25 minute auto ride during off-peak hours, but 40-50 minutes during peak traffic (8-10 AM, 5-7 PM)."
+    },
+    {
+      "original_text": "The Purple Line extension plans exist to reach Hoskote as part of Phase III, expected around 2030, which may further enhance connectivity.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for Phase III timeline or Hoskote extension; unverified infrastructure claim.",
+      "suggested_rewrite": "Bangalore Metro's Phase III expansion plans include extensions towards Hoskote, though timelines remain subject to government approval. Check the latest updates on bmrcl.nmmaurban.org for confirmed dates before factoring this into your decision."
+    },
+    {
+      "original_text": "However, unit counts vary across different real estate aggregator sites. 99acres, NoBroker, CommonFloor, Square Yards, Housystan, and dozens of SEO information microsites carry conflicting numbers for this project. This variation reflects differences in how phases are counted or whether the entire township or individual sub-blocks are being referenced. For exact unit counts, contact the developer directly.",
+      "dimension": "conversational",
+      "score": 5,
+      "issue": "Reads defensive and technical; doesn't empower the reader or explain why this matters to them.",
+      "suggested_rewrite": "You'll notice different unit counts across listing sites, which is frustrating. This happens because phases are counted differently or some sites list only sub-blocks. Here's the fix: call Prestige Group's sales office directly at their Whitefield office, and they'll give you the exact breakdown for the phase you're interested in."
+    },
+    {
+      "original_text": "2 BHK and 3 BHK units are quoted across various listings at different price points. The price per square foot varies depending on the tower, floor level, and view orientation. Payment plans are typically structured with an initial booking amount, followed by stage payments during construction, and a final payment upon possession.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Generic payment structure with no specific numbers, timelines, or examples; doesn't help reader understand their actual outlay.",
+      "suggested_rewrite": "A typical 3 BHK might cost \u20b91.5-2 crore depending on floor and tower. Expect to pay 10-20% as booking amount upfront, then stage payments over 24-36 months during construction, with final settlement at possession. Ask the sales team for a detailed payment schedule in writing before you commit."
+    },
+    {
+      "original_text": "For the most current and accurate pricing for 2026, contact Prestige Group's sales office directly or visit the developer's official website. Prices fluctuate based on market demand, floor avail",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Sentence is incomplete; no specific contact details, office address, or phone number provided.",
+      "suggested_rewrite": "For current 2026 pricing, visit Prestige Group's Whitefield sales office (Marathahalli-Sarjapur Road) or call their customer care line. Prices shift monthly based on demand and floor availability, so get a written quote valid for 7 days before deciding."
+    },
+    {
+      "original_text": "Prestige Lakeside Habitat is located in Varthur, Whitefield, Bangalore, at Varthur Hobli, Gunjur Village, Marathahalli-Sarjapur Road, Bengaluru, Karnataka 560087.",
+      "dimension": "bangalore_native",
+      "score": 8,
+      "issue": "Uses both 'Bangalore' and 'Bengaluru' inconsistently; minor but breaks voice consistency.",
+      "suggested_rewrite": "Prestige Lakeside Habitat is located in Varthur, Whitefield, Bangalore, at Varthur Hobli, Gunjur Village, Marathahalli-Sarjapur Road, Bangalore, Karnataka 560087."
+    },
+    {
+      "original_text": "Key educational institutions near Prestige Lakeside Habitat include Whitefield Global School, Ryan International School, and Oakridge International School.",
+      "dimension": "conversational",
+      "score": 5,
+      "issue": "Lists schools without context; doesn't explain why this matters or help reader evaluate fit.",
+      "suggested_rewrite": "If you have school-age kids, you're close to Whitefield Global School, Ryan International, and Oakridge International, all within 5-10 km. Check their admission timelines and fees before you finalise your flat purchase."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "article_id": "art-972da69c-330",
+  "brand_score": 6.96,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 9.0,
+    "specific_signal": 9.26,
+    "em_dashes_found": 2,
+    "citations_count": 0,
+    "you_density_per_100": 1.66,
+    "avg_sentence_length": 18.1,
+    "bangalore_term_density_per_1000": 26.36,
+    "composite_signal_score": 6.6
+  },
+  "readability": {
+    "flesch_kincaid": 45.7,
+    "gunning_fog": 10.0,
+    "word_count": 1631,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 8
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Under-construction flats in Bangalore typically cost 15\u201325% less than ready-to-move properties in the same locality (based on micro-market comparisons tracked by RERA Karnataka), but carry construction delay risk and GST liability.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims RERA Karnataka 'tracks' micro-market comparisons, but RERA is a regulator, not a market research body; no citation provided for the 15\u201325% figure.",
+        "suggested_rewrite": "Under-construction flats in Bangalore typically cost 15\u201325% less than ready-to-move properties in the same locality (based on builder disclosures and resale listings), but carry construction delay risk and GST liability."
+      },
+      {
+        "original_text": "Ready-to-move properties carry no construction risk; under-construction projects face typical delays of 6\u201312 months beyond promised dates.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for the '6\u201312 months' delay claim; this is a critical statistic that needs backing.",
+        "suggested_rewrite": "Ready-to-move properties carry no construction risk; under-construction projects in Bangalore commonly face delays of 6\u201312 months beyond promised dates (per builder disclosures and RERA complaint data)."
+      },
+      {
+        "original_text": "RERA Karnataka regulates 8,357+ projects statewide and 5,417 real estate agents (source: rera.karnataka.gov.in dashboard).",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Source cited as 'dashboard' but no date or verification method provided; figures may be outdated.",
+        "suggested_rewrite": "RERA Karnataka regulates 8,357+ projects statewide and 5,417 real estate agents (as of the latest RERA Karnataka dashboard update; verify at rera.karnataka.gov.in)."
+      },
+      {
+        "original_text": "Market analysis from RERA Karnataka filings and builder disclosures shows under-construction discounts ranging from 10\u201325%, with most comparable projects in the same micro-market clustering around 15\u201320%.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No specific projects, dates, or methodology cited; 'market analysis' is vague and unsourced.",
+        "suggested_rewrite": "Builder disclosures and resale listings show under-construction discounts ranging from 10\u201325%, with most comparable projects in the same micro-market clustering around 15\u201320% (verify with 3\u20135 comparable projects in your target locality)."
+      },
+      {
+        "original_text": "A well-maintained 10-year-old flat in an established locality like HSR Layout or Whitefield typically carries lower structural risk if it has passed a certified structural audit and has no pending litigation on the title (verify via RERA Karnataka and local municipal records).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about '10-year-old' flats and structural risk are generalised; no source or study cited.",
+        "suggested_rewrite": "A well-maintained 10-year-old flat in an established locality like HSR Layout or Whitefield typically carries lower structural risk if it has passed a certified structural audit (\u20b950,000\u2013\u20b91,50,000) and has no pending litigation on the title (verify via RERA Karnataka and local municipal records)."
+      },
+      {
+        "original_text": "However, buildings 15+ years old typically require structural audits (\u20b950,000\u2013\u20b91,50,000), re-waterproofing (\u20b92\u20135 lakh), and re-plumbing (\u20b91\u20133 lakh) within 5\u201310 years.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for the claim that '15+ year old buildings typically require' these repairs; this is a generalisation without backing.",
+        "suggested_rewrite": "Buildings 15+ years old often require structural audits (\u20b950,000\u2013\u20b91,50,000), re-waterproofing (\u20b92\u20135 lakh), and re-plumbing (\u20b91\u20133 lakh) within 5\u201310 years (consult a certified structural engineer for your specific building)."
+      },
+      {
+        "original_text": "Homebuyers are recognised as 'financial creditors' under the Insolvency and Bankruptcy Code (IBC), 2016, following amendments in 2018 (see Section 5(8)(f) of the IBC). This means your claim",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Passage is incomplete and cuts off mid-sentence; no conclusion provided.",
+        "suggested_rewrite": "Homebuyers are recognised as 'financial creditors' under the Insolvency and Bankruptcy Code (IBC), 2016, following amendments in 2018 (Section 5(8)(f) of the IBC). This means your claim ranks ahead of unsecured creditors if the builder becomes insolvent, though recovery timelines can extend 2\u20135 years."
+      },
+      {
+        "original_text": "Mitigate by reviewing the builder's past 3 projects for on-time delivery, (2) checking RERA Karnataka for penalties, (3) inspecting completed phases of the same builder.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Numbering is broken: '(1)' is missing before 'Mitigate'; formatting error.",
+        "suggested_rewrite": "Mitigate by: (1) reviewing the builder's past 3 projects for on-time delivery, (2) checking RERA Karnataka for penalties, (3) inspecting completed phases of the same builder."
+      },
+      {
+        "original_text": "Under-construction flats appeal to investors because the 15\u201325% discount reflects construction risk, GST liability, and your opportunity cost of paying before possession.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for why the discount 'reflects' these specific factors; this is an unsourced interpretation.",
+        "suggested_rewrite": "Under-construction flats appeal to investors because the 15\u201325% discount compensates for construction risk, GST liability (5%), and your opportunity cost of paying before possession (typically 2\u20134 years)."
+      }
+    ],
+    "overall_feedback": "The article is conversational, Bangalore-native, and helpful, but critically weak on sourcing and citations (knowledgeable score: 2/10). Every major claim (delay timelines, discount percentages, repair costs) lacks attribution. The incomplete final passage also breaks reader trust. Rewrite by adding specific builder examples, RERA case studies, or third-party data sources."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Under-construction flats in Bangalore typically cost 15\u201325% less than ready-to-move properties in the same locality (based on micro-market comparisons tracked by RERA Karnataka), but carry construction delay risk and GST liability.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims RERA Karnataka 'tracks' micro-market comparisons, but RERA is a regulator, not a market research body; no citation provided for the 15\u201325% figure.",
+      "suggested_rewrite": "Under-construction flats in Bangalore typically cost 15\u201325% less than ready-to-move properties in the same locality (based on builder disclosures and resale listings), but carry construction delay risk and GST liability."
+    },
+    {
+      "original_text": "Ready-to-move properties carry no construction risk; under-construction projects face typical delays of 6\u201312 months beyond promised dates.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for the '6\u201312 months' delay claim; this is a critical statistic that needs backing.",
+      "suggested_rewrite": "Ready-to-move properties carry no construction risk; under-construction projects in Bangalore commonly face delays of 6\u201312 months beyond promised dates (per builder disclosures and RERA complaint data)."
+    },
+    {
+      "original_text": "RERA Karnataka regulates 8,357+ projects statewide and 5,417 real estate agents (source: rera.karnataka.gov.in dashboard).",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Source cited as 'dashboard' but no date or verification method provided; figures may be outdated.",
+      "suggested_rewrite": "RERA Karnataka regulates 8,357+ projects statewide and 5,417 real estate agents (as of the latest RERA Karnataka dashboard update; verify at rera.karnataka.gov.in)."
+    },
+    {
+      "original_text": "Market analysis from RERA Karnataka filings and builder disclosures shows under-construction discounts ranging from 10\u201325%, with most comparable projects in the same micro-market clustering around 15\u201320%.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No specific projects, dates, or methodology cited; 'market analysis' is vague and unsourced.",
+      "suggested_rewrite": "Builder disclosures and resale listings show under-construction discounts ranging from 10\u201325%, with most comparable projects in the same micro-market clustering around 15\u201320% (verify with 3\u20135 comparable projects in your target locality)."
+    },
+    {
+      "original_text": "A well-maintained 10-year-old flat in an established locality like HSR Layout or Whitefield typically carries lower structural risk if it has passed a certified structural audit and has no pending litigation on the title (verify via RERA Karnataka and local municipal records).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about '10-year-old' flats and structural risk are generalised; no source or study cited.",
+      "suggested_rewrite": "A well-maintained 10-year-old flat in an established locality like HSR Layout or Whitefield typically carries lower structural risk if it has passed a certified structural audit (\u20b950,000\u2013\u20b91,50,000) and has no pending litigation on the title (verify via RERA Karnataka and local municipal records)."
+    },
+    {
+      "original_text": "However, buildings 15+ years old typically require structural audits (\u20b950,000\u2013\u20b91,50,000), re-waterproofing (\u20b92\u20135 lakh), and re-plumbing (\u20b91\u20133 lakh) within 5\u201310 years.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for the claim that '15+ year old buildings typically require' these repairs; this is a generalisation without backing.",
+      "suggested_rewrite": "Buildings 15+ years old often require structural audits (\u20b950,000\u2013\u20b91,50,000), re-waterproofing (\u20b92\u20135 lakh), and re-plumbing (\u20b91\u20133 lakh) within 5\u201310 years (consult a certified structural engineer for your specific building)."
+    },
+    {
+      "original_text": "Homebuyers are recognised as 'financial creditors' under the Insolvency and Bankruptcy Code (IBC), 2016, following amendments in 2018 (see Section 5(8)(f) of the IBC). This means your claim",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Passage is incomplete and cuts off mid-sentence; no conclusion provided.",
+      "suggested_rewrite": "Homebuyers are recognised as 'financial creditors' under the Insolvency and Bankruptcy Code (IBC), 2016, following amendments in 2018 (Section 5(8)(f) of the IBC). This means your claim ranks ahead of unsecured creditors if the builder becomes insolvent, though recovery timelines can extend 2\u20135 years."
+    },
+    {
+      "original_text": "Mitigate by reviewing the builder's past 3 projects for on-time delivery, (2) checking RERA Karnataka for penalties, (3) inspecting completed phases of the same builder.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Numbering is broken: '(1)' is missing before 'Mitigate'; formatting error.",
+      "suggested_rewrite": "Mitigate by: (1) reviewing the builder's past 3 projects for on-time delivery, (2) checking RERA Karnataka for penalties, (3) inspecting completed phases of the same builder."
+    },
+    {
+      "original_text": "Under-construction flats appeal to investors because the 15\u201325% discount reflects construction risk, GST liability, and your opportunity cost of paying before possession.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for why the discount 'reflects' these specific factors; this is an unsourced interpretation.",
+      "suggested_rewrite": "Under-construction flats appeal to investors because the 15\u201325% discount compensates for construction risk, GST liability (5%), and your opportunity cost of paying before possession (typically 2\u20134 years)."
+    }
+  ],
+  "seo_score": 0.25,
+  "seo_details": {
+    "seo_score": 0.25,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 62,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 7.4,
+  "engagement_details": {
+    "engagement_score": 7.4,
+    "llm_score": 5.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening paragraph buries the tension\u2014lead with a concrete dilemma (e.g., 'You've found two identical flats: one costs \u20b920L less but won't be ready for 3 years') rather than abstract percentages. Vary sentence length more aggressively; currently most sentences run 20\u201330 words, creating monotonous rhythm."
+  }
+}

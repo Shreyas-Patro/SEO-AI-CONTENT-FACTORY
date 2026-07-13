@@ -1,0 +1,34 @@
+{
+  "agent": "content_architect",
+  "status": "failed",
+  "validation_passed": false,
+  "validation_problems": [
+    "only 1 articles inserted (need \u22655)"
+  ],
+  "problems_history": [
+    [
+      "no hub article in plan",
+      "only 1 articles inserted (need \u22655)"
+    ],
+    [
+      "only 1 articles inserted (need \u22655)"
+    ]
+  ],
+  "reads_state": [
+    "keyword_map",
+    "intelligence_brief"
+  ],
+  "writes_state": [
+    "cluster_plan"
+  ],
+  "serp_calls": 0,
+  "serp_cache_hits": 0,
+  "llm_calls": 2,
+  "llm_cache_hits": 0,
+  "tokens_in": 476,
+  "tokens_out": 405,
+  "cost_usd": 0.002001,
+  "duration_seconds": 439.15,
+  "completed_at": "2026-07-10T17:43:35.278742",
+  "attempts": 2
+}

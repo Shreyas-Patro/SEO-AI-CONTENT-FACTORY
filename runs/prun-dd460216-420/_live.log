@@ -1,0 +1,126 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_focused_l1 args=('prun-dd460216-420',)
+[focused_intel_planner] Extracting core topic + query portfolio for: 'RERA Verification Checklist: How to Vet a Builder in Karnataka Before Booking'
+  core_topic: 'RERA verification builder Karnataka' | 12 queries planned | 6 competitor domains
+
+============================================================
+[Pipeline prun-dd460216-420] Focused L1 (LangGraph)
+============================================================
+
+------------------------------------------------------------
+[Trend Scout v2] Analyzing: RERA verification builder Karnataka
+------------------------------------------------------------
+  [1/6] Classifying topic...
+    Type: legal
+    Categories: ['legal', 'process', 'market']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Using 12 pre-planned queries (focused mode)
+  [3/6] Fetching Google Trends...
+    Trends: no timeline data returned
+    Trends unavailable: no_data
+  [4/6] Running 12 SERP searches...
+    [1/12] (core) RERA verification builder Karnataka
+    SerpAPI error for 'RERA verification builder Karnataka': Your account has run out of searches.
+    SerpAPI error for 'RERA verification builder Karnataka': SerpAPI: Your account has run out of searches.
+    [2/12] (core) how to check RERA registered builder Karnataka
+    SerpAPI error for 'how to check RERA registered builder Karnataka': Your account has run out of searches.
+    SerpAPI error for 'how to check RERA registered builder Karnataka': SerpAPI: Your account has run out of searches.
+    [3/12] (core) RERA builder verification Karnataka 2026
+    SerpAPI error for 'RERA builder verification Karnataka 2026': Your account has run out of searches.
+    SerpAPI error for 'RERA builder verification Karnataka 2026': SerpAPI: Your account has run out of searches.
+    [4/12] (how_to) how to verify builder on K-RERA portal
+    SerpAPI error for 'how to verify builder on K-RERA portal': Your account has run out of searches.
+    SerpAPI error for 'how to verify builder on K-RERA portal': SerpAPI: Your account has run out of searches.
+    [5/12] (how_to) how to check RERA project registration number Karnataka
+    SerpAPI error for 'how to check RERA project registration number Karnataka': Your account has run out of searches.
+    SerpAPI error for 'how to check RERA project registration number Karnataka': SerpAPI: Your account has run out of searches.
+    [6/12] (faq_paa) what documents to check before booking flat in Karnataka
+    SerpAPI error for 'what documents to check before booking flat in Karnataka': Your account has run out of searches.
+    SerpAPI error for 'what documents to check before booking flat in Karnataka': SerpAPI: Your account has run out of searches.
+    [7/12] (how_to) how to file complaint against builder in K-RERA
+    SerpAPI error for 'how to file complaint against builder in K-RERA': Your account has run out of searches.
+    SerpAPI error for 'how to file complaint against builder in K-RERA': SerpAPI: Your account has run out of searches.
+    [8/12] (faq_paa) is builder RERA registered Karnataka how to check
+    SerpAPI error for 'is builder RERA registered Karnataka how to check': Your account has run out of searches.
+    SerpAPI error for 'is builder RERA registered Karnataka how to check': SerpAPI: Your account has run out of searches.
+    [9/12] (faq_paa) what happens if builder is not RERA registered in Karnataka
+    SerpAPI error for 'what happens if builder is not RERA registered in Karnataka': Your account has run out of searches.
+    SerpAPI error for 'what happens if builder is not RERA registered in Karnataka': SerpAPI: Your account has run out of searches.
+    [10/12] (long_tail) K-RERA portal builder search Bangalore
+    SerpAPI error for 'K-RERA portal builder search Bangalore': Your account has run out of searches.
+    SerpAPI error for 'K-RERA portal builder search Bangalore': SerpAPI: Your account has run out of searches.
+    [11/12] (long_tail) builder RERA complaints history Karnataka
+    SerpAPI error for 'builder RERA complaints history Karnataka': Your account has run out of searches.
+    SerpAPI error for 'builder RERA complaints history Karnataka': SerpAPI: Your account has run out of searches.
+    [12/12] (long_tail) checklist before buying flat from builder Karnataka
+    SerpAPI error for 'checklist before buying flat from builder Karnataka': Your account has run out of searches.
+    SerpAPI error for 'checklist before buying flat from builder Karnataka': SerpAPI: Your account has run out of searches.
+    Total PAA questions: 0
+    Total related searches: 0
+    Enriching trend data with SERP proxy signals...
+  [5/6] Skipping autocomplete (focused mode — article brief defines scope)
+  [6/6] Running LLM analysis...
+
+  --------------------------------------------------
+  [ok] Trend Scout v2 complete
+     Topic type: legal
+     PAA questions: 0
+     Related searches: 0
+     Autocomplete: 0
+     High AEO opportunities: 12
+     Competitor coverage: {}
+     SERP calls used: 12/15
+     Cost: $0.0129
+  --------------------------------------------------
+  [ok] trend_scout
+
++- [competitor_spy] starting (run=prun-dd460216-420)
+[competitor_spy] Analyzing: RERA verification builder Karnataka
+  Using 6 topic-specific competitor domains (focused mode)
+  Reusing 12 SERP result sets from trend_scout (focused mode, 0 additional calls)
+  Running LLM intelligence synthesis...
+  'RERA verification builder Karnataka': cleartax=0, 99acres=0, bankbazaar=0, housing=0, indiafilings=0, thehindu=0 | 12 uncovered | 0 URLs found | ~0 est. impressions/mo
++- [competitor_spy] complete in 81.62s ($0.0783, 0 SERP, 1 LLM)
+  [ok] competitor_spy
+
++- [keyword_mapper] starting (run=prun-dd460216-420)
+[keyword_mapper] Mapping keywords for: RERA verification builder Karnataka
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 0 PAA, 0 related, 0 autocomplete, 12 uncovered
+  Calling LLM (prompt: 6959 chars)
+  LLM: $0.0054 (2285→884 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 6 keyword groups
+  [ok] 6 clean keyword groups produced
++- [keyword_mapper] complete in 6.24s ($0.0054, 0 SERP, 1 LLM)
+  [ok] keyword_mapper
+
++- [seo_intelligence_engine] starting (run=prun-dd460216-420)
+[seo_intelligence_engine] Processing: 'RERA verification builder Karnataka'
+  Signals loaded: 12 AEO scores | 0 PAA questions | 0 competitor URLs | 6 keyword groups
+  SERP ownership map: 12 queries
+  Snippet sniper: 0 targets (0 high-priority ≥70)
+  Schema vacuums: 12 found
+  AEO quick wins: 23 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  Content brief signals: 6 keyword groups enriched
+  'RERA verification builder Karnataka': 0 high-priority snippet targets | 12 schema vacuums | 23 AEO quick wins | volumes via Google Keyword Planner
++- [seo_intelligence_engine] complete in 4.21s ($0.0000, 0 SERP, 0 LLM)
+  [ok] seo_intelligence_engine
+[bg] completed orchestrator.run_focused_l1
+Process SpawnProcess-1:2:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 102, in get
+    with self._rlock:
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\synchronize.py", line 95, in __enter__
+    return self._semlock.__enter__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

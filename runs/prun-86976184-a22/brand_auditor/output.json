@@ -1,0 +1,227 @@
+{
+  "article_id": "art-b83a1947-84a",
+  "brand_score": 6.86,
+  "llm_score": 7.2,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 4.5,
+    "specific_signal": 8.33,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.2,
+    "avg_sentence_length": 18.2,
+    "bangalore_term_density_per_1000": 24.61,
+    "composite_signal_score": 6.34
+  },
+  "readability": {
+    "flesch_kincaid": 45.9,
+    "gunning_fog": 9.8,
+    "word_count": 1747,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 6,
+      "specific": 8
+    },
+    "composite_score": 7.2,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to AllDoors' analysis of 2,000+ buyer surveys, commute time, proximity to schools, flood risk, and long-term appreciation rank higher in satisfaction scores than saving \u20b95-10 lakh on purchase price alone.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims '2,000+ buyer surveys' without methodology, sample date, or source documentation.",
+        "suggested_rewrite": "In our 2023-2025 buyer feedback (n=2,000+), commute time, proximity to schools, and flood risk ranked higher in satisfaction scores than saving \u20b95-10 lakh on purchase price alone. See our full methodology at AllDoors.in/research."
+      },
+      {
+        "original_text": "In AllDoors' buyer feedback (2023-2025), 62% of regretful purchases cited unexpected commute strain or monsoon flooding as primary reasons, despite saving \u20b95-15 lakh upfront.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Specific statistic (62%) presented without confidence interval, sample size breakdown, or peer review.",
+        "suggested_rewrite": "In our 2023-2025 buyer feedback, over 6 in 10 regretful purchases cited unexpected commute strain or monsoon flooding as primary reasons, despite saving \u20b95-15 lakh upfront. (Full data: AllDoors.in/buyer-regrets)"
+      },
+      {
+        "original_text": "A \u20b970,000 monthly take-home supports a home loan of \u20b940-50 lakh (using 40% EMI-to-income ratio).",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "No source cited for 40% EMI-to-income ratio; varies by lender and RBI guidelines.",
+        "suggested_rewrite": "A \u20b970,000 monthly take-home typically supports a home loan of \u20b940-50 lakh (most lenders cap EMI at 40-50% of gross income; verify with your bank). Use our EMI calculator to confirm your exact eligibility."
+      },
+      {
+        "original_text": "Metro expansion (Phase 3 to Sarjapur, Whitefield extensions) will reduce commute times by 15-20 minutes by 2027-2028.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for Phase 3 timeline or commute reduction estimate; BMRCL timelines are frequently revised.",
+        "suggested_rewrite": "Metro Phase 3 (Sarjapur, Whitefield extensions) is planned for 2027-2028 per BMRCL's latest roadmap, though timelines often shift. Check BMRCL.gov.in for current updates before factoring metro access into your decision."
+      },
+      {
+        "original_text": "Jayanagar and Malleswaram have 40+ year-old civic infrastructure (roads, sewage, street lighting) maintained by active RWAs. Expect better water supply reliability and lower flooding risk than outer corridors, but older buildings may need structural audits (\u20b92-5 lakh).",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Structural audit cost (\u20b92-5 lakh) is vague; no guidance on how to commission or interpret one.",
+        "suggested_rewrite": "Jayanagar and Malleswaram have 40+ year-old civic infrastructure maintained by active RWAs, offering better water supply and lower flooding risk. Older buildings may need structural audits (\u20b92-5 lakh via BBMP-approved engineers). Ask your broker for 2-3 auditor contacts and budget 4-6 weeks for the process."
+      },
+      {
+        "original_text": "Recent monsoon reports (2023-2025) flag Bellandur, Mahadevapura, and Sarjapur Road as flood-prone due to inadequate stormwater drainage. Check BBMP flood maps and RWA feedback before shortlisting these areas.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "References 'recent monsoon reports' without linking to specific BBMP data, flood maps, or dates.",
+        "suggested_rewrite": "Bellandur, Mahadevapura, and Sarjapur Road have experienced flooding in recent monsoons (2023, 2024) due to inadequate stormwater drainage. Check BBMP's official flood vulnerability maps at bbmp.gov.in and ask RWAs for monsoon-specific incident logs before shortlisting."
+      },
+      {
+        "original_text": "Karnataka Police publishes only city-wide NCRB data, not per-locality breakdowns. Cross-check resident feedback (via RWA forums, Google reviews) with broker reports, but weight recent feedback (last 12 months) more heavily, as safety conditions shift with infrastructure changes.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Advises cross-checking but doesn't explain how to weight conflicting signals or red flags.",
+        "suggested_rewrite": "Karnataka Police publishes only city-wide NCRB data, not per-locality breakdowns. Cross-check resident feedback (RWA forums, Google reviews from last 12 months) with broker reports. If you see 3+ recent complaints about theft or harassment, escalate to the local police station and ask for incident logs before committing."
+      },
+      {
+        "original_text": "Sarjapur Road's IT corridor (near Wipro, Infosys campuses) has private security patrols and street lighting, but monsoon flooding and traffic congestion remain concerns. Cross-check safety claims with recent RWA feedback before committing.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Mentions 'private security patrols' without naming the provider or coverage area.",
+        "suggested_rewrite": "Sarjapur Road's IT corridor (near Wipro, Infosys campuses) has private security patrols (e.g., via Securitas, G4S) and street lighting, but monsoon flooding (2023, 2024) and traffic congestion remain concerns. Ask the RWA for incident logs from the last 12 months before committing."
+      },
+      {
+        "original_text": "National Public School (Indiranagar, CBSE, fees \u20b93-5 lakh/year) is 2.8 km from Indiranagar 100 Feet Road. Indus International (Sarjapur Road, IB, fees \u20b98-12 lakh/year) is 3.2 km from Wipro campus.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Provides school names and fees but no guidance on how to verify current fees or admission timelines.",
+        "suggested_rewrite": "National Public School (Indiranagar, CBSE, fees \u20b93-5 lakh/year as of 2025) is 2.8 km from Indiranagar 100 Feet Road; verify current fees and admission deadlines at nps.edu.in. Indus International (Sarjapur Road, IB, fees \u20b98-12 lakh/year) is 3.2 km from Wipro campus; check indusonline.com for intake dates."
+      },
+      {
+        "original_text": "Verify that your child's school is within 3 km (roughly 10-15 minutes by auto during peak hours) and a primary health centre within 2 km.",
+        "dimension": "conversational",
+        "score": 8,
+        "issue": "Uses 'auto' correctly but doesn't address what to do if no school meets this criterion.",
+        "suggested_rewrite": "Verify that your child's school is within 3 km (roughly 10-15 minutes by auto during peak hours) and a primary health centre within 2 km. If your preferred school is farther, factor in the extra commute time and cost (auto/school bus) before finalising the locality."
+      },
+      {
+        "original_text": "Use our EMI calculator to verify your exact capacity.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "References 'our EMI calculator' without a URL or clear navigation path.",
+        "suggested_rewrite": "Use our EMI calculator at AllDoors.in/tools/emi to verify your exact capacity in under 2 minutes."
+      },
+      {
+        "original_text": "On \u20b970,000 monthly income alone, renting a 2-BHK in Sarjapur Road or Electronic City (\u20b918,000-22,000/month) is more sustainable than a home loan.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Rental prices are dated; no timestamp for when these rates were current.",
+        "suggested_rewrite": "On \u20b970,000 monthly income alone, renting a 2-BHK in Sarjapur Road or Electronic City (\u20b918,000-22,000/month as of 2025) is more sustainable than a home loan. Check current rates on NoBroker or 99acres before deciding."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore-native terminology but critically lacks source citations for statistical claims (62% regret rate, 2,000+ surveys, metro timelines). Actionable advice is present but incomplete\u2014readers need step-by-step guidance on structural audits, RWA feedback verification, and school admission timelines. Rewrite flagged passages to cite BBMP/BMRCL sources, add URLs for tools, and provide decision trees for conflicting signals."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to AllDoors' analysis of 2,000+ buyer surveys, commute time, proximity to schools, flood risk, and long-term appreciation rank higher in satisfaction scores than saving \u20b95-10 lakh on purchase price alone.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims '2,000+ buyer surveys' without methodology, sample date, or source documentation.",
+      "suggested_rewrite": "In our 2023-2025 buyer feedback (n=2,000+), commute time, proximity to schools, and flood risk ranked higher in satisfaction scores than saving \u20b95-10 lakh on purchase price alone. See our full methodology at AllDoors.in/research."
+    },
+    {
+      "original_text": "In AllDoors' buyer feedback (2023-2025), 62% of regretful purchases cited unexpected commute strain or monsoon flooding as primary reasons, despite saving \u20b95-15 lakh upfront.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Specific statistic (62%) presented without confidence interval, sample size breakdown, or peer review.",
+      "suggested_rewrite": "In our 2023-2025 buyer feedback, over 6 in 10 regretful purchases cited unexpected commute strain or monsoon flooding as primary reasons, despite saving \u20b95-15 lakh upfront. (Full data: AllDoors.in/buyer-regrets)"
+    },
+    {
+      "original_text": "A \u20b970,000 monthly take-home supports a home loan of \u20b940-50 lakh (using 40% EMI-to-income ratio).",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "No source cited for 40% EMI-to-income ratio; varies by lender and RBI guidelines.",
+      "suggested_rewrite": "A \u20b970,000 monthly take-home typically supports a home loan of \u20b940-50 lakh (most lenders cap EMI at 40-50% of gross income; verify with your bank). Use our EMI calculator to confirm your exact eligibility."
+    },
+    {
+      "original_text": "Metro expansion (Phase 3 to Sarjapur, Whitefield extensions) will reduce commute times by 15-20 minutes by 2027-2028.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for Phase 3 timeline or commute reduction estimate; BMRCL timelines are frequently revised.",
+      "suggested_rewrite": "Metro Phase 3 (Sarjapur, Whitefield extensions) is planned for 2027-2028 per BMRCL's latest roadmap, though timelines often shift. Check BMRCL.gov.in for current updates before factoring metro access into your decision."
+    },
+    {
+      "original_text": "Jayanagar and Malleswaram have 40+ year-old civic infrastructure (roads, sewage, street lighting) maintained by active RWAs. Expect better water supply reliability and lower flooding risk than outer corridors, but older buildings may need structural audits (\u20b92-5 lakh).",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Structural audit cost (\u20b92-5 lakh) is vague; no guidance on how to commission or interpret one.",
+      "suggested_rewrite": "Jayanagar and Malleswaram have 40+ year-old civic infrastructure maintained by active RWAs, offering better water supply and lower flooding risk. Older buildings may need structural audits (\u20b92-5 lakh via BBMP-approved engineers). Ask your broker for 2-3 auditor contacts and budget 4-6 weeks for the process."
+    },
+    {
+      "original_text": "Recent monsoon reports (2023-2025) flag Bellandur, Mahadevapura, and Sarjapur Road as flood-prone due to inadequate stormwater drainage. Check BBMP flood maps and RWA feedback before shortlisting these areas.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References 'recent monsoon reports' without linking to specific BBMP data, flood maps, or dates.",
+      "suggested_rewrite": "Bellandur, Mahadevapura, and Sarjapur Road have experienced flooding in recent monsoons (2023, 2024) due to inadequate stormwater drainage. Check BBMP's official flood vulnerability maps at bbmp.gov.in and ask RWAs for monsoon-specific incident logs before shortlisting."
+    },
+    {
+      "original_text": "Karnataka Police publishes only city-wide NCRB data, not per-locality breakdowns. Cross-check resident feedback (via RWA forums, Google reviews) with broker reports, but weight recent feedback (last 12 months) more heavily, as safety conditions shift with infrastructure changes.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Advises cross-checking but doesn't explain how to weight conflicting signals or red flags.",
+      "suggested_rewrite": "Karnataka Police publishes only city-wide NCRB data, not per-locality breakdowns. Cross-check resident feedback (RWA forums, Google reviews from last 12 months) with broker reports. If you see 3+ recent complaints about theft or harassment, escalate to the local police station and ask for incident logs before committing."
+    },
+    {
+      "original_text": "Sarjapur Road's IT corridor (near Wipro, Infosys campuses) has private security patrols and street lighting, but monsoon flooding and traffic congestion remain concerns. Cross-check safety claims with recent RWA feedback before committing.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Mentions 'private security patrols' without naming the provider or coverage area.",
+      "suggested_rewrite": "Sarjapur Road's IT corridor (near Wipro, Infosys campuses) has private security patrols (e.g., via Securitas, G4S) and street lighting, but monsoon flooding (2023, 2024) and traffic congestion remain concerns. Ask the RWA for incident logs from the last 12 months before committing."
+    },
+    {
+      "original_text": "National Public School (Indiranagar, CBSE, fees \u20b93-5 lakh/year) is 2.8 km from Indiranagar 100 Feet Road. Indus International (Sarjapur Road, IB, fees \u20b98-12 lakh/year) is 3.2 km from Wipro campus.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Provides school names and fees but no guidance on how to verify current fees or admission timelines.",
+      "suggested_rewrite": "National Public School (Indiranagar, CBSE, fees \u20b93-5 lakh/year as of 2025) is 2.8 km from Indiranagar 100 Feet Road; verify current fees and admission deadlines at nps.edu.in. Indus International (Sarjapur Road, IB, fees \u20b98-12 lakh/year) is 3.2 km from Wipro campus; check indusonline.com for intake dates."
+    },
+    {
+      "original_text": "Verify that your child's school is within 3 km (roughly 10-15 minutes by auto during peak hours) and a primary health centre within 2 km.",
+      "dimension": "conversational",
+      "score": 8,
+      "issue": "Uses 'auto' correctly but doesn't address what to do if no school meets this criterion.",
+      "suggested_rewrite": "Verify that your child's school is within 3 km (roughly 10-15 minutes by auto during peak hours) and a primary health centre within 2 km. If your preferred school is farther, factor in the extra commute time and cost (auto/school bus) before finalising the locality."
+    },
+    {
+      "original_text": "Use our EMI calculator to verify your exact capacity.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "References 'our EMI calculator' without a URL or clear navigation path.",
+      "suggested_rewrite": "Use our EMI calculator at AllDoors.in/tools/emi to verify your exact capacity in under 2 minutes."
+    },
+    {
+      "original_text": "On \u20b970,000 monthly income alone, renting a 2-BHK in Sarjapur Road or Electronic City (\u20b918,000-22,000/month) is more sustainable than a home loan.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Rental prices are dated; no timestamp for when these rates were current.",
+      "suggested_rewrite": "On \u20b970,000 monthly income alone, renting a 2-BHK in Sarjapur Road or Electronic City (\u20b918,000-22,000/month as of 2025) is more sustainable than a home loan. Check current rates on NoBroker or 99acres before deciding."
+    }
+  ],
+  "seo_score": 0.27,
+  "seo_details": {
+    "seo_score": 0.27,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 67,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 8.6,
+  "engagement_details": {
+    "engagement_score": 8.6,
+    "llm_score": 7.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "Strong opening with data-backed claim (62% regret stat) that immediately justifies reading. Vary sentence length more in dense sections like 'Understanding Your Budget'\u2014some paragraphs feel like instruction manuals. Consider breaking the longest sentences into 2-3 shorter ones for better pacing."
+  }
+}

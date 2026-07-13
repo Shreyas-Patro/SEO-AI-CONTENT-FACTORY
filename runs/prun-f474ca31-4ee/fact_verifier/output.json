@@ -1,0 +1,214 @@
+{
+  "article_id": "art-9d0f939f-2c2",
+  "fact_check_score": 0.3,
+  "verification": {
+    "total_claims": 20,
+    "sourced": 6,
+    "unsourced": 11,
+    "conflicting": 3,
+    "overall_score": 0.3,
+    "claims": [
+      {
+        "claim_text": "Electronic City offers entry-level flats at \u20b96,500\u2013\u20b98,500/sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-0253a613-45b",
+        "kb_fact_text": "Electronic City: \u20b95,950\u2013\u20b97,500/sq ft",
+        "reason": "The KB fact shows the range as \u20b95,950\u2013\u20b97,500/sq ft, but the claim states \u20b96,500\u2013\u20b98,500/sq ft; the upper bound of \u20b98,500 exceeds the KB range by more than 10%.",
+        "category": "property",
+        "numeric_value": "\u20b96,500\u2013\u20b98,500/sq ft",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Phase 1 is closer to IT parks, \u20b97,000\u2013\u20b98,500/sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides pricing information for Phase 1 of Electronic City or its proximity to IT parks.",
+        "category": "property",
+        "numeric_value": "\u20b97,000\u2013\u20b98,500/sq ft",
+        "location": "Electronic City Phase 1"
+      },
+      {
+        "claim_text": "Phase 2 (newer, further out, \u20b96,500\u2013\u20b97,500/sq ft)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides pricing information specifically for Phase 2 of Electronic City.",
+        "category": "property",
+        "numeric_value": "\u20b96,500\u2013\u20b97,500/sq ft",
+        "location": "Electronic City Phase 2"
+      },
+      {
+        "claim_text": "Entry-level properties in Electronic City start at \u20b96,500\u2013\u20b97,500/sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8369d193-916",
+        "kb_fact_text": "Electronic City is \u20b96,000\u20137,500/sq ft avg",
+        "reason": "The KB fact shows entry price starting at \u20b96,000/sq ft, but the claim states \u20b96,500/sq ft as the starting point, which is inconsistent with the lower bound.",
+        "category": "property",
+        "numeric_value": "\u20b96,500\u2013\u20b97,500/sq ft",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "A 1 BHK flat of roughly 450\u2013500 sq ft will cost between \u20b929\u2013\u20b937 lakh",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts provide only rental prices for 1 BHK flats (\u20b918,000\u2013\u20b925,000/month) and one purchase price for Sector 1 (\u20b972 lakh), but no purchase price data for a 450\u2013500 sq ft 1 BHK in Electronic City.",
+        "category": "property",
+        "numeric_value": "\u20b929\u2013\u20b937 lakh",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Most banks offer home loans up to 80\u201390% of property value for salaried first-time buyers",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses bank loan-to-value ratios or lending policies for first-time buyers; the provided facts only cover property prices in specific sectors.",
+        "category": "finance",
+        "numeric_value": "80\u201390%",
+        "location": null
+      },
+      {
+        "claim_text": "If you earn \u20b950,000/month, you can typically borrow \u20b920\u2013\u20b925 lakh",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers borrowing eligibility calculations or loan amounts based on monthly income.",
+        "category": "finance",
+        "numeric_value": "\u20b950,000/month",
+        "location": null
+      },
+      {
+        "claim_text": "Most lenders prefer your EMI to be no more than 40\u201350% of your gross monthly income",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses EMI-to-income ratios or lender preferences for debt-to-income thresholds.",
+        "category": "finance",
+        "numeric_value": "40\u201350%",
+        "location": null
+      },
+      {
+        "claim_text": "A 1 BHK in Electronic City typically rents for \u20b910,000\u2013\u20b916,000/month for unfurnished to semi-furnished units",
+        "status": "sourced",
+        "kb_fact_id": "fact-42ca1d96-428",
+        "kb_fact_text": "Typical monthly rent range for a 1BHK in Electronic City is \u20b910,000\u201316,000/month for unfurnished to semi-furnished units in Q1 2026.",
+        "reason": "KB fact directly matches the claim with identical rent range and unit type specifications.",
+        "category": "rental",
+        "numeric_value": "\u20b910,000\u2013\u20b916,000/month",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "some banks will factor in 50\u201380% of projected rental income when calculating eligibility",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses how banks factor rental income into loan eligibility calculations; the provided facts only cover rental yield percentages, not lending policies.",
+        "category": "finance",
+        "numeric_value": "50\u201380%",
+        "location": null
+      },
+      {
+        "claim_text": "Electronic City's average property price has hovered around \u20b97,000\u2013\u20b97,500 per sq ft in recent quarters",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3583e24a-a1f",
+        "kb_fact_text": "In 2025, the average property price in Electronic City is between \u20b95,000 to \u20b95,440 per square foot.",
+        "reason": "KB fact-3583e24a-a1f states 2025 prices are \u20b95,000\u2013\u20b95,440/sq ft, which is significantly lower than the claimed \u20b97,000\u2013\u20b97,500 range, though fact-0d1dbb44-0a4 mentions \u20b97,200 as of 2026, creating conflicting data within the KB itself.",
+        "category": "property",
+        "numeric_value": "\u20b97,000\u2013\u20b97,500 per sq ft",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Electronic City Phase 2 is approximately 18\u201320 km from the IT parks in Phase 1",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention Phase 2 is 18\u201320 km from MG Road and provide commute times between phases, but no fact directly states the distance between Phase 2 and Phase 1 IT parks specifically.",
+        "category": "infrastructure",
+        "numeric_value": "18\u201320 km",
+        "location": "Electronic City Phase 2"
+      },
+      {
+        "claim_text": "commute time of 40\u201350 minutes by car or BMTC bus under normal conditions, extending to 60\u201375 minutes during peak hours",
+        "status": "sourced",
+        "kb_fact_id": "fact-a3dff779-59a",
+        "kb_fact_text": "Electronic City Phase 2 commute time extends to 60\u201375 minutes during heavy traffic.",
+        "reason": "Fact-8629423e-e7b directly supports the 40\u201350 minutes under normal conditions, and fact-a3dff779-59a supports the 60\u201375 minutes during peak/heavy traffic extension.",
+        "category": "infrastructure",
+        "numeric_value": "40\u201350 minutes",
+        "location": "Electronic City Phase 2"
+      },
+      {
+        "claim_text": "If you work in Phase 1 tech parks, Phase 2 may add 20\u201330 minutes to your daily travel",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts provide commute times for Phase 1 (35\u201360 minutes from HSR) and Phase 2 (40\u201350 minutes normal, 60\u201375 minutes peak), no fact explicitly calculates or states the additional time added when traveling between Phase 1 and Phase 2.",
+        "category": "infrastructure",
+        "numeric_value": "20\u201330 minutes",
+        "location": "Electronic City Phase 2"
+      },
+      {
+        "claim_text": "Attibele is approximately 14\u201317 km from Electronic City tech parks",
+        "status": "sourced",
+        "kb_fact_id": "fact-aaa33002-8c2",
+        "kb_fact_text": "Electronic City tech parks are located approximately 14-17 km from Attibele and are reachable in 23-30 minutes by car or BMTC bus under normal conditions.",
+        "reason": "Multiple KB facts (fact-aaa33002-8c2, fact-9b6dc9f3-b3c, fact-7aa02900-6b9) directly confirm the 14\u201317 km distance between Attibele and Electronic City tech parks.",
+        "category": "infrastructure",
+        "numeric_value": "14\u201317 km",
+        "location": "Attibele"
+      },
+      {
+        "claim_text": "reachable in 23\u201330 minutes by car or BMTC bus under normal conditions",
+        "status": "sourced",
+        "kb_fact_id": "fact-aaa33002-8c2",
+        "kb_fact_text": "Electronic City tech parks are located approximately 14-17 km from Attibele and are reachable in 23-30 minutes by car or BMTC bus under normal conditions.",
+        "reason": "KB fact directly matches the claim with identical timeframe and transportation modes.",
+        "category": "infrastructure",
+        "numeric_value": "23\u201330 minutes",
+        "location": "Attibele"
+      },
+      {
+        "claim_text": "Attibele offers newer construction and lower prices (\u20b95,500\u2013\u20b96,500/sq ft)",
+        "status": "sourced",
+        "kb_fact_id": "fact-88e987d9-ccd",
+        "kb_fact_text": "Under-construction projects in Attibele are priced around \u20b95,631 per square foot",
+        "reason": "The claimed price range of \u20b95,500\u2013\u20b96,500/sq ft is consistent with KB facts showing under-construction projects at \u20b95,631/sq ft and property rates around \u20b96,200/sq ft, all within the stated range.",
+        "category": "property",
+        "numeric_value": "\u20b95,500\u2013\u20b96,500/sq ft",
+        "location": "Attibele"
+      },
+      {
+        "claim_text": "Electronic City has seen multiple real estate cycles over the past 15 years",
+        "status": "sourced",
+        "kb_fact_id": "fact-124e25c7-c50",
+        "kb_fact_text": "Electronic City has already seen multiple real estate cycles.",
+        "reason": "KB fact confirms Electronic City has experienced multiple real estate cycles, though the specific '15 years' timeframe is not mentioned in the KB.",
+        "category": "other",
+        "numeric_value": "15 years",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "call the RERA helpline at 080-4949-4949",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a RERA helpline phone number; KB facts only reference the online RERA portal and registration numbers.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "visit the RERA office at Vidhana Soudha, Bangalore",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions a physical RERA office location; all KB facts reference the online portal rera.karnataka.gov.in.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Vidhana Soudha, Bangalore"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

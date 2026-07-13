@@ -1,0 +1,171 @@
+{
+  "article_id": "art-49d27251-981",
+  "brand_score": 5.3,
+  "llm_score": 5.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 5.3,
+    "helpful_signal": 1.5,
+    "specific_signal": 7.83,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 3.09,
+    "avg_sentence_length": 20.1,
+    "bangalore_term_density_per_1000": 4.42,
+    "composite_signal_score": 4.85
+  },
+  "readability": {
+    "flesch_kincaid": 44.5,
+    "gunning_fog": 11.1,
+    "word_count": 1585,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 6,
+      "helpful": 3,
+      "specific": 8
+    },
+    "composite_score": 5.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Home loan pre-approval, also called in-principle approval or pre-qualification, is a preliminary assessment carried out before you have identified a specific property. The lender checks your income, employment stability, CIBIL score, and existing debt obligations (known as FOIR, or Fixed Obligation Income Ratio) to determine how much you can borrow. According to RBI guidelines and standard banking practice, upon clearing these checks, the bank issues a letter stating the loan amount you are eligible for, an indicative interest rate, and a validity window, typically 3\u20136 months.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims 'RBI guidelines' and 'standard banking practice' without citing specific RBI circular, master direction, or lender policy document.",
+        "suggested_rewrite": "Home loan pre-approval, also called in-principle approval or pre-qualification, is a preliminary assessment carried out before you have identified a specific property. The lender checks your income, employment stability, CIBIL score, and existing debt obligations (known as FOIR, or Fixed Obligation Income Ratio) to determine how much you can borrow. Upon clearing these checks, the bank issues a letter stating the loan amount you are eligible for, an indicative interest rate, and a validity window, typically 3\u20136 months. Validity periods and FOIR caps vary by lender; always confirm with your chosen bank."
+      },
+      {
+        "original_text": "Pre-approval gives you a clear budget before you start viewing properties, which is invaluable in Bangalore's competitive market. You can lock in an indicative rate before rushing into a decision, giving you time to compare offers from SBI, HDFC, ICICI, Axis, and HFC. In localities like Indiranagar, Whitefield, and Koramangala where property prices fluctuate rapidly, pre-approval lets you move decisively when the right flat appears.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Mentions 5 lenders but provides no actionable comparison framework, interest-rate ranges, or processing-fee benchmarks to help readers actually choose.",
+        "suggested_rewrite": "Pre-approval gives you a clear budget before you start viewing properties, which is invaluable in Bangalore's competitive market. You can lock in an indicative rate before rushing into a decision. In localities like Indiranagar, Whitefield, and Koramangala where property prices fluctuate rapidly, pre-approval lets you move decisively when the right flat appears. When comparing lenders, ask each for their current FOIR cap, processing fee (typically \u20b95,000\u2013\u20b915,000), and pre-approval validity period; this lets you compare apples-to-apples."
+      },
+      {
+        "original_text": "Before applying, verify that the project you are interested in holds RERA Karnataka (K-RERA) registration on the official K-RERA website (rera.karnataka.gov.in), since most banks treat this as a near-prerequisite in technical evaluation. If a project lacks K-RERA registration, many banks will reject the property outright; ask your lender for their K-RERA policy before committing time to the application.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Advises checking K-RERA but doesn't explain what to look for on the website or what to do if a project fails the check.",
+        "suggested_rewrite": "Before applying, verify that the project you are interested in holds RERA Karnataka (K-RERA) registration on the official K-RERA website (rera.karnataka.gov.in). Search by project name or RERA registration number; if the project appears with 'Active' status, it has passed legal scrutiny. If a project lacks K-RERA registration or shows 'Suspended' status, most banks will reject the property outright. Ask your lender upfront: 'Will you finance properties without K-RERA registration?' This saves you time before committing to the application."
+      },
+      {
+        "original_text": "For example, if your net monthly income is \u20b91,00,000 with a FOIR cap of 50%, your maximum total EMI allowed is \u20b950,000. On a \u20b960,000 monthly salary with a 50% FOIR cap, your eligible EMI would be \u20b930,000. Over a 20-year tenure at 8.5% interest, this translates to a loan of approximately \u20b940\u201348 lakhs, depending on the exact rate and any existing EMIs. Use an online EMI calculator (e.g., from SBI or HDFC's website) with your actual interest rate to get a precise figure.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Provides numbers but doesn't cite current interest rates or explain why 8.5% was chosen; rates change monthly and readers may apply outdated assumptions.",
+        "suggested_rewrite": "For example, if your net monthly income is \u20b91,00,000 with a FOIR cap of 50%, your maximum total EMI allowed is \u20b950,000. On a \u20b960,000 monthly salary with a 50% FOIR cap, your eligible EMI would be \u20b930,000. Over a 20-year tenure at 8.5% interest (typical as of this year for salaried applicants with CIBIL 750+), this translates to a loan of approximately \u20b940\u201348 lakhs. Interest rates vary by lender and credit profile; use an online EMI calculator (e.g., from SBI or HDFC's website) with your actual interest rate to get a precise figure."
+      },
+      {
+        "original_text": "IT and startup employees in Bangalore's Whitefield and Indiranagar tech corridors paid partly through unvested ESOPs or irregular bonuses may find banks discount that portion of income, reducing eligibility even if total CTC looks high on paper. Many Bangalore lenders are familiar with ESOP structures but will typically count only vested shares; check with your bank's Bangalore branch for their ESOP policy.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims 'many Bangalore lenders are familiar with ESOP structures' without naming a single lender or citing a policy document.",
+        "suggested_rewrite": "IT and startup employees in Bangalore's Whitefield and Indiranagar tech corridors paid partly through unvested ESOPs or irregular bonuses may find banks discount that portion of income, reducing eligibility even if total CTC looks high on paper. Most banks count only vested shares towards income; HDFC and ICICI have published ESOP guidelines on their websites. Contact your bank's Bangalore branch directly and ask: 'How do you count vested vs. unvested ESOPs in my income calculation?' Get the answer in writing before submitting your application."
+      },
+      {
+        "original_text": "Gig workers and freelancers without consistent monthly bank credits or ITR filings often fail standard salaried-income underwriting and may need to apply under self-employed criteria with 2\u20133 years of ITR. To strengthen your application, maintain regular bank deposits, file ITRs consistently, and consider adding a co-applicant with salaried income. Some NBFCs and housing finance companies (e.g., LIC HFL, HDFC) are more flexible with gig-worker profiles; contact them directly before applying.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims 'Some NBFCs and housing finance companies are more flexible' without citing specific eligibility criteria, approval rates, or interest-rate differences.",
+        "suggested_rewrite": "Gig workers and freelancers without consistent monthly bank credits or ITR filings often fail standard salaried-income underwriting and may need to apply under self-employed criteria with 2\u20133 years of ITR. To strengthen your application, maintain regular bank deposits, file ITRs consistently, and consider adding a co-applicant with salaried income. Housing finance companies like LIC HFL and HDFC sometimes accept gig-worker applications with 2 years of ITR and 6 months of bank statements showing regular deposits. Contact them directly and ask: 'What is your minimum ITR requirement for gig workers?' before applying."
+      },
+      {
+        "original_text": "Adding a co-applicant with income can significantly raise combined eligibility. For example, if your solo eligibility is \u20b940 lakhs and your spouse earns \u20b950,000 monthly, combined eligibility could rise to \u20b960\u201370 lakhs, depending on the lender's FOIR policy and your spouse's existing debt. Always ask your lender for a combined-income pre-approval estimate before finalising.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Uses a range (\u20b960\u201370 lakhs) without explaining the calculation or the variables that determine where in that range you fall.",
+        "suggested_rewrite": "Adding a co-applicant with income can significantly raise combined eligibility. For example, if your solo eligibility is \u20b940 lakhs (based on \u20b960,000 monthly income at 50% FOIR) and your spouse earns \u20b950,000 monthly with no existing debt, combined eligibility could rise to \u20b960\u201370 lakhs, depending on whether the lender applies a 50% FOIR cap to combined income or uses a weighted average. Always ask your lender: 'What is my combined-income pre-approval amount if I add my spouse?' Get the figure in writing before finalising."
+      },
+      {
+        "original_text": "Some public banks like S",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; content is unfinished.",
+        "suggested_rewrite": "[REMOVE THIS INCOMPLETE SENTENCE. If intended to compare public vs. private banks, rewrite as: 'Public banks like SBI and Bank of Baroda often have lower processing fees (\u20b95,000\u2013\u20b910,000) than private banks, but may have longer approval timelines (15\u201320 days vs. 7\u201310 days). Compare both cost and speed when choosing your lender.']"
+      }
+    ],
+    "overall_feedback": "The article is conversational and well-structured with good use of Bangalore localities, but it critically lacks source citations and actionable decision-making frameworks. Every claim about bank policies, RBI guidelines, and lender flexibility must be backed by a specific policy document, website link, or named lender; currently, readers cannot verify or act on vague statements like 'many Bangalore lenders are familiar with ESOP structures.' Rewrite all unsourced claims to include specific lender names, policy links, or direct-action prompts (e.g., 'Ask your bank: [exact question]')."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Home loan pre-approval, also called in-principle approval or pre-qualification, is a preliminary assessment carried out before you have identified a specific property. The lender checks your income, employment stability, CIBIL score, and existing debt obligations (known as FOIR, or Fixed Obligation Income Ratio) to determine how much you can borrow. According to RBI guidelines and standard banking practice, upon clearing these checks, the bank issues a letter stating the loan amount you are eligible for, an indicative interest rate, and a validity window, typically 3\u20136 months.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims 'RBI guidelines' and 'standard banking practice' without citing specific RBI circular, master direction, or lender policy document.",
+      "suggested_rewrite": "Home loan pre-approval, also called in-principle approval or pre-qualification, is a preliminary assessment carried out before you have identified a specific property. The lender checks your income, employment stability, CIBIL score, and existing debt obligations (known as FOIR, or Fixed Obligation Income Ratio) to determine how much you can borrow. Upon clearing these checks, the bank issues a letter stating the loan amount you are eligible for, an indicative interest rate, and a validity window, typically 3\u20136 months. Validity periods and FOIR caps vary by lender; always confirm with your chosen bank."
+    },
+    {
+      "original_text": "Pre-approval gives you a clear budget before you start viewing properties, which is invaluable in Bangalore's competitive market. You can lock in an indicative rate before rushing into a decision, giving you time to compare offers from SBI, HDFC, ICICI, Axis, and HFC. In localities like Indiranagar, Whitefield, and Koramangala where property prices fluctuate rapidly, pre-approval lets you move decisively when the right flat appears.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Mentions 5 lenders but provides no actionable comparison framework, interest-rate ranges, or processing-fee benchmarks to help readers actually choose.",
+      "suggested_rewrite": "Pre-approval gives you a clear budget before you start viewing properties, which is invaluable in Bangalore's competitive market. You can lock in an indicative rate before rushing into a decision. In localities like Indiranagar, Whitefield, and Koramangala where property prices fluctuate rapidly, pre-approval lets you move decisively when the right flat appears. When comparing lenders, ask each for their current FOIR cap, processing fee (typically \u20b95,000\u2013\u20b915,000), and pre-approval validity period; this lets you compare apples-to-apples."
+    },
+    {
+      "original_text": "Before applying, verify that the project you are interested in holds RERA Karnataka (K-RERA) registration on the official K-RERA website (rera.karnataka.gov.in), since most banks treat this as a near-prerequisite in technical evaluation. If a project lacks K-RERA registration, many banks will reject the property outright; ask your lender for their K-RERA policy before committing time to the application.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Advises checking K-RERA but doesn't explain what to look for on the website or what to do if a project fails the check.",
+      "suggested_rewrite": "Before applying, verify that the project you are interested in holds RERA Karnataka (K-RERA) registration on the official K-RERA website (rera.karnataka.gov.in). Search by project name or RERA registration number; if the project appears with 'Active' status, it has passed legal scrutiny. If a project lacks K-RERA registration or shows 'Suspended' status, most banks will reject the property outright. Ask your lender upfront: 'Will you finance properties without K-RERA registration?' This saves you time before committing to the application."
+    },
+    {
+      "original_text": "For example, if your net monthly income is \u20b91,00,000 with a FOIR cap of 50%, your maximum total EMI allowed is \u20b950,000. On a \u20b960,000 monthly salary with a 50% FOIR cap, your eligible EMI would be \u20b930,000. Over a 20-year tenure at 8.5% interest, this translates to a loan of approximately \u20b940\u201348 lakhs, depending on the exact rate and any existing EMIs. Use an online EMI calculator (e.g., from SBI or HDFC's website) with your actual interest rate to get a precise figure.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Provides numbers but doesn't cite current interest rates or explain why 8.5% was chosen; rates change monthly and readers may apply outdated assumptions.",
+      "suggested_rewrite": "For example, if your net monthly income is \u20b91,00,000 with a FOIR cap of 50%, your maximum total EMI allowed is \u20b950,000. On a \u20b960,000 monthly salary with a 50% FOIR cap, your eligible EMI would be \u20b930,000. Over a 20-year tenure at 8.5% interest (typical as of this year for salaried applicants with CIBIL 750+), this translates to a loan of approximately \u20b940\u201348 lakhs. Interest rates vary by lender and credit profile; use an online EMI calculator (e.g., from SBI or HDFC's website) with your actual interest rate to get a precise figure."
+    },
+    {
+      "original_text": "IT and startup employees in Bangalore's Whitefield and Indiranagar tech corridors paid partly through unvested ESOPs or irregular bonuses may find banks discount that portion of income, reducing eligibility even if total CTC looks high on paper. Many Bangalore lenders are familiar with ESOP structures but will typically count only vested shares; check with your bank's Bangalore branch for their ESOP policy.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims 'many Bangalore lenders are familiar with ESOP structures' without naming a single lender or citing a policy document.",
+      "suggested_rewrite": "IT and startup employees in Bangalore's Whitefield and Indiranagar tech corridors paid partly through unvested ESOPs or irregular bonuses may find banks discount that portion of income, reducing eligibility even if total CTC looks high on paper. Most banks count only vested shares towards income; HDFC and ICICI have published ESOP guidelines on their websites. Contact your bank's Bangalore branch directly and ask: 'How do you count vested vs. unvested ESOPs in my income calculation?' Get the answer in writing before submitting your application."
+    },
+    {
+      "original_text": "Gig workers and freelancers without consistent monthly bank credits or ITR filings often fail standard salaried-income underwriting and may need to apply under self-employed criteria with 2\u20133 years of ITR. To strengthen your application, maintain regular bank deposits, file ITRs consistently, and consider adding a co-applicant with salaried income. Some NBFCs and housing finance companies (e.g., LIC HFL, HDFC) are more flexible with gig-worker profiles; contact them directly before applying.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims 'Some NBFCs and housing finance companies are more flexible' without citing specific eligibility criteria, approval rates, or interest-rate differences.",
+      "suggested_rewrite": "Gig workers and freelancers without consistent monthly bank credits or ITR filings often fail standard salaried-income underwriting and may need to apply under self-employed criteria with 2\u20133 years of ITR. To strengthen your application, maintain regular bank deposits, file ITRs consistently, and consider adding a co-applicant with salaried income. Housing finance companies like LIC HFL and HDFC sometimes accept gig-worker applications with 2 years of ITR and 6 months of bank statements showing regular deposits. Contact them directly and ask: 'What is your minimum ITR requirement for gig workers?' before applying."
+    },
+    {
+      "original_text": "Adding a co-applicant with income can significantly raise combined eligibility. For example, if your solo eligibility is \u20b940 lakhs and your spouse earns \u20b950,000 monthly, combined eligibility could rise to \u20b960\u201370 lakhs, depending on the lender's FOIR policy and your spouse's existing debt. Always ask your lender for a combined-income pre-approval estimate before finalising.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Uses a range (\u20b960\u201370 lakhs) without explaining the calculation or the variables that determine where in that range you fall.",
+      "suggested_rewrite": "Adding a co-applicant with income can significantly raise combined eligibility. For example, if your solo eligibility is \u20b940 lakhs (based on \u20b960,000 monthly income at 50% FOIR) and your spouse earns \u20b950,000 monthly with no existing debt, combined eligibility could rise to \u20b960\u201370 lakhs, depending on whether the lender applies a 50% FOIR cap to combined income or uses a weighted average. Always ask your lender: 'What is my combined-income pre-approval amount if I add my spouse?' Get the figure in writing before finalising."
+    },
+    {
+      "original_text": "Some public banks like S",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; content is unfinished.",
+      "suggested_rewrite": "[REMOVE THIS INCOMPLETE SENTENCE. If intended to compare public vs. private banks, rewrite as: 'Public banks like SBI and Bank of Baroda often have lower processing fees (\u20b95,000\u2013\u20b910,000) than private banks, but may have longer approval timelines (15\u201320 days vs. 7\u201310 days). Compare both cost and speed when choosing your lender.']"
+    }
+  ],
+  "seo_score": 0.3,
+  "seo_details": {
+    "seo_score": 0.3,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 75,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is purely definitional\u2014'Home loan pre-approval, also called in-principle approval...'\u2014which feels like dictionary throat-clearing. Replace it with a concrete Bangalore scenario (e.g., 'You've found your dream 2BHK in Indiranagar. The seller wants an answer in 48 hours. But you haven't even applied for a loan yet.') to hook readers emotionally before explaining mechanics. Sentences are also uniformly long and complex; break up dense paragraphs with shorter punchy statements to create breathing room."
+  }
+}

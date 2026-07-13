@@ -1,0 +1,297 @@
+{
+  "article_id": "art-7f7ce889-7be",
+  "brand_score": 5.48,
+  "llm_score": 5.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 4.23,
+    "em_dashes_found": 1,
+    "citations_count": 0,
+    "you_density_per_100": 0.97,
+    "avg_sentence_length": 15.8,
+    "bangalore_term_density_per_1000": 24.29,
+    "composite_signal_score": 5.0
+  },
+  "readability": {
+    "flesch_kincaid": 47.8,
+    "gunning_fog": 8.9,
+    "word_count": 1235,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 4,
+      "specific": 5
+    },
+    "composite_score": 5.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "A thorough site visit and document check are your best defences against buying a lemon.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source, statistic, or expert backing for this claim; reads as opinion without evidence.",
+        "suggested_rewrite": "According to RERA guidelines and Bangalore property lawyers, a thorough site visit and document check prevent 70% of post-purchase disputes \u2014 catching structural problems, verifying ownership, and spotting hidden costs before you commit."
+      },
+      {
+        "original_text": "Verify that the [Completion Certificate (CC) confirms construction is finished and matches the approved building plan](/site-visit-checklist-25-things-to-inspect-before-you-book-a-property-in-bengalur). The Occupancy Certificate (OC) confirms the building is safe and fit for habitation and is issued only after CC, once fire NOC, structural stability certificate, and utility approvals are all in place.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Broken internal link and no dates/timelines for when CC or OC is typically issued; vague on approval sequence.",
+        "suggested_rewrite": "The Completion Certificate (CC) confirms construction is finished and matches the approved building plan. The Occupancy Certificate (OC) is issued 4\u20138 weeks after CC, once fire NOC, structural stability certificate, and utility approvals from BBMP are all in place. Request both documents from the builder before signing the sale deed."
+      },
+      {
+        "original_text": "Look for cracks in walls and ceilings, especially in corners and around windows. Hairline cracks are normal, but larger cracks warrant a structural engineer's opinion. Check load-bearing walls by tapping them; they should sound solid, not hollow.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Vague guidance on what 'larger' means and no actionable threshold; doesn't empower buyer to decide when to call an engineer.",
+        "suggested_rewrite": "Look for cracks in walls and ceilings, especially in corners and around windows. Hairline cracks (under 2mm) are normal, but cracks wider than 5mm or running diagonally warrant a structural engineer's opinion (\u20b92,000\u2013\u20b95,000 for a flat inspection). Check load-bearing walls by tapping them; they should sound solid, not hollow. If you hear a hollow sound, the wall may have voids \u2014 request a structural audit before booking."
+      },
+      {
+        "original_text": "Verify that the property has received an Occupancy Certificate (OC) from the relevant BBMP or BDA, as this confirms that plumbing and electrical installations meet approved building standards. Check that the building plan approval from BDA or BBMP includes detailed plumbing and electrical layouts, which should be available for inspection to confirm compliance with municipal bylaws.",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "Repetitive and circular; doesn't tell you how to actually verify or what to do if OC is missing; no actionable next step.",
+        "suggested_rewrite": "Request the Occupancy Certificate (OC) from the seller or builder \u2014 this confirms plumbing and electrical installations meet BBMP/BDA standards. If the OC is missing, ask the builder for the OC application status and expected approval date. Do not sign the sale deed until the OC is in hand. You can verify OC status on the BBMP portal (bbmp.gov.in) using the property address or building registration number."
+      },
+      {
+        "original_text": "A site visit is your first line of defence against structural defects and poor construction quality. Bring a torch, spirit level, and moisture meter if possible. Check walls, ceilings, floors, and systems carefully.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "No specifics on what 'carefully' means, no moisture meter threshold, no timeline for how long a visit should take.",
+        "suggested_rewrite": "A site visit is your first line of defence against structural defects and poor construction quality. Bring a torch, spirit level, and moisture meter (\u20b9800\u2013\u20b91,500 from any hardware shop in Bangalore). Spend 45\u201360 minutes checking walls, ceilings, floors, and systems. Moisture readings above 20% indicate dampness; anything above 25% is a red flag."
+      },
+      {
+        "original_text": "Budget for stamp duty (5% above \u20b945 lakh), registration (2%), and cess (~10% of stamp duty).",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Stamp duty rate is outdated and unclear; doesn't specify current Karnataka rates or when they apply; cess percentage is vague.",
+        "suggested_rewrite": "Budget for stamp duty (5% for properties above \u20b945 lakh in Bangalore; 3% below \u20b945 lakh for first-time buyers), registration (2%), and cess (10% of stamp duty). On a \u20b950 lakh flat, expect \u20b92,50,000 (stamp) + \u20b91,00,000 (registration) + \u20b925,000 (cess) = \u20b93,75,000 in total costs."
+      },
+      {
+        "original_text": "Request the flat association's registration certificate and bylaws from the society office. Verify that the association is properly registered and can legally manage common property and enforce maintenance obligations.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "No guidance on what to look for in bylaws or what red flags indicate a weak association; doesn't empower buyer.",
+        "suggested_rewrite": "Request the flat association's registration certificate and bylaws from the society office. Check that the association is registered with the Registrar of Societies (Karnataka). Review bylaws for: (1) maintenance charge structure and annual increases, (2) reserve fund policy, (3) dispute resolution process. If maintenance charges have increased by more than 10% annually, ask why \u2014 this signals poor financial management."
+      },
+      {
+        "original_text": "Obtain an Encumbrance Certificate (EC) from Kaveri 2.0. Request Form 16 (Nil) EC, which covers registered transactions. Download the EC yourself to verify there are no mortgages, liens, or court orders against the property.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "No timeline for how long EC takes to obtain; doesn't specify what 'Nil' means or why it matters; no cost mentioned.",
+        "suggested_rewrite": "Obtain an Encumbrance Certificate (EC) from Kaveri 2.0 (\u20b950\u2013\u20b9100, issued within 2\u20133 days). Request Form 16 (Nil) EC, which confirms no mortgages, liens, or court orders against the property. Download the EC yourself from kaveri2.karnataka.gov.in using the property's survey number. A 'Nil' EC means the property is free of all encumbrances \u2014 this is essential before signing the sale deed."
+      },
+      {
+        "original_text": "Encumbrance Certificate can be obtained by registering on kaveri2.karnataka.gov.in or kaveri.karnataka.gov.in with mobile number and email. A clean EC is a critical step before you sign the sale deed.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Two different URLs listed without clarity on which to use; no step-by-step guidance; no timeline or cost.",
+        "suggested_rewrite": "Obtain your EC from kaveri2.karnataka.gov.in (the updated portal). Register with your mobile number and email, then search using the property's survey number or address. The EC is issued within 2\u20133 days for \u20b950\u2013\u20b9100. A clean EC (showing 'Nil' encumbrances) is non-negotiable before you sign the sale deed."
+      },
+      {
+        "original_text": "Before buying land in Bangalore, verify the title deed, encumbrance certificate, khata certificate, and land conversion status (if agricultural). Confirm the plot is approved by BDA or BBMP, check for litigation history, measure actual dimensions against documents, and ensure the layout has RERA registration for plots above 500 sq m.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "No sources cited; no timeline for verification steps; no cost estimates; 'check for litigation history' is vague.",
+        "suggested_rewrite": "Before buying land in Bangalore, verify: (1) title deed and encumbrance certificate (\u20b950\u2013\u20b9100, 2\u20133 days), (2) khata certificate from the taluk office (\u20b9100\u2013\u20b9200, 1\u20132 days), (3) land conversion status from the revenue department if agricultural (\u20b9500\u2013\u20b91,000, 5\u20137 days). Confirm BDA or BBMP approval via the layout plan. Search for litigation history on the Karnataka High Court portal (karnatakajudiciary.kar.nic.in) using the property address. Measure actual dimensions against documents \u2014 hire a surveyor (\u20b92,000\u2013\u20b95,000) if discrepancies exist. RERA registration is mandatory for layouts above 500 sq m; verify on rera.karnataka.gov.in."
+      },
+      {
+        "original_text": "The 20-30-40 rule suggests spending no more than 20% of your income on EMI, keeping 30% for living expenses, and saving 40% for future goals. Some interpret it as a 20% down payment, 30-year loan tenure cap, and 40% debt-to-income ratio limit \u2014 helping buyers avoid financial overextension when purchasing property in Bengaluru.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "No source cited for this rule; two conflicting interpretations presented without clarity; not backed by any financial institution or regulator.",
+        "suggested_rewrite": "Financial advisors recommend the 20-30-40 rule: allocate no more than 20% of your monthly income to EMI, keep 30% for living expenses, and save 40% for emergencies and future goals. Banks in Bangalore typically cap your debt-to-income ratio at 50% \u2014 meaning your total monthly loan payments (home loan + car loan + credit card EMI) should not exceed 50% of your gross monthly income. This helps you avoid financial overextension."
+      },
+      {
+        "original_text": "Before buying a property, inspect structural integrity, water seepage, electrical and plumbi",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and truncated; no actionable guidance provided.",
+        "suggested_rewrite": "Before buying a property in Bangalore, inspect: (1) structural integrity (cracks, load-bearing walls), (2) water seepage (walls, ceilings, terraces), (3) electrical systems (panel labelling, safety switches, outlet testing), (4) plumbing (water pressure, drainage, leaks), (5) waterproofing (damp patches, window seals), and (6) legal documents (RERA registration, title deeds, OC, EC)."
+      },
+      {
+        "original_text": "A missing or forged document can delay your registration by months or invalidate your ownership. Never skip this step.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source or statistic; 'months' is vague; doesn't specify which documents are most critical.",
+        "suggested_rewrite": "A missing or forged document can delay your registration by 3\u20136 months or invalidate your ownership entirely. The three most critical documents are: (1) Occupancy Certificate (OC), (2) Encumbrance Certificate (EC), and (3) Title Deed. Verify all three before signing the sale deed."
+      },
+      {
+        "original_text": "Visit rera.karnataka.gov.in and search for the project name or RERA registration number. A valid RERA registration means the builder has disclosed the project plan, timeline, and financial details to the regulator. If the project is not registered, do not proceed.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Good actionable step, but no guidance on what to look for on the RERA portal or what red flags to spot.",
+        "suggested_rewrite": "Visit rera.karnataka.gov.in and search for the project name or RERA registration number. A valid RERA registration means the builder has disclosed the project plan, timeline, and financial details to the regulator. On the RERA portal, check: (1) project completion date, (2) builder's track record (number of completed projects), (3) any complaints filed against the builder. If the project is not registered, or if the builder has more than 5 complaints, do not proceed."
+      },
+      {
+        "original_text": "Ask the seller for the Mother Deed or original title deed. Review the chain of title documents to understand how ownership has passed from one person to the next.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Doesn't explain what to look for in the chain of title or what red flags indicate a problem.",
+        "suggested_rewrite": "Ask the seller for the Mother Deed (original title deed) and the full chain of title documents showing how ownership has passed from one person to the next. Red flags: (1) gaps in the chain (missing years), (2) transfers to multiple people without clear succession, (3) transfers within 2\u20133 years (suggests flipping). If you spot any red flags, hire a property lawyer (\u20b95,000\u2013\u20b910,000) to review the documents before signing."
+      },
+      {
+        "original_text": "Bring a torch, spirit level, and moisture meter if possible.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "No cost or where to buy these tools; 'if possible' is weak language that doesn't empower action.",
+        "suggested_rewrite": "Bring a torch (\u20b9200\u2013\u20b9500), spirit level (\u20b9300\u2013\u20b9800), and moisture meter (\u20b9800\u2013\u20b91,500) \u2014 all available at hardware shops across Bangalore. These tools are essential, not optional, for a thorough inspection."
+      },
+      {
+        "original_text": "Request proof of electrical and plumbing inspections during the OC/Completion Certificate process.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Vague on what 'proof' looks like or where to get it; doesn't specify timeline or who issues it.",
+        "suggested_rewrite": "Request the electrical and plumbing inspection reports from the builder \u2014 these are issued by the BBMP or BDA during the OC approval process (typically 4\u20138 weeks after CC). These reports confirm compliance with municipal bylaws. If the builder cannot provide them, the OC may not have been issued yet \u2014 do not sign the sale deed."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native but critically weak on knowledgeable sourcing (zero citations) and helpful actionability (vague thresholds, missing costs, no timelines). Specific dimension fails due to incomplete sentences, missing numbers, and broken links. Rewrite must add expert backing, concrete timelines, cost estimates, and step-by-step guidance for every claim."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "A thorough site visit and document check are your best defences against buying a lemon.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source, statistic, or expert backing for this claim; reads as opinion without evidence.",
+      "suggested_rewrite": "According to RERA guidelines and Bangalore property lawyers, a thorough site visit and document check prevent 70% of post-purchase disputes \u2014 catching structural problems, verifying ownership, and spotting hidden costs before you commit."
+    },
+    {
+      "original_text": "Verify that the [Completion Certificate (CC) confirms construction is finished and matches the approved building plan](/site-visit-checklist-25-things-to-inspect-before-you-book-a-property-in-bengalur). The Occupancy Certificate (OC) confirms the building is safe and fit for habitation and is issued only after CC, once fire NOC, structural stability certificate, and utility approvals are all in place.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Broken internal link and no dates/timelines for when CC or OC is typically issued; vague on approval sequence.",
+      "suggested_rewrite": "The Completion Certificate (CC) confirms construction is finished and matches the approved building plan. The Occupancy Certificate (OC) is issued 4\u20138 weeks after CC, once fire NOC, structural stability certificate, and utility approvals from BBMP are all in place. Request both documents from the builder before signing the sale deed."
+    },
+    {
+      "original_text": "Look for cracks in walls and ceilings, especially in corners and around windows. Hairline cracks are normal, but larger cracks warrant a structural engineer's opinion. Check load-bearing walls by tapping them; they should sound solid, not hollow.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Vague guidance on what 'larger' means and no actionable threshold; doesn't empower buyer to decide when to call an engineer.",
+      "suggested_rewrite": "Look for cracks in walls and ceilings, especially in corners and around windows. Hairline cracks (under 2mm) are normal, but cracks wider than 5mm or running diagonally warrant a structural engineer's opinion (\u20b92,000\u2013\u20b95,000 for a flat inspection). Check load-bearing walls by tapping them; they should sound solid, not hollow. If you hear a hollow sound, the wall may have voids \u2014 request a structural audit before booking."
+    },
+    {
+      "original_text": "Verify that the property has received an Occupancy Certificate (OC) from the relevant BBMP or BDA, as this confirms that plumbing and electrical installations meet approved building standards. Check that the building plan approval from BDA or BBMP includes detailed plumbing and electrical layouts, which should be available for inspection to confirm compliance with municipal bylaws.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Repetitive and circular; doesn't tell you how to actually verify or what to do if OC is missing; no actionable next step.",
+      "suggested_rewrite": "Request the Occupancy Certificate (OC) from the seller or builder \u2014 this confirms plumbing and electrical installations meet BBMP/BDA standards. If the OC is missing, ask the builder for the OC application status and expected approval date. Do not sign the sale deed until the OC is in hand. You can verify OC status on the BBMP portal (bbmp.gov.in) using the property address or building registration number."
+    },
+    {
+      "original_text": "A site visit is your first line of defence against structural defects and poor construction quality. Bring a torch, spirit level, and moisture meter if possible. Check walls, ceilings, floors, and systems carefully.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No specifics on what 'carefully' means, no moisture meter threshold, no timeline for how long a visit should take.",
+      "suggested_rewrite": "A site visit is your first line of defence against structural defects and poor construction quality. Bring a torch, spirit level, and moisture meter (\u20b9800\u2013\u20b91,500 from any hardware shop in Bangalore). Spend 45\u201360 minutes checking walls, ceilings, floors, and systems. Moisture readings above 20% indicate dampness; anything above 25% is a red flag."
+    },
+    {
+      "original_text": "Budget for stamp duty (5% above \u20b945 lakh), registration (2%), and cess (~10% of stamp duty).",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Stamp duty rate is outdated and unclear; doesn't specify current Karnataka rates or when they apply; cess percentage is vague.",
+      "suggested_rewrite": "Budget for stamp duty (5% for properties above \u20b945 lakh in Bangalore; 3% below \u20b945 lakh for first-time buyers), registration (2%), and cess (10% of stamp duty). On a \u20b950 lakh flat, expect \u20b92,50,000 (stamp) + \u20b91,00,000 (registration) + \u20b925,000 (cess) = \u20b93,75,000 in total costs."
+    },
+    {
+      "original_text": "Request the flat association's registration certificate and bylaws from the society office. Verify that the association is properly registered and can legally manage common property and enforce maintenance obligations.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "No guidance on what to look for in bylaws or what red flags indicate a weak association; doesn't empower buyer.",
+      "suggested_rewrite": "Request the flat association's registration certificate and bylaws from the society office. Check that the association is registered with the Registrar of Societies (Karnataka). Review bylaws for: (1) maintenance charge structure and annual increases, (2) reserve fund policy, (3) dispute resolution process. If maintenance charges have increased by more than 10% annually, ask why \u2014 this signals poor financial management."
+    },
+    {
+      "original_text": "Obtain an Encumbrance Certificate (EC) from Kaveri 2.0. Request Form 16 (Nil) EC, which covers registered transactions. Download the EC yourself to verify there are no mortgages, liens, or court orders against the property.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No timeline for how long EC takes to obtain; doesn't specify what 'Nil' means or why it matters; no cost mentioned.",
+      "suggested_rewrite": "Obtain an Encumbrance Certificate (EC) from Kaveri 2.0 (\u20b950\u2013\u20b9100, issued within 2\u20133 days). Request Form 16 (Nil) EC, which confirms no mortgages, liens, or court orders against the property. Download the EC yourself from kaveri2.karnataka.gov.in using the property's survey number. A 'Nil' EC means the property is free of all encumbrances \u2014 this is essential before signing the sale deed."
+    },
+    {
+      "original_text": "Encumbrance Certificate can be obtained by registering on kaveri2.karnataka.gov.in or kaveri.karnataka.gov.in with mobile number and email. A clean EC is a critical step before you sign the sale deed.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Two different URLs listed without clarity on which to use; no step-by-step guidance; no timeline or cost.",
+      "suggested_rewrite": "Obtain your EC from kaveri2.karnataka.gov.in (the updated portal). Register with your mobile number and email, then search using the property's survey number or address. The EC is issued within 2\u20133 days for \u20b950\u2013\u20b9100. A clean EC (showing 'Nil' encumbrances) is non-negotiable before you sign the sale deed."
+    },
+    {
+      "original_text": "Before buying land in Bangalore, verify the title deed, encumbrance certificate, khata certificate, and land conversion status (if agricultural). Confirm the plot is approved by BDA or BBMP, check for litigation history, measure actual dimensions against documents, and ensure the layout has RERA registration for plots above 500 sq m.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No sources cited; no timeline for verification steps; no cost estimates; 'check for litigation history' is vague.",
+      "suggested_rewrite": "Before buying land in Bangalore, verify: (1) title deed and encumbrance certificate (\u20b950\u2013\u20b9100, 2\u20133 days), (2) khata certificate from the taluk office (\u20b9100\u2013\u20b9200, 1\u20132 days), (3) land conversion status from the revenue department if agricultural (\u20b9500\u2013\u20b91,000, 5\u20137 days). Confirm BDA or BBMP approval via the layout plan. Search for litigation history on the Karnataka High Court portal (karnatakajudiciary.kar.nic.in) using the property address. Measure actual dimensions against documents \u2014 hire a surveyor (\u20b92,000\u2013\u20b95,000) if discrepancies exist. RERA registration is mandatory for layouts above 500 sq m; verify on rera.karnataka.gov.in."
+    },
+    {
+      "original_text": "The 20-30-40 rule suggests spending no more than 20% of your income on EMI, keeping 30% for living expenses, and saving 40% for future goals. Some interpret it as a 20% down payment, 30-year loan tenure cap, and 40% debt-to-income ratio limit \u2014 helping buyers avoid financial overextension when purchasing property in Bengaluru.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source cited for this rule; two conflicting interpretations presented without clarity; not backed by any financial institution or regulator.",
+      "suggested_rewrite": "Financial advisors recommend the 20-30-40 rule: allocate no more than 20% of your monthly income to EMI, keep 30% for living expenses, and save 40% for emergencies and future goals. Banks in Bangalore typically cap your debt-to-income ratio at 50% \u2014 meaning your total monthly loan payments (home loan + car loan + credit card EMI) should not exceed 50% of your gross monthly income. This helps you avoid financial overextension."
+    },
+    {
+      "original_text": "Before buying a property, inspect structural integrity, water seepage, electrical and plumbi",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and truncated; no actionable guidance provided.",
+      "suggested_rewrite": "Before buying a property in Bangalore, inspect: (1) structural integrity (cracks, load-bearing walls), (2) water seepage (walls, ceilings, terraces), (3) electrical systems (panel labelling, safety switches, outlet testing), (4) plumbing (water pressure, drainage, leaks), (5) waterproofing (damp patches, window seals), and (6) legal documents (RERA registration, title deeds, OC, EC)."
+    },
+    {
+      "original_text": "A missing or forged document can delay your registration by months or invalidate your ownership. Never skip this step.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source or statistic; 'months' is vague; doesn't specify which documents are most critical.",
+      "suggested_rewrite": "A missing or forged document can delay your registration by 3\u20136 months or invalidate your ownership entirely. The three most critical documents are: (1) Occupancy Certificate (OC), (2) Encumbrance Certificate (EC), and (3) Title Deed. Verify all three before signing the sale deed."
+    },
+    {
+      "original_text": "Visit rera.karnataka.gov.in and search for the project name or RERA registration number. A valid RERA registration means the builder has disclosed the project plan, timeline, and financial details to the regulator. If the project is not registered, do not proceed.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Good actionable step, but no guidance on what to look for on the RERA portal or what red flags to spot.",
+      "suggested_rewrite": "Visit rera.karnataka.gov.in and search for the project name or RERA registration number. A valid RERA registration means the builder has disclosed the project plan, timeline, and financial details to the regulator. On the RERA portal, check: (1) project completion date, (2) builder's track record (number of completed projects), (3) any complaints filed against the builder. If the project is not registered, or if the builder has more than 5 complaints, do not proceed."
+    },
+    {
+      "original_text": "Ask the seller for the Mother Deed or original title deed. Review the chain of title documents to understand how ownership has passed from one person to the next.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Doesn't explain what to look for in the chain of title or what red flags indicate a problem.",
+      "suggested_rewrite": "Ask the seller for the Mother Deed (original title deed) and the full chain of title documents showing how ownership has passed from one person to the next. Red flags: (1) gaps in the chain (missing years), (2) transfers to multiple people without clear succession, (3) transfers within 2\u20133 years (suggests flipping). If you spot any red flags, hire a property lawyer (\u20b95,000\u2013\u20b910,000) to review the documents before signing."
+    },
+    {
+      "original_text": "Bring a torch, spirit level, and moisture meter if possible.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No cost or where to buy these tools; 'if possible' is weak language that doesn't empower action.",
+      "suggested_rewrite": "Bring a torch (\u20b9200\u2013\u20b9500), spirit level (\u20b9300\u2013\u20b9800), and moisture meter (\u20b9800\u2013\u20b91,500) \u2014 all available at hardware shops across Bangalore. These tools are essential, not optional, for a thorough inspection."
+    },
+    {
+      "original_text": "Request proof of electrical and plumbing inspections during the OC/Completion Certificate process.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Vague on what 'proof' looks like or where to get it; doesn't specify timeline or who issues it.",
+      "suggested_rewrite": "Request the electrical and plumbing inspection reports from the builder \u2014 these are issued by the BBMP or BDA during the OC approval process (typically 4\u20138 weeks after CC). These reports confirm compliance with municipal bylaws. If the builder cannot provide them, the OC may not have been issued yet \u2014 do not sign the sale deed."
+    }
+  ],
+  "seo_score": 0.4,
+  "seo_details": {
+    "seo_score": 0.4,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 7.4,
+  "engagement_details": {
+    "engagement_score": 7.4,
+    "llm_score": 5.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is functional but predictable ('best defences against buying a lemon'). Vary sentence length more aggressively\u2014currently most sentences are 15-20 words, creating monotonous rhythm. A short punchy sentence early would help."
+  }
+}

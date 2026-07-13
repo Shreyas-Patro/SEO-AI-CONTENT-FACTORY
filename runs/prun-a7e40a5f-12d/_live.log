@@ -1,0 +1,109 @@
+Database initialized at data/alldoors.db
+[bg] starting orchestrator.run_focused_l1 args=('prun-a7e40a5f-12d',)
+[focused_intel_planner] Extracting core topic + query portfolio for: 'Under-Construction vs Ready-to-Move Flats in Bangalore: Which One Should You Buy in 2026?'
+  core_topic: 'under construction vs ready to move flats in Bangalore' | 12 queries planned | 6 competitor domains
+
+============================================================
+[Pipeline prun-a7e40a5f-12d] Focused L1 (LangGraph)
+============================================================
+
+------------------------------------------------------------
+[Trend Scout v2] Analyzing: under construction vs ready to move flats in Bangalore
+------------------------------------------------------------
+  [1/6] Classifying topic...
+    Type: property_type
+    Categories: ['property_type', 'infrastructure', 'market']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Using 12 pre-planned queries (focused mode)
+  [3/6] Fetching Google Trends...
+    Trends: no timeline data returned
+    Trends unavailable: no_data
+  [4/6] Running 12 SERP searches...
+    [1/12] (core) under construction vs ready to move flat Bangalore
+    [2/12] (core) which is better under construction or ready to move property
+    [3/12] (core) under construction vs ready to move flat Bangalore 2026
+    [4/12] (faq_paa) is it safe to buy under construction flat in Bangalore
+    [5/12] (faq_paa) what are the risks of buying under construction property in India
+    [6/12] (faq_paa) why is ready to move flat more expensive than under construction
+    [7/12] (long_tail) GST on under construction flat vs ready to move India
+    [8/12] (long_tail) home loan tax benefit under construction property
+    [9/12] (long_tail) RERA Karnataka under construction flat buyer protection
+    [10/12] (long_tail) ready to move flats in Bangalore for investment 2026
+    [11/12] (long_tail) under construction flat possession delay compensation India
+    [12/12] (long_tail) best areas to buy flat in Bangalore under construction 2026
+    Total PAA questions: 34
+    Total related searches: 66
+    Enriching trend data with SERP proxy signals...
+  [5/6] Skipping autocomplete (focused mode — article brief defines scope)
+  [6/6] Running LLM analysis...
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+
+  --------------------------------------------------
+  [ok] Trend Scout v2 complete
+     Topic type: property_type
+     PAA questions: 34
+     Related searches: 66
+     Autocomplete: 0
+     High AEO opportunities: 11
+     Competitor coverage: {"commonfloor.com": 3, "99acres.com": 4, "nobroker.in": 3, "housing.com": 1, "magicbricks.com": 1}
+     SERP calls used: 12/15
+     Cost: $0.0011
+  --------------------------------------------------
+  [ok] trend_scout
+
++- [competitor_spy] starting (run=prun-a7e40a5f-12d)
+[competitor_spy] Analyzing: under construction vs ready to move flats in Bangalore
+  Using 6 topic-specific competitor domains (focused mode)
+  Reusing 12 SERP result sets from trend_scout (focused mode, 0 additional calls)
+  Content depth: fetched 3 competitor pages
+  Running LLM intelligence synthesis...
+  'under construction vs ready to move flats in Bangalore': magicbricks=1, housing=1, 99acres=4, nobroker=3, bankbazaar=0, livemint=0 | 6 uncovered | 8 URLs found | ~337 est. impressions/mo
++- [competitor_spy] complete in 106.46s ($0.0938, 0 SERP, 1 LLM)
+  [ok] competitor_spy
+
++- [keyword_mapper] starting (run=prun-a7e40a5f-12d)
+[keyword_mapper] Mapping keywords for: under construction vs ready to move flats in Bangalore
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 25 PAA, 25 related, 0 autocomplete, 6 uncovered
+  Calling LLM (prompt: 7237 chars)
+  LLM: $0.0076 (2448→1419 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 9 keyword groups
+  [ok] 9 clean keyword groups produced
++- [keyword_mapper] complete in 11.75s ($0.0076, 0 SERP, 1 LLM)
+  [ok] keyword_mapper
+
++- [seo_intelligence_engine] starting (run=prun-a7e40a5f-12d)
+[seo_intelligence_engine] Processing: 'under construction vs ready to move flats in Bangalore'
+  Signals loaded: 12 AEO scores | 34 PAA questions | 8 competitor URLs | 9 keyword groups
+  SERP ownership map: 12 queries
+  Snippet sniper: 0 targets (0 high-priority ≥70)
+  Schema vacuums: 0 found
+  AEO quick wins: 19 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  Content brief signals: 9 keyword groups enriched
+  Keyword plan: 9 groups | top keyword: home loan deduction for under construction property (20/mo)
+  'under construction vs ready to move flats in Bangalore': 0 high-priority snippet targets | 0 schema vacuums | 19 AEO quick wins | volumes via Google Keyword Planner | top keyword: home loan deduction for under construction property (20/mo)
++- [seo_intelligence_engine] complete in 8.33s ($0.0000, 0 SERP, 0 LLM)
+  [ok] seo_intelligence_engine
+[bg] completed orchestrator.run_focused_l1
+Process SpawnProcess-1:1:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

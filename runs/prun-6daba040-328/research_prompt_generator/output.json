@@ -1,0 +1,3628 @@
+{
+  "master_research_prompt": "You are conducting deep real estate and neighbourhood research for Marathahalli, Bangalore, India, as of 2026. This research will populate a 15-article content cluster for AllDoors, a property platform. Every claim must be cited with a source URL in markdown format. All data must be from the last 18 months (July 2024\u2013January 2026) unless the claim is inherently historical. Use British Indian English throughout: write 'flat' not 'apartment', use 'lakh' and 'crore' for currency, reference BBMP, RERA Karnataka, BDA, and BMTC/BMRCL as appropriate. Provide SPECIFIC numbers ,  exact prices, percentages, distances in kilometres, named entities, dates, and ward/hobli/pincode details. Where city-level data exists, also provide locality-specific data for Marathahalli and its sub-localities (Marathahalli Bridge, HAL Old Airport Road, Outer Ring Road stretch, Kadubeesanahalli, Doddanekundi, Varthur Road). Structure your response into the following numbered sections. For Sections 1, 2, 3, 4, and 5 ,  which are UNCOVERED QUERIES with zero strong competition ,  provide DOUBLE the depth of all other sections: more sub-questions answered, more named entities, more specific numbers, more granular locality data.\n\nSECTION 1 ,  MARATHAHALLI NEIGHBOURHOOD OVERVIEW (UNCOVERED QUERY: ~823,000/mo ,  DOUBLE DEPTH REQUIRED)\nProvide a comprehensive guide to Marathahalli, Bangalore. Answer: (a) Why is Marathahalli famous in Bangalore? Name the specific IT companies, tech parks, and employers within 3 km. (b) What is Marathahalli's exact pincode, BBMP ward number, hobli, and administrative zone as of 2026? (c) What is the history of Marathahalli's evolution from a village to an IT corridor ,  include specific decades, key infrastructure milestones (Outer Ring Road widening year, flyover construction, metro announcements), and population growth figures. (d) Is Marathahalli a good area to live in? Provide a balanced assessment citing livability scores, infrastructure quality, traffic congestion data (average peak-hour delay in minutes on ORR near Marathahalli), air quality index readings, and green cover percentage. (e) What is special about Marathahalli as a neighbourhood ,  name specific landmarks, markets, and community features. (f) Marathahalli vs Whitefield: provide a direct comparison table covering average rent for 2BHK (in rupees per month), average property price per sqft (in rupees), distance to MG Road (in km), metro connectivity status, number of IT parks within 5 km, and overall livability rating. (g) Is Whitefield a posh area in Bangalore ,  answer with specific data on average property prices, gated community density, and social infrastructure. (h) How well-connected is Marathahalli to other parts of Bangalore ,  name specific bus routes (BMTC route numbers), distance to Kempegowda International Airport (in km and travel time), nearest metro stations with line names and distances, and proximity to Electronic City, Koramangala, Indiranagar, and Whitefield. (i) Is Marathahalli suitable for families ,  cite specific data on school density, hospital proximity, park availability, and crime statistics if available. (j) What is the cost of PG in Marathahalli Bangalore ,  provide exact monthly ranges for single occupancy, double occupancy, and triple occupancy PG accommodation as of Q1 2026. (k) What is the expat and migrant population composition in Marathahalli ,  provide percentage breakdowns by origin state and nationality where available. Structure the answer as a detailed paragraph followed by a comparison table for Marathahalli vs Whitefield.\n\nSECTION 2 ,  RESTAURANTS AND DINING IN MARATHAHALLI (UNCOVERED QUERY + SCHEMA VACUUM: ~2,900/mo ,  DOUBLE DEPTH REQUIRED)\nProvide a comprehensive, schema-ready bulleted list of the best restaurants in Marathahalli. For each restaurant provide: exact name, cuisine type, address (street/landmark), approximate cost for two (in rupees), opening hours, one distinguishing feature, and Google rating if available. Answer: (a) Where to eat in Marathahalli ,  list minimum 15 named restaurants across categories: South Indian breakfast/meals, North Indian and Mughlai, caf\u00e9s and all-day dining, quick bites and street food, and fine dining or date-night options. (b) What kind of food is Marathahalli known for ,  describe the culinary character of the area with specific dish names and restaurant names. (c) How to spend 4 hours in Bangalore near Marathahalli ,  provide a specific itinerary with named venues, distances, and timings. (d) Where to take a girl on a date in Bangalore near Marathahalli ,  name specific romantic or upscale restaurants/caf\u00e9s with ambience descriptions and price points. (e) What fun activities can you do in Bangalore around Marathahalli ,  list specific venues with addresses. (f) Where is Kauvery Hospital in Marathahalli ,  provide exact address and distance from Marathahalli Bridge. (g) What are the best North Indian restaurants in Marathahalli ,  list minimum 5 with names, addresses, and signature dishes. Format the core restaurant list as a numbered ItemList suitable for schema markup.\n\nSECTION 3 ,  SCHOOLS AND EDUCATION NEAR MARATHAHALLI (UNCOVERED QUERY + SCHEMA VACUUM: ~320/mo ,  DOUBLE DEPTH REQUIRED)\nProvide a comprehensive, schema-ready guide to schools near Marathahalli. Answer: (a) Which is the best school in Marathahalli ,  name the top school with board affiliation, established year, fee range per annum (in rupees), and distance from Marathahalli Bridge. (b) List the top 10 CBSE schools within 5 km of Marathahalli with exact names, addresses, CBSE affiliation numbers, annual fee ranges (in rupees), and Class 10/12 board result percentages where available. (c) List the top 5 ICSE schools within 5 km with the same details. (d) Which side of Bangalore is Marathahalli ,  answer with cardinal direction, zone (East/South-East), and distance from city centre (in km). (e) How far is Delhi Public School from Marathahalli ,  provide exact distance in km and travel time. (f) Are there any ICSE schools within 5 km of Marathahalli ,  list them with addresses. (g) What is the fee structure for international schools (IB/Cambridge) near Marathahalli ,  provide specific annual fee ranges in rupees for at least 3 named schools. (h) Are there good government schools near Marathahalli ,  name specific BBMP/state government schools with medium of instruction. (i) Which schools near Marathahalli offer school bus services ,  name at least 5. (j) What is the admission process for top schools near Marathahalli ,  describe the process with specific timelines (application window months, entrance test dates). (k) Which are the top 5 schools in Bangalore overall ,  name them with locations and board affiliations. (l) List pre-schools and kindergartens in Marathahalli with names, curriculum type, and monthly fee ranges. Format the school list as a numbered Article-schema-ready Q&A structure.\n\nSECTION 4 ,  HOSPITALS AND HEALTHCARE NEAR MARATHAHALLI (UNCOVERED QUERY + SCHEMA VACUUM: ~170/mo ,  DOUBLE DEPTH REQUIRED)\nProvide a comprehensive, schema-ready guide to hospitals near Marathahalli. Answer: (a) Which are the best hospitals near Marathahalli ,  list minimum 12 named hospitals with exact addresses, distance from Marathahalli Bridge (in km), specialities, bed count where available, and whether they have 24-hour emergency services. (b) Which is the most popular hospital in Bangalore near Marathahalli ,  name it with specific data on patient footfall, specialities, and NABH accreditation status. (c) Where is Kauvery Hospital in Marathahalli ,  provide exact address, distance, and key specialities. (d) List multi-specialty hospitals within 3 km of Marathahalli Bridge with names, addresses, and key departments. (e) List hospitals between 3\u20137 km for specialised care with names and specialities. (f) Which hospitals near Marathahalli have 24-hour emergency and trauma care ,  list with names and contact details. (g) What is the ambulance response time in Marathahalli area ,  cite any available data. (h) Which are the best maternity hospitals near Marathahalli ,  list minimum 5 with names, addresses, delivery charges (in rupees), and NICU availability. (i) Are there any government hospitals near Marathahalli ,  name them with services offered. (j) What diagnostic centres and pathology labs are available in Marathahalli ,  name at least 5 with addresses. Format as a structured Article-schema-ready numbered list.\n\nSECTION 5 ,  THINGS TO DO IN MARATHAHALLI (UNCOVERED QUERY: ~170/mo ,  DOUBLE DEPTH REQUIRED)\nProvide a comprehensive guide to activities and entertainment in Marathahalli. Answer: (a) What are the best things to do in Marathahalli ,  list minimum 20 specific activities with named venues, addresses, costs (in rupees), and opening hours. (b) How to spend 4 hours in Bangalore near Marathahalli ,  provide a specific timed itinerary with named venues. (c) Where to take a girl on a date near Marathahalli ,  name specific venues with ambience descriptions and price points. (d) What fun activities can you do in Bangalore near Marathahalli ,  list adventure, cultural, and leisure options with named venues. (e) Shopping in Marathahalli ,  describe Marathahalli Kalamandir (exact address, what it sells, price range), electronics markets (named shops), and Tanishq Jewellery on Marathahalli HAL Road (exact address, product range, price range in rupees). (f) Are there any parks or outdoor spaces in Marathahalli ,  name specific parks with area in acres and facilities. (g) What entertainment options are available in Marathahalli ,  name multiplexes (with screen count), gaming zones, and sports facilities with addresses. (h) What is the nightlife scene in Marathahalli ,  name specific bars, pubs, and lounges with addresses and cover charges if applicable. Format as a paragraph overview followed by a bulleted activity list.\n\nSECTION 6 ,  PROPERTY PRICES AND RENTAL MARKET IN MARATHAHALLI\nProvide current (Q4 2025\u2013Q1 2026) property and rental data. Answer: (a) What is the average rent for 1BHK, 2BHK, and 3BHK flats in Marathahalli ,  provide exact monthly ranges in rupees, citing Magicbricks, NoBroker, or similar platforms. (b) What is the average property price per sqft in Marathahalli for ready-to-move and under-construction flats as of Q1 2026 ,  provide exact figures in rupees per sqft. (c) What is the price of land in Marathahalli ,  provide price per sqft and per site (30x40, 40x60) in rupees. (d) What is the cost of a 30x40 site in Bangalore near Marathahalli ,  provide exact price range in rupees. (e) What is the price of a flat in Marathahalli ,  provide price ranges for 1BHK, 2BHK, and 3BHK in rupees (total and per sqft). (f) What is the cost of PG in Marathahalli ,  provide exact monthly ranges for single, double, and triple occupancy. (g) What is the year-on-year price appreciation percentage for Marathahalli property (2023\u20132025)? (h) How does Marathahalli rental yield compare to Whitefield and Koramangala ,  provide percentage figures. (i) List 5 specific RERA-registered residential projects currently available in Marathahalli with project name, developer, RERA registration number, price per sqft, and possession date. Cite rera.karnataka.gov.in where possible.\n\nSECTION 7 ,  CONNECTIVITY AND INFRASTRUCTURE\nProvide specific connectivity data. Answer: (a) What BMTC bus routes serve Marathahalli ,  list at least 10 route numbers with origin/destination. (b) What is the near\n\n[Research prompt truncated to fit Perplexity's input limit.]",
+  "research_questions": [
+    {
+      "section": "Section 1 \u2014 Marathahalli Neighbourhood Overview",
+      "questions": [
+        "Why is Marathahalli famous in Bangalore \u2014 which IT companies, tech parks, and employers are within 3 km?",
+        "What is Marathahalli's exact pincode, BBMP ward number, hobli, and administrative zone as of 2026?",
+        "What is the history of Marathahalli's evolution from village to IT corridor \u2014 key decades and infrastructure milestones?",
+        "Is Marathahalli a good area to live in \u2014 livability scores, traffic congestion data, AQI readings?",
+        "Marathahalli vs Whitefield comparison: average 2BHK rent, price per sqft, distance to MG Road, metro connectivity, IT parks within 5 km?",
+        "Is Whitefield a posh area in Bangalore \u2014 average property prices, gated community density?",
+        "How well-connected is Marathahalli \u2014 BMTC route numbers, distance to airport, nearest metro stations?",
+        "Is Marathahalli suitable for families \u2014 school density, hospital proximity, park availability?",
+        "What is the cost of PG in Marathahalli Bangalore \u2014 single, double, triple occupancy monthly ranges in rupees?",
+        "What is the expat and migrant population composition in Marathahalli?"
+      ]
+    },
+    {
+      "section": "Section 2 \u2014 Restaurants and Dining in Marathahalli",
+      "questions": [
+        "List minimum 15 named restaurants in Marathahalli with cuisine, address, cost for two, opening hours, and Google rating?",
+        "What kind of food is Marathahalli known for \u2014 specific dish names and restaurant names?",
+        "How to spend 4 hours in Bangalore near Marathahalli \u2014 specific itinerary with named venues?",
+        "Where to take a girl on a date in Bangalore near Marathahalli \u2014 romantic venues with price points?",
+        "What fun activities can you do in Bangalore around Marathahalli \u2014 named venues with addresses?",
+        "Where is Kauvery Hospital in Marathahalli \u2014 exact address and distance from Marathahalli Bridge?",
+        "What are the best North Indian restaurants in Marathahalli \u2014 minimum 5 with names, addresses, signature dishes?"
+      ]
+    },
+    {
+      "section": "Section 3 \u2014 Schools and Education Near Marathahalli",
+      "questions": [
+        "Which is the best school in Marathahalli \u2014 name, board, established year, fee range, distance from Marathahalli Bridge?",
+        "List top 10 CBSE schools within 5 km of Marathahalli with affiliation numbers and annual fee ranges?",
+        "List top 5 ICSE schools within 5 km of Marathahalli with addresses and fee ranges?",
+        "Which side of Bangalore is Marathahalli \u2014 cardinal direction, zone, distance from city centre?",
+        "How far is Delhi Public School from Marathahalli \u2014 exact distance in km and travel time?",
+        "What is the fee structure for international (IB/Cambridge) schools near Marathahalli \u2014 minimum 3 named schools?",
+        "Which are the top 5 schools in Bangalore overall \u2014 names, locations, board affiliations?",
+        "What is the admission process and timeline for top schools near Marathahalli?",
+        "List pre-schools and kindergartens in Marathahalli with curriculum type and monthly fee ranges?"
+      ]
+    },
+    {
+      "section": "Section 4 \u2014 Hospitals and Healthcare Near Marathahalli",
+      "questions": [
+        "List minimum 12 hospitals near Marathahalli with exact addresses, distance from Marathahalli Bridge, specialities, bed count, and 24-hour emergency status?",
+        "Which is the most popular hospital in Bangalore near Marathahalli \u2014 patient footfall, specialities, NABH accreditation?",
+        "Where is Kauvery Hospital in Marathahalli \u2014 exact address, distance, key specialities?",
+        "List multi-specialty hospitals within 3 km of Marathahalli Bridge?",
+        "Which hospitals near Marathahalli have 24-hour emergency and trauma care?",
+        "What is the ambulance response time in Marathahalli area?",
+        "List minimum 5 maternity hospitals near Marathahalli with delivery charges and NICU availability?",
+        "Are there government hospitals near Marathahalli \u2014 names and services?",
+        "List minimum 5 diagnostic centres and pathology labs in Marathahalli with addresses?"
+      ]
+    },
+    {
+      "section": "Section 5 \u2014 Things to Do in Marathahalli",
+      "questions": [
+        "List minimum 20 specific activities in Marathahalli with named venues, addresses, costs, and opening hours?",
+        "How to spend 4 hours in Bangalore near Marathahalli \u2014 specific timed itinerary?",
+        "Where to take a girl on a date near Marathahalli \u2014 specific venues with ambience and price points?",
+        "What is Marathahalli Kalamandir \u2014 exact address, what it sells, price range?",
+        "Where is Tanishq Jewellery on Marathahalli HAL Road \u2014 exact address, product range, price range?",
+        "Are there parks or outdoor spaces in Marathahalli \u2014 names, area in acres, facilities?",
+        "What multiplexes, gaming zones, and sports facilities are in Marathahalli \u2014 names, addresses, screen counts?",
+        "What is the nightlife scene in Marathahalli \u2014 named bars, pubs, lounges with addresses and cover charges?"
+      ]
+    },
+    {
+      "section": "Section 6 \u2014 Property Prices and Rental Market",
+      "questions": [
+        "What is the average rent for 1BHK, 2BHK, and 3BHK flats in Marathahalli as of Q1 2026 \u2014 exact monthly ranges in rupees?",
+        "What is the average property price per sqft in Marathahalli for ready-to-move and under-construction flats as of Q1 2026?",
+        "What is the price of land in Marathahalli \u2014 price per sqft and per 30x40 and 40x60 site in rupees?",
+        "What is the price of a flat in Marathahalli \u2014 1BHK, 2BHK, 3BHK total price and per sqft?",
+        "What is the year-on-year price appreciation percentage for Marathahalli property (2023\u20132025)?",
+        "List 5 RERA-registered residential projects in Marathahalli with project name, developer, RERA number, price per sqft, and possession date?",
+        "How does Marathahalli rental yield compare to Whitefield and Koramangala \u2014 percentage figures?"
+      ]
+    },
+    {
+      "section": "Section 7 \u2014 Connectivity and Infrastructure",
+      "questions": [
+        "Which BMTC bus routes serve Marathahalli \u2014 list minimum 10 route numbers with origin/destination?",
+        "What is the nearest metro station to Marathahalli \u2014 line name, distance in km, operational date?",
+        "What is the distance from Marathahalli to Kempegowda International Airport \u2014 km and average travel time?",
+        "What is the distance from Marathahalli to Electronic City, Koramangala, Indiranagar, Whitefield, and MG Road?",
+        "What road infrastructure projects are planned or underway near Marathahalli as of 2025\u20132026?",
+        "What is the average peak-hour traffic delay on Outer Ring Road near Marathahalli?"
+      ]
+    },
+    {
+      "section": "Section 8 \u2014 Real Estate Investment Analysis",
+      "questions": [
+        "What is the rental yield for residential property in Marathahalli as of 2025\u20132026?",
+        "What are the top 5 residential micro-markets within Marathahalli for investment \u2014 price per sqft and yield?",
+        "What major IT companies and tech parks are within 3 km of Marathahalli \u2014 names and approximate employee headcount?",
+        "What is the vacancy rate for residential rentals in Marathahalli?",
+        "What upcoming infrastructure projects will impact Marathahalli property prices \u2014 names and timelines?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (July 2024 to January 2026)",
+    "exceptions": "Historical claims about Marathahalli's development history, infrastructure milestones, and school establishment years may use any era. RERA registration data valid as of most recent available date. Population and census data may reference 2011 or 2021 census with explicit date labelling."
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "kar.nic.in",
+    "magicbricks.com",
+    "nobroker.in",
+    "anarock.com",
+    "knightfrank.co.in",
+    "jll.co.in",
+    "cbre.com",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "moneycontrol.com",
+    "thehindubusinessline.com",
+    "propequity.in",
+    "savills.in",
+    "vestian.com",
+    "realtyplusmag.com",
+    "constructionworld.in",
+    "nhb.org.in",
+    "rbi.org.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-ec173097-e1d",
+      "title": "Marathahalli Bangalore: The Complete Neighbourhood Guide",
+      "article_type": "hub",
+      "primary_keyword": "Marathahalli Bangalore guide",
+      "supporting_keywords": [
+        "Is Marathahalli a good area",
+        "Why is Marathahalli famous",
+        "What is special in Marathahalli",
+        "Marathahalli review",
+        "Marathahalli vs Whitefield"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Why is Marathahalli famous?",
+        "Is Marathahalli a good area?",
+        "What is Marathahalli famous for?",
+        "Is Whitefield a posh area in Bangalore?",
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is the difference between Marathahalli and Whitefield?",
+        "Why is Marathahalli famous in Bangalore?"
+      ],
+      "paa_volumes": {
+        "Why is Marathahalli famous?": 0,
+        "Is Marathahalli a good area?": 0,
+        "What is Marathahalli famous for?": 0,
+        "Is Whitefield a posh area in Bangalore?": 0,
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is the difference between Marathahalli and Whitefield?": 0,
+        "Why is Marathahalli famous in Bangalore?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 70,
+      "est_monthly_searches": 823000,
+      "total_capturable_volume": 823020,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli Bangalore guide",
+        "primary_volume": 823000,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 823000,
+        "total_capturable_volume": 823020,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "Is Marathahalli a good area",
+            "volume": 0
+          },
+          {
+            "keyword": "Why is Marathahalli famous",
+            "volume": 10
+          },
+          {
+            "keyword": "What is special in Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli review",
+            "volume": 10
+          },
+          {
+            "keyword": "Marathahalli vs Whitefield",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "823,000/mo"
+      }
+    },
+    {
+      "article_id": "art-ab7d0859-0e4",
+      "title": "Best Restaurants in Marathahalli: Where to Eat, Drink & Unwind",
+      "article_type": "spoke",
+      "primary_keyword": "best restaurants Marathahalli",
+      "supporting_keywords": [
+        "where to eat in Marathahalli",
+        "Marathahalli restaurants",
+        "what kind of food is Marathahalli known for",
+        "Marathahalli multiplex",
+        "Tropika Marathahalli",
+        "Beige Bangalore"
+      ],
+      "recommended_schema": "ItemList",
+      "snippet_format": "bulleted-list",
+      "paa_questions_to_answer": [
+        "Where to eat in Marathahalli?",
+        "What kind of food is Marathahalli known for?",
+        "How to spend 4 hours in Bangalore near Marathahalli?",
+        "Where to take a girl on a date in Bangalore near Marathahalli?",
+        "What fun activities can you do in Bangalore around Marathahalli?"
+      ],
+      "paa_volumes": {
+        "Where to eat in Marathahalli?": 0,
+        "What kind of food is Marathahalli known for?": 0,
+        "How to spend 4 hours in Bangalore near Marathahalli?": 0,
+        "Where to take a girl on a date in Bangalore near Marathahalli?": 0,
+        "What fun activities can you do in Bangalore around Marathahalli?": 0
+      },
+      "has_schema_vacuum": true,
+      "aeo_opportunity_score": 100,
+      "est_monthly_searches": 2900,
+      "total_capturable_volume": 110600,
+      "volume_range": "1K-10K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a one-sentence intro. Then a bulleted list \u2014 each item bold + 1 sentence. Follow with a comparison table if 3+ items share common attributes. Add ItemList structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "best restaurants Marathahalli",
+        "primary_volume": 2900,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 2900,
+        "total_capturable_volume": 110600,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "where to eat in Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli restaurants",
+            "volume": 14800
+          },
+          {
+            "keyword": "what kind of food is Marathahalli known for",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli multiplex",
+            "volume": 90500
+          },
+          {
+            "keyword": "Tropika Marathahalli",
+            "volume": 2400
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "2,900/mo"
+      }
+    },
+    {
+      "article_id": "art-f1b12594-a47",
+      "title": "Best Schools Near Marathahalli: A Parent's Complete Guide",
+      "article_type": "spoke",
+      "primary_keyword": "schools near Marathahalli",
+      "supporting_keywords": [
+        "which is the best school in Marathahalli",
+        "schools in Marathahalli Bangalore",
+        "educational institutions near Marathahalli",
+        "CBSE schools Marathahalli",
+        "ICSE schools Marathahalli"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Which side of Bangalore is Marathahalli?",
+        "Which is the best school in Marathahalli?",
+        "Which are the top 5 schools in Bangalore?",
+        "Which are the best schools near Marathahalli in Bangalore?",
+        "How far is Delhi Public School from Marathahalli?",
+        "Are there any ICSE schools within 5 km of Marathahalli?"
+      ],
+      "paa_volumes": {
+        "Which side of Bangalore is Marathahalli?": 0,
+        "Which is the best school in Marathahalli?": 0,
+        "Which are the top 5 schools in Bangalore?": 0,
+        "Which are the best schools near Marathahalli in Bangalore?": 0,
+        "How far is Delhi Public School from Marathahalli?": 0,
+        "Are there any ICSE schools within 5 km of Marathahalli?": 0
+      },
+      "has_schema_vacuum": true,
+      "aeo_opportunity_score": 100,
+      "est_monthly_searches": 320,
+      "total_capturable_volume": 1210,
+      "volume_range": "100-1K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "schools near Marathahalli",
+        "primary_volume": 320,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 320,
+        "total_capturable_volume": 1210,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "which is the best school in Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "schools in Marathahalli Bangalore",
+            "volume": 720
+          },
+          {
+            "keyword": "educational institutions near Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "CBSE schools Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "ICSE schools Marathahalli",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "320/mo"
+      }
+    },
+    {
+      "article_id": "art-e4eb583e-8b0",
+      "title": "Hospitals Near Marathahalli: Best Healthcare Facilities in the Area",
+      "article_type": "spoke",
+      "primary_keyword": "hospitals near Marathahalli",
+      "supporting_keywords": [
+        "healthcare facilities in Marathahalli",
+        "medical centers near Marathahalli",
+        "best hospital Marathahalli Bangalore",
+        "emergency hospital Marathahalli",
+        "Marathahalli police station"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is the price of land in Marathahalli?",
+        "What is the price of a flat in Marathahalli?"
+      ],
+      "paa_volumes": {
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is the price of land in Marathahalli?": 0,
+        "What is the price of a flat in Marathahalli?": 0
+      },
+      "has_schema_vacuum": true,
+      "aeo_opportunity_score": 100,
+      "est_monthly_searches": 170,
+      "total_capturable_volume": 2740,
+      "volume_range": "100-1K",
+      "volume_source": "kp_subphrase",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "hospitals near Marathahalli",
+        "primary_volume": 170,
+        "head_term": "near marathahalli",
+        "head_term_volume": 170,
+        "effective_volume": 170,
+        "total_capturable_volume": 2740,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "near marathahalli",
+            "volume": 170,
+            "is_head_term": true
+          },
+          {
+            "keyword": "healthcare facilities in Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "medical centers near Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "best hospital Marathahalli Bangalore",
+            "volume": 0
+          },
+          {
+            "keyword": "emergency hospital Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli police station",
+            "volume": 2400
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "170/mo | head term 'near marathahalli': 170/mo"
+      }
+    },
+    {
+      "article_id": "art-9731d1d9-644",
+      "title": "Things to Do in Marathahalli: Activities, Entertainment & Weekend Plans",
+      "article_type": "spoke",
+      "primary_keyword": "things to do in Marathahalli",
+      "supporting_keywords": [
+        "fun activities to do in Bangalore",
+        "where to take a girl on date in Bangalore",
+        "how to spend 4 hours in Bangalore",
+        "Marathahalli weather",
+        "Marathahalli multiplex",
+        "Marathahalli Kalamandir"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "How to spend 4 hours in Bangalore?",
+        "Where to take a girl on date in Bangalore?",
+        "What fun activities to do in Bangalore?",
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "How to spend 4 hours in Bangalore around Marathahalli?",
+        "Where to take a girl on a date near Marathahalli in Bangalore?"
+      ],
+      "paa_volumes": {
+        "How to spend 4 hours in Bangalore?": 0,
+        "Where to take a girl on date in Bangalore?": 0,
+        "What fun activities to do in Bangalore?": 0,
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "How to spend 4 hours in Bangalore around Marathahalli?": 0,
+        "Where to take a girl on a date near Marathahalli in Bangalore?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 80,
+      "est_monthly_searches": 170,
+      "total_capturable_volume": 103170,
+      "volume_range": "100-1K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "things to do in Marathahalli",
+        "primary_volume": 170,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 170,
+        "total_capturable_volume": 103170,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "fun activities to do in Bangalore",
+            "volume": 4400
+          },
+          {
+            "keyword": "where to take a girl on date in Bangalore",
+            "volume": 0
+          },
+          {
+            "keyword": "how to spend 4 hours in Bangalore",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli weather",
+            "volume": 8100
+          },
+          {
+            "keyword": "Marathahalli multiplex",
+            "volume": 90500
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "170/mo"
+      }
+    },
+    {
+      "article_id": "art-4557e6f4-86e",
+      "title": "Marathahalli Rent Guide: Flats, PG, and Housing Costs Explained",
+      "article_type": "spoke",
+      "primary_keyword": "Marathahalli rent",
+      "supporting_keywords": [
+        "2BHK rent Marathahalli",
+        "cost of PG in Marathahalli Bangalore",
+        "Marathahalli PG for ladies",
+        "Marathahalli flat for sale",
+        "living in Marathahalli Bangalore"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is the difference between Marathahalli and Whitefield for renting?",
+        "What is the average rent for a 1BHK flat in Marathahalli?",
+        "How much does a 3BHK flat cost to rent in Marathahalli?"
+      ],
+      "paa_volumes": {
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is the difference between Marathahalli and Whitefield for renting?": 0,
+        "What is the average rent for a 1BHK flat in Marathahalli?": 0,
+        "How much does a 3BHK flat cost to rent in Marathahalli?": 0
+      },
+      "has_schema_vacuum": true,
+      "aeo_opportunity_score": 85,
+      "est_monthly_searches": 210,
+      "total_capturable_volume": 1610,
+      "volume_range": "100-1K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli rent",
+        "primary_volume": 210,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 210,
+        "total_capturable_volume": 1610,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "2BHK rent Marathahalli",
+            "volume": 40
+          },
+          {
+            "keyword": "cost of PG in Marathahalli Bangalore",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli PG for ladies",
+            "volume": 880
+          },
+          {
+            "keyword": "Marathahalli flat for sale",
+            "volume": 480
+          },
+          {
+            "keyword": "living in Marathahalli Bangalore",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "210/mo"
+      }
+    },
+    {
+      "article_id": "art-eda7dc5a-951",
+      "title": "New Real Estate Projects in Marathahalli: Upcoming Launches & Developments",
+      "article_type": "spoke",
+      "primary_keyword": "Marathahalli new projects",
+      "supporting_keywords": [
+        "upcoming projects in Marathahalli",
+        "new residential projects Marathahalli",
+        "real estate developments Marathahalli",
+        "under construction flats Marathahalli",
+        "ready to move flats Marathahalli"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What are the new real estate projects launching in Marathahalli in 2024\u20132025?",
+        "Which are the top developers launching projects near Marathahalli?",
+        "Why is Marathahalli attracting new real estate investment?"
+      ],
+      "paa_volumes": {
+        "What are the new real estate projects launching in Marathahalli in 2024\u20132025?": 0,
+        "Which are the top developers launching projects near Marathahalli?": 0,
+        "Why is Marathahalli attracting new real estate investment?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 65,
+      "est_monthly_searches": 823000,
+      "total_capturable_volume": 823020,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli new projects",
+        "primary_volume": 823000,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 823000,
+        "total_capturable_volume": 823020,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "upcoming projects in Marathahalli",
+            "volume": 20
+          },
+          {
+            "keyword": "new residential projects Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "real estate developments Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "under construction flats Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "ready to move flats Marathahalli",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "823,000/mo"
+      }
+    },
+    {
+      "article_id": "art-cfa88dc7-a1b",
+      "title": "Marathahalli Property Prices: Flat, Land & Rate Per Sq Ft Guide",
+      "article_type": "spoke",
+      "primary_keyword": "Marathahalli property price",
+      "supporting_keywords": [
+        "what is the price of flat in Marathahalli",
+        "what is the price of land in Marathahalli",
+        "Marathahalli property rate per sq ft",
+        "is Marathahalli costly",
+        "cost of 30x40 site in Bangalore",
+        "how much is 1 square foot in Bangalore"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is the price of land in Marathahalli?",
+        "What is the price of flat in Marathahalli?",
+        "How much is 1 square foot in Bangalore?",
+        "What is the cost of a 30 * 40 site in Bangalore?",
+        "What is the property price per sq ft in Marathahalli?",
+        "What is the price of a flat in Marathahalli?",
+        "What is the price of land in Marathahalli?"
+      ],
+      "paa_volumes": {
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is the price of land in Marathahalli?": 0,
+        "What is the price of flat in Marathahalli?": 0,
+        "How much is 1 square foot in Bangalore?": 0,
+        "What is the cost of a 30 * 40 site in Bangalore?": 0,
+        "What is the property price per sq ft in Marathahalli?": 0,
+        "What is the price of a flat in Marathahalli?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 70,
+      "est_monthly_searches": 823000,
+      "total_capturable_volume": 823040,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli property price",
+        "primary_volume": 823000,
+        "head_term": "marathahalli land price",
+        "head_term_volume": 40,
+        "effective_volume": 823000,
+        "total_capturable_volume": 823040,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "marathahalli land price",
+            "volume": 40,
+            "is_head_term": true
+          },
+          {
+            "keyword": "what is the price of flat in Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "what is the price of land in Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli property rate per sq ft",
+            "volume": 0
+          },
+          {
+            "keyword": "is Marathahalli costly",
+            "volume": 0
+          },
+          {
+            "keyword": "cost of 30x40 site in Bangalore",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "823,000/mo | head term 'marathahalli land price': 40/mo"
+      }
+    },
+    {
+      "article_id": "art-9733cd02-c1d",
+      "title": "Marathahalli Metro & Connectivity: Transport Guide for Residents",
+      "article_type": "spoke",
+      "primary_keyword": "Marathahalli metro",
+      "supporting_keywords": [
+        "does Marathahalli have a metro",
+        "is metro available for Marathahalli",
+        "Marathahalli metro station",
+        "Marathahalli bus stop",
+        "Marathahalli railway station",
+        "Marathahalli bridge"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Does Marathahalli have a metro?",
+        "Is metro available for Marathahalli?",
+        "Is metro available for Marathahalli?",
+        "Which metro line will serve Marathahalli?",
+        "What is the nearest existing metro station to Marathahalli?"
+      ],
+      "paa_volumes": {
+        "Does Marathahalli have a metro?": 0,
+        "Is metro available for Marathahalli?": 0,
+        "Which metro line will serve Marathahalli?": 0,
+        "What is the nearest existing metro station to Marathahalli?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 2900,
+      "total_capturable_volume": 12240,
+      "volume_range": "1K-10K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli metro",
+        "primary_volume": 2900,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 2900,
+        "total_capturable_volume": 12240,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "does Marathahalli have a metro",
+            "volume": 0
+          },
+          {
+            "keyword": "is metro available for Marathahalli",
+            "volume": 20
+          },
+          {
+            "keyword": "Marathahalli metro station",
+            "volume": 6600
+          },
+          {
+            "keyword": "Marathahalli bus stop",
+            "volume": 2400
+          },
+          {
+            "keyword": "Marathahalli railway station",
+            "volume": 320
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "2,900/mo"
+      }
+    },
+    {
+      "article_id": "art-cbe58b9a-9ac",
+      "title": "Marathahalli Location Guide: Pincode, Map, and Where It Sits in Bangalore",
+      "article_type": "spoke",
+      "primary_keyword": "Marathahalli Bangalore location",
+      "supporting_keywords": [
+        "which side of Bangalore is Marathahalli",
+        "Marathahalli pincode",
+        "Marathahalli distance from city center",
+        "Marathahalli map",
+        "Marathahalli directions",
+        "Marathahalli is Bangalore north or south"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Which side of Bangalore is Marathahalli?",
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is the difference between Marathahalli and Whitefield in terms of location?",
+        "Where to take a girl on a date near Marathahalli?"
+      ],
+      "paa_volumes": {
+        "Which side of Bangalore is Marathahalli?": 0,
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is the difference between Marathahalli and Whitefield in terms of location?": 0,
+        "Where to take a girl on a date near Marathahalli?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 1000,
+      "total_capturable_volume": 29540,
+      "volume_range": "1K-10K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli Bangalore location",
+        "primary_volume": 1000,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 1000,
+        "total_capturable_volume": 29540,
+        "primary_target_count": 4,
+        "secondary_keywords": [
+          {
+            "keyword": "which side of Bangalore is Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli pincode",
+            "volume": 27100
+          },
+          {
+            "keyword": "Marathahalli distance from city center",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli map",
+            "volume": 720
+          },
+          {
+            "keyword": "Marathahalli directions",
+            "volume": 720
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "marathahalli",
+            "target_count": 4,
+            "per_1000_words": 3.0
+          },
+          "secondary": {
+            "target_count": 3
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "1,000/mo"
+      }
+    },
+    {
+      "article_id": "art-8c17c6f3-5b4",
+      "title": "PG in Marathahalli: Best Paying Guest Options for Working Professionals",
+      "article_type": "sub_spoke",
+      "primary_keyword": "PG in Marathahalli",
+      "supporting_keywords": [
+        "cost of PG in Marathahalli Bangalore",
+        "Marathahalli PG for ladies",
+        "PG near Marathahalli for working professionals",
+        "co-living Marathahalli"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "Which is the best school in Marathahalli for PG residents' children?",
+        "Are there ladies-only PG options in Marathahalli?"
+      ],
+      "paa_volumes": {
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "Which is the best school in Marathahalli for PG residents' children?": 0,
+        "Are there ladies-only PG options in Marathahalli?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 0,
+      "total_capturable_volume": 880,
+      "volume_range": "unknown",
+      "volume_source": "proxy",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "PG in Marathahalli",
+        "primary_volume": 0,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 0,
+        "total_capturable_volume": 880,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "cost of PG in Marathahalli Bangalore",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli PG for ladies",
+            "volume": 880
+          },
+          {
+            "keyword": "PG near Marathahalli for working professionals",
+            "volume": 0
+          },
+          {
+            "keyword": "co-living Marathahalli",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "target_count": 2,
+            "per_1000_words": 2.0
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          }
+        },
+        "primary_justification": "Volume data unavailable"
+      }
+    },
+    {
+      "article_id": "art-04851802-0ab",
+      "title": "Marathahalli vs Whitefield: Which Bangalore Neighbourhood Should You Choose?",
+      "article_type": "sub_spoke",
+      "primary_keyword": "Marathahalli vs Whitefield",
+      "supporting_keywords": [
+        "is Marathahalli better than Whitefield",
+        "Whitefield or Marathahalli for IT professionals",
+        "Marathahalli Whitefield comparison",
+        "living in Marathahalli vs Whitefield"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Which side of Bangalore is Marathahalli on?",
+        "Is Marathahalli or Whitefield better for IT professionals?",
+        "How far is Marathahalli from Whitefield?"
+      ],
+      "paa_volumes": {
+        "Which side of Bangalore is Marathahalli on?": 0,
+        "Is Marathahalli or Whitefield better for IT professionals?": 0,
+        "How far is Marathahalli from Whitefield?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 0,
+      "total_capturable_volume": 0,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli vs Whitefield",
+        "primary_volume": 0,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 0,
+        "total_capturable_volume": 0,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "is Marathahalli better than Whitefield",
+            "volume": 0
+          },
+          {
+            "keyword": "Whitefield or Marathahalli for IT professionals",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli Whitefield comparison",
+            "volume": 0
+          },
+          {
+            "keyword": "living in Marathahalli vs Whitefield",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "target_count": 2,
+            "per_1000_words": 2.0
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          }
+        },
+        "primary_justification": "Volume data unavailable"
+      }
+    },
+    {
+      "article_id": "art-ae070caa-86e",
+      "title": "Shopping in Marathahalli: Malls, Markets & What to Buy",
+      "article_type": "sub_spoke",
+      "primary_keyword": "Marathahalli shopping",
+      "supporting_keywords": [
+        "Marathahalli Kalamandir",
+        "malls near Marathahalli",
+        "Tanishq Marathahalli",
+        "electronics market Marathahalli",
+        "street shopping Marathahalli"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is famous in Marathahalli, Bangalore for shopping?",
+        "What is special about shopping in Marathahalli?"
+      ],
+      "paa_volumes": {
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is famous in Marathahalli, Bangalore for shopping?": 0,
+        "What is special about shopping in Marathahalli?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 0,
+      "total_capturable_volume": 28980,
+      "volume_range": "unknown",
+      "volume_source": "proxy",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli shopping",
+        "primary_volume": 0,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 0,
+        "total_capturable_volume": 28980,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "Marathahalli Kalamandir",
+            "volume": 27100
+          },
+          {
+            "keyword": "malls near Marathahalli",
+            "volume": 880
+          },
+          {
+            "keyword": "Tanishq Marathahalli",
+            "volume": 1000
+          },
+          {
+            "keyword": "electronics market Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "street shopping Marathahalli",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "target_count": 2,
+            "per_1000_words": 2.0
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          }
+        },
+        "primary_justification": "Volume data unavailable"
+      }
+    },
+    {
+      "article_id": "art-3ae6b3a6-896",
+      "title": "Living in Marathahalli: Honest Review of Life, Pros, Cons & Costs",
+      "article_type": "sub_spoke",
+      "primary_keyword": "living in Marathahalli Bangalore",
+      "supporting_keywords": [
+        "is Marathahalli a good area to live",
+        "Marathahalli review",
+        "Marathahalli pros and cons",
+        "Marathahalli for families",
+        "Marathahalli for IT professionals"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is the cost of PG in Marathahalli Bangalore?",
+        "What is living in Marathahalli like in simple terms?",
+        "What is the price of land in Marathahalli?"
+      ],
+      "paa_volumes": {
+        "What is the cost of PG in Marathahalli Bangalore?": 0,
+        "What is living in Marathahalli like in simple terms?": 0,
+        "What is the price of land in Marathahalli?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 0,
+      "total_capturable_volume": 4410,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "living in Marathahalli Bangalore",
+        "primary_volume": 0,
+        "head_term": "fun activities to do in bangalore",
+        "head_term_volume": 4400,
+        "effective_volume": 0,
+        "total_capturable_volume": 4410,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "fun activities to do in bangalore",
+            "volume": 4400,
+            "is_head_term": true
+          },
+          {
+            "keyword": "is Marathahalli a good area to live",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli review",
+            "volume": 10
+          },
+          {
+            "keyword": "Marathahalli pros and cons",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli for families",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli for IT professionals",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "target_count": 2,
+            "per_1000_words": 2.0
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          }
+        },
+        "primary_justification": "unknown volume | head term 'fun activities to do in bangalore': 4,400/mo"
+      }
+    },
+    {
+      "article_id": "art-03543d7f-d73",
+      "title": "Marathahalli Bangalore FAQ: Every Question Answered",
+      "article_type": "faq",
+      "primary_keyword": "Marathahalli Bangalore FAQ",
+      "supporting_keywords": [
+        "Marathahalli questions answered",
+        "everything about Marathahalli",
+        "Marathahalli guide questions",
+        "Marathahalli pincode",
+        "Marathahalli metro station"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "What is Marathahalli known for in Bangalore?",
+        "Which pincode covers Marathahalli in Bangalore?",
+        "Is Marathahalli a good area to live in Bangalore?"
+      ],
+      "paa_volumes": {
+        "What is Marathahalli known for in Bangalore?": 0,
+        "Which pincode covers Marathahalli in Bangalore?": 0,
+        "Is Marathahalli a good area to live in Bangalore?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 0,
+      "total_capturable_volume": 33700,
+      "volume_range": "unknown",
+      "volume_source": "proxy",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "Marathahalli Bangalore FAQ",
+        "primary_volume": 0,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 0,
+        "total_capturable_volume": 33700,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "Marathahalli questions answered",
+            "volume": 0
+          },
+          {
+            "keyword": "everything about Marathahalli",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli guide questions",
+            "volume": 0
+          },
+          {
+            "keyword": "Marathahalli pincode",
+            "volume": 27100
+          },
+          {
+            "keyword": "Marathahalli metro station",
+            "volume": 6600
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "target_count": 2,
+            "per_1000_words": 2.0
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          }
+        },
+        "primary_justification": "Volume data unavailable"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "marathahalli": {
+      "avg_monthly_searches": 823000,
+      "volume_range": "100K+",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli rent": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli metro": {
+      "avg_monthly_searches": 2900,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best restaurants marathahalli": {
+      "avg_monthly_searches": 2900,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "schools near marathahalli": {
+      "avg_monthly_searches": 320,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "things to do in marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "stanza living marathahalli": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "flats for rent in marathahalli": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "house for rent in marathahalli": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk for rent in marathahalli": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "gated community apartments in marathahalli for rent": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1rk for rent in marathahalli": {
+      "avg_monthly_searches": 320,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk for rent marathahalli": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk flat in marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "cbse schools near marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "apartments in marathahalli for rent": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "flats near marathahalli for rent": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk for rent in marathahalli": {
+      "avg_monthly_searches": 590,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk marathahalli": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "house for rent near marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk near marathahalli": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "flat in marathahalli for rent": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "service apartments in marathahalli on monthly basis": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk flat for rent in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "nobroker marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk marathahalli": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "prestige marathahalli new projects": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk flat in marathahalli for rent": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk flat on rent marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk flat on rent near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk flat rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk house for rent in marathahalli": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk house in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1bhk rent marathahalli": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "1rk for rent in marathahalli bridge": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "1rk in marathahalli": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "1rk near marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "1rk near marathalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "1rk rent in marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk flat for rent in marathahalli": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk flat in marathahalli for rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk for rent near marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk house for rent in marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk rent in marathahalli": {
+      "avg_monthly_searches": 590,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "3bhk flat for rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "3bhk for rent in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "4bhk for rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "aab residency marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "aaspire heights marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "aishwarya serenity marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "apartment for rent near marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "apartments for rent near vibgyor high marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "arena mall marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "ashwath nagar marathahalli": {
+      "avg_monthly_searches": 590,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "barbecue restaurant in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "bengali restaurants in marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best biryani in marathahalli": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best biryani near marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best biryani restaurants in marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best buffet in marathahalli": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best buffet lunch in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best buffet near marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best buffet restaurants in marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best buffet restaurants near marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best dinner places in marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best family restaurants in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best food in marathahalli": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best food places in marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best places to eat in marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best restaurants in marathahalli for couples": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best restaurants in marathahalli for dinner": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best restaurants in marathahalli for lunch": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best restaurants near marathahalli": {
+      "avg_monthly_searches": 390,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best restaurants near marathahalli for lunch": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best schools near marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "best veg restaurants in marathahalli": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "best veg restaurants near marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "bommanahalli to marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet at marathahalli": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet dinner in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet lunch in marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet near marathahalli": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet near marathahalli below 500": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet restaurants in marathahalli": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "buffet restaurants near marathahalli": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "candle light dinner near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "chinese restaurant in marathahalli": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "chinese restaurants near marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "chinnapanahalli marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "dinner places in marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "dinner places near marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "dps near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "durga petals marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "ezone marathahalli booking": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "famous restaurants in marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "fine dining in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "fine dining restaurants in marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "flat for rent in rohan vasantha marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "flat rent marathahalli": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "flatmates in marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "flats for rent in marathahalli sarjapur road": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "flats in marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "food near marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "food places in marathahalli": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "forum mall marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "fully furnished 1bhk for rent in marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "fully furnished flat for rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "fully furnished flat in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "fully furnished flats in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "fully furnished house for rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "fully furnished studio apartment for rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "furnished house for rent in marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "gated community marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good biryani in marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good restaurants in marathahalli": {
+      "avg_monthly_searches": 480,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good restaurants in marathahalli for dinner": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good restaurants in marathahalli for lunch": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good restaurants near marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good schools near marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "good veg restaurants in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "good veg restaurants marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "house for lease in marathahalli": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "house for lease near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "house for rent in marathahalli bridge": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "house for rent in marathahalli for family": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "house for rent in marathahalli without broker": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "house for rent near kalamandir marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "hsr to marathahalli": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "hyderabadi biryani near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "icse schools near marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "independent house for rent in marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "indiranagar to marathahalli": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "international schools near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "iskcon temple marathahalli": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "italian restaurants in marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "kempegowda to marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "lrde layout karthik nagar": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "lunch buffet near marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "madiwala to marathahalli": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli area": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli bridge": {
+      "avg_monthly_searches": 301000,
+      "volume_range": "100K+",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli bridge kalamandir": {
+      "avg_monthly_searches": 390,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli buffet restaurants": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli famous restaurants": {
+      "avg_monthly_searches": 110,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli good restaurants": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli land price": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli location": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli near schools": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli rent house nobroker": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli shiva temple": {
+      "avg_monthly_searches": 1900,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli surrounding areas": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to bannerghatta": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to bellandur": {
+      "avg_monthly_searches": 590,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to chickpet": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to dharmasthala": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to embassy tech village": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to hebbal": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to indiranagar": {
+      "avg_monthly_searches": 590,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to madiwala": {
+      "avg_monthly_searches": 210,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to mahadevapura": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli to silk board": {
+      "avg_monthly_searches": 320,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli village": {
+      "avg_monthly_searches": 8100,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "margondanahalli to marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "msr layout marathahalli": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "munnekolala marathahalli apartments for rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "near marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "near marathahalli restaurants": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "new apartment for rent in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "non veg restaurants near marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "orange cargo carriers marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "paradise biryani marathahalli reviews": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "park in marathahalli": {
+      "avg_monthly_searches": 170,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "places near marathahalli to visit": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "places to eat near marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "places to hangout in marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "places to visit near marathahalli": {
+      "avg_monthly_searches": 480,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "pr layout marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "prestige new launch marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "puravankara marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "pure veg restaurants in marathahalli": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "pure veg restaurants marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "pure veg restaurants near marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "purva fountain square marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "purva riviera marathahalli rent": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "rent house in munnekolala marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "rental house marathahalli": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "restaurants in marathahalli for dinner": {
+      "avg_monthly_searches": 480,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "restaurants in marathahalli for lunch": {
+      "avg_monthly_searches": 320,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "restaurants near marathahalli": {
+      "avg_monthly_searches": 2900,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "restaurants near marathahalli bridge": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "rohan vasantha marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "rooftop restaurants near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "schools around marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "silk board to marathahalli": {
+      "avg_monthly_searches": 390,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "sjr spencer marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "spice garden marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "studio apartment in marathahalli": {
+      "avg_monthly_searches": 90,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "studio apartment in marathahalli for rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "studio apartment near marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "top restaurants in marathahalli": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "treebo cartier marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "unlimited buffet near marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "vanshee richfield marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "veg restaurants near marathahalli": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "veg restaurants near marathahalli bridge": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "viceroy boulevard marathahalli rent": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "wells fargo marathahalli": {
+      "avg_monthly_searches": 260,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "wildcraft marathahalli": {
+      "avg_monthly_searches": 70,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "yati best biryani marathahalli": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "zostel marathahalli": {
+      "avg_monthly_searches": 50,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli bangalore location": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli bangalore guide": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli property price": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli new projects": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli review": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli restaurants": {
+      "avg_monthly_searches": 14800,
+      "volume_range": "10K-100K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli multiplex": {
+      "avg_monthly_searches": 90500,
+      "volume_range": "10K-100K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is marathahalli a good area": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why is marathahalli famous": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "what is special in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli vs whitefield": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is marathahalli famous for": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is whitefield a posh area in bangalore": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "what is the cost of pg in marathahalli bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the difference between marathahalli and whitefield": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why is marathahalli famous in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "where to eat in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what kind of food is marathahalli known for": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "tropika marathahalli": {
+      "avg_monthly_searches": 2400,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "how to spend 4 hours in bangalore near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "schools in marathahalli bangalore": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli police station": {
+      "avg_monthly_searches": 2400,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "where to take a girl on a date in bangalore near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what fun activities can you do in bangalore around marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which is the best school in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "educational institutions near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "cbse schools marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "icse schools marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which side of bangalore is marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which are the top 5 schools in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which are the best schools near marathahalli in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how far is delhi public school from marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "are there any icse schools within 5 km of marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "healthcare facilities in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "medical centers near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best hospital marathahalli bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "emergency hospital marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the price of land in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the price of a flat in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "fun activities to do in bangalore": {
+      "avg_monthly_searches": 4400,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli weather": {
+      "avg_monthly_searches": 8100,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "2bhk rent marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli pg for ladies": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli flat for sale": {
+      "avg_monthly_searches": 480,
+      "volume_range": "100-1K",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "upcoming projects in marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "high",
+      "source": "Google Keyword Planner"
+    },
+    "where to take a girl on date in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to spend 4 hours in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what fun activities to do in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how to spend 4 hours in bangalore around marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "where to take a girl on a date near marathahalli in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "cost of pg in marathahalli bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "living in marathahalli bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the difference between marathahalli and whitefield for renting": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the average rent for a 1bhk flat in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how much does a 3bhk flat cost to rent in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "new residential projects marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "real estate developments marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli metro station": {
+      "avg_monthly_searches": 6600,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli bus stop": {
+      "avg_monthly_searches": 2400,
+      "volume_range": "1K-10K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli railway station": {
+      "avg_monthly_searches": 320,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "under construction flats marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "ready to move flats marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what are the new real estate projects launching in marathahalli in 2024 2025": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which are the top developers launching projects near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why is marathahalli attracting new real estate investment": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the price of flat in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli property rate per sq ft": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is marathahalli costly": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "cost of 30x40 site in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how much is 1 square foot in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the cost of a 30 * 40 site in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the property price per sq ft in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "does marathahalli have a metro": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is metro available for marathahalli": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli pincode": {
+      "avg_monthly_searches": 27100,
+      "volume_range": "10K-100K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli map": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli directions": {
+      "avg_monthly_searches": 720,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "co living marathahalli": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "which metro line will serve marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the nearest existing metro station to marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli distance from city center": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the difference between marathahalli and whitefield in terms of location": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "where to take a girl on a date near marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "pg near marathahalli for working professionals": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which is the best school in marathahalli for pg residents children": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "are there ladies only pg options in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is marathahalli better than whitefield": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "whitefield or marathahalli for it professionals": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli whitefield comparison": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "living in marathahalli vs whitefield": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which side of bangalore is marathahalli on": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is marathahalli or whitefield better for it professionals": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli kalamandir": {
+      "avg_monthly_searches": 27100,
+      "volume_range": "10K-100K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "malls near marathahalli": {
+      "avg_monthly_searches": 880,
+      "volume_range": "100-1K",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "tanishq marathahalli": {
+      "avg_monthly_searches": 1000,
+      "volume_range": "1K-10K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "how far is marathahalli from whitefield": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "electronics market marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "street shopping marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is famous in marathahalli bangalore for shopping": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is special about shopping in marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is marathahalli a good area to live": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli pros and cons": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli for families": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli for it professionals": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is living in marathahalli like in simple terms": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli questions answered": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "everything about marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "marathahalli guide questions": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is marathahalli known for in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which pincode covers marathahalli in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is marathahalli a good area to live in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "Why is Marathahalli famous?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is Marathahalli a good area?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is Marathahalli famous for?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is Whitefield a posh area in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the cost of PG in Marathahalli Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the difference between Marathahalli and Whitefield?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Why is Marathahalli famous in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where to eat in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What kind of food is Marathahalli known for?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How to spend 4 hours in Bangalore near Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where to take a girl on a date in Bangalore near Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What fun activities can you do in Bangalore around Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which side of Bangalore is Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which is the best school in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which are the top 5 schools in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which are the best schools near Marathahalli in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How far is Delhi Public School from Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Are there any ICSE schools within 5 km of Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the price of land in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the price of a flat in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How to spend 4 hours in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where to take a girl on date in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What fun activities to do in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How to spend 4 hours in Bangalore around Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where to take a girl on a date near Marathahalli in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the difference between Marathahalli and Whitefield for renting?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the average rent for a 1BHK flat in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How much does a 3BHK flat cost to rent in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What are the new real estate projects launching in Marathahalli in 2024\u20132025?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which are the top developers launching projects near Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Why is Marathahalli attracting new real estate investment?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the price of flat in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How much is 1 square foot in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the cost of a 30 * 40 site in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the property price per sq ft in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Does Marathahalli have a metro?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is metro available for Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which metro line will serve Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the nearest existing metro station to Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the difference between Marathahalli and Whitefield in terms of location?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Where to take a girl on a date near Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "co-living Marathahalli": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which is the best school in Marathahalli for PG residents' children?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Are there ladies-only PG options in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which side of Bangalore is Marathahalli on?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is Marathahalli or Whitefield better for IT professionals?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How far is Marathahalli from Whitefield?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is famous in Marathahalli, Bangalore for shopping?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is special about shopping in Marathahalli?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is living in Marathahalli like in simple terms?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is Marathahalli known for in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which pincode covers Marathahalli in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is Marathahalli a good area to live in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

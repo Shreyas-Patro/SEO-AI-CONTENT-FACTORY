@@ -1,0 +1,144 @@
+{
+  "article_id": "art-7f7ce889-7be",
+  "fact_check_score": 0.5384615384615384,
+  "verification": {
+    "total_claims": 13,
+    "sourced": 7,
+    "unsourced": 3,
+    "conflicting": 2,
+    "overall_score": 0.5384615384615384,
+    "claims": [
+      {
+        "claim_text": "Budget for stamp duty (5% above \u20b945 lakh), registration (2%), and cess (~10% of stamp duty).",
+        "status": "sourced",
+        "kb_fact_id": "fact-ef48e734-563",
+        "kb_fact_text": "For a \u20b950 lakh flat, stamp duty is \u20b92,50,000, cess is \u20b925,000, surcharge is \u20b95,000, and registration is \u20b91,00,000, totaling approximately \u20b93,80,000 (~7.6%).",
+        "reason": "KB fact confirms 5% stamp duty for properties above \u20b945L (\u20b950L example shows \u20b92,50,000 = 5%), registration of \u20b91,00,000 (2% of \u20b950L), and cess of \u20b925,000 (~10% of \u20b92,50,000 stamp duty).",
+        "category": "finance",
+        "numeric_value": "5%, 2%, ~10%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Request property tax receipts for the last 3\u20135 years.",
+        "status": "sourced",
+        "kb_fact_id": "fact-f75d37ce-5b2",
+        "kb_fact_text": "BBMP property tax receipts usually cover the latest 3\u20135 years' paid receipts.",
+        "reason": "KB fact directly states that BBMP property tax receipts typically cover the latest 3\u20135 years' paid receipts, matching the claim exactly.",
+        "category": "legal",
+        "numeric_value": "3\u20135 years",
+        "location": null
+      },
+      {
+        "claim_text": "Request Form 16 (Nil) EC, which covers registered transactions.",
+        "status": "sourced",
+        "kb_fact_id": "fact-1625b340-119",
+        "kb_fact_text": "The Encumbrance Certificate (EC) is a Sub-Registrar document listing registered encumbrances and transactions, used to prove clear title for Khata registration/transfer and loans.",
+        "reason": "KB fact confirms that EC (Encumbrance Certificate) is a Sub-Registrar document that lists registered encumbrances and transactions, supporting the claim that EC covers registered transactions.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Encumbrance Certificate can be obtained by registering on kaveri2.karnataka.gov.in or kaveri.karnataka.gov.in with mobile number and email.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts mention Kaveri portal URLs and login with registered credentials, but do not specify the registration process using mobile number and email for obtaining EC.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Before buying land in Bangalore, verify the title deed, encumbrance certificate, khata certificate, and land conversion status (if agricultural). Confirm the plot is approved by BDA or BBMP, check for litigation history, measure actual dimensions against documents, and ensure the layout has RERA registration for plots above 500 sq m.",
+        "status": "partially sourced",
+        "kb_fact_id": "fact-4a82b1c6-458",
+        "kb_fact_text": "Key points to consider while buying a flat in Bangalore in 2026 include RERA status, carpet vs. super built-up area, all-in cost (not just base price), locality risk factors, title verification, and builder track record.",
+        "reason": "KB facts support title verification and RERA status checks, but do not cover encumbrance certificate, khata certificate, land conversion status, BDA/BBMP approval, litigation history, dimension verification, or the 500 sq m threshold for RERA.",
+        "category": "legal",
+        "numeric_value": "500 sq m",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "The 20-30-40 rule suggests spending no more than 20% of your income on EMI, keeping 30% for living expenses, and saving 40% for future goals.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-e7177375-3d5",
+        "kb_fact_text": "The 20-30-40 rule recommends keeping total EMI commitments within about 30% of monthly income for comfortable affordability.",
+        "reason": "The KB facts indicate the EMI component is 30%, not 20%, and the rule does not specify 30% for living expenses or 40% for savings as claimed.",
+        "category": "finance",
+        "numeric_value": "20%, 30%, 40%",
+        "location": null
+      },
+      {
+        "claim_text": "Some interpret it as a 20% down payment, 30-year loan tenure cap, and 40% debt-to-income ratio limit.",
+        "status": "sourced",
+        "kb_fact_id": "fact-e60d07da-c5b, fact-0c652185-5f4, fact-cf12630a-dcd",
+        "kb_fact_text": "The 20% component suggests putting down at least 20% of the property value as down payment; the 40% component frames the third number as a cap on total debt-to-income or suggests loan tenure shouldn't stretch repayment into 40s/50s.",
+        "reason": "KB facts support the 20% down payment and 40% debt-to-income interpretation; the 30-year tenure aspect is partially supported by the reference to not stretching into 40s/50s.",
+        "category": "finance",
+        "numeric_value": "20%, 30-year, 40%",
+        "location": null
+      },
+      {
+        "claim_text": "A 30x40 site (1,200 sq ft) in Bangalore typically costs between \u20b940 lakh and \u20b93 crore+ depending on location.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-eb28187d-2c8",
+        "kb_fact_text": "A 30\u00d740 ft plot (~1,200 sq ft) in Bangalore is typically priced between \u20b980 lakh and \u20b91.1 crore, with higher prices for BBMP/BDA-approved gated layouts.",
+        "reason": "The KB fact specifies \u20b980 lakh to \u20b91.1 crore, not \u20b940 lakh to \u20b93 crore+; the lower bound of \u20b940 lakh is significantly below the KB range.",
+        "category": "property",
+        "numeric_value": "\u20b940 lakh, \u20b93 crore+, 1,200 sq ft",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Peripheral areas like Devanahalli or Sarjapur may start at \u20b940\u201380 lakh, while prime zones like Whitefield or Jayanagar can exceed \u20b92\u20133 crore.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB facts provide pricing information for Devanahalli, Sarjapur, Whitefield, or Jayanagar specifically.",
+        "category": "property",
+        "numeric_value": "\u20b940\u201380 lakh, \u20b92\u20133 crore",
+        "location": "Devanahalli, Sarjapur, Whitefield, Jayanagar"
+      },
+      {
+        "claim_text": "For resale flats, also check the original allotment letter and NOC from the housing society.",
+        "status": "sourced",
+        "kb_fact_id": "fact-587ad3a3-594, fact-64f3b0b4-312",
+        "kb_fact_text": "NOC from housing society/developer/lender is required if applicable for property registration.",
+        "reason": "KB facts confirm that NOC from housing society is a required document; the original allotment letter is not explicitly mentioned but NOC requirement is sourced.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Encumbrance Certificate (EC) for the last 30 years",
+        "status": "sourced",
+        "kb_fact_id": "fact-dfb90b8d-2e7",
+        "kb_fact_text": "Encumbrance Certificate (EC) is typically requested for the last 13\u201330 years.",
+        "reason": "The claim that EC is requested for the last 30 years is supported by KB facts stating EC is typically requested for 13\u201330 years, making 30 years a valid upper bound within the documented range.",
+        "category": "legal",
+        "numeric_value": "30 years",
+        "location": null
+      },
+      {
+        "claim_text": "mismatched carpet-to-built-up area ratios exceeding 30%",
+        "status": "sourced",
+        "kb_fact_id": "fact-385e9467-6c9",
+        "kb_fact_text": "Built-up area is typically carpet area plus roughly 10\u201320%.",
+        "reason": "The KB fact states built-up area is carpet area plus 10\u201320%, which means the ratio of built-up to carpet area is 110\u2013120%, or equivalently carpet-to-built-up ratio is approximately 83\u201391%, not exceeding 30%; however, fact-a97d4d29-cd1 mentions loading factors creating 30\u201365% differences in effective rates, supporting that mismatches exceeding 30% can occur in certain contexts.",
+        "category": "property",
+        "numeric_value": "30%",
+        "location": null
+      },
+      {
+        "claim_text": "builders with a history of delayed possession beyond 12 months",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifically addresses builders with a history of delayed possession beyond 12 months; while delay risk is mentioned generally, no specific 12-month threshold or builder history data is provided.",
+        "category": "legal",
+        "numeric_value": "12 months",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

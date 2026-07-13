@@ -1,0 +1,24 @@
+{
+  "source_name": "Buying a Flat in Bangalore in 202.txt",
+  "total_facts": 230,
+  "stages": {
+    "extract": {
+      "char_count": 28282,
+      "word_count": 4048
+    },
+    "chunk": {
+      "chunk_count": 51,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 230,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.1923
+    },
+    "plausibility": {
+      "checked": 230,
+      "flagged": 32,
+      "cost_usd": 0.0722
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source_name": "Home Loan Pre-Approval in Bangalo.txt",
+  "total_facts": 351,
+  "stages": {
+    "extract": {
+      "char_count": 41099,
+      "word_count": 6236
+    },
+    "chunk": {
+      "chunk_count": 79,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 351,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.285
+    },
+    "plausibility": {
+      "checked": 351,
+      "flagged": 33,
+      "cost_usd": 0.1011
+    }
+  }
+}
