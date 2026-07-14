@@ -3,10 +3,40 @@ agents/faq_architect.py — v5.1 (generates FAQs for ALL articles reliably)
 """
 
 import json
+import re
 from db.sqlite_ops import get_articles_by_cluster, update_article
 from db.pipeline_state import StateKeys, PipelineState
 from llm import call_llm_json
 from agents.base import AgentBase
+
+
+# Stopwords excluded from topical word-overlap checks below, so that
+# structural/generic words shared by nearly every question and title in a
+# cluster (who/what/where/is/in/near/...) can't by themselves satisfy an
+# overlap threshold and produce a false "relevant" match. Equivalent in
+# intent to lead_writer._HEADING_STOPWORDS / _heading_words (added in Task
+# 3), which does the same filtering for its own "same topic?" check on
+# body headings -- kept as a local copy here (rather than imported) so
+# this module doesn't reach into another agent module's private constant.
+_FAQ_RELEVANCE_STOPWORDS = {
+    "the", "a", "an", "is", "are", "in", "near", "of", "to", "for", "and",
+    "what", "which", "who", "where", "when", "why", "how", "best", "top",
+    "does", "do", "you", "your", "on", "at", "with", "about",
+}
+
+
+def _relevance_words(text: str) -> set:
+    """
+    Extract meaningful words (non-stopword, length > 2) from text for the
+    topical word-overlap checks below. Filtering stopwords first prevents
+    generic words -- articles, prepositions, question words -- from
+    inflating overlap counts on questions that share no real content with
+    the article's actual topic.
+    """
+    if not text:
+        return set()
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {w for w in words if w not in _FAQ_RELEVANCE_STOPWORDS and len(w) > 2}
 
 
 def _relevant_paa_for_article(paa_questions: list, title: str, primary_kw: str) -> list:
@@ -46,6 +76,37 @@ def _format_outline_headings(outline: list) -> str:
         if text:
             headings.append(text)
     return ", ".join(headings)
+
+
+def _is_faq_relevant_to_article(question: str, title: str, primary_kw: str, outline_headings: str) -> bool:
+    """
+    Same word-overlap approach as _relevant_paa_for_article, but applied to
+    EVERY FAQ (real-PAA-derived and invented alike) as a final gate, and
+    with stopword filtering (via _relevance_words) so generic words shared
+    by nearly every question and title in the cluster -- "where", "is",
+    "in", even the cluster's own place name -- can't inflate the overlap
+    count on their own. Real PAA questions are already pre-filtered before
+    reaching the LLM, so they'll almost always pass this too -- this exists
+    to catch invented questions that drifted onto a sibling article's topic
+    (e.g. a restaurant or hospital question landing in a location/pincode
+    guide).
+    """
+    if not question:
+        return False
+    q_words = _relevance_words(question)
+    if not q_words:
+        return False
+    title_words = _relevance_words(title)
+    kw_words = _relevance_words(primary_kw)
+    outline_words = _relevance_words(outline_headings)
+
+    if len(title_words & q_words) >= 2:
+        return True
+    if kw_words and len(kw_words & q_words) >= 2:
+        return True
+    if outline_words and len(outline_words & q_words) >= 3:
+        return True
+    return False
 
 
 FAQ_SYSTEM = """You are an AEO specialist for {company_name}.
@@ -187,10 +248,30 @@ Return JSON with faqs_by_article containing ALL {len(articles)} article IDs as k
         parsed = result.get("parsed", {})
         faqs_by_article = parsed.get("faqs_by_article", {})
 
+        # Build a lookup so the relevance filter has title/keyword/outline context per article
+        articles_by_id = {a["id"]: a for a in articles}
+
+        def _filter_relevant(art_id: str, faqs: list) -> list:
+            art = articles_by_id.get(art_id)
+            if not art:
+                return faqs
+            kw = json.loads(art.get("target_keywords", "{}") or "{}")
+            pk = kw.get("primary", art["title"]) if isinstance(kw, dict) else art["title"]
+            outline_headings = _format_outline_headings(json.loads(art.get("outline", "[]") or "[]"))
+            kept = []
+            for faq in faqs:
+                if _is_faq_relevant_to_article(faq.get("question", ""), art["title"], pk, outline_headings):
+                    kept.append(faq)
+                else:
+                    print(f"  [faq_architect] Dropping off-topic FAQ for {art_id}: {faq.get('question')!r}")
+            return kept
+
         # Persist FAQs on each article in DB
         total_faqs = 0
         for art_id, faqs in faqs_by_article.items():
             if isinstance(faqs, list):
+                faqs = _filter_relevant(art_id, faqs)
+                faqs_by_article[art_id] = faqs
                 total_faqs += len(faqs)
                 try:
                     update_article(art_id, faq_json=json.dumps(faqs))
@@ -227,6 +308,7 @@ Return JSON with faqs_by_article keyed by these exact IDs.
             gap_faqs = gap_parsed.get("faqs_by_article", {})
             for art_id, faqs in gap_faqs.items():
                 if isinstance(faqs, list) and faqs:
+                    faqs = _filter_relevant(art_id, faqs)
                     faqs_by_article[art_id] = faqs
                     total_faqs += len(faqs)
                     try:
