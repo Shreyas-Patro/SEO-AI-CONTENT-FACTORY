@@ -30,6 +30,24 @@ def _relevant_paa_for_article(paa_questions: list, title: str, primary_kw: str) 
     return relevant[:8]
 
 
+def _format_outline_headings(outline: list) -> str:
+    """
+    Render an article's planned H2/H3 headings as a short comma-joined
+    string for the FAQ prompt, so FAQ generation knows what the body will
+    already cover and doesn't invent a question the body already answers.
+    """
+    if not outline:
+        return ""
+    headings = []
+    for line in outline:
+        text = line.strip()
+        if text.upper().startswith("H2:") or text.upper().startswith("H3:"):
+            text = text.split(":", 1)[1].strip()
+        if text:
+            headings.append(text)
+    return ", ".join(headings)
+
+
 FAQ_SYSTEM = """You are an AEO specialist for {company_name}.
 
 You MUST generate 5-8 FAQs for EVERY article listed below. Do NOT skip any article.
@@ -42,9 +60,13 @@ listed. Invented questions must be genuinely distinct from the real ones, not ne
 
 Each FAQ must:
 - Be a real question people search for (start with who/what/where/when/why/how)
-- Have a factual answer of 40-60 words (featured snippet sweet spot)
+- Have a factual, direct answer (see length rule below)
 - Include at least one specific data point where possible
 - Target a unique long-tail keyword
+- NOT duplicate a topic already listed as something "Body will already cover" for that
+  article -- if a topic is already a planned section, don't also make it an FAQ
+- NOT belong to a different article's topic (e.g. don't ask about restaurants, hospitals,
+  or schools in an article about pincode/location -- that's a different article's job)
 
 CRITICAL: Your response MUST contain an entry for EVERY article_id provided.
 If you have 12 articles, you must return 12 keys in faqs_by_article.
@@ -122,6 +144,9 @@ class FAQArchitectAgent(AgentBase):
             keywords = json.loads(art.get("target_keywords", "{}") or "{}")
             pk = keywords.get("primary", art["title"]) if isinstance(keywords, dict) else art["title"]
             line = f'  - ID: "{art["id"]}" | Title: "{art["title"]}" | Type: {art["article_type"]} | Primary KW: "{pk}"'
+            outline_headings = _format_outline_headings(outline)
+            if outline_headings:
+                line += f" | Body will already cover: {outline_headings}"
             if raw_paa:
                 relevant_paa = _relevant_paa_for_article(raw_paa, art["title"], pk)
                 if relevant_paa:
