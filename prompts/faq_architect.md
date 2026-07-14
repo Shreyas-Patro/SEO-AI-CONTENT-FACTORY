@@ -6,7 +6,9 @@ Given an article's outline and keyword data, generate FAQs optimized for:
 3. FAQPage schema markup
 
 Each FAQ answer should be:
-- 40-60 words (optimal for featured snippets)
+- 1-2 short sentences, 15-25 words maximum. Answer the question in the first clause --
+  no throat-clearing, no "it depends", no multi-part explanation. If a number answers
+  it, lead with the number.
 - Self-contained (makes sense without reading the full article)
 - Factual and specific (include numbers when possible)
 - Naturally phrased (not robotic)

@@ -485,7 +485,7 @@ class LeadWriterAgent(AgentBase):
             f"11. AEO (score {aeo_score}/100 — HIGH): ANSWER-FIRST opening (≤50 words answering the title question). "
             f"The TL;DR block required above IS the key-takeaways summary — do not add a second, "
             f"separate 'Key Takeaways' section. Keep the TL;DR to 4-6 bullets, each ≤20 words. "
-            f"All H2s as questions. ≥10 FAQs with ≤50-word direct answers. "
+            f"All H2s as questions. ≥10 FAQs with 1-2 sentence, ≤25-word direct answers. "
             f"Google AI Overview clips the most direct paragraph — make every answer clip-worthy."
             if aeo_score >= AEO_SCORE_THRESHOLD
             else "11. AEO-friendly: include question H2s. The opening paragraph (2-4 sentences) must be a "
@@ -770,7 +770,7 @@ Write the complete article now."""
             lines.append("- QUESTION-FORMAT H2s: Every H2 heading must be phrased as a question")
             lines.append("  (e.g. '## What is the average rent in Whitefield?').")
             lines.append("- FAQ SECTION: At least 10 FAQ pairs under '## Frequently Asked Questions'.")
-            lines.append("  Each answer must be ≤50 words and answer the question directly in sentence 1.")
+            lines.append("  Each answer must be 1-2 sentences, ≤25 words, and answer the question directly in sentence 1.")
             lines.append("- Direct answers beat context. Write each answer as if Google will clip just")
             lines.append("  that paragraph for an AI Overview snippet.")
 

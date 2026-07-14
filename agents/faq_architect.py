@@ -4,10 +4,49 @@ agents/faq_architect.py — v5.1 (generates FAQs for ALL articles reliably)
 
 import json
 import re
+import re as _re_faq
 from db.sqlite_ops import get_articles_by_cluster, update_article
 from db.pipeline_state import StateKeys, PipelineState
 from llm import call_llm_json
 from agents.base import AgentBase
+
+
+def _tighten_faq_answer(answer: str, max_words: int = 30) -> str:
+    """
+    Mechanical backstop for FAQ answer length -- same pattern as the
+    meta-tag length correction: fix in code rather than an LLM round-trip,
+    since the fix (cut at a sentence boundary) is deterministic. Prefers
+    keeping whole sentences; only hard-cuts mid-sentence if the first
+    sentence alone already exceeds the limit.
+    """
+    if not answer:
+        return answer
+    words = answer.split()
+    if len(words) <= max_words:
+        return answer
+
+    sentences = _re_faq.split(r"(?<=[.!?])\s+", answer.strip())
+    kept = []
+    word_count = 0
+    for sentence in sentences:
+        sentence_words = len(sentence.split())
+        if not kept and sentence_words > max_words:
+            # First sentence alone is already over the limit -- stop here
+            # so we fall through to the hard-cut path below, rather than
+            # appending an oversized sentence unconditionally.
+            break
+        if word_count + sentence_words > max_words and kept:
+            break
+        kept.append(sentence)
+        word_count += sentence_words
+        if word_count >= max_words:
+            break
+
+    if kept:
+        return " ".join(kept)
+
+    # First sentence alone is already over the limit -- hard-cut it.
+    return " ".join(words[:max_words]).rstrip(",;:") + "."
 
 
 # Stopwords excluded from topical word-overlap checks below, so that
@@ -121,7 +160,8 @@ listed. Invented questions must be genuinely distinct from the real ones, not ne
 
 Each FAQ must:
 - Be a real question people search for (start with who/what/where/when/why/how)
-- Have a factual, direct answer (see length rule below)
+- Have a direct answer in 1-2 short sentences, 15-25 words maximum -- lead with the
+  number or fact that answers the question, no throat-clearing
 - Include at least one specific data point where possible
 - Target a unique long-tail keyword
 - NOT duplicate a topic already listed as something "Body will already cover" for that
@@ -260,10 +300,11 @@ Return JSON with faqs_by_article containing ALL {len(articles)} article IDs as k
             outline_headings = _format_outline_headings(json.loads(art.get("outline", "[]") or "[]"))
             kept = []
             for faq in faqs:
-                if _is_faq_relevant_to_article(faq.get("question", ""), art["title"], pk, outline_headings):
-                    kept.append(faq)
-                else:
+                if not _is_faq_relevant_to_article(faq.get("question", ""), art["title"], pk, outline_headings):
                     print(f"  [faq_architect] Dropping off-topic FAQ for {art_id}: {faq.get('question')!r}")
+                    continue
+                faq["answer"] = _tighten_faq_answer(faq.get("answer", ""))
+                kept.append(faq)
             return kept
 
         # Persist FAQs on each article in DB
