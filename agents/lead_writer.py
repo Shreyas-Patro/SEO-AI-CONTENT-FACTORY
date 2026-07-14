@@ -185,6 +185,91 @@ def _ensure_tldr(content: str, call_llm_fn, system: str) -> str:
     return "\n\n".join(new_paras)
 
 
+_KEY_TAKEAWAYS_HEADING_RE = re.compile(r"^[#*\s]*key\s*takeaways[:\s*]*$", re.IGNORECASE)
+
+
+def _dedupe_tldr_and_key_takeaways(content: str) -> str:
+    """
+    Runs BEFORE _ensure_tldr. The AEO-triggered instructions (aeo_rule and
+    _build_seo_block, both firing when aeo_score >= AEO_SCORE_THRESHOLD)
+    separately ask for a '## Key Takeaways' block, while the unconditional
+    system prompt separately asks for a '**TL;DR**' block -- both can fire
+    on the same generation, producing two back-to-back bullet summaries
+    that restate the same facts.
+
+    - Both present: drop the ENTIRE Key Takeaways section (heading plus all
+      of its content paragraphs) -- TL;DR already is the summary.
+    - Only Key Takeaways present: rename its heading to '**TL;DR**' so
+      _ensure_tldr recognizes it and doesn't inject a third block, keeping
+      all of the section's content paragraphs intact.
+    - Neither, or only TL;DR: no-op.
+
+    A "section" here is the heading paragraph plus every immediately
+    following paragraph up to (not including) the next heading paragraph
+    or the end of the document -- not just the single paragraph
+    immediately under the heading. Markdown headings and their bullet
+    lists are usually split into separate paragraphs by blank lines, so
+    treating only the heading paragraph as "the section" would strip the
+    label but leave the duplicate bullet content orphaned in the article.
+    """
+    if not content or "key takeaways" not in content.lower():
+        return content
+
+    paras = content.split("\n\n")
+    has_tldr = any(
+        _TLDR_HEADING_RE.match(p.strip().splitlines()[0].strip())
+        for p in paras if p.strip()
+    )
+
+    def _is_heading(para: str) -> bool:
+        stripped = para.strip()
+        if not stripped:
+            return False
+        first_line = stripped.splitlines()[0].strip()
+        return first_line.startswith("#") or first_line.startswith("**")
+
+    result = []
+    renamed = False
+    i = 0
+    n = len(paras)
+    while i < n:
+        para = paras[i]
+        stripped = para.strip()
+        first_line = stripped.splitlines()[0] if stripped else ""
+        if _KEY_TAKEAWAYS_HEADING_RE.match(first_line.strip()):
+            # Collect the full section: this heading paragraph plus every
+            # subsequent paragraph up to (not including) the next heading.
+            section = [para]
+            j = i + 1
+            while j < n and not _is_heading(paras[j]):
+                section.append(paras[j])
+                j += 1
+
+            if has_tldr:
+                pass  # drop the whole section -- TL;DR already covers this
+            elif not renamed:
+                heading_stripped = section[0].strip()
+                rest_of_heading_para = "\n".join(heading_stripped.splitlines()[1:])
+                renamed_first = (
+                    f"**TL;DR**\n{rest_of_heading_para}" if rest_of_heading_para else "**TL;DR**"
+                )
+                result.append(renamed_first)
+                result.extend(section[1:])
+                renamed = True
+            else:
+                # Already renamed one Key Takeaways section -- treat any
+                # further occurrences as duplicates and drop them too.
+                pass
+
+            i = j
+            continue
+
+        result.append(para)
+        i += 1
+
+    return "\n\n".join(result)
+
+
 GAP_FILL_SYSTEM_TEMPLATE = """You are a research assistant for AllDoors (Bangalore real estate).
 
 You are given a list of outline sections that need supporting facts. For EACH section,
@@ -344,7 +429,8 @@ class LeadWriterAgent(AgentBase):
         # same threshold as _build_seo_block
         aeo_rule = (
             f"11. AEO (score {aeo_score}/100 — HIGH): ANSWER-FIRST opening (≤50 words answering the title question). "
-            f"'## Key Takeaways' block after intro (4-6 bullets, each ≤20 words). "
+            f"The TL;DR block required above IS the key-takeaways summary — do not add a second, "
+            f"separate 'Key Takeaways' section. Keep the TL;DR to 4-6 bullets, each ≤20 words. "
             f"All H2s as questions. ≥10 FAQs with ≤50-word direct answers. "
             f"Google AI Overview clips the most direct paragraph — make every answer clip-worthy."
             if aeo_score >= AEO_SCORE_THRESHOLD
@@ -418,6 +504,7 @@ Write the complete article now."""
         # -- Post-processing --
         content = _strip_em_dashes(content)
         content = _enforce_british_indian_english(content)
+        content = _dedupe_tldr_and_key_takeaways(content)
         content = _ensure_tldr(content, call_llm, system=system)
 
         word_count = len(content.split())
@@ -618,8 +705,9 @@ Write the complete article now."""
             lines.append(f"\nAEO STRUCTURE REQUIRED (score {aeo}/100 — Google AI Overview target):")
             lines.append("- ANSWER-FIRST OPENING: The first paragraph (≤50 words) must directly answer")
             lines.append("  the primary question implied by the article title. No preamble.")
-            lines.append("- KEY TAKEAWAYS BLOCK: Add a '## Key Takeaways' section immediately after")
-            lines.append("  the intro. 4-6 bullet points, each ≤20 words, each a complete standalone fact.")
+            lines.append("- TL;DR IS THE TAKEAWAYS BLOCK: the TL;DR you write below the H1 (4-6 bullets,")
+            lines.append("  each ≤20 words) already serves this purpose. Do NOT add a second, separate")
+            lines.append("  'Key Takeaways' section restating the same facts.")
             lines.append("- QUESTION-FORMAT H2s: Every H2 heading must be phrased as a question")
             lines.append("  (e.g. '## What is the average rent in Whitefield?').")
             lines.append("- FAQ SECTION: At least 10 FAQ pairs under '## Frequently Asked Questions'.")
