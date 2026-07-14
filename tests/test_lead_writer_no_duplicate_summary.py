@@ -112,6 +112,27 @@ def test_dedupe_drop_handles_key_takeaways_as_last_section_in_document():
     assert "Top picks include Meghana Foods for biryani." not in result
 
 
+def test_dedupe_drop_does_not_truncate_section_early_on_bold_body_text():
+    # A content paragraph that merely *starts* with bold text (not a real
+    # heading) must not be mistaken for "the next heading" and cause the
+    # section scan to stop early, leaving trailing bullet content behind.
+    content = (
+        "# Best Restaurants in Marathahalli\n\n"
+        "**TL;DR**\n- Diverse dining from street food to fine dining.\n\n"
+        "## Key Takeaways\n\n"
+        "- Marathahalli offers diverse dining across mid-to-premium categories.\n\n"
+        "**Note:** this is emphasised body text, not a heading.\n\n"
+        "- Top picks include Meghana Foods for biryani.\n\n"
+        "## What Kind of Food Is Marathahalli Known For?\n\nBody text.\n"
+    )
+    result = _dedupe_tldr_and_key_takeaways(content)
+    assert result.lower().count("key takeaways") == 0
+    assert "Marathahalli offers diverse dining across mid-to-premium categories." not in result
+    assert "this is emphasised body text, not a heading." not in result
+    assert "Top picks include Meghana Foods for biryani." not in result
+    assert "## What Kind of Food Is Marathahalli Known For?" in result
+
+
 def test_dedupe_is_noop_when_neither_section_present():
     content = "# Title\n\nAn intro.\n\n## Overview\n\nBody text.\n"
     assert _dedupe_tldr_and_key_takeaways(content) == content

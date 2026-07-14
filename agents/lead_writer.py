@@ -226,7 +226,17 @@ def _dedupe_tldr_and_key_takeaways(content: str) -> str:
         if not stripped:
             return False
         first_line = stripped.splitlines()[0].strip()
-        return first_line.startswith("#") or first_line.startswith("**")
+        if first_line.startswith("#"):
+            return True  # markdown ATX heading (H1/H2/H3...)
+        # Bold-style pseudo-headings (e.g. "**TL;DR**") only count as a
+        # heading boundary if they actually match a recognized heading
+        # pattern -- NOT any paragraph that merely happens to start with
+        # bold text (e.g. "**Note:** ..."), which would otherwise cause
+        # the section scan to stop early and leave trailing bullet
+        # content un-dropped/un-carried-over.
+        return bool(
+            _TLDR_HEADING_RE.match(first_line) or _KEY_TAKEAWAYS_HEADING_RE.match(first_line)
+        )
 
     result = []
     renamed = False
