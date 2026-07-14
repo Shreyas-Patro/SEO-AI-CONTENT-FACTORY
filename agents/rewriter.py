@@ -9,7 +9,7 @@ import json
 from agents.base import AgentBase
 from agents.lead_writer import (
     GLOBAL_HARD_WORD_CAP, _truncate_to_word_cap,
-    _split_faq_section, _build_faq_markdown,
+    _split_faq_section, _build_faq_markdown, _drop_faqs_duplicating_body_headings,
 )
 from db.pipeline_state import PipelineState
 from db.sqlite_ops import get_article, update_article, add_article_history
@@ -134,8 +134,12 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
         body_clean, _ = _split_faq_section(new_content_clean)
         body_word_count = len(body_clean.split())
 
-        # -- Hard word cap: code-enforced, accounting for the FAQ section --
+        # -- Drop FAQs that just restate a body section, before they count
+        # toward the FAQ word budget below --
         faqs = json.loads(article.get("faq_json", "[]") or "[]")
+        faqs = _drop_faqs_duplicating_body_headings(body_clean, faqs)
+
+        # -- Hard word cap: code-enforced, accounting for the FAQ section --
         faq_word_count = len(_build_faq_markdown(faqs).split()) if faqs else 0
         hard_cap = max(GLOBAL_HARD_WORD_CAP - faq_word_count, 300)
         if body_word_count > hard_cap:
@@ -165,6 +169,7 @@ Return the COMPLETE revised article. Preserve all structure, links, citations, a
             content_md=new_content_clean,
             content_md_with_citations=new_content_raw,
             word_count=new_word_count,
+            faq_json=json.dumps(faqs),
             current_stage="rewriter",
         )
 

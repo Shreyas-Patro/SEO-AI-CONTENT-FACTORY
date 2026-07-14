@@ -127,6 +127,50 @@ def _build_faq_markdown(faqs: list) -> str:
     return "\n".join(lines) if len(lines) > 1 else ""
 
 
+_HEADING_STOPWORDS = {
+    "the", "a", "an", "is", "are", "in", "near", "of", "to", "for", "and",
+    "what", "which", "who", "where", "when", "why", "how", "best", "top",
+    "does", "do", "you", "your", "on", "at", "with", "about",
+}
+
+
+def _heading_words(text: str) -> set:
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {w for w in words if w not in _HEADING_STOPWORDS and len(w) > 2}
+
+
+def _drop_faqs_duplicating_body_headings(content_clean: str, faqs: list) -> list:
+    """
+    faq_architect plans FAQs in Layer 2 before the body exists; lead_writer
+    can independently add unplanned question-form H2/H3s while writing the
+    body in Layer 3 (AEO rule: "All H2s as questions"). Neither process
+    sees the other's final output, so the same question sometimes gets
+    answered twice: once as a body section, once as an FAQ entry restating
+    it. Drop any FAQ whose question shares most of its meaningful words
+    with an existing H2/H3 -- the body already answers it.
+    """
+    if not faqs:
+        return faqs
+    headings = re.findall(r"^#{2,3}\s*(.+)$", content_clean, re.MULTILINE)
+    heading_word_sets = [_heading_words(h) for h in headings]
+
+    kept = []
+    for faq in faqs:
+        q_words = _heading_words(faq.get("question", ""))
+        if not q_words:
+            kept.append(faq)
+            continue
+        is_dup = any(
+            len(q_words & hw) / len(q_words) >= 0.7
+            for hw in heading_word_sets if hw
+        )
+        if is_dup:
+            print(f"  [lead_writer] Dropping FAQ duplicating a body heading: {faq.get('question')!r}")
+            continue
+        kept.append(faq)
+    return kept
+
+
 _TLDR_HEADING_RE = re.compile(r"^[#*\s]*tl;?dr[:\s*]*$", re.IGNORECASE)
 
 
@@ -559,6 +603,10 @@ Write the complete article now."""
         body_clean, _ = _split_faq_section(content_clean)
         body_word_count = len(body_clean.split())
 
+        # -- Drop FAQs that just restate a body section, before they count
+        # toward the FAQ word budget below --
+        faqs = _drop_faqs_duplicating_body_headings(body_clean, faqs)
+
         # -- Hard word cap: code-enforced, accounting for the FAQ section --
         # Bug fixed here: FAQ is reattached AFTER this cap check (below), so
         # the cap must reserve room for it now, or the final total blows past
@@ -603,6 +651,7 @@ Write the complete article now."""
             content_md=content_clean,                       # clean, for everyone else
             content_md_with_citations=content_with_citations,  # audit trail, for fact_verifier
             word_count=clean_word_count,
+            faq_json=json.dumps(faqs),                       # keep in sync with what's rendered
             status="written",
             current_stage="lead_writer",
         )
