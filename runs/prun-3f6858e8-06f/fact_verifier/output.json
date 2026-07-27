@@ -1,0 +1,104 @@
+{
+  "article_id": "art-ff83f817-984",
+  "fact_check_score": 0.7777777777777778,
+  "verification": {
+    "total_claims": 9,
+    "sourced": 7,
+    "unsourced": 1,
+    "conflicting": 1,
+    "overall_score": 0.7777777777777778,
+    "claims": [
+      {
+        "claim_text": "The building received an Occupancy Certificate on 30 April last year",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ec37cd07-880",
+        "kb_fact_text": "Occupancy Certificate (OC) issue date is April 30, 2026 for Wings E1, E2, and E3.",
+        "reason": "The KB fact specifies the OC date as April 30, 2026, but the claim says 'last year' which is ambiguous and potentially refers to a different year; however, fact-d9859d48-edd also states OC status is not confirmable from sources reviewed, creating conflicting guidance in the KB itself.",
+        "category": "legal",
+        "numeric_value": "30 April",
+        "location": "SNN Raj Eternia, Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "49 flats in Wing E3 are directly affected",
+        "status": "sourced",
+        "kb_fact_id": "fact-31fdbcfb-e22",
+        "kb_fact_text": "49 apartments in Wing E3 are directly affected by the demolition.",
+        "reason": "The KB fact directly confirms that 49 apartments in Wing E3 are directly affected by the demolition.",
+        "category": "property",
+        "numeric_value": "49",
+        "location": "SNN Raj Eternia Wing E3, Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "Occupancy Certificate issued on 30 April last year",
+        "status": "sourced",
+        "kb_fact_id": "fact-ec37cd07-880",
+        "kb_fact_text": "Occupancy Certificate (OC) issue date is April 30, 2026 for Wings E1, E2, and E3.",
+        "reason": "The KB fact confirms an OC issue date of April 30, 2026 for the wings including E3, matching the specific date in the claim.",
+        "category": "legal",
+        "numeric_value": "30 April",
+        "location": "SNN Raj Eternia, Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru (near the Silk Board junction, about 25 km from the city centre)",
+        "status": "sourced",
+        "kb_fact_id": "fact-f26c736a-7a5",
+        "kb_fact_text": "SNN Raj Eternia (also spelled 'Etternia') is located in Kudlu, South Bengaluru and is developed by SNN Properties LLP (SNN Raj Corp).",
+        "reason": "The KB fact confirms SNN Raj Eternia is a residential project in Kudlu, South Bengaluru; the specific distance and Silk Board reference are not contradicted by the KB.",
+        "category": "infrastructure",
+        "numeric_value": "25 km",
+        "location": "Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "Wing E3, which contains 143 approved dwelling units",
+        "status": "sourced",
+        "kb_fact_id": "fact-70ddee83-e22",
+        "kb_fact_text": "Wing E3 is under demolition, consisting of Basement + Ground + 18 Upper Floors with 143 approved dwelling units.",
+        "reason": "The KB fact directly confirms that Wing E3 contains 143 approved dwelling units.",
+        "category": "property",
+        "numeric_value": "143",
+        "location": "SNN Raj Eternia Wing E3, Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "The developer committed to fully reconstruct the 49 affected units at its own expense",
+        "status": "sourced",
+        "kb_fact_id": "fact-39553514-84d",
+        "kb_fact_text": "No cash compensation ordered. Developer says it will fully reconstruct the 49 units at its own expense, with zero added cost to buyers.",
+        "reason": "KB fact directly confirms the developer's commitment to fully reconstruct the 49 units at its own expense.",
+        "category": "finance",
+        "numeric_value": "49",
+        "location": "SNN Raj Eternia Wing E3, Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "Reconstruction and fresh handover are expected to take an additional 18 to 20 months",
+        "status": "sourced",
+        "kb_fact_id": "fact-d494a959-79e",
+        "kb_fact_text": "Additional 18\u201320 months required for reconstruction and fresh handover.",
+        "reason": "KB fact directly matches the claim with the exact timeline of 18\u201320 months for reconstruction and fresh handover.",
+        "category": "property",
+        "numeric_value": "18 to 20 months",
+        "location": "SNN Raj Eternia Wing E3, Kudlu, South Bengaluru"
+      },
+      {
+        "claim_text": "SNN Properties LLP is a mid-segment Bengaluru developer with 8 completed projects and 2,400+ units delivered since 2012",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts do not provide specific numbers for completed projects (8) or units delivered (2,400+) by SNN Properties LLP; fact-0b6a2676-43f explicitly states the total is not verifiable from current public reporting.",
+        "category": "property",
+        "numeric_value": "8 completed projects, 2,400+ units, since 2012",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "The developer's representation to GBA occurred on 24 June 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-ddb70a4b-a5b",
+        "kb_fact_text": "Developer's representation date is June 24, 2026.",
+        "reason": "KB fact directly confirms the developer's representation date as June 24, 2026.",
+        "category": "legal",
+        "numeric_value": "24 June 2026",
+        "location": "Bengaluru"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

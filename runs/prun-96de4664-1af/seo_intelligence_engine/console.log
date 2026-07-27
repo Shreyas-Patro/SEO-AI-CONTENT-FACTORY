@@ -1,0 +1,18 @@
+[seo_intelligence_engine] Processing: 'Total Environment'
+  Signals loaded: 15 AEO scores | 22 PAA questions | 6 competitor URLs | 10 keyword groups
+  SERP ownership map: 15 queries
+  Snippet sniper: 0 targets (0 high-priority ≥70)
+  Schema vacuums: 2 found
+  AEO quick wins: 21 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  [seo_intel] Keyword Planner API error: 429 Resource has been exhausted (e.g. check quota). [type_url: "type.googleapis.com/google.ads.googleads.v24.errors.GoogleAdsFailure"
+value: "\n-\n\002X\002\022\'Too many requests. Retry in 30 seconds.\022\0264JnA8nQjh3zSG18TgmieXg"
+]
+  [seo_intel] Keyword Planner returned no data — trying SerpAPI
+  [seo_intel] Fetching volumes via SerpAPI Google Ads...
+  [seo_intel] SerpAPI returned no volume data — falling back to proxy
+  Content brief signals: 10 keyword groups enriched
+  Keyword plan: 10 groups | top keyword: total environment bangalore (3,000/mo)
+  'Total Environment': 0 high-priority snippet targets | 2 schema vacuums | 21 AEO quick wins | volumes via enhanced proxy | top keyword: total environment bangalore (3,000/mo)
+Request made: ClientCustomerId: 5256988497, Host: googleads.googleapis.com, Method: /google.ads.googleads.v24.services.KeywordPlanIdeaService/GenerateKeywordIdeas, RequestId: 4JnA8nQjh3zSG18TgmieXg, IsFault: True, FaultMessage: Resource has been exhausted (e.g. check quota).

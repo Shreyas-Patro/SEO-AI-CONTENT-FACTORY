@@ -1,0 +1,134 @@
+{
+  "article_id": "art-518225f0-889",
+  "fact_check_score": 0.3333333333333333,
+  "verification": {
+    "total_claims": 12,
+    "sourced": 4,
+    "unsourced": 6,
+    "conflicting": 2,
+    "overall_score": 0.3333333333333333,
+    "claims": [
+      {
+        "claim_text": "Most Bangalore rentals exceed the Rent Act ceiling (\u20b93,500 in BBMP areas)",
+        "status": "sourced",
+        "kb_fact_id": "fact-177ba51a-97d",
+        "kb_fact_text": "Most current Bengaluru rentals (\u20b915k+/month) fall outside the Karnataka Rent Act, 1999 entirely.",
+        "reason": "The KB fact directly confirms that most current Bengaluru rentals (\u20b915k+/month) fall outside the Rent Act, which aligns with the claim that most exceed the \u20b93,500 ceiling in BBMP areas.",
+        "category": "legal",
+        "numeric_value": "\u20b93,500",
+        "location": "Bangalore, BBMP areas"
+      },
+      {
+        "claim_text": "Send a formal legal notice within 15 days of missed payment",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies that a legal notice must be sent within 15 days of a missed payment; the KB facts discuss legal notice response timelines and cure periods but not the timing requirement for initiating notice after missed payment.",
+        "category": "legal",
+        "numeric_value": "15 days",
+        "location": null
+      },
+      {
+        "claim_text": "Court eviction typically takes 18 to 36 months",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts describe notice periods, eviction order procedures, and remedy pathways but do not provide a specific timeline for how long court eviction typically takes.",
+        "category": "legal",
+        "numeric_value": "18 to 36 months",
+        "location": null
+      },
+      {
+        "claim_text": "most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999",
+        "status": "sourced",
+        "kb_fact_id": "fact-177ba51a-97d",
+        "kb_fact_text": "Most current Bengaluru rentals (\u20b915k+/month) fall outside the Karnataka Rent Act, 1999 entirely.",
+        "reason": "The KB fact directly matches the claim, stating that most current Bengaluru rentals at \u20b915k+/month fall outside the Karnataka Rent Act, 1999.",
+        "category": "legal",
+        "numeric_value": "\u20b915,000",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "The Act only applies to residential buildings with standard rent below \u20b93,500 per month in BBMP areas",
+        "status": "sourced",
+        "kb_fact_id": "fact-b4ea8e2f-e30",
+        "kb_fact_text": "The Karnataka Rent Act, 1999 only applies to residential buildings with standard rent below \u20b93,500/month in municipal corporation areas.",
+        "reason": "The KB fact directly confirms that the Act applies to residential buildings with standard rent below \u20b93,500/month in municipal corporation areas (which includes BBMP).",
+        "category": "legal",
+        "numeric_value": "\u20b93,500",
+        "location": "BBMP areas"
+      },
+      {
+        "claim_text": "below \u20b92,000 per month outside them",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about expenses or costs below \u20b92,000 per month; the provided facts discuss ranges starting at \u20b93,000/month or higher.",
+        "category": "legal",
+        "numeric_value": "\u20b92,000",
+        "location": "outside BBMP areas"
+      },
+      {
+        "claim_text": "In localities like Indiranagar, Whitefield, and HSR Layout, most flats rent well above these thresholds",
+        "status": "conflicting",
+        "kb_fact_id": "fact-94e8d0e5-f53",
+        "kb_fact_text": "HSR Layout is more affordable than Koramangala and Indiranagar for similar housing configurations.",
+        "reason": "The KB fact states HSR Layout is more affordable than Indiranagar, contradicting the claim that flats in these localities rent uniformly 'well above thresholds'.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "Indiranagar, Whitefield, HSR Layout"
+      },
+      {
+        "claim_text": "Section 106 of that Act sets a default notice period of 15 days for month-to-month tenancies",
+        "status": "sourced",
+        "kb_fact_id": "fact-d1cbcdc5-c83",
+        "kb_fact_text": "The default notice period is 15 days under Section 106, Transfer of Property Act for a month-to-month tenancy.",
+        "reason": "KB fact directly confirms that Section 106 of the Transfer of Property Act sets a 15-day default notice period for month-to-month tenancies.",
+        "category": "legal",
+        "numeric_value": "15 days",
+        "location": null
+      },
+      {
+        "claim_text": "Payment of \u20b945,000 must be received by 20 January 2025",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies a payment amount of \u20b945,000 due by 20 January 2025; the facts discuss different amounts and dates unrelated to this specific claim.",
+        "category": "finance",
+        "numeric_value": "\u20b945,000",
+        "location": null
+      },
+      {
+        "claim_text": "The tenant then has 30 days to vacate",
+        "status": "conflicting",
+        "kb_fact_id": "fact-33e7f7f9-f10",
+        "kb_fact_text": "Notice period for eviction is two months, not 15/30/60 days.",
+        "reason": "KB fact explicitly states the eviction notice period is two months, not 30 days, directly contradicting the claim.",
+        "category": "legal",
+        "numeric_value": "30 days",
+        "location": null
+      },
+      {
+        "claim_text": "Eviction through civil court in India typically takes 18 to 36 months",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts provided only address notice periods and post-order timelines under Karnataka Rent Act (two months notice, one month post-order stay), but contain no information about the total duration of civil court eviction proceedings.",
+        "category": "legal",
+        "numeric_value": "18 to 36 months",
+        "location": "India"
+      },
+      {
+        "claim_text": "File an eviction petition at the City Civil Court (for properties in BBMP limits) or the District Court (for properties outside BBMP)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts provided only address BBMP property tax portals and occupancy certificates, with no information about which courts have jurisdiction for eviction petitions based on property location.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bangalore, BBMP"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

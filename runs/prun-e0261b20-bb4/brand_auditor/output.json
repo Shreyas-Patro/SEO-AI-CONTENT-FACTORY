@@ -1,0 +1,185 @@
+{
+  "article_id": "art-41c9fa48-a34",
+  "brand_score": 6.42,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7,
+    "specific_signal": 4.0,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 3.25,
+    "avg_sentence_length": 18.6,
+    "bangalore_term_density_per_1000": 8.98,
+    "composite_signal_score": 5.85
+  },
+  "readability": {
+    "flesch_kincaid": 46.8,
+    "gunning_fog": 9.0,
+    "word_count": 1447,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 6
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to the Karnataka Nadakacheri portal, it's formally listed as 'Attestation of Family Tree' and requires a self-prepared genealogy chart attested by the Tahsildar under the Karnataka Registration Act, 1957.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No verifiable source cited; claim about 'Karnataka Registration Act, 1957' lacks supporting evidence or official document reference.",
+        "suggested_rewrite": "The Karnataka Revenue Department recognises this as 'Attestation of Family Tree'. You'll find the official process outlined on nadakacheri.karnataka.gov.in, which specifies that your self-prepared genealogy chart must be attested by the Tahsildar."
+      },
+      {
+        "original_text": "In Bangalore, you'll need this for widow or old-age pension claims under BBMP or state schemes, insurance claims with banks in Indiranagar or Whitefield, succession matters in Bangalore City Civil Court, and eligibility for locality-specific housing or welfare schemes.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague claim about 'BBMP or state schemes' and 'locality-specific housing schemes' without naming specific schemes or eligibility criteria.",
+        "suggested_rewrite": "In Bangalore, you'll need this for widow pension claims under the Karnataka Widow Pension Scheme, old-age pension applications to BBMP, insurance claims with banks (especially for property-linked policies in areas like Indiranagar or Whitefield), succession matters filed at Bangalore City Civil Court, and eligibility verification for BBMP housing schemes."
+      },
+      {
+        "original_text": "The entire process typically takes 15\u201321 working days if documents are complete, or up to 30 working days if the Tahsildar requests clarifications or site verification.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Timeline stated without source; no reference to official SLA or processing norms from Nadakacheri.",
+        "suggested_rewrite": "The Nadakacheri office typically processes applications within 15\u201321 working days if all documents are complete. If the Tahsildar requests clarifications or conducts site verification, allow up to 30 working days."
+      },
+      {
+        "original_text": "Karnataka e-stamp paper can be purchased online via the Kaveri portal (kaveri.karnataka.gov.in) or at SHCIL-authorised bank branches (State Stamp and Challan Issue Limited). In Bangalore, most SBI and Canara Bank branches sell e-stamp paper; confirm availability at your nearest branch.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Claims about 'most SBI and Canara Bank branches' lack verification; no specific branch names or current availability confirmation provided.",
+        "suggested_rewrite": "You can purchase Karnataka e-stamp paper online via the Kaveri portal (kaveri.karnataka.gov.in) or at SHCIL-authorised bank branches. In Bangalore, SBI and Canara Bank branches typically stock e-stamp paper, but availability varies by branch. Call your nearest branch (e.g., Whitefield SBI or Jayanagar Canara Bank) to confirm before visiting."
+      },
+      {
+        "original_text": "For Bangalore residents, a BBMP tax receipt is the strongest address proof. Name and spelling must match exactly across all documents; mismatches between your application and Aadhaar, ration card, or property documents are a common rejection reason.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claim about 'strongest address proof' and 'common rejection reason' stated without citing Nadakacheri guidelines or rejection data.",
+        "suggested_rewrite": "For Bangalore residents, a BBMP property tax receipt is widely accepted as address proof. The Nadakacheri office flags name and spelling mismatches between your application, Aadhaar, ration card, and property documents as a frequent cause of rejection, so verify consistency before submitting."
+      },
+      {
+        "original_text": "Have the affidavit notarised correctly on Karnataka e-stamp paper; incorrect notarisation or wrong stamp paper is a frequent rejection reason.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source provided for claim about 'frequent rejection reason'; lacks reference to official rejection statistics or Nadakacheri guidance.",
+        "suggested_rewrite": "Ensure the affidavit is notarised correctly on Karnataka e-stamp paper. Errors in notarisation or use of incorrect stamp paper are common reasons for rejection, so double-check with your notary public before submission."
+      },
+      {
+        "original_text": "Discrepancies between your pedigree chart and property records are a common rejection reason. Before applying, cross-check your family names and dates against your property documents and Khata records. If mismatches exist, visit your taluk office (e.g., Whitefield or Yelahanka) to correct the Kh",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Passage is incomplete (cuts off mid-word 'Kh'); no specific guidance on how to correct Khata records or timeline for corrections.",
+        "suggested_rewrite": "Discrepancies between your pedigree chart and property records often lead to rejection. Before applying, cross-check your family names and dates against your property documents and Khata records. If mismatches exist, visit your taluk office (e.g., Whitefield or Yelahanka Nadakacheri) to correct the Khata record first, which typically takes 7\u201310 working days."
+      },
+      {
+        "original_text": "TL;DR - A family tree certificate (Vamshavruksha) is an official Revenue Department document proving lineage across generations, required under the Karnataka Registration Act, 1957.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Citation of 'Karnataka Registration Act, 1957' without verifying its relevance to family tree certificates; no source link provided.",
+        "suggested_rewrite": "TL;DR - A family tree certificate (Vamshavruksha) is an official Revenue Department document proving lineage across generations. The Nadakacheri office issues it under Karnataka state revenue rules."
+      },
+      {
+        "original_text": "Processing takes 15\u201330 working days; cost is \u20b925\u2013\u20b950 depending on your taluk.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Cost range (\u20b925\u2013\u20b950) stated without source; no reference to current fee structure or which taluks charge which amounts.",
+        "suggested_rewrite": "Processing takes 15\u201330 working days. The fee is typically \u20b925\u2013\u20b950 depending on your taluk; check nadakacheri.karnataka.gov.in or call your local Nadakacheri office for exact charges."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native, but critically lacks source citations and verifiable evidence for key claims (rejection reasons, timelines, fees, legal references). Rewrite all factual assertions to reference nadakacheri.karnataka.gov.in, official guidelines, or direct reader to verify with their taluk office. The incomplete final passage must be completed."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to the Karnataka Nadakacheri portal, it's formally listed as 'Attestation of Family Tree' and requires a self-prepared genealogy chart attested by the Tahsildar under the Karnataka Registration Act, 1957.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No verifiable source cited; claim about 'Karnataka Registration Act, 1957' lacks supporting evidence or official document reference.",
+      "suggested_rewrite": "The Karnataka Revenue Department recognises this as 'Attestation of Family Tree'. You'll find the official process outlined on nadakacheri.karnataka.gov.in, which specifies that your self-prepared genealogy chart must be attested by the Tahsildar."
+    },
+    {
+      "original_text": "In Bangalore, you'll need this for widow or old-age pension claims under BBMP or state schemes, insurance claims with banks in Indiranagar or Whitefield, succession matters in Bangalore City Civil Court, and eligibility for locality-specific housing or welfare schemes.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague claim about 'BBMP or state schemes' and 'locality-specific housing schemes' without naming specific schemes or eligibility criteria.",
+      "suggested_rewrite": "In Bangalore, you'll need this for widow pension claims under the Karnataka Widow Pension Scheme, old-age pension applications to BBMP, insurance claims with banks (especially for property-linked policies in areas like Indiranagar or Whitefield), succession matters filed at Bangalore City Civil Court, and eligibility verification for BBMP housing schemes."
+    },
+    {
+      "original_text": "The entire process typically takes 15\u201321 working days if documents are complete, or up to 30 working days if the Tahsildar requests clarifications or site verification.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Timeline stated without source; no reference to official SLA or processing norms from Nadakacheri.",
+      "suggested_rewrite": "The Nadakacheri office typically processes applications within 15\u201321 working days if all documents are complete. If the Tahsildar requests clarifications or conducts site verification, allow up to 30 working days."
+    },
+    {
+      "original_text": "Karnataka e-stamp paper can be purchased online via the Kaveri portal (kaveri.karnataka.gov.in) or at SHCIL-authorised bank branches (State Stamp and Challan Issue Limited). In Bangalore, most SBI and Canara Bank branches sell e-stamp paper; confirm availability at your nearest branch.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Claims about 'most SBI and Canara Bank branches' lack verification; no specific branch names or current availability confirmation provided.",
+      "suggested_rewrite": "You can purchase Karnataka e-stamp paper online via the Kaveri portal (kaveri.karnataka.gov.in) or at SHCIL-authorised bank branches. In Bangalore, SBI and Canara Bank branches typically stock e-stamp paper, but availability varies by branch. Call your nearest branch (e.g., Whitefield SBI or Jayanagar Canara Bank) to confirm before visiting."
+    },
+    {
+      "original_text": "For Bangalore residents, a BBMP tax receipt is the strongest address proof. Name and spelling must match exactly across all documents; mismatches between your application and Aadhaar, ration card, or property documents are a common rejection reason.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claim about 'strongest address proof' and 'common rejection reason' stated without citing Nadakacheri guidelines or rejection data.",
+      "suggested_rewrite": "For Bangalore residents, a BBMP property tax receipt is widely accepted as address proof. The Nadakacheri office flags name and spelling mismatches between your application, Aadhaar, ration card, and property documents as a frequent cause of rejection, so verify consistency before submitting."
+    },
+    {
+      "original_text": "Have the affidavit notarised correctly on Karnataka e-stamp paper; incorrect notarisation or wrong stamp paper is a frequent rejection reason.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source provided for claim about 'frequent rejection reason'; lacks reference to official rejection statistics or Nadakacheri guidance.",
+      "suggested_rewrite": "Ensure the affidavit is notarised correctly on Karnataka e-stamp paper. Errors in notarisation or use of incorrect stamp paper are common reasons for rejection, so double-check with your notary public before submission."
+    },
+    {
+      "original_text": "Discrepancies between your pedigree chart and property records are a common rejection reason. Before applying, cross-check your family names and dates against your property documents and Khata records. If mismatches exist, visit your taluk office (e.g., Whitefield or Yelahanka) to correct the Kh",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Passage is incomplete (cuts off mid-word 'Kh'); no specific guidance on how to correct Khata records or timeline for corrections.",
+      "suggested_rewrite": "Discrepancies between your pedigree chart and property records often lead to rejection. Before applying, cross-check your family names and dates against your property documents and Khata records. If mismatches exist, visit your taluk office (e.g., Whitefield or Yelahanka Nadakacheri) to correct the Khata record first, which typically takes 7\u201310 working days."
+    },
+    {
+      "original_text": "TL;DR - A family tree certificate (Vamshavruksha) is an official Revenue Department document proving lineage across generations, required under the Karnataka Registration Act, 1957.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Citation of 'Karnataka Registration Act, 1957' without verifying its relevance to family tree certificates; no source link provided.",
+      "suggested_rewrite": "TL;DR - A family tree certificate (Vamshavruksha) is an official Revenue Department document proving lineage across generations. The Nadakacheri office issues it under Karnataka state revenue rules."
+    },
+    {
+      "original_text": "Processing takes 15\u201330 working days; cost is \u20b925\u2013\u20b950 depending on your taluk.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Cost range (\u20b925\u2013\u20b950) stated without source; no reference to current fee structure or which taluks charge which amounts.",
+      "suggested_rewrite": "Processing takes 15\u201330 working days. The fee is typically \u20b925\u2013\u20b950 depending on your taluk; check nadakacheri.karnataka.gov.in or call your local Nadakacheri office for exact charges."
+    }
+  ],
+  "seo_score": 0.3,
+  "seo_details": {
+    "seo_score": 0.3,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 75,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is pure procedural throat-clearing\u2014no human tension or real-world consequence. Replace 'A family tree certificate (Vamshavruksha in Kannada) is an official Revenue Department document...' with a scenario: 'Your mother's pension was denied. Your sister's inheritance is frozen. All because a single document doesn't exist.' Vary sentence length dramatically\u2014use short punchy sentences (5-8 words) between longer explanations to create rhythm and prevent the wall-of-text feeling that dominates now."
+  }
+}

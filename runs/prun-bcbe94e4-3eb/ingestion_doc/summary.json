@@ -1,0 +1,24 @@
+{
+  "source_name": "it.md",
+  "total_facts": 367,
+  "stages": {
+    "extract": {
+      "char_count": 44751,
+      "word_count": 6585
+    },
+    "chunk": {
+      "chunk_count": 98,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 367,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.3519
+    },
+    "plausibility": {
+      "checked": 367,
+      "flagged": 62,
+      "cost_usd": 0.1195
+    }
+  }
+}

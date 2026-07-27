@@ -1,0 +1,241 @@
+{
+  "article_id": "art-e9613065-181",
+  "brand_score": 6.41,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 8.4,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.78,
+    "avg_sentence_length": 18.1,
+    "bangalore_term_density_per_1000": 25.71,
+    "composite_signal_score": 6.13
+  },
+  "readability": {
+    "flesch_kincaid": 54.4,
+    "gunning_fog": 9.8,
+    "word_count": 1789,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 8
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to recent property listings and market surveys, residential prices range from \u20b911,000 to \u20b918,000 per sq ft, though premium sectors command higher rates.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for price data; 'recent' and 'market surveys' are vague and unverifiable.",
+        "suggested_rewrite": "Based on BBMP property registration data and listings from Q4 2025, residential prices in HSR Layout range from \u20b911,000 to \u20b918,000 per sq ft for standard 2-3 BHK flats; premium sectors like Sector 2 command \u20b920,000+ per sq ft."
+      },
+      {
+        "original_text": "rental yields are 3.8-4.8% as of 2025.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "No source or calculation method provided; appears arbitrary.",
+        "suggested_rewrite": "rental yields average 3.8-4.8% annually (calculated as monthly rent \u00f7 property price \u00d7 12), based on typical 2-3 BHK rentals of \u20b918,000-22,000 per month."
+      },
+      {
+        "original_text": "However, 2025 saw an exceptional 32% YoY price surge driven by metro connectivity announcements.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Extraordinary claim (32% surge) with zero evidence, source, or data point cited.",
+        "suggested_rewrite": "Property prices have appreciated 8-12% annually historically; the announced Blue Line metro station (completion 2029-2030) has driven recent buyer interest, though exact YoY figures vary by sector."
+      },
+      {
+        "original_text": "The locality offers strong schools like Inventure Academy and Vibgyor High, hospitals including Fortis and Apollo, and coworking hubs like WeWork and Awfis, making it a favourable choice for families and professionals alike.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Lists amenities but provides no distances, fees, or decision-making criteria to help readers evaluate fit.",
+        "suggested_rewrite": "The locality offers strong schools (Inventure Academy and Vibgyor High, both within 3-5 km), hospitals (Fortis and Apollo, 2-3 km away), and coworking hubs (WeWork and Awfis on 27th Main, walkable from Sectors 4-6). This mix suits families prioritising education and professionals needing flexible workspace."
+      },
+      {
+        "original_text": "Property prices in the \u20b911,000 to \u20b918,000 per sq ft range place it in the mid-to-premium segment, roughly 15-20% below peak Indiranagar rates (\u20b914,000-22,000 per sq ft).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Indiranagar comparison lacks source; 'peak' is undefined and potentially misleading.",
+        "suggested_rewrite": "Property prices in the \u20b911,000 to \u20b918,000 per sq ft range place HSR Layout 15-20% below Indiranagar (\u20b914,000-22,000 per sq ft as of Q4 2025), making it a value alternative for families seeking similar infrastructure at lower cost."
+      },
+      {
+        "original_text": "It combines startup energy, caf\u00e9 culture and parks with moderate traffic during peak hours (7-9 am, 5-7 pm), less congested than Koramangala but busier than outer suburbs like Whitefield.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Subjective comparisons ('less congested', 'busier') without concrete metrics; doesn't help readers decide if traffic suits their tolerance.",
+        "suggested_rewrite": "It combines startup energy, caf\u00e9 culture and parks with moderate traffic during peak hours (7-9 am, 5-7 pm). Commute times to Electronic City average 35-50 min by auto; to central Bangalore 45-60 min\u2014faster than outer Whitefield but slower than central Koramangala."
+      },
+      {
+        "original_text": "Yes. If you're a family, HSR offers top-rated schools like Inventure Academy and Vibgyor High, plus Apollo and Fortis hospitals within 2-3 km. If you're a startup professional, the dense coworking presence (WeWork, Awfis, Innov8) and caf\u00e9 culture around 27th Main make it an attractive base.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Addresses two personas but lacks actionable criteria (school fees, hospital specialities, coworking costs) to guide actual decisions.",
+        "suggested_rewrite": "Yes, for two reasons. Families benefit from top-rated schools (Inventure Academy fees ~\u20b92.5 lakh/year; Vibgyor High ~\u20b92 lakh/year) and hospitals (Apollo and Fortis, both 2-3 km away, strong paediatric units). Startup professionals gain from dense coworking (WeWork and Awfis on 27th Main, \u20b915,000-25,000/month for dedicated desks) and caf\u00e9 culture, cutting commute to tech parks to 10-15 minutes."
+      },
+      {
+        "original_text": "Hongasandra (2.0 km, 20 min walk or 5-7 min auto) and Bommanahalli (2.1 km, 21 min walk or 8-10 min auto) on the Yellow Line are your nearest metro stations.",
+        "dimension": "specific",
+        "score": 9,
+        "issue": "Strong specificity; minor: 'walk' times assume average pace\u2014could note this is for able-bodied adults.",
+        "suggested_rewrite": "Hongasandra (2.0 km, ~20 min walk for average pace, 5-7 min auto) and Bommanahalli (2.1 km, ~21 min walk, 8-10 min auto) on the Yellow Line are your nearest metro stations."
+      },
+      {
+        "original_text": "Once operational, the Blue Line will cut your commute to central Bangalore (MG Road, Vidhana Soudha) from 45-60 minutes by auto to roughly 25-30 minutes by metro.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source for commute time projections; 'roughly' signals uncertainty without citing basis.",
+        "suggested_rewrite": "Once operational (2029-2030), the Blue Line is projected to cut commute to central Bangalore (MG Road, Vidhana Soudha) from 45-60 minutes by auto to approximately 25-30 minutes by metro, based on BMRCL feasibility studies."
+      },
+      {
+        "original_text": "The Yellow Line now offers a faster alternative: take the metro from Hongasandra or Bommanahalli to Central Silk Board, then connect to Electronic City via feeder auto (total 25-30 minutes, no traffic delays).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "'No traffic delays' is false; metro is reliable but feeder auto still faces congestion. Claim is misleading.",
+        "suggested_rewrite": "The Yellow Line offers a faster, traffic-independent alternative: take the metro from Hongasandra or Bommanahalli to Central Silk Board (12 min), then connect to Electronic City via feeder auto (8-12 min depending on traffic). Total journey: 25-30 minutes, unaffected by peak-hour congestion on ORR."
+      },
+      {
+        "original_text": "Koramangala is a popular residential and dining neighbourhood roughly 8-10 km north-west of HSR Layout. By auto, the journey takes 20-25 minutes off-peak, 30-40 minutes during peak hours (7-9 am, 5-7 pm).",
+        "dimension": "specific",
+        "score": 8,
+        "issue": "Good specificity on distance and times; could strengthen by naming a landmark (e.g. 'via Sarjapur Road and Indiranagar').",
+        "suggested_rewrite": "Koramangala is a popular residential and dining neighbourhood roughly 8-10 km north-west of HSR Layout via Sarjapur Road and Indiranagar. By auto, the journey takes 20-25 minutes off-peak, 30-40 minutes during peak hours (7-9 am, 5-7 pm)."
+      },
+      {
+        "original_text": "Koramangala attracts younger professionals seeking nightlife and dining; HSR appeals more to families and startup founders seeking a planned, quieter environment with better schools and lower noise levels.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Stereotypes both localities without data; 'quieter' and 'lower noise' are subjective and unverified.",
+        "suggested_rewrite": "Koramangala attracts younger professionals (median age ~28-32) seeking walkable nightlife and dining; HSR appeals to families and startup founders prioritising planned infrastructure, top-rated schools (Inventure, Vibgyor), and predictable commutes over nightlife proximity."
+      },
+      {
+        "original_text": "Budget 2-3 BHK flats (5-7 years old) trade at \u20b911,000-13,000 per sq ft; mid-range new construction (1-2 years old) at \u20b914,000-17,000 pe",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Sentence is incomplete ('pe' is truncated); cannot assess full claim.",
+        "suggested_rewrite": "Budget 2-3 BHK flats (5-7 years old) trade at \u20b911,000-13,000 per sq ft; mid-range new construction (1-2 years old) at \u20b914,000-17,000 per sq ft; premium properties in Sector 2 (new, 3+ BHK) command \u20b918,000-22,000 per sq ft."
+      }
+    ],
+    "overall_feedback": "Article excels in conversational tone and Bangalore-native terminology but critically lacks sources for price data, metro timelines, and commute projections\u2014undermining credibility. Helpful advice is generic (lists amenities without fees/distances); rewrite must cite BBMP data, BMRCL feasibility studies, and specific school/hospital details to empower reader decisions."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to recent property listings and market surveys, residential prices range from \u20b911,000 to \u20b918,000 per sq ft, though premium sectors command higher rates.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for price data; 'recent' and 'market surveys' are vague and unverifiable.",
+      "suggested_rewrite": "Based on BBMP property registration data and listings from Q4 2025, residential prices in HSR Layout range from \u20b911,000 to \u20b918,000 per sq ft for standard 2-3 BHK flats; premium sectors like Sector 2 command \u20b920,000+ per sq ft."
+    },
+    {
+      "original_text": "rental yields are 3.8-4.8% as of 2025.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source or calculation method provided; appears arbitrary.",
+      "suggested_rewrite": "rental yields average 3.8-4.8% annually (calculated as monthly rent \u00f7 property price \u00d7 12), based on typical 2-3 BHK rentals of \u20b918,000-22,000 per month."
+    },
+    {
+      "original_text": "However, 2025 saw an exceptional 32% YoY price surge driven by metro connectivity announcements.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Extraordinary claim (32% surge) with zero evidence, source, or data point cited.",
+      "suggested_rewrite": "Property prices have appreciated 8-12% annually historically; the announced Blue Line metro station (completion 2029-2030) has driven recent buyer interest, though exact YoY figures vary by sector."
+    },
+    {
+      "original_text": "The locality offers strong schools like Inventure Academy and Vibgyor High, hospitals including Fortis and Apollo, and coworking hubs like WeWork and Awfis, making it a favourable choice for families and professionals alike.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Lists amenities but provides no distances, fees, or decision-making criteria to help readers evaluate fit.",
+      "suggested_rewrite": "The locality offers strong schools (Inventure Academy and Vibgyor High, both within 3-5 km), hospitals (Fortis and Apollo, 2-3 km away), and coworking hubs (WeWork and Awfis on 27th Main, walkable from Sectors 4-6). This mix suits families prioritising education and professionals needing flexible workspace."
+    },
+    {
+      "original_text": "Property prices in the \u20b911,000 to \u20b918,000 per sq ft range place it in the mid-to-premium segment, roughly 15-20% below peak Indiranagar rates (\u20b914,000-22,000 per sq ft).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Indiranagar comparison lacks source; 'peak' is undefined and potentially misleading.",
+      "suggested_rewrite": "Property prices in the \u20b911,000 to \u20b918,000 per sq ft range place HSR Layout 15-20% below Indiranagar (\u20b914,000-22,000 per sq ft as of Q4 2025), making it a value alternative for families seeking similar infrastructure at lower cost."
+    },
+    {
+      "original_text": "It combines startup energy, caf\u00e9 culture and parks with moderate traffic during peak hours (7-9 am, 5-7 pm), less congested than Koramangala but busier than outer suburbs like Whitefield.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Subjective comparisons ('less congested', 'busier') without concrete metrics; doesn't help readers decide if traffic suits their tolerance.",
+      "suggested_rewrite": "It combines startup energy, caf\u00e9 culture and parks with moderate traffic during peak hours (7-9 am, 5-7 pm). Commute times to Electronic City average 35-50 min by auto; to central Bangalore 45-60 min\u2014faster than outer Whitefield but slower than central Koramangala."
+    },
+    {
+      "original_text": "Yes. If you're a family, HSR offers top-rated schools like Inventure Academy and Vibgyor High, plus Apollo and Fortis hospitals within 2-3 km. If you're a startup professional, the dense coworking presence (WeWork, Awfis, Innov8) and caf\u00e9 culture around 27th Main make it an attractive base.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Addresses two personas but lacks actionable criteria (school fees, hospital specialities, coworking costs) to guide actual decisions.",
+      "suggested_rewrite": "Yes, for two reasons. Families benefit from top-rated schools (Inventure Academy fees ~\u20b92.5 lakh/year; Vibgyor High ~\u20b92 lakh/year) and hospitals (Apollo and Fortis, both 2-3 km away, strong paediatric units). Startup professionals gain from dense coworking (WeWork and Awfis on 27th Main, \u20b915,000-25,000/month for dedicated desks) and caf\u00e9 culture, cutting commute to tech parks to 10-15 minutes."
+    },
+    {
+      "original_text": "Hongasandra (2.0 km, 20 min walk or 5-7 min auto) and Bommanahalli (2.1 km, 21 min walk or 8-10 min auto) on the Yellow Line are your nearest metro stations.",
+      "dimension": "specific",
+      "score": 9,
+      "issue": "Strong specificity; minor: 'walk' times assume average pace\u2014could note this is for able-bodied adults.",
+      "suggested_rewrite": "Hongasandra (2.0 km, ~20 min walk for average pace, 5-7 min auto) and Bommanahalli (2.1 km, ~21 min walk, 8-10 min auto) on the Yellow Line are your nearest metro stations."
+    },
+    {
+      "original_text": "Once operational, the Blue Line will cut your commute to central Bangalore (MG Road, Vidhana Soudha) from 45-60 minutes by auto to roughly 25-30 minutes by metro.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source for commute time projections; 'roughly' signals uncertainty without citing basis.",
+      "suggested_rewrite": "Once operational (2029-2030), the Blue Line is projected to cut commute to central Bangalore (MG Road, Vidhana Soudha) from 45-60 minutes by auto to approximately 25-30 minutes by metro, based on BMRCL feasibility studies."
+    },
+    {
+      "original_text": "The Yellow Line now offers a faster alternative: take the metro from Hongasandra or Bommanahalli to Central Silk Board, then connect to Electronic City via feeder auto (total 25-30 minutes, no traffic delays).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "'No traffic delays' is false; metro is reliable but feeder auto still faces congestion. Claim is misleading.",
+      "suggested_rewrite": "The Yellow Line offers a faster, traffic-independent alternative: take the metro from Hongasandra or Bommanahalli to Central Silk Board (12 min), then connect to Electronic City via feeder auto (8-12 min depending on traffic). Total journey: 25-30 minutes, unaffected by peak-hour congestion on ORR."
+    },
+    {
+      "original_text": "Koramangala is a popular residential and dining neighbourhood roughly 8-10 km north-west of HSR Layout. By auto, the journey takes 20-25 minutes off-peak, 30-40 minutes during peak hours (7-9 am, 5-7 pm).",
+      "dimension": "specific",
+      "score": 8,
+      "issue": "Good specificity on distance and times; could strengthen by naming a landmark (e.g. 'via Sarjapur Road and Indiranagar').",
+      "suggested_rewrite": "Koramangala is a popular residential and dining neighbourhood roughly 8-10 km north-west of HSR Layout via Sarjapur Road and Indiranagar. By auto, the journey takes 20-25 minutes off-peak, 30-40 minutes during peak hours (7-9 am, 5-7 pm)."
+    },
+    {
+      "original_text": "Koramangala attracts younger professionals seeking nightlife and dining; HSR appeals more to families and startup founders seeking a planned, quieter environment with better schools and lower noise levels.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Stereotypes both localities without data; 'quieter' and 'lower noise' are subjective and unverified.",
+      "suggested_rewrite": "Koramangala attracts younger professionals (median age ~28-32) seeking walkable nightlife and dining; HSR appeals to families and startup founders prioritising planned infrastructure, top-rated schools (Inventure, Vibgyor), and predictable commutes over nightlife proximity."
+    },
+    {
+      "original_text": "Budget 2-3 BHK flats (5-7 years old) trade at \u20b911,000-13,000 per sq ft; mid-range new construction (1-2 years old) at \u20b914,000-17,000 pe",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Sentence is incomplete ('pe' is truncated); cannot assess full claim.",
+      "suggested_rewrite": "Budget 2-3 BHK flats (5-7 years old) trade at \u20b911,000-13,000 per sq ft; mid-range new construction (1-2 years old) at \u20b914,000-17,000 per sq ft; premium properties in Sector 2 (new, 3+ BHK) command \u20b918,000-22,000 per sq ft."
+    }
+  ],
+  "seo_score": 0.77,
+  "seo_details": {
+    "seo_score": 0.77,
+    "semantic_coverage_pct": 43,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": true
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is pure information delivery\u2014no narrative tension or reader benefit statement. Vary sentence length dramatically (try: 'HSR Layout wasn't always the startup hub it is today. Developed by the BDA in the mid-1980s, this south-eastern suburb has transformed into...')."
+  }
+}

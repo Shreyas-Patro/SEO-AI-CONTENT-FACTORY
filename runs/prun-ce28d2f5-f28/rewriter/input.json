@@ -1,0 +1,159 @@
+{
+  "article_id": "art-518225f0-889",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "These thresholds were set in 1999 and have never been revised for inflation",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses whether the thresholds were set in 1999 or whether they have been revised for inflation.",
+      "category": "legal",
+      "numeric_value": "1999",
+      "location": null
+    },
+    {
+      "claim_text": "Send a formal legal notice within 7, 15 days of the first missed payment",
+      "status": "conflicting",
+      "kb_fact_id": "fact-f87e7b1f-2ed",
+      "kb_fact_text": "A written legal notice to the builder/seller should demand refund with interest, giving a reasonable period commonly 15\u201330 days to comply.",
+      "reason": "The KB fact specifies 15\u201330 days as the reasonable period to comply after a legal notice is sent, not the timeline for sending the notice itself; the claim's 7 or 15 days for sending the notice is not supported by any KB fact.",
+      "category": "legal",
+      "numeric_value": "7, 15",
+      "location": null
+    },
+    {
+      "claim_text": "Eviction through civil court in India typically takes 1, 3 years",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "The KB facts address notice periods and post-order timelines under the Karnataka Rent Act but do not provide information about the total duration of civil court eviction proceedings.",
+      "category": "legal",
+      "numeric_value": "1, 3",
+      "location": "India"
+    },
+    {
+      "claim_text": "Rent Control Tribunals can move faster, sometimes resolving cases in 6, 12 months",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "The KB facts mention the existence of a three-tier Rent Tribunal system but provide no specific timelines for Rent Control Tribunal case resolution.",
+      "category": "legal",
+      "numeric_value": "6, 12",
+      "location": null
+    },
+    {
+      "claim_text": "The court summons and hearing phase takes 3, 6 months",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "The KB facts provide overall civil suit timelines (1\u20133+ years) and legal notice response times (15\u201330 days) but do not specifically address the duration of the summons and hearing phase alone.",
+      "category": "legal",
+      "numeric_value": "3, 6",
+      "location": null
+    },
+    {
+      "claim_text": "The judgment phase takes 1, 2 months",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "The KB facts provide overall civil suit timelines and processing times for complaints but do not specifically address the duration of the judgment phase alone.",
+      "category": "legal",
+      "numeric_value": "1, 2",
+      "location": null
+    },
+    {
+      "claim_text": "The execution phase takes 1, 6 months",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses an 'execution phase' or a timeframe of 1.6 months; the provided facts cover dispute resolution and processing timelines but not execution phases.",
+      "category": "legal",
+      "numeric_value": "1, 6",
+      "location": null
+    },
+    {
+      "claim_text": "The tenant then has a period (usually 30 days) to vacate voluntarily",
+      "status": "conflicting",
+      "kb_fact_id": "fact-33e7f7f9-f10",
+      "kb_fact_text": "Notice period for eviction is two months, not 15/30/60 days.",
+      "reason": "KB facts establish the notice period for eviction is two months under the Karnataka Rent Act, not 30 days as claimed.",
+      "category": "legal",
+      "numeric_value": "30",
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "What Happens When Your Tenant Stops Paying Rent \u2014 And How to Avoid It",
+      "dimension": "formatting",
+      "score": 0,
+      "issue": "Em-dash (\u2014) violates brand formatting rules; must use comma or full stop.",
+      "suggested_rewrite": "What Happens When Your Tenant Stops Paying Rent, And How to Avoid It"
+    },
+    {
+      "original_text": "Under the new Income Tax Act, 2025, house-property provisions remain substantively unchanged, meaning you can still claim deductions for interest, repairs, and municipal taxes, but unpaid rent cannot be claimed as income until it is actually received or recovered through a court order.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No source cited for Income Tax Act 2025 provisions; claim lacks credibility and may be outdated.",
+      "suggested_rewrite": "Under Income Tax rules, you can claim deductions for interest, repairs, and municipal taxes on rental properties. However, unpaid rent cannot be claimed as income until it is actually received or recovered through a court order. Consult a CA for your specific situation."
+    },
+    {
+      "original_text": "In Bangalore, most current rental stock falls outside the Karnataka Rent Act, 1999 entirely. The Act only applies to residential buildings with standard rent below \u20b93,500 per month in municipal corporation areas, and below \u20b92,000 per month outside them. These thresholds were set in 1999 and have never been revised for inflation.",
+      "dimension": "bangalore_native",
+      "score": 3,
+      "issue": "Mentions Bangalore and rent thresholds but lacks locality-specific examples (e.g., Indiranagar, Whitefield, HSR Layout) or current market context.",
+      "suggested_rewrite": "In Bangalore, most current rental stock falls outside the Karnataka Rent Act, 1999. The Act only applies to residential buildings with standard rent below \u20b93,500 per month in BBMP areas, and below \u20b92,000 per month outside them. In localities like Indiranagar, Whitefield, and HSR Layout, most flats rent well above these thresholds, so your lease agreement governs recovery, not the Rent Act."
+    },
+    {
+      "original_text": "Similarly, the Karnataka High Court held that electricity and water are essential amenities and that a landlord's illegal interference with them is actionable.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No case name, year, or citation provided; claim cannot be verified.",
+      "suggested_rewrite": "The Karnataka High Court has ruled that electricity and water are essential amenities. Cutting them off without due process is illegal and can expose you to a police complaint and damages claim. Always follow legal eviction procedures instead."
+    },
+    {
+      "original_text": "For most of Bangalore's current rental stock, landlord-tenant relations are governed by the lease or rental agreement itself, plus the Transfer of Property Act, 1882 (Section 106 for notice) and general contract law, not the Rent Act. The default notice period is 15 days under Section 106 for a month-to-month tenancy.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Cites Section 106 but does not explain what it says or why it applies; lacks actionable clarity.",
+      "suggested_rewrite": "For most Bangalore rentals, your lease agreement and the Transfer of Property Act, 1882 govern recovery. Section 106 of that Act sets a default notice period of 15 days for month-to-month tenancies. Check your lease to see if it specifies a different notice period; if it does, that takes precedence."
+    },
+    {
+      "original_text": "**Step 1: Draft the notice with all required details.** Include your full name and address, the tenant's full name and address, the property address, the tenancy start date, the monthly rent amount, the number of months unpaid, the total amount due, and the exact date by which payment must be made (typically 7, 15 days from the notice date). Use plain language and avoid legal jargon that might confuse the tenant or a court later.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Uses vague range '7, 15 days' instead of a single, clear deadline; confuses readers on what to actually do.",
+      "suggested_rewrite": "**Step 1: Draft the notice with all required details.** Include your full name and address, the tenant's full name and address, the property address, the tenancy start date, the monthly rent amount, the number of months unpaid, the total amount due, and a clear deadline (typically 15 days from the notice date). For example: 'Payment of \u20b945,000 must be received by 20 January 2025.' Use plain language and avoid legal jargon."
+    },
+    {
+      "original_text": "If the tenant is unwilling to negotiate or defaults on a payment plan, file an eviction petition at the civil court. The court will issue a summons, hear both sides, and if it finds in your favour, issue an eviction order. The tenant then has a period (usually 30 days) to vacate voluntarily. If they refuse, the court can issue a warrant for physical eviction, executed by the police or court bailiff.",
+      "dimension": "bangalore_native",
+      "score": 1,
+      "issue": "No mention of which Bangalore civil court (City Civil Court, District Court) or jurisdiction; lacks local specificity.",
+      "suggested_rewrite": "If the tenant refuses to negotiate or defaults on a payment plan, file an eviction petition at the City Civil Court (for properties in BBMP limits) or the District Court (for properties outside BBMP). The court will issue a summons, hear both sides, and if it finds in your favour, issue an eviction order. The tenant then has 30 days to vacate. If they refuse, the court issues a warrant for physical eviction."
+    },
+    {
+      "original_text": "When your tenant stops paying rent, you lose income immediately, but your legal options are limited and slow. In Bangalore, most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999, so your lease agreement and the Transfer of Property Act, 1882 govern recovery. You must serve a formal legal notice within days of the first missed payment, then pursue civil eviction if the tenant ignores it. The process typically takes 1, 3 years through court, but negotiation and payment plans can resolve disputes faster and cheaper.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Uses vague ranges ('within days', '1, 3 years') instead of specific timelines; confuses readers on what to expect.",
+      "suggested_rewrite": "When your tenant stops paying rent, you lose income immediately, but your legal options are limited and slow. In Bangalore, most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999, so your lease agreement and the Transfer of Property Act, 1882 govern recovery. You must serve a formal legal notice within 15 days of the first missed payment, then pursue civil eviction if the tenant ignores it. Court eviction typically takes 18 to 36 months, but negotiation and payment plans can resolve disputes in weeks."
+    },
+    {
+      "original_text": "Send a formal written legal notice within 7, 15 days of the first missed payment. The notice must include the tenant's name and address, the property address, the amount owed, the period unpaid, and a clear deadline (typically 7, 15 days) to pay or vacate. Serve it by hand or register",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Incomplete sentence; uses confusing range '7, 15 days' twice; lacks clarity on which deadline applies.",
+      "suggested_rewrite": "Send a formal written legal notice within 15 days of the first missed payment. The notice must include the tenant's name and address, the property address, the amount owed, the period unpaid, and a clear deadline (typically 15 days from the notice date) to pay or vacate. Serve it by hand-delivery with a signed acknowledgement, or by registered post with acknowledgement due."
+    },
+    {
+      "original_text": "Most Bangalore rentals fall outside the Rent Act; your lease agreement and Transfer of Property Act govern recovery.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Oversimplifies; does not clarify which rentals ARE covered by the Rent Act or when it applies.",
+      "suggested_rewrite": "Most Bangalore rentals fall outside the Rent Act because they exceed the statutory rent ceiling (\u20b93,500 in BBMP areas). For these, your lease agreement and the Transfer of Property Act, 1882 govern recovery. Only rentals below the ceiling are protected by the Rent Act."
+    }
+  ],
+  "readability_score": 61.4
+}

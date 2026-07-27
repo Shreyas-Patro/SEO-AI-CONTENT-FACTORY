@@ -1,0 +1,94 @@
+{
+  "article_id": "art-e0f3605a-eaf",
+  "fact_check_score": 0.125,
+  "verification": {
+    "total_claims": 8,
+    "sourced": 1,
+    "unsourced": 4,
+    "conflicting": 3,
+    "overall_score": 0.125,
+    "claims": [
+      {
+        "claim_text": "Transfer fees typically range from 1 to 2 per cent of the property value\u2014for example, \u20b950,000 to \u20b91,00,000 on a \u20b950 lakh flat.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-8330d5bd-473",
+        "kb_fact_text": "Typical builder transfer charges in Bangalore have no fixed statutory rate; commonly a flat fee of \u20b925,000\u2013\u20b91\u20132 lakh depending on project/unit value or a small percentage often 1\u20132% of the sale price.",
+        "reason": "The KB fact confirms 1\u20132% is a common percentage, but the specific example of \u20b950,000\u2013\u20b91,00,000 on a \u20b950 lakh flat (which equals 0.1\u20130.2%) conflicts with the 1\u20132% range stated; additionally, KB fact-601a41ae-266 shows a \u20b950 lakh flat with simple transfer costs only \u20b93,000\u20133,500, not \u20b950,000\u2013\u20b91,00,000.",
+        "category": "finance",
+        "numeric_value": "1-2%",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "if you bought a 2-BHK in Whitefield for \u20b950 lakh",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4f1e30cd-463",
+        "kb_fact_text": "2 BHK primary sale units in mainstream gated communities across Whitefield are typically priced between \u20b970 lakh and \u20b91.4 crore with built-up areas of 900\u20131,300 sq ft.",
+        "reason": "The KB fact states 2-BHK primary sale units in Whitefield are typically priced between \u20b970 lakh and \u20b91.4 crore, making \u20b950 lakh below the typical range for mainstream gated communities.",
+        "category": "property",
+        "numeric_value": "\u20b950 lakh",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Register the assignment deed at your local sub-registrar's office in Bangalore (costs roughly \u20b9500\u2013\u20b92,000 depending on property value).",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific cost information for assignment deed registration; the KB facts address gift deed registration (2% fee) and sale deed requirements, but not assignment deed registration costs.",
+        "category": "finance",
+        "numeric_value": "\u20b9500\u2013\u20b92,000",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "some builders impose 6\u201312 months before you can resell",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers builder-imposed lock-in periods of 6\u201312 months for resale; fact-c3c0f4e4-ab7 mentions checking for lock-in clauses but provides no specific timeframe data.",
+        "category": "legal",
+        "numeric_value": "6\u201312 months",
+        "location": null
+      },
+      {
+        "claim_text": "Contact the builder within 1 week to confirm transfer is permitted",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies a 1-week timeframe for contacting the builder; while KB facts address builder consent requirements and transfer clauses, they do not provide guidance on the specific timing of such contact.",
+        "category": "legal",
+        "numeric_value": "1 week",
+        "location": null
+      },
+      {
+        "claim_text": "most banks take 2\u20134 weeks to approve and sign",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifically addresses bank approval and signing timelines; the pre-approval fact mentions 'a single day to about a month' but does not confirm the 2\u20134 week range claimed.",
+        "category": "finance",
+        "numeric_value": "2\u20134 weeks",
+        "location": null
+      },
+      {
+        "claim_text": "short-term gains taxed at your income slab if held under 24 months",
+        "status": "sourced",
+        "kb_fact_id": "fact-0d3d041f-3d6",
+        "kb_fact_text": "If sold within 24 months of acquiring the right to the property (from the original agreement/booking date), the gain is treated as Short-Term Capital Gains (STCG) and taxed at the seller's applicable",
+        "reason": "KB fact confirms that gains from property held under 24 months are classified as short-term capital gains and taxed at the seller's applicable income slab rate.",
+        "category": "finance",
+        "numeric_value": "24 months",
+        "location": null
+      },
+      {
+        "claim_text": "reinvesting proceeds in another residential property under Section 54, or in specified bonds under Section 54EC within 6 months",
+        "status": "conflicting",
+        "kb_fact_id": "fact-10eabff9-4bb",
+        "kb_fact_text": "Section 54 allows exemption on LTCG from a residential house if reinvested in a new residential house within 2 years (purchase) or 3 years (construction)",
+        "reason": "The claim states Section 54 reinvestment must occur within 6 months, but KB facts show Section 54 requires reinvestment within 2 years (purchase) or 3 years (construction); only Section 54EC bonds have a 6-month window.",
+        "category": "finance",
+        "numeric_value": "6 months",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

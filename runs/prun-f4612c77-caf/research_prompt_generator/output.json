@@ -1,0 +1,349 @@
+{
+  "master_research_prompt": "You are a senior real estate research analyst. Produce a comprehensive, citation-rich research document on Bengaluru's rental market in 2026, written in British Indian English (use 'flat' not 'apartment', monetary figures in lakhs/crores, reference BBMP, RERA Karnataka, BDA where relevant). Every factual claim must include a source URL in markdown format. All data must be from the last 18 months (January 2025\u2013June 2026) unless explicitly labelled as historical context. Prioritise citations from: rera.karnataka.gov.in, bbmp.gov.in, bda.karnataka.gov.in, knightfrank.co.in, jll.co.in, anarock.com, cbre.com, cushmanwakefield.com, colliers.com, magicbricks.com, nobroker.in, livemint.com, economictimes.indiatimes.com, business-standard.com, moneycontrol.com, and propequity.in. Provide SPECIFIC numbers ,  exact rent per sq ft, percentage YoY growth, named localities, named developers, named infrastructure projects, and exact dates wherever possible.\n\nSTRUCTURE YOUR RESPONSE INTO THE FOLLOWING SECTIONS:\n\n---\n\nSECTION 1 ,  TOP PERFORMING LOCALITIES BY RENTAL VOLUME (DOUBLE DEPTH ,  UNCOVERED QUERY)\nThis is a zero-competition ranking opportunity. Provide more comprehensive data here than any other section.\n- List the top 10 Bengaluru micromarkets by rental transaction volume in 2025\u20132026, with exact number of rental listings or transactions where available.\n- For each locality provide: (a) average monthly rent for a 1BHK, 2BHK, and 3BHK flat in INR; (b) rent per sq ft per month; (c) YoY rental price growth percentage from 2024 to 2025\u20132026; (d) primary tenant demographic (IT professionals, students, families, etc.); (e) vacancy rate if available.\n- Localities to cover at minimum: Whitefield, HSR Layout, Koramangala, Indiranagar, Bellandur, Sarjapur Road, Electronic City, Marathahalli, Hebbal, Yelahanka, Bannerghatta Road, JP Nagar, Jayanagar, BTM Layout, Bommanahalli.\n- Provide a ranked ItemList-ready summary paragraph naming the top 5 micromarkets by rental demand in 2026 ,  format this as a standalone paragraph suitable for a Google featured snippet.\n- Cite exact data from Magicbricks, NoBroker, Anarock, or Knight Frank rental reports published in 2025 or 2026.\n\nSECTION 2 ,  YEAR-ON-YEAR RENTAL GROWTH METRICS (DOUBLE DEPTH ,  UNCOVERED QUERY)\n- Provide city-level YoY rental growth for Bengaluru: what was the average rental price increase (%) from 2024 to 2025, and from 2025 to 2026?\n- Provide locality-specific YoY growth figures for at least 8 micromarkets.\n- Which micromarkets saw the steepest rental price increases in percentage terms?\n- What is the current city-wide average rent per sq ft in Bengaluru as of Q1/Q2 2026?\n- How does Bengaluru's rental growth compare to Mumbai, Hyderabad, and Pune in the same period?\n- Cite Knight Frank India Residential Market Update 2025\u20132026, Anarock Residential Rental Report, or JLL India Residential Reports.\n\nSECTION 3 ,  EMERGING RENTAL HOTSPOTS IN BANGALORE 2026 (DOUBLE DEPTH ,  UNCOVERED QUERY + SCHEMA VACUUM)\nThis is a zero-competition ranking opportunity AND a schema vacuum. Structure all facts as Q&A pairs or numbered steps for Article schema readiness.\n- Identify at least 5 new or emerging micromarkets gaining rental traction in 2026 that were not top-tier rental markets in 2022\u20132023. Candidates may include: Bagalur, Devanahalli, Thanisandra, Kogilu, Varthur, Hoskote, Attibele, Chandapura, Kanakapura Road, Tumkur Road corridor.\n- For each emerging hotspot provide: (a) current average 2BHK rent in INR/month; (b) % rental growth in last 12 months; (c) key demand driver (new IT park, metro connectivity, SEZ, affordable pricing); (d) named infrastructure project driving demand with expected completion date.\n- What is the trend in real estate in Bangalore in 2026? Provide a structured paragraph answer.\n- Will property rates go down in 2026 in Bengaluru? Cite analyst forecasts with named analysts and firms.\n- Format the top 5 emerging hotspots as a numbered list suitable for a featured snippet.\n\nSECTION 4 ,  INFRASTRUCTURE-DRIVEN DEMAND ZONES (DOUBLE DEPTH ,  UNCOVERED QUERY)\n- Which Bengaluru metro Phase 2 and Phase 3 corridors are driving rental demand in 2026? Name specific stations and the localities they serve.\n- What is the Peripheral Ring Road (PRR) project status as of 2026 and which rental micromarkets does it benefit?\n- How has the Namma Metro Yellow Line (RV Road\u2013Bommasandra) impacted rents along its corridor? Provide before/after rent data.\n- What is the impact of the STRR (Steel Flyover/Satellite Town Ring Road) on rental demand in North Bengaluru?\n- Name at least 3 new IT/tech parks or SEZs inaugurated or announced in 2025\u20132026 and their impact on nearby rental markets.\n- Cite BMRCL, BDA, BBMP, or Karnataka government press releases with URLs.\n\nSECTION 5 ,  RENTAL YIELD COMPARISON ACROSS PREMIUM LOCALITIES (DOUBLE DEPTH ,  UNCOVERED QUERY)\nThis is a zero-competition ranking opportunity. Provide a comparison table AND a featured-snippet paragraph.\n- Provide gross rental yield (%) for at least 10 Bengaluru localities as of 2025\u20132026. Formula: annual rent / property value \u00d7 100.\n- Which area in Bangalore has the highest rental yield? Provide a direct, concise paragraph answer (2\u20133 sentences) suitable for a Google featured snippet.\n- For each locality in the yield table include: locality name, average 2BHK flat price (in lakhs), average monthly rent (INR), gross yield (%), net yield after maintenance/property tax (% if available).\n- Compare yields in Whitefield, Koramangala, HSR Layout, Electronic City, Sarjapur Road, Hebbal, Indiranagar, Bellandur, Yelahanka, and Devanahalli.\n- Cite NoBroker, Magicbricks, PropEquity, or Knight Frank yield data with publication dates.\n\nSECTION 6 ,  BANGALORE IT CORRIDOR RENTAL MARKET 2026 (DOUBLE DEPTH ,  UNCOVERED QUERY + SCHEMA VACUUM)\nStructure all facts as Q&A pairs for Article schema readiness.\n- Define the Bengaluru IT corridor geographically: which localities constitute the East IT corridor (Whitefield, Marathahalli, Bellandur, Sarjapur Road) vs. the South IT corridor (Electronic City, Bannerghatta Road)?\n- Why is rent so high in Whitefield, Bangalore? Provide a detailed paragraph answer citing specific employers, office parks (ITPL, Prestige Tech Park, RMZ Ecoworld, etc.), and supply-demand data.\n- What is the current average rent for a 2BHK flat in Whitefield as of Q1/Q2 2026? Provide a range in INR/month.\n- How many IT employees work in the Whitefield\u2013Marathahalli\u2013Bellandur corridor? Cite NASSCOM, KIADB, or Karnataka IT/BT Department data.\n- What is the office space absorption rate in Bengaluru's IT corridors in 2025\u20132026? Cite JLL, CBRE, or Cushman & Wakefield.\n- Which IT corridor micromarket has the best rental yield for investors in 2026?\n\nSECTION 7 ,  RENTAL PRICE TRENDS AND FORECASTS 2026 (DOUBLE DEPTH ,  UNCOVERED QUERY)\n- What are the key rental price trends in Bengaluru in 2026? Provide a paragraph answer.\n- What is the average rent increase tenants faced at lease renewal in Bengaluru in 2025\u20132026? Provide a percentage figure.\n- What are the new rent rules in Bangalore 2026? Specifically: (a) Has Karnataka amended the Karnataka Rent Control Act? (b) Are there any RERA Karnataka directives on rental agreements? (c) What is the legal cap on security deposit in Karnataka (months of rent)? (d) What are the notice period requirements for vacating a rented flat? Cite rera.karnataka.gov.in and kar.nic.in.\n- Will property rates go down in 2026 in Bengaluru? Cite at least 2 named analysts with their firm names and forecast figures.\n- What is the rental price forecast for Bengaluru for H2 2026 and 2027?\n\nSECTION 8 ,  BEST AREAS TO RENT IN BANGALORE BY DEMOGRAPHIC (DOUBLE DEPTH ,  UNCOVERED QUERY)\n- Which area is best for rent in Bangalore for IT professionals? For families? For students? For budget renters?\n- Can a person live comfortably in Bangalore on a \u20b970,000/month salary? Which areas are affordable at this salary level? Provide a breakdown of typical monthly expenses (rent, food, transport, utilities) for a 1BHK or 2BHK flat in mid-range localities.\n- Which area in Bangalore has the highest rent (most expensive)? Name the top 3 most expensive localities with average 2BHK rent figures.\n- Which area is richest in Bangalore? Name the top 3 premium residential localities with context on why (property values, resident profile, amenities).\n- Which part of Bangalore is most expensive overall (rental + purchase)?\n- Format the 'best areas by demographic' answer as a bulleted list suitable for a featured snippet.\n\nSECTION 9 ,  FAQ ANSWERS (PAA-WINNING DEPTH)\nAnswer each of the following questions with a direct 2\u20134 sentence paragraph answer, each citing at least one source URL:\n1. Which area in Bangalore has the highest rental yield?\n2. Which area is best for rent in Bangalore?\n3. Which area in Bangalore has the highest rent?\n4. What are the new rent rules in Bangalore 2026?\n5. Why is rent so high in Whitefield Bangalore?\n6. Which area is booming in Bangalore?\n7. Which area is richest in Bangalore?\n8. Which part of Bangalore is most expensive?\n9. What is the trend in real estate in Bangalore in 2026?\n10. Will property rates go down in 2026?\n11. Can I live in Bangalore with a 70k salary?\n\nSECTION 10 ,  DATA TABLES FOR KNOWLEDGE GRAPH INGESTION\nProvide the following tables with exact figures:\nTable A: Top 10 Bengaluru micromarkets by rental demand 2026 ,  columns: Rank, Locality, Avg 1BHK Rent (INR/mo), Avg 2BHK Rent (INR/mo), Avg 3BHK Rent (INR/mo), YoY Rent Growth (%), Primary Demand Driver.\nTable B: Rental yield comparison ,  columns: Locality, Avg 2BHK Price (\u20b9 lakhs), Avg Monthly Rent (INR), Gross Yield (%).\nTable C: Emerging hotspots ,  columns: Locality, Current Avg 2BHK Rent (INR/mo), 12-month Rent Growth (%), Key Infrastructure Driver, Expected Completion.\n\nAll source URLs must be in markdown hyperlink format: [Source Name](URL). Do not cite sources without URLs. Prioritise data published between January 2025 and June 2026.",
+  "research_questions": [
+    {
+      "section": "Top Performing Localities by Rental Volume",
+      "questions": [
+        "What are the top 10 Bengaluru micromarkets by rental transaction volume in 2025\u20132026?",
+        "What is the average monthly rent for 1BHK, 2BHK, and 3BHK flats in Whitefield, HSR Layout, Koramangala, Indiranagar, Bellandur, Sarjapur Road, Electronic City, Marathahalli, Hebbal, and Yelahanka as of Q1/Q2 2026?",
+        "What is the rent per sq ft per month in the top 5 Bengaluru rental micromarkets in 2026?",
+        "What is the YoY rental price growth percentage for each top micromarket from 2024 to 2026?",
+        "What is the vacancy rate in Bengaluru's top rental localities in 2025\u20132026?"
+      ]
+    },
+    {
+      "section": "Year-on-Year Rental Growth Metrics",
+      "questions": [
+        "What was the city-level average rental price increase (%) in Bengaluru from 2024 to 2025 and from 2025 to 2026?",
+        "Which Bengaluru micromarkets saw the steepest YoY rental price increases in 2025\u20132026?",
+        "What is the current city-wide average rent per sq ft in Bengaluru as of Q1/Q2 2026?",
+        "How does Bengaluru's rental growth compare to Mumbai, Hyderabad, and Pune in 2025\u20132026?"
+      ]
+    },
+    {
+      "section": "Emerging Rental Hotspots Bangalore 2026",
+      "questions": [
+        "Which new Bengaluru micromarkets are gaining rental traction in 2026 that were not top-tier in 2022\u20132023?",
+        "What is the current average 2BHK rent and 12-month growth rate in Bagalur, Devanahalli, Thanisandra, Kogilu, Varthur, Hoskote, Kanakapura Road, and Tumkur Road corridor?",
+        "What infrastructure projects are driving rental demand in emerging Bengaluru hotspots in 2026?",
+        "What is the trend in real estate in Bangalore in 2026 according to named analysts?",
+        "Will property rates go down in 2026 in Bengaluru \u2014 what do Knight Frank, Anarock, and JLL forecast?"
+      ]
+    },
+    {
+      "section": "Infrastructure-Driven Demand Zones",
+      "questions": [
+        "Which Namma Metro Phase 2 and Phase 3 corridors are driving rental demand in Bengaluru in 2026?",
+        "What is the current status of the Peripheral Ring Road (PRR) project and which rental micromarkets benefit?",
+        "How has the Namma Metro Yellow Line (RV Road\u2013Bommasandra) impacted rents along its corridor?",
+        "Which new IT parks or SEZs were inaugurated or announced in Bengaluru in 2025\u20132026 and what is their impact on nearby rents?"
+      ]
+    },
+    {
+      "section": "Rental Yield Comparison Across Premium Localities",
+      "questions": [
+        "Which area in Bangalore has the highest rental yield as of 2025\u20132026?",
+        "What is the gross rental yield (%) for Whitefield, Koramangala, HSR Layout, Electronic City, Sarjapur Road, Hebbal, Indiranagar, Bellandur, Yelahanka, and Devanahalli?",
+        "What is the average 2BHK flat price (in lakhs) and average monthly rent in each of these localities?",
+        "What is the net yield after maintenance and property tax in the top-yielding localities?"
+      ]
+    },
+    {
+      "section": "Bangalore IT Corridor Rental Market 2026",
+      "questions": [
+        "Why is rent so high in Whitefield Bangalore \u2014 which employers, office parks, and supply-demand factors explain it?",
+        "What is the current average rent for a 2BHK flat in Whitefield as of Q1/Q2 2026?",
+        "How many IT employees work in the Whitefield\u2013Marathahalli\u2013Bellandur corridor?",
+        "What is the office space absorption rate in Bengaluru's IT corridors in 2025\u20132026?",
+        "Which IT corridor micromarket has the best rental yield for investors in 2026?"
+      ]
+    },
+    {
+      "section": "Rental Price Trends and New Rent Rules 2026",
+      "questions": [
+        "What are the new rent rules in Bangalore 2026 \u2014 any Karnataka Rent Control Act amendments or RERA Karnataka directives?",
+        "What is the legal cap on security deposit in Karnataka (number of months of rent)?",
+        "What are the notice period requirements for vacating a rented flat in Karnataka?",
+        "What is the average rent increase tenants faced at lease renewal in Bengaluru in 2025\u20132026?",
+        "What is the rental price forecast for Bengaluru for H2 2026 and 2027?"
+      ]
+    },
+    {
+      "section": "Best Areas to Rent in Bangalore by Demographic",
+      "questions": [
+        "Which area is best for rent in Bangalore for IT professionals, families, students, and budget renters?",
+        "Can a person live comfortably in Bangalore on a \u20b970,000/month salary \u2014 which areas are affordable and what are typical monthly expenses?",
+        "Which area in Bangalore has the highest rent (most expensive localities with average 2BHK figures)?",
+        "Which area is richest in Bangalore and which part of Bangalore is most expensive overall?"
+      ]
+    },
+    {
+      "section": "FAQ PAA Answers",
+      "questions": [
+        "Which area in Bangalore has the highest rental yield?",
+        "Which area is best for rent in Bangalore?",
+        "Which area in Bangalore has the highest rent?",
+        "What are the new rent rules in Bangalore 2026?",
+        "Why is rent so high in Whitefield Bangalore?",
+        "Which area is booming in Bangalore?",
+        "Which area is richest in Bangalore?",
+        "Which part of Bangalore is most expensive?",
+        "What is the trend in real estate in Bangalore in 2026?",
+        "Will property rates go down in 2026?",
+        "Can I live in Bangalore with a 70k salary?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (January 2025 \u2013 June 2026)",
+    "exceptions": "Historical context on Karnataka Rent Control Act, RERA Karnataka founding, or pre-2025 infrastructure project announcements may use older sources but must be labelled as historical"
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "kar.nic.in",
+    "knightfrank.co.in",
+    "knightfrank.com",
+    "jll.co.in",
+    "jll.com",
+    "anarock.com",
+    "cbre.com",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "savills.in",
+    "vestian.com",
+    "propequity.in",
+    "magicbricks.com",
+    "nobroker.in",
+    "livemint.com",
+    "economictimes.indiatimes.com",
+    "business-standard.com",
+    "thehindubusinessline.com",
+    "moneycontrol.com",
+    "moneylife.in",
+    "constructionworld.in",
+    "realtyplusmag.com",
+    "rbi.org.in",
+    "nhb.org.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-a968232f-9b8",
+      "title": "\tWhich\tBengaluru\tMicromarkets\tSaw\tthe\tHighest\tRental\tDemand\tThis\tYear",
+      "article_type": "guide",
+      "primary_keyword": "best places to stay in bangalore for rent",
+      "supporting_keywords": [
+        "emerging rental hotspots Bangalore 2026",
+        "which area in Bangalore has the highest rental yield",
+        "best areas to rent in Bangalore"
+      ],
+      "recommended_schema": "ItemList",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Which area in Bangalore has the highest rental yield?",
+        "Which area is best for rent in Bangalore?",
+        "Which area is booming in Bangalore?",
+        "Which area is richest in Bangalore?",
+        "Which part of Bangalore is most expensive?",
+        "Which area in Bangalore has the highest rental yield?",
+        "Which area is best for rent in Bangalore?",
+        "Which area in Bangalore has the highest rent?"
+      ],
+      "paa_volumes": {
+        "Which area in Bangalore has the highest rental yield?": 0,
+        "Which area is best for rent in Bangalore?": 0,
+        "Which area is booming in Bangalore?": 0,
+        "Which area is richest in Bangalore?": 0,
+        "Which part of Bangalore is most expensive?": 0,
+        "Which area in Bangalore has the highest rent?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 80,
+      "est_monthly_searches": 20,
+      "total_capturable_volume": 40,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add ItemList structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "best places to stay in bangalore for rent",
+        "primary_volume": 20,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 20,
+        "total_capturable_volume": 40,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "emerging rental hotspots Bangalore 2026",
+            "volume": 0
+          },
+          {
+            "keyword": "which area in Bangalore has the highest rental yield",
+            "volume": 0
+          },
+          {
+            "keyword": "best areas to rent in Bangalore",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [
+          {
+            "keyword": "best places to live in bangalore for middle class family",
+            "volume": 20,
+            "volume_range": "<100",
+            "competition": "low"
+          }
+        ],
+        "density_targets": {
+          "primary": {
+            "keyword": "best places to stay in bangalore for rent",
+            "target_count": 2,
+            "per_1000_words": 1.5
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "20/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "best places to stay in bangalore for rent": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru micromarkets rental demand": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru micromarkets rental demand 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "highest rental demand areas in bengaluru": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "emerging rental hotspots bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area in bangalore has the highest rental yield": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best areas to rent in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore it corridor rental market 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "rental price trends bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best places to live in bangalore for middle class family": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "which part of bangalore is most expensive": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area is best for rent in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area is booming in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area is richest in bangalore": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "which area in bangalore has the highest rent": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "Which area in Bangalore has the highest rental yield?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which area is best for rent in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which area is booming in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which area is richest in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which part of Bangalore is most expensive?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Which area in Bangalore has the highest rent?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

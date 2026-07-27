@@ -1,0 +1,2253 @@
+[bg] starting orchestrator.run_layer3 args=('prun-1c205222-40a',)
+
+============================================================
+[Pipeline prun-1c205222-40a] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 13 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-a00549ed-dea iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout Bangalore: The Complete Neighbourhood Guide
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 8
+  AEO article (score 75) has only 8 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 39 markers (1536 clean words vs 1614 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is HSR Layout famous for?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of an apartment in HSR Layout?'
+  Semantic coverage: 60% (5 terms, 2 missing: ['living in HSR Layout Bangalore', 'HSR Layout review'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1323 clean words (target: 1500, raw was 1614)
++- [lead_writer] complete in 53.88s ($0.0201, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Bangalore: The Complete Neighbourhood Guide
+  Extracted 23 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  5 sourced / 6 unsourced / 12 conflicting (22% sourced)
++- [fact_verifier] complete in 52.58s ($0.0330, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Bangalore: The Complete Neighbourhood Guide
+  Readability: 54.5
+  Signals: composite=6.41, em_dashes=0, cites=0
+  SEO compliance: 0.64 (semantic=60%, PAA=100%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.76 (signals: 6.41, LLM: 7.0)
++- [brand_auditor] complete in 29.68s ($0.0148, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout Bangalore: The Complete Neighbourhood Guide — 18 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1312 words
++- [rewriter] complete in 24.61s ($0.0129, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Bangalore: The Complete Neighbourhood Guide
+  Extracted 29 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  4 sourced / 15 unsourced / 10 conflicting (14% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 53.86s ($0.0383, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Bangalore: The Complete Neighbourhood Guide
+  Readability: 54.5
+  Signals: composite=6.7, em_dashes=0, cites=0
+  SEO compliance: 0.59 (semantic=60%, PAA=88%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 7.12 (signals: 6.7, LLM: 7.4)
++- [brand_auditor] complete in 31.47s ($0.0149, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout Bangalore: The Complete Neighbourhood Guide
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 16.89s ($0.0108, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-efc8e6ba-a5f iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: Living in HSR Layout Bangalore: Honest Review for Renters and Buyers
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 8
+  AEO article (score 70) has only 8 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 51 markers (1766 clean words vs 1868 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR a posh area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which sector is best to live in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout safe?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is HSR Layout famous for?'
+  Semantic coverage: 20% (5 terms, 4 missing: ['HSR Layout review', 'living in HSR Layout Bangalore reviews', 'living in HSR Layout Bangalore cost', 'living in HSR Layout Bangalore reddit'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1490 clean words (target: 1500, raw was 1868)
++- [lead_writer] complete in 56.98s ($0.0237, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Living in HSR Layout Bangalore: Honest Review for Renters and Buyers
+  Extracted 36 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  10 sourced / 10 unsourced / 16 conflicting (28% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 67.03s ($0.0477, 0 SERP, 9 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Living in HSR Layout Bangalore: Honest Review for Renters and Buyers
+  Readability: 55.1
+  Signals: composite=6.98, em_dashes=0, cites=0
+  SEO compliance: 0.68 (semantic=20%, PAA=100%, keyword_in_opening=True)
+  Engagement: 6.2 (deterministic=10.0, llm=3.67)
+  Final brand score: 7.23 (signals: 6.98, LLM: 7.4)
++- [brand_auditor] complete in 21.91s ($0.0127, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] Living in HSR Layout Bangalore: Honest Review for Renters and Buyers — 26 fact issues, 9 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1478 words
++- [rewriter] complete in 30.96s ($0.0138, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Living in HSR Layout Bangalore: Honest Review for Renters and Buyers
+  Extracted 36 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  7 sourced / 10 unsourced / 19 conflicting (19% sourced)
++- [fact_verifier] complete in 67.5s ($0.0486, 0 SERP, 9 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Living in HSR Layout Bangalore: Honest Review for Renters and Buyers
+  Readability: 46.1
+  Signals: composite=6.98, em_dashes=0, cites=0
+  SEO compliance: 0.68 (semantic=20%, PAA=100%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 7.35 (signals: 6.98, LLM: 7.6)
++- [brand_auditor] complete in 25.75s ($0.0136, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: Living in HSR Layout Bangalore: Honest Review for Renters and Buyers
+  [meta_tagger] title/description need correction: {'title_too_long': True, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 15.67s ($0.0092, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-5a1c9f9c-534 iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: Schools and Hospitals Near HSR Layout: Complete Guide for Families
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  AEO article (score 100) has only 7 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 0 markers (1657 clean words vs 1657 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which is the best school in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the fee structure at National Public School HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which are the best hospitals near HSR Layout?'
+  Hard cap: 1359 body words > 1261 (target 1200, reserving 119 for FAQ) — truncating body
+  Truncated body to 1214 words
+  Semantic coverage: 25% (4 terms, 3 missing: ['what is the fee of National Public School HSR Layout', 'which are the top 5 schools in Bangalore', 'which is the most popular hospital in Bangalore'])
+  [lead_writer] WARNING: Citation leak detected (article_id=art-5a1c9f9c-534): content_md still contains 0 [Source:] marker(s) and 17 fid: reference(s). First offenders: ['fid:fact-f422b8f6-277', 'fid:fact-e0041e93-974', 'fid:fact-c1746725-8ec']
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1333 clean words (target: 1200, raw was 1657)
++- [lead_writer] complete in 43.05s ($0.0179, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Schools and Hospitals Near HSR Layout: Complete Guide for Families
+  Extracted 27 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  8 sourced / 14 unsourced / 5 conflicting (30% sourced)
++- [fact_verifier] complete in 48.91s ($0.0352, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Schools and Hospitals Near HSR Layout: Complete Guide for Families
+  Readability: 47.2
+  Signals: composite=6.53, em_dashes=0, cites=0
+  SEO compliance: 0.25 (semantic=25%, PAA=38%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.81 (signals: 6.53, LLM: 7.0)
++- [brand_auditor] complete in 29.26s ($0.0161, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] Schools and Hospitals Near HSR Layout: Complete Guide for Families — 19 fact issues, 10 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [rewriter] WARNING: Citation leak detected (article_id=art-5a1c9f9c-534): content_md still contains 0 [Source:] marker(s) and 10 fid: reference(s). First offenders: ['fid:fact-f422b8f6-277', 'fid:fact-e0041e93-974', 'fid:fact-c1746725-8ec']
+  [ok] Rewrite complete — 1206 words
++- [rewriter] complete in 29.42s ($0.0136, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Schools and Hospitals Near HSR Layout: Complete Guide for Families
+  Extracted 30 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  6 sourced / 14 unsourced / 10 conflicting (20% sourced)
++- [fact_verifier] complete in 52.93s ($0.0377, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Schools and Hospitals Near HSR Layout: Complete Guide for Families
+  Readability: 48.0
+  Signals: composite=6.15, em_dashes=1, cites=0
+  SEO compliance: 0.25 (semantic=25%, PAA=38%, keyword_in_opening=False)
+  Engagement: 6.6 (deterministic=10.0, llm=4.33)
+  Final brand score: 6.66 (signals: 6.15, LLM: 7.0)
++- [brand_auditor] complete in 37.0s ($0.0207, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: Schools and Hospitals Near HSR Layout: Complete Guide for Families
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 16.34s ($0.0105, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-2276519f-f8f iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  AEO article (score 85) has only 7 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 27 markers (1598 clean words vs 1652 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout safe?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the cost of PG in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the rent of a single room in HSR Layout?'
+  Semantic coverage: 25% (8 terms, 6 missing: ['2BHK rent HSR Layout', 'rent of single room in HSR Layout', 'PG in HSR Layout under 5000', 'HSR Layout PG for gents under 5000', 'single room PG in HSR Layout'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1272 clean words (target: 1200, raw was 1652)
++- [lead_writer] complete in 50.02s ($0.0193, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained
+  Extracted 34 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  11 sourced / 8 unsourced / 15 conflicting (32% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 69.84s ($0.0488, 0 SERP, 8 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained
+  Readability: 54.5
+  Signals: composite=6.95, em_dashes=0, cites=0
+  SEO compliance: 0.55 (semantic=25%, PAA=62%, keyword_in_opening=True)
+  Engagement: 7.2 (deterministic=10.0, llm=5.33)
+  Final brand score: 7.22 (signals: 6.95, LLM: 7.4)
++- [brand_auditor] complete in 32.49s ($0.0143, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained — 23 fact issues, 9 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1257 words
++- [rewriter] complete in 24.16s ($0.0122, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained
+  Extracted 30 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  11 sourced / 6 unsourced / 13 conflicting (37% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 56.66s ($0.0414, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained
+  Readability: 55.4
+  Signals: composite=6.85, em_dashes=0, cites=0
+  SEO compliance: 0.55 (semantic=25%, PAA=62%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.98 (signals: 6.85, LLM: 5.4)
++- [brand_auditor] complete in 31.88s ($0.0181, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout Rent Guide: 1BHK, 2BHK, PG and Room Prices Explained
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.79s ($0.0101, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-8084171f-367 iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 6
+  AEO article (score 80) has only 6 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 22 markers (1504 clean words vs 1548 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the best parks to visit in HSR Layout?'
+  Semantic coverage: 50% (8 terms, 4 missing: ['HSR Layout shopping street', 'places to visit in HSR Layout with family', 'where can I romance in Bangalore', 'how to spend 3 hours in Bangalore'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1279 clean words (target: 1200, raw was 1548)
++- [lead_writer] complete in 43.52s ($0.0166, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans
+  Extracted 20 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  4 sourced / 8 unsourced / 8 conflicting (20% sourced)
++- [fact_verifier] complete in 46.54s ($0.0284, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans
+  Readability: 62.7
+  Signals: composite=6.73, em_dashes=0, cites=0
+  SEO compliance: 0.6 (semantic=50%, PAA=50%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 7.13 (signals: 6.73, LLM: 7.4)
++- [brand_auditor] complete in 26.82s ($0.0152, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans — 16 fact issues, 14 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1301 words
++- [rewriter] complete in 21.79s ($0.0114, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  6 sourced / 5 unsourced / 7 conflicting (33% sourced)
++- [fact_verifier] complete in 33.65s ($0.0233, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans
+  Readability: 61.9
+  Signals: composite=6.65, em_dashes=0, cites=0
+  SEO compliance: 0.6 (semantic=50%, PAA=50%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.98 (signals: 6.65, LLM: 7.2)
++- [brand_auditor] complete in 28.76s ($0.0147, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: Things to Do in HSR Layout: Hangout Spots, Shopping and Weekend Plans
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.62s ($0.0098, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-3ad11043-2cf iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: New Residential Projects in HSR Layout: Flats and Apartments for Sale
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  AEO article (score 85) has only 7 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 26 markers (1615 clean words vs 1667 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which sector is best to live in HSR Layout?'
+  Semantic coverage: 0% (4 terms, 4 missing: ['HSR Layout flat for sale', 'HSR Layout vs BTM Layout', 'price of apartment in HSR Layout', 'HSR Layout property rate per sq ft'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1380 clean words (target: 1200, raw was 1667)
++- [lead_writer] complete in 44.64s ($0.0181, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: New Residential Projects in HSR Layout: Flats and Apartments for Sale
+  Extracted 24 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  7 sourced / 9 unsourced / 8 conflicting (29% sourced)
++- [fact_verifier] complete in 46.93s ($0.0341, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: New Residential Projects in HSR Layout: Flats and Apartments for Sale
+  Readability: 43.6
+  Signals: composite=6.48, em_dashes=0, cites=0
+  SEO compliance: 0.55 (semantic=0%, PAA=88%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.91 (signals: 6.48, LLM: 7.2)
++- [brand_auditor] complete in 27.61s ($0.0135, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] New Residential Projects in HSR Layout: Flats and Apartments for Sale — 17 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1274 words
++- [rewriter] complete in 20.61s ($0.0114, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: New Residential Projects in HSR Layout: Flats and Apartments for Sale
+  Extracted 22 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  10 sourced / 7 unsourced / 5 conflicting (45% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 39.71s ($0.0309, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: New Residential Projects in HSR Layout: Flats and Apartments for Sale
+  Readability: 44.9
+  Signals: composite=6.48, em_dashes=0, cites=0
+  SEO compliance: 0.25 (semantic=0%, PAA=62%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.91 (signals: 6.48, LLM: 7.2)
++- [brand_auditor] complete in 29.37s ($0.0151, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: New Residential Projects in HSR Layout: Flats and Apartments for Sale
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.89s ($0.0106, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-37778e01-e83 iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 8
+  AEO article (score 70) has only 8 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 43 markers (1697 clean words vs 1783 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout safe?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout costly?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the cost of land in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of an apartment in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the HSR Layout property rate per sq ft in 2024?'
+  Semantic coverage: 67% (6 terms, 2 missing: ['price of apartment in HSR Layout', 'cost of 30x40 site in Bangalore'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1346 clean words (target: 1200, raw was 1783)
++- [lead_writer] complete in 48.31s ($0.0210, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices
+  Extracted 17 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 8 unsourced / 8 conflicting (6% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 35.18s ($0.0252, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices
+  Readability: 52.5
+  Signals: composite=7.25, em_dashes=0, cites=0
+  SEO compliance: 0.82 (semantic=67%, PAA=88%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 7.7 (signals: 7.25, LLM: 8.0)
++- [brand_auditor] complete in 30.19s ($0.0133, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices — 16 fact issues, 4 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1372 words
++- [rewriter] complete in 24.77s ($0.0127, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices
+  Extracted 29 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 13 unsourced / 13 conflicting (10% sourced)
++- [fact_verifier] complete in 58.47s ($0.0413, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices
+  Readability: 53.2
+  Signals: composite=7.32, em_dashes=0, cites=0
+  SEO compliance: 0.82 (semantic=67%, PAA=88%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 7.49 (signals: 7.32, LLM: 7.6)
++- [brand_auditor] complete in 21.8s ($0.0116, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout Property Price: Rate Per Sq Ft, Land Cost and Apartment Prices
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 19.87s ($0.0099, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-d174e292-3b4 iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 8
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 42 markers (1590 clean words vs 1674 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which metro station is closest to HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is metro coming to HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the nearest railway station to HSR Layout?'
+  Semantic coverage: 44% (9 terms, 5 missing: ['HSR Layout nearest metro station', 'HSR Layout distance', 'HSR Layout Bangalore near railway station', 'HSR Layout Bangalore pincode', 'HSR Layout Bangalore directions'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1264 clean words (target: 1200, raw was 1674)
++- [lead_writer] complete in 46.17s ($0.0194, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide
+  Extracted 30 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  7 sourced / 11 unsourced / 12 conflicting (23% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 53.91s ($0.0376, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide
+  Readability: 54.2
+  Signals: composite=6.15, em_dashes=0, cites=0
+  SEO compliance: 0.58 (semantic=44%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.2 (deterministic=10.0, llm=3.67)
+  Final brand score: 6.66 (signals: 6.15, LLM: 7.0)
++- [brand_auditor] complete in 31.07s ($0.0173, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide — 23 fact issues, 14 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1251 words
++- [rewriter] complete in 22.57s ($0.0118, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide
+  Extracted 36 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  8 sourced / 13 unsourced / 15 conflicting (22% sourced)
++- [fact_verifier] complete in 71.96s ($0.0454, 0 SERP, 9 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide
+  Readability: 53.9
+  Signals: composite=6.07, em_dashes=0, cites=0
+  SEO compliance: 0.58 (semantic=44%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.63 (signals: 6.07, LLM: 7.0)
++- [brand_auditor] complete in 34.72s ($0.0177, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout Connectivity: Nearest Metro, Distance to Key Areas and Commute Guide
+  [meta_tagger] title/description need correction: {'title_too_long': True, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 17.22s ($0.0115, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-541a7003-123 iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 6
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 32 markers (1532 clean words vs 1596 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which metro station is closest to HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which sector is best to live in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is metro coming to HSR Layout?'
+  Semantic coverage: 50% (4 terms, 2 missing: ['which sector is best to live in HSR Layout', 'which place is near to HSR Layout'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1328 clean words (target: 1200, raw was 1596)
++- [lead_writer] complete in 42.01s ($0.0169, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police
+  Extracted 9 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 5 unsourced / 3 conflicting (11% sourced)
++- [fact_verifier] complete in 16.4s ($0.0125, 0 SERP, 3 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police
+  Readability: 43.7
+  Signals: composite=6.22, em_dashes=0, cites=0
+  SEO compliance: 0.7 (semantic=50%, PAA=75%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.69 (signals: 6.22, LLM: 7.0)
++- [brand_auditor] complete in 32.85s ($0.0144, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police — 8 fact issues, 9 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1346 words
++- [rewriter] complete in 20.96s ($0.0116, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police
+  Extracted 12 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  2 sourced / 5 unsourced / 5 conflicting (17% sourced)
++- [fact_verifier] complete in 25.25s ($0.0168, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police
+  Readability: 43.5
+  Signals: composite=6.13, em_dashes=0, cites=0
+  SEO compliance: 0.7 (semantic=50%, PAA=75%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.65 (signals: 6.13, LLM: 7.0)
++- [brand_auditor] complete in 29.52s ($0.0160, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: Is HSR Layout Safe? Neighbourhood Safety, Best Sectors and Local Police
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 12.52s ($0.0090, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-c8bb8cf2-c4b iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: PG in HSR Layout: Best Paying Guest Options for Ladies and Gents
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 17 markers (1855 clean words vs 1889 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which sector is best to live in HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is HSR Layout famous for?'
+  Hard cap: 1454 body words > 1151 (target 1080, reserving 91 for FAQ) — truncating body
+  Truncated body to 1113 words
+  Semantic coverage: 20% (5 terms, 4 missing: ['PG in HSR Layout under 5000', 'HSR Layout PG for gents under 5000', 'PG in HSR Layout for ladies', 'cost of PG in HSR Layout'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1204 clean words (target: 1080, raw was 1889)
++- [lead_writer] complete in 42.53s ($0.0178, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: PG in HSR Layout: Best Paying Guest Options for Ladies and Gents
+  Extracted 24 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  6 sourced / 10 unsourced / 8 conflicting (25% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 50.15s ($0.0336, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: PG in HSR Layout: Best Paying Guest Options for Ladies and Gents
+  Readability: 52.4
+  Signals: composite=6.25, em_dashes=0, cites=0
+  SEO compliance: 0.41 (semantic=20%, PAA=33%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.58 (signals: 6.25, LLM: 6.8)
++- [brand_auditor] complete in 22.17s ($0.0119, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] PG in HSR Layout: Best Paying Guest Options for Ladies and Gents — 18 fact issues, 8 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1164 words
++- [rewriter] complete in 18.78s ($0.0100, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: PG in HSR Layout: Best Paying Guest Options for Ladies and Gents
+  Extracted 23 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  5 sourced / 9 unsourced / 9 conflicting (22% sourced)
++- [fact_verifier] complete in 41.78s ($0.0309, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: PG in HSR Layout: Best Paying Guest Options for Ladies and Gents
+  Readability: 43.9
+  Signals: composite=5.78, em_dashes=0, cites=0
+  SEO compliance: 0.41 (semantic=20%, PAA=33%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 5.79 (signals: 5.78, LLM: 5.8)
++- [brand_auditor] complete in 29.48s ($0.0152, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: PG in HSR Layout: Best Paying Guest Options for Ladies and Gents
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': False, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.93s ($0.0100, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-e99a8328-64c iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout Sectors Explained: Which Sector Is Best to Live In?
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 41 markers (1456 clean words vs 1538 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which sector is best to live in HSR Layout?'
+  Hard cap: 1153 body words > 1149 (target 1080, reserving 93 for FAQ) — truncating body
+  Truncated body to 1088 words
+  Semantic coverage: 20% (5 terms, 4 missing: ['HSR Layout sector 2', 'HSR Layout sector 7', 'HSR Layout pin code', 'which place is near to HSR Layout'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1181 clean words (target: 1080, raw was 1538)
++- [lead_writer] complete in 42.35s ($0.0183, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Sectors Explained: Which Sector Is Best to Live In?
+  Extracted 22 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  5 sourced / 4 unsourced / 13 conflicting (23% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 50.99s ($0.0332, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Sectors Explained: Which Sector Is Best to Live In?
+  Readability: 53.6
+  Signals: composite=7.27, em_dashes=0, cites=0
+  SEO compliance: 0.48 (semantic=20%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 7.47 (signals: 7.27, LLM: 7.6)
++- [brand_auditor] complete in 29.88s ($0.0136, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout Sectors Explained: Which Sector Is Best to Live In? — 17 fact issues, 6 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1137 words
++- [rewriter] complete in 18.38s ($0.0099, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Sectors Explained: Which Sector Is Best to Live In?
+  Extracted 15 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 7 unsourced / 5 conflicting (20% sourced)
++- [fact_verifier] complete in 29.81s ($0.0200, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Sectors Explained: Which Sector Is Best to Live In?
+  Readability: 53.2
+  Signals: composite=6.95, em_dashes=0, cites=0
+  SEO compliance: 0.48 (semantic=20%, PAA=100%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 7.1 (signals: 6.95, LLM: 7.2)
++- [brand_auditor] complete in 28.53s ($0.0142, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout Sectors Explained: Which Sector Is Best to Live In?
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 15.81s ($0.0105, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-f90bd267-8ff iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You?
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 35 markers (1448 clean words vs 1518 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout a good area in Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of 1 BHK in HSR Layout for sale?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Which metro station is closest to HSR Layout?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is metro coming to HSR Layout?'
+  Hard cap: 1159 body words > 1040 (target 960, reserving 64 for FAQ) — truncating body
+  Truncated body to 1015 words
+  Semantic coverage: 0% (4 terms, 4 missing: ['is HSR Layout better than BTM Layout', 'BTM Layout property price', 'HSR Layout rent vs BTM Layout rent', 'which is better to live HSR or BTM'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1079 clean words (target: 960, raw was 1518)
++- [lead_writer] complete in 42.19s ($0.0189, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You?
+  Extracted 27 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  10 sourced / 10 unsourced / 7 conflicting (37% sourced)
++- [fact_verifier] complete in 62.62s ($0.0398, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You?
+  Readability: 54.4
+  Signals: composite=6.52, em_dashes=0, cites=0
+  SEO compliance: 0.6 (semantic=0%, PAA=100%, keyword_in_opening=True)
+  Engagement: 6.2 (deterministic=10.0, llm=3.67)
+  Final brand score: 6.81 (signals: 6.52, LLM: 7.0)
++- [brand_auditor] complete in 34.69s ($0.0165, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You? — 17 fact issues, 12 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1245 words
++- [rewriter] complete in 20.7s ($0.0118, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You?
+  Extracted 34 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  10 sourced / 9 unsourced / 15 conflicting (29% sourced)
++- [fact_verifier] complete in 67.6s ($0.0464, 0 SERP, 8 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You?
+  Readability: 54.7
+  Signals: composite=6.73, em_dashes=0, cites=0
+  SEO compliance: 0.6 (semantic=0%, PAA=100%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.93 (signals: 6.73, LLM: 5.4)
++- [brand_auditor] complete in 30.47s ($0.0148, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout vs BTM Layout: Which Neighbourhood Is Better for You?
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 13.82s ($0.0097, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-e9613065-181 iter=0
+
++- [lead_writer] starting (run=prun-1c205222-40a)
+[lead_writer] Writing: HSR Layout Bangalore: Frequently Asked Questions Answered
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 326 facts -- 327 from doc, 0 supplementary
+  KB facts retrieved: 326
+  Citation stripper: removed 66 markers (2098 clean words vs 2230 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is HSR Layout famous?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is HSR Layout safe?'
+  Hard cap: 1706 body words > 1578 (target 1500, reserving 146 for FAQ) — truncating body
+  Truncated body to 1505 words
+  Semantic coverage: 43% (7 terms, 4 missing: ['HSR Layout full form', 'HSR Layout pin code', 'HSR Layout nearest metro station', 'HSR Layout property price'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1651 clean words (target: 1500, raw was 2230)
++- [lead_writer] complete in 75.45s ($0.0268, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Bangalore: Frequently Asked Questions Answered
+  Extracted 24 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  6 sourced / 10 unsourced / 8 conflicting (25% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 49.1s ($0.0333, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Bangalore: Frequently Asked Questions Answered
+  Readability: 56.0
+  Signals: composite=5.93, em_dashes=0, cites=0
+  SEO compliance: 0.77 (semantic=43%, PAA=100%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.09 (signals: 5.93, LLM: 6.2)
++- [brand_auditor] complete in 42.43s ($0.0214, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-1c205222-40a)
+[rewriter] HSR Layout Bangalore: Frequently Asked Questions Answered — 18 fact issues, 14 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1789 words
++- [rewriter] complete in 33.77s ($0.0177, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-1c205222-40a)
+[fact_verifier] Checking: HSR Layout Bangalore: Frequently Asked Questions Answered
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Extracted 2 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 0 unsourced / 2 conflicting (0% sourced)
++- [fact_verifier] complete in 24.39s ($0.0035, 0 SERP, 2 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-1c205222-40a)
+[brand_auditor] Auditing: HSR Layout Bangalore: Frequently Asked Questions Answered
+  Readability: 54.4
+  Signals: composite=6.13, em_dashes=0, cites=0
+  SEO compliance: 0.77 (semantic=43%, PAA=100%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.41 (signals: 6.13, LLM: 6.6)
++- [brand_auditor] complete in 33.05s ($0.0175, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-1c205222-40a)
+[meta_tagger] Tagging: HSR Layout Bangalore: Frequently Asked Questions Answered
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 18.4s ($0.0112, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-1c205222-40a] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 13 articles to data\published_articles\cl-64e82cca-e6c
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 13 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 78 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=13 changed=0 unchanged=0 matches=78 anchors_passed=50
+[post-L3] Cluster cl-64e82cca-e6c ready for interlink review.
+[bg] completed orchestrator.run_layer3
+Process SpawnProcess-1:1:
+Traceback (most recent call last):
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 249, in _process_worker
+    call_item = call_queue.get(block=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\queues.py", line 103, in get
+    res = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 216, in recv_bytes
+    buf = self._recv_bytes(maxlength)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shrey\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    waitres = _winapi.WaitForMultipleObjects(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

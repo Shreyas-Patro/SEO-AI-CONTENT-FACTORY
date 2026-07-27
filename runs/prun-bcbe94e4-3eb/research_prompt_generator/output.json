@@ -1,0 +1,306 @@
+{
+  "master_research_prompt": "You are a senior real estate research analyst. Produce a comprehensive, citation-rich research document on the topic: 'How Bengaluru's IT Hiring Trends Are Shaping Rental Demand in 2026.' This document will populate a knowledge graph for AllDoors, a Bengaluru real estate platform. All data must be current as of 2025\u20132026 (last 18 months) unless explicitly historical. Use British Indian English throughout: write 'flat' not 'apartment', use 'lakh' and 'crore' for currency, reference 'BBMP', 'RERA Karnataka', 'BDA', and 'Karnataka Rent Control Act'. Cite every factual claim with a source URL in markdown format. Prioritise sources from: rera.karnataka.gov.in, bbmp.gov.in, bda.karnataka.gov.in, knightfrank.co.in, jll.co.in, anarock.com, cbre.com, cushmanwakefield.com, colliers.com, magicbricks.com, nobroker.in, livemint.com, economictimes.indiatimes.com, business-standard.com, moneycontrol.com, and propequity.in. Provide SPECIFIC numbers ,  exact rent per sqft, percentage YoY changes, named IT companies, headcount figures, named localities, and exact dates wherever possible.\n\nSTRUCTURE YOUR RESEARCH INTO THE FOLLOWING SECTIONS:\n\n---\n\nSECTION 1 ,  IT SECTOR GROWTH AND RENTAL DEMAND LINKAGE (DOUBLE DEPTH ,  UNCOVERED QUERY / SCHEMA VACUUM)\nThis is a zero-competition ranking opportunity. Research at double the depth of all other sections.\n1a. Provide a data-driven explanation ,  in paragraph format suitable for a featured snippet ,  of exactly how IT hiring in Bengaluru affects rental prices. Include: the mechanism (employee relocation \u2192 demand spike \u2192 rent inflation), historical precedent (2015\u20132019 IT boom vs 2022\u20132024 layoff cycle), and 2025\u20132026 recovery data.\n1b. What is the current state of IT sector progress in Bengaluru city as of 2025\u20132026? Name specific companies expanding headcount (e.g., Infosys, Wipro, TCS, Google, Microsoft, Amazon, Accenture, Capgemini). Provide exact hiring numbers or percentage growth where available.\n1c. How many IT employees are currently based in Bengaluru? What share of Bengaluru's rental demand is attributable to IT sector workers? Provide city-level and locality-level breakdowns.\n1d. Is Bengaluru real estate price coming down in 2026? Answer this PAA question directly in a 40\u201360 word paragraph. Cite Knight Frank, Anarock, or JLL India data.\n1e. How does technology ,  specifically AI adoption ,  impact real estate in Bengaluru? Cover: AI-driven demand for office space, AI-sector hiring creating new rental demand clusters, PropTech tools changing tenant search behaviour. How will AI affect real estate in Bengaluru specifically in 2026 and beyond?\n1f. Produce a Q&A schema-ready fact set: at least 6 Q&A pairs covering the IT\u2013rental nexus, each with a cited source URL.\n\n---\n\nSECTION 2 ,  RETURN TO OFFICE POLICIES AND BENGALURU RENTAL MARKET (DOUBLE DEPTH ,  UNCOVERED QUERY)\nThis is a zero-competition ranking opportunity. Research at double the depth of standard sections.\n2a. Which major IT and tech companies operating in Bengaluru have issued return-to-office (RTO) mandates in 2024\u20132026? Name them, state the policy (full-time, 3-days/week hybrid, etc.), and the date of announcement. Include: Infosys, Wipro, TCS, Cognizant, IBM, Google India, Amazon India, and any others with confirmed Bengaluru RTO policies.\n2b. How have RTO mandates shifted locality preferences among IT professionals renting flats in Bengaluru? Which micro-markets saw the sharpest demand increase post-RTO announcements? Provide percentage demand change data.\n2c. What is the current rental market trend in Bengaluru as of Q1 2026? Provide average rent per sqft for 1BHK, 2BHK, and 3BHK flats across the city. Cite Magicbricks, NoBroker, or Anarock rental indices.\n2d. Why is rent increasing in Bengaluru? List the top 5 structural and cyclical reasons with supporting data.\n2e. Answer directly: Is Bengaluru real estate price coming down? Structure as a 50-word paragraph for featured snippet capture.\n2f. How does hybrid work specifically reshape locality preferences ,  e.g., are tenants moving closer to IT corridors or further away to peripheral areas for larger flats at lower rents? Provide named locality examples with rent data.\n\n---\n\nSECTION 3 ,  RENTAL TRENDS IN WHITEFIELD, SARJAPUR ROAD, AND ELECTRONIC CITY IN 2026 (DOUBLE DEPTH ,  UNCOVERED QUERY / SCHEMA VACUUM)\nThis is a zero-competition ranking opportunity. Research at double the depth of all other sections.\n3a. Whitefield: Provide current (2025\u20132026) average rent per sqft for 1BHK, 2BHK, and 3BHK flats. YoY percentage change. Key IT employers driving demand (named companies). Infrastructure developments (metro Phase 2 Purple Line extension status, road widening). Vacancy rates if available.\n3b. Sarjapur Road: Same data points as 3a. Include sub-localities: Bellandur, Marathahalli, Carmelaram, Attibele stretch. Which sub-locality has the highest rental yield? Provide yield percentage.\n3c. Electronic City: Same data points as 3a. Include Phase 1 vs Phase 2 distinction. Named IT parks and their current occupancy. Average commute impact on rental premiums.\n3d. Which area in Bengaluru has the highest rental yield in 2026? Provide a ranked list of top 5 localities with yield percentages. Cite PropEquity, Anarock, or Knight Frank.\n3e. Which area is best for rent in Bengaluru for IT professionals in 2026? Answer as a 50-word paragraph for featured snippet. Consider: proximity to IT hubs, metro connectivity, rent-to-income ratio.\n3f. Which area is booming in Bengaluru in 2026? Name localities with the highest YoY rental appreciation and explain the driver (new IT campus, metro station, SEZ, etc.).\n3g. Should you buy property in 2026 in Bengaluru? Answer this PAA question directly in a 60-word paragraph. Cover: price trajectory, rental yield vs EMI comparison, RERA project pipeline, guidance value revision impact.\n3h. Produce a comparison table: Whitefield vs Sarjapur Road vs Electronic City ,  columns: average 2BHK rent (\u20b9/month), rent per sqft, YoY rent growth %, rental yield %, proximity to nearest metro station, key IT employers. This table must be structured for schema-ready ingestion.\n\n---\n\nSECTION 4 ,  BANGALORE RENTAL MARKET OVERVIEW 2026 (DOUBLE DEPTH ,  UNCOVERED QUERY)\n4a. Provide a city-wide rental market summary for Bengaluru in 2026. Total rental housing stock, estimated number of active rental transactions per quarter, average rent across all flat types.\n4b. What is the maximum rent increase permissible in Bengaluru/Karnataka in 2026? Cite the Karnataka Rent Control Act provisions. Is there a statutory cap on annual rent hikes for residential flats?\n4c. What are the new rent rules in Bengaluru 2026? Cover: any amendments to the Karnataka Rent Control Act, BBMP rental registration requirements, leave-and-licence agreement norms, security deposit limits, and any 2024\u20132026 government notifications. Answer as a definition-paragraph for featured snippet.\n4d. What are the rent rules in Karnataka 2026 specifically? Distinguish between Karnataka Rent Control Act applicability (areas covered, exemptions for newer constructions) and Model Tenancy Act adoption status in Karnataka.\n4e. What is the maximum rent increase for 2026 under Karnataka law? Provide the exact statutory percentage or formula.\n4f. Why is rent increasing in Bengaluru? Provide a numbered list of 5\u20137 reasons with data: supply-demand gap, IT hiring surge, infrastructure-led appreciation, NRI investment, limited new inventory in established IT corridors.\n\n---\n\nSECTION 5 ,  GUIDANCE VALUE AND PROPERTY PURCHASE DECISIONS IN 2026\n5a. What is the guidance value of property in Bengaluru 2026? Provide the latest guidance value revision: date of last revision, percentage increase, and locality-specific guidance values for Whitefield, Sarjapur Road, Electronic City, HSR Layout, Koramangala, and Indiranagar. Cite kar.nic.in or the Karnataka Stamps and Registration Department.\n5b. Has the Karnataka government announced any guidance value revision for 2025\u20132026? If yes, provide the exact notification date, percentage hike, and affected localities.\n5c. Should you buy property in 2026 in Bengaluru? Answer as a 60-word paragraph covering: current price per sqft for under-construction and ready-to-move flats in key IT corridors, RERA-registered project pipeline, home loan interest rates (RBI repo rate context), rental yield vs capital appreciation outlook.\n5d. Will property rates go down in 2026 in Bengaluru? Answer directly with data from Knight Frank India, Anarock, JLL India, or CBRE India reports published in 2025\u20132026.\n\n---\n\nSECTION 6 ,  EMPLOYMENT EXPANSION AND RELOCATION PATTERNS\n6a. What is the volume of IT professional migration into Bengaluru in 2024\u20132026? Provide inter-city and inter-state relocation data if available. Which source cities/states are the largest feeders?\n6b. What is the average time between an IT professional joining a Bengaluru company and signing a rental agreement? What flat configurations do relocating IT employees prefer (1BHK vs 2BHK vs shared)?\n6c. How do IT salary bands in Bengaluru correlate with rental budget ranges? Provide salary-to-rent ratio data for freshers, mid-level (3\u20137 years), and senior IT professionals.\n\n---\n\nFRESHNESS AND FORMAT REQUIREMENTS:\n- All rental price data must be from January 2024 \u2013 June 2026.\n- All IT hiring data must be from January 2024 \u2013 June 2026.\n- All regulatory data (guidance value, rent rules) must reflect the most recent government notification.\n- Historical context (pre-2024) is permitted only to establish trend baselines.\n- Every paragraph that answers a PAA question must be 40\u201370 words and self-contained, suitable for Google featured snippet extraction.\n- Every comparison table must have clearly labelled columns and rows.\n- Every Q&A pair must have a cited source URL in markdown format.\n- Use \u20b9 symbol for all currency. Express large figures in lakh/crore.\n- Do not use the word 'apartment' ,  use 'flat' throughout.\n- Reference BBMP, RERA Karnataka, BDA, and Karnataka government bodies by their full official names on first use.\n\nDo not summarise. Provide the full research document with all data points, all citations, and all structured outputs as specified above.",
+  "research_questions": [
+    {
+      "section": "Section 1 \u2014 IT Sector Growth and Rental Demand Linkage",
+      "questions": [
+        "How does IT hiring in Bengaluru directly affect rental prices \u2014 what is the causal mechanism?",
+        "What is the current state of IT sector growth in Bengaluru city in 2025\u20132026? Which companies are expanding headcount and by how much?",
+        "How many IT employees are currently based in Bengaluru and what share of rental demand do they represent?",
+        "Is Bengaluru real estate price coming down in 2026?",
+        "How will AI affect real estate in Bengaluru \u2014 demand for office space, new rental clusters, PropTech adoption?",
+        "What is the history of IT boom and bust cycles in Bengaluru and their documented impact on rental prices (2015\u20132026)?"
+      ]
+    },
+    {
+      "section": "Section 2 \u2014 Return to Office Policies and Rental Market",
+      "questions": [
+        "Which major IT companies in Bengaluru have issued RTO mandates in 2024\u20132026 and what are the exact policy terms?",
+        "How have RTO mandates shifted locality preferences for flat rentals in Bengaluru?",
+        "What is the current rental market trend in Bengaluru as of Q1 2026 \u2014 average rents by flat type?",
+        "Why is rent increasing in Bengaluru \u2014 top structural and cyclical reasons with data?",
+        "How does hybrid work reshape locality preferences \u2014 are tenants moving closer to or further from IT corridors?"
+      ]
+    },
+    {
+      "section": "Section 3 \u2014 Whitefield, Sarjapur Road, Electronic City Rental Trends 2026",
+      "questions": [
+        "What are the current average rents per sqft for 1BHK, 2BHK, and 3BHK flats in Whitefield in 2026?",
+        "What are the current average rents per sqft for 1BHK, 2BHK, and 3BHK flats on Sarjapur Road in 2026?",
+        "What are the current average rents per sqft for 1BHK, 2BHK, and 3BHK flats in Electronic City in 2026?",
+        "Which area in Bengaluru has the highest rental yield in 2026 \u2014 ranked list with yield percentages?",
+        "Which area is best for rent in Bengaluru for IT professionals in 2026?",
+        "Which area is booming in Bengaluru in 2026 \u2014 highest YoY rental appreciation with named drivers?",
+        "Should you buy property in 2026 in Bengaluru \u2014 price trajectory, yield vs EMI, RERA pipeline?"
+      ]
+    },
+    {
+      "section": "Section 4 \u2014 Bangalore Rental Market Overview and Rent Rules 2026",
+      "questions": [
+        "What are the new rent rules in Bengaluru 2026 \u2014 Karnataka Rent Control Act, BBMP registration, leave-and-licence norms?",
+        "What is the maximum rent increase permissible under Karnataka law in 2026?",
+        "What is the Model Tenancy Act adoption status in Karnataka as of 2026?",
+        "What is the city-wide rental market size in Bengaluru \u2014 stock, transactions, average rents?",
+        "Why is rent increasing in Bengaluru \u2014 numbered list of reasons with supporting data?"
+      ]
+    },
+    {
+      "section": "Section 5 \u2014 Guidance Value and Property Purchase Decisions",
+      "questions": [
+        "What is the guidance value of property in Bengaluru 2026 \u2014 latest revision date, percentage increase, locality-specific values?",
+        "Has Karnataka revised guidance values for 2025\u20132026 \u2014 exact notification date and percentage hike?",
+        "Should you buy property in 2026 in Bengaluru \u2014 price per sqft, RERA pipeline, home loan rates, yield outlook?",
+        "Will property rates go down in 2026 in Bengaluru \u2014 data from Knight Frank, Anarock, JLL, CBRE?"
+      ]
+    },
+    {
+      "section": "Section 6 \u2014 Employment Expansion and Relocation Patterns",
+      "questions": [
+        "What is the volume of IT professional migration into Bengaluru in 2024\u20132026 and which cities/states are the largest feeders?",
+        "What flat configurations do relocating IT employees prefer and what is the typical time from joining to rental agreement?",
+        "How do IT salary bands in Bengaluru correlate with rental budget ranges across fresher, mid-level, and senior professionals?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (January 2024 \u2013 June 2026)",
+    "exceptions": "Historical trend data (2015\u20132023) permitted only to establish baselines for IT boom/bust cycles and long-term rental appreciation; must be clearly labelled as historical"
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "kar.nic.in",
+    "rbi.org.in",
+    "knightfrank.co.in",
+    "knightfrank.com",
+    "jll.co.in",
+    "jll.com",
+    "anarock.com",
+    "cbre.com",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "savills.in",
+    "propequity.in",
+    "magicbricks.com",
+    "nobroker.in",
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "moneycontrol.com",
+    "thehindubusinessline.com",
+    "vestian.com",
+    "realtyplusmag.com",
+    "constructionworld.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-5b0d8312-b92",
+      "title": "\tHow\tBengaluru\u2019s\tIT\tHiring\tTrends\tAre\tShaping\tRental\tDemand\tin\t2026",
+      "article_type": "guide",
+      "primary_keyword": "will property rates go down in 2026",
+      "supporting_keywords": [
+        "Whitefield Sarjapur Electronic City rental trends 2026",
+        "return to office policy effect on Bangalore rental market",
+        "Bangalore rental market 2026"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Should you buy property in 2026 in Bangalore?",
+        "Is Bangalore real estate price coming down?",
+        "How will AI affect real estate in Bangalore?",
+        "Will Bangalore real estate come down?",
+        "What is the guidance value of property in Bangalore 2026?",
+        "Should you buy property in 2026 in Bangalore?",
+        "What is the guidance value of property in Bangalore 2026?"
+      ],
+      "paa_volumes": {
+        "Should you buy property in 2026 in Bangalore?": 0,
+        "Is Bangalore real estate price coming down?": 0,
+        "How will AI affect real estate in Bangalore?": 0,
+        "Will Bangalore real estate come down?": 0,
+        "What is the guidance value of property in Bangalore 2026?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 40,
+      "total_capturable_volume": 40,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "will property rates go down in 2026",
+        "primary_volume": 40,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 40,
+        "total_capturable_volume": 40,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "Whitefield Sarjapur Electronic City rental trends 2026",
+            "volume": 0
+          },
+          {
+            "keyword": "return to office policy effect on Bangalore rental market",
+            "volume": 0
+          },
+          {
+            "keyword": "Bangalore rental market 2026",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "will property rates go down in 2026",
+            "target_count": 2,
+            "per_1000_words": 1.5
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "40/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "bengaluru it hiring trends rental demand": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru it hiring trends rental demand 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how does it hiring affect rental prices in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "whitefield sarjapur electronic city rental trends 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "return to office policy effect on bangalore rental market": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore rental market 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what are the new rent rules in bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is 70k enough to live in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "will property rates go down in 2026": {
+      "avg_monthly_searches": 40,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "what is the 2 rule for properties": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "how will ai affect real estate in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why are flats not selling in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "will bangalore real estate come down": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "should you buy property in 2026 in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is bangalore real estate price coming down": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the guidance value of property in bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "Should you buy property in 2026 in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is Bangalore real estate price coming down?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "How will AI affect real estate in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Will Bangalore real estate come down?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the guidance value of property in Bangalore 2026?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

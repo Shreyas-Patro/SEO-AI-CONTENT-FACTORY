@@ -1,0 +1,2238 @@
+[bg] starting orchestrator.run_layer3 args=('prun-96de4664-1af',)
+
+============================================================
+[Pipeline prun-96de4664-1af] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 15 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-40a4e598-236 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 52 markers (1783 clean words vs 1887 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the founder of Total Environment Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the names of Total Environment projects in Bangalore?'
+  Semantic coverage: 25% (4 terms, 3 missing: ['total environment bangalore projects', 'total environment bangalore office', 'total environment builder bangalore'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1557 clean words (target: 1500, raw was 1887)
++- [lead_writer] complete in 55.59s ($0.0229, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know
+  Extracted 26 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  API error: Connection error.. Retrying in 2s...
+  2 sourced / 19 unsourced / 5 conflicting (8% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 317.53s ($0.0327, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know
+  Readability: 36.3
+  Signals: composite=5.64, em_dashes=0, cites=0
+  SEO compliance: 0.55 (semantic=25%, PAA=62%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.74 (signals: 5.64, LLM: 5.8)
++- [brand_auditor] complete in 31.47s ($0.0167, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know — 24 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1532 words
++- [rewriter] complete in 26.43s ($0.0142, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know
+  Extracted 20 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 12 unsourced / 5 conflicting (15% sourced)
++- [fact_verifier] complete in 36.19s ($0.0267, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know
+  Readability: 37.4
+  Signals: composite=4.95, em_dashes=2, cites=0
+  SEO compliance: 0.55 (semantic=25%, PAA=62%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.7 (signals: 4.95, LLM: 6.2)
++- [brand_auditor] complete in 33.37s ($0.0198, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Bangalore: Projects, Reviews, Pricing & Everything You Need to Know
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.62s ($0.0106, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-e5600e7f-cef iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Whitefield: Projects, Pricing and What to Expect
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 47 markers (1910 clean words vs 2004 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is Total Environment so expensive in Whitefield?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the founder of Total Environment Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for in Whitefield?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the names of Total Environment projects in Whitefield?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the owner of Total Environment company?'
+  Hard cap: 1641 body words > 1317 (target 1200, reserving 63 for FAQ) — truncating body
+  Truncated body to 1310 words
+  Semantic coverage: 0% (3 terms, 3 missing: ['total environment whitefield projects', 'total environment east bangalore', 'luxury apartments whitefield bangalore'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1373 clean words (target: 1200, raw was 2004)
++- [lead_writer] complete in 59.69s ($0.0219, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Whitefield: Projects, Pricing and What to Expect
+  Extracted 14 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 13 unsourced / 0 conflicting (7% sourced)
++- [fact_verifier] complete in 28.16s ($0.0201, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Whitefield: Projects, Pricing and What to Expect
+  Readability: 28.0
+  Signals: composite=6.17, em_dashes=0, cites=0
+  SEO compliance: 0.5 (semantic=0%, PAA=75%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.31 (signals: 6.17, LLM: 6.4)
++- [brand_auditor] complete in 32.03s ($0.0157, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Whitefield: Projects, Pricing and What to Expect — 13 fact issues, 12 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1396 words
++- [rewriter] complete in 27.49s ($0.0130, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Whitefield: Projects, Pricing and What to Expect
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 14 unsourced / 3 conflicting (6% sourced)
++- [fact_verifier] complete in 37.55s ($0.0248, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Whitefield: Projects, Pricing and What to Expect
+  Readability: 35.9
+  Signals: composite=6.12, em_dashes=0, cites=0
+  SEO compliance: 0.5 (semantic=0%, PAA=75%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.65 (signals: 6.12, LLM: 7.0)
++- [brand_auditor] complete in 28.69s ($0.0152, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Whitefield: Projects, Pricing and What to Expect
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 12.73s ($0.0095, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-37ed7447-3ac iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 6
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 30 markers (1946 clean words vs 2006 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for?'
+  Hard cap: 1614 body words > 1231 (target 1200, reserving 149 for FAQ) — truncating body
+  Truncated body to 1230 words
+  Semantic coverage: 0% (4 terms, 4 missing: ['total environment after the rain whitefield', 'total environment project names', 'total environment raindrops apartment', 'total environment in that quiet earth'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1379 clean words (target: 1200, raw was 2006)
++- [lead_writer] complete in 51.34s ($0.0203, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  2 sourced / 13 unsourced / 3 conflicting (11% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 36.05s ($0.0232, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project
+  Readability: 35.2
+  Signals: composite=5.63, em_dashes=0, cites=0
+  SEO compliance: 0.35 (semantic=0%, PAA=38%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.85 (signals: 5.63, LLM: 6.0)
++- [brand_auditor] complete in 28.62s ($0.0173, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project — 16 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1317 words
++- [rewriter] complete in 22.1s ($0.0123, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 10 unsourced / 7 conflicting (6% sourced)
++- [fact_verifier] complete in 33.05s ($0.0247, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project
+  Readability: 35.5
+  Signals: composite=5.81, em_dashes=0, cites=0
+  SEO compliance: 0.35 (semantic=0%, PAA=38%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.04 (signals: 5.81, LLM: 6.2)
++- [brand_auditor] complete in 26.61s ($0.0157, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment After the Rain: Inside Bangalore's Most Poetic Luxury Project
+  [meta_tagger] title/description need correction: {'title_too_long': True, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 15.8s ($0.0108, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-8453e825-26d iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore?
+  SEO brief: schema=Article | format=comparison-table | PAA questions=8
+  FAQs to embed: 6
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 46 markers (1797 clean words vs 1889 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the founder of Total Environment Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for compared to Brigade?'
+  Hard cap: 1630 body words > 1246 (target 1200, reserving 134 for FAQ) — truncating body
+  Truncated body to 1198 words
+  Semantic coverage: 20% (5 terms, 4 missing: ['total environment vs sobha', 'is total environment a good builder', 'best luxury builders bangalore', 'total environment compared to other builders'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1332 clean words (target: 1200, raw was 1889)
++- [lead_writer] complete in 55.48s ($0.0221, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore?
+  Extracted 19 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 12 unsourced / 6 conflicting (5% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 36.56s ($0.0265, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore?
+  Readability: 33.1
+  Signals: composite=5.95, em_dashes=0, cites=0
+  SEO compliance: 0.58 (semantic=20%, PAA=75%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=7.0, llm=7.67)
+  Final brand score: 6.22 (signals: 5.95, LLM: 6.4)
++- [brand_auditor] complete in 30.83s ($0.0178, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore? — 18 fact issues, 14 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1462 words
++- [rewriter] complete in 26.52s ($0.0151, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore?
+  Extracted 33 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  2 sourced / 17 unsourced / 14 conflicting (6% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 64.09s ($0.0454, 0 SERP, 8 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore?
+  Readability: 34.0
+  Signals: composite=3.25, em_dashes=9, cites=0
+  SEO compliance: 0.58 (semantic=20%, PAA=75%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=7.0, llm=7.67)
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Final brand score: 5.26 (signals: 3.25, LLM: 6.6)
++- [brand_auditor] complete in 36.16s ($0.0038, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment vs Prestige, Brigade and Sobha: Which Luxury Builder Wins in Bangalore?
+  [meta_tagger] title/description need correction: {'title_too_long': True, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 16.64s ($0.0112, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-7feac67d-6b7 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 54 markers (1555 clean words vs 1663 raw)
+  Hard cap: 1396 body words > 1162 (target 1200, reserving 218 for FAQ) — truncating body
+  Truncated body to 1159 words
+  Semantic coverage: 0% (5 terms, 5 missing: ['total environment new launch', 'total environment ongoing projects', 'total environment completed projects', 'total environment ready to move projects', 'total environment pre launch'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1377 clean words (target: 1200, raw was 1663)
++- [lead_writer] complete in 57.06s ($0.0227, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 11 unsourced / 4 conflicting (17% sourced)
++- [fact_verifier] complete in 38.54s ($0.0265, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move
+  Readability: 45.7
+  Signals: composite=5.68, em_dashes=0, cites=0
+  SEO compliance: 0.35 (semantic=0%, PAA=88%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.99 (signals: 5.68, LLM: 6.2)
++- [brand_auditor] complete in 41.05s ($0.0183, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move — 15 fact issues, 13 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1483 words
++- [rewriter] complete in 28.63s ($0.0150, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move
+  Extracted 28 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  5 sourced / 15 unsourced / 8 conflicting (18% sourced)
++- [fact_verifier] complete in 54.01s ($0.0393, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move
+  Readability: 45.9
+  Signals: composite=5.74, em_dashes=0, cites=0
+  SEO compliance: 0.35 (semantic=0%, PAA=88%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.26 (signals: 5.74, LLM: 6.6)
++- [brand_auditor] complete in 32.73s ($0.0172, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Upcoming Projects in Bangalore: New Launches, Ongoing & Ready to Move
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 21.61s ($0.0130, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-eda0f00e-590 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Why Is Total Environment So Expensive? The Real Reasons Behind the Premium
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 6
+  [run-scoped] 386 facts -- 383 from doc, 3 supplementary
+  KB facts retrieved: 386
+  Note: 1 sections have no KB coverage. Writer will note 'limited data' for: ["The Short Answer: What You're Actually Paying For"]
+  Citation stripper: removed 53 markers (1883 clean words vs 1989 raw)
+  Hard cap: 1509 body words > 1178 (target 1200, reserving 202 for FAQ) — truncating body
+  Truncated body to 1166 words
+  Semantic coverage: 20% (5 terms, 4 missing: ['total environment bangalore price', 'total environment projects bangalore price', 'total environment pricing strategy', 'total environment cost analysis'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1368 clean words (target: 1200, raw was 1989)
++- [lead_writer] complete in 83.87s ($0.0225, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Why Is Total Environment So Expensive? The Real Reasons Behind the Premium
+  Extracted 9 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 6 unsourced / 3 conflicting (0% sourced)
++- [fact_verifier] complete in 22.5s ($0.0130, 0 SERP, 3 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Why Is Total Environment So Expensive? The Real Reasons Behind the Premium
+  Readability: 37.5
+  Signals: composite=4.19, em_dashes=0, cites=0
+  SEO compliance: 0.58 (semantic=20%, PAA=75%, keyword_in_opening=True)
+  Engagement: 8.6 (deterministic=10.0, llm=7.67)
+  Final brand score: 4.56 (signals: 4.19, LLM: 4.8)
++- [brand_auditor] complete in 34.75s ($0.0177, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Why Is Total Environment So Expensive? The Real Reasons Behind the Premium — 9 fact issues, 12 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1392 words
++- [rewriter] complete in 24.43s ($0.0125, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Why Is Total Environment So Expensive? The Real Reasons Behind the Premium
+  Extracted 29 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 21 unsourced / 7 conflicting (3% sourced)
++- [fact_verifier] complete in 62.87s ($0.0353, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Why Is Total Environment So Expensive? The Real Reasons Behind the Premium
+  Readability: 39.7
+  Signals: composite=5.65, em_dashes=0, cites=0
+  SEO compliance: 0.58 (semantic=20%, PAA=75%, keyword_in_opening=True)
+  Engagement: 8.6 (deterministic=10.0, llm=7.67)
+  Final brand score: 5.98 (signals: 5.65, LLM: 6.2)
++- [brand_auditor] complete in 30.93s ($0.0156, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Why Is Total Environment So Expensive? The Real Reasons Behind the Premium
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': False, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 17.64s ($0.0111, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-abfdf9ff-42c iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 28 markers (1851 clean words vs 1907 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the salary of a design manager at Total Environment?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the founder of Total Environment Bangalore?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for?'
+  Hard cap: 1428 body words > 1253 (target 1200, reserving 127 for FAQ) — truncating body
+  Truncated body to 1245 words
+  Semantic coverage: 20% (5 terms, 4 missing: ['total environment bangalore salary', 'what is the salary of design manager in total environment', 'total environment employee reviews', 'total environment jobs bangalore'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1372 clean words (target: 1200, raw was 1907)
++- [lead_writer] complete in 66.34s ($0.0194, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There
+  Extracted 13 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 13 unsourced / 0 conflicting (0% sourced)
++- [fact_verifier] complete in 27.28s ($0.0167, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There
+  Readability: 28.3
+  Signals: composite=6.05, em_dashes=0, cites=0
+  SEO compliance: 0.53 (semantic=20%, PAA=62%, keyword_in_opening=True)
+  Engagement: 5.6 (deterministic=7.0, llm=4.67)
+  Final brand score: 6.5 (signals: 6.05, LLM: 6.8)
++- [brand_auditor] complete in 25.43s ($0.0129, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There — 13 fact issues, 9 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1285 words
++- [rewriter] complete in 20.28s ($0.0112, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 16 unsourced / 1 conflicting (6% sourced)
++- [fact_verifier] complete in 33.95s ($0.0214, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There
+  Readability: 30.9
+  Signals: composite=5.63, em_dashes=2, cites=0
+  SEO compliance: 0.53 (semantic=20%, PAA=62%, keyword_in_opening=True)
+  Engagement: 5.6 (deterministic=7.0, llm=4.67)
+  Final brand score: 6.21 (signals: 5.63, LLM: 6.6)
++- [brand_auditor] complete in 26.63s ($0.0142, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Bangalore Careers: Jobs, Salaries and What It's Like to Work There
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.48s ($0.0100, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-21813d56-7dd iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Reviews: What Buyers, Residents and Employees Really Say
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 41 markers (1953 clean words vs 2035 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for based on reviews?'
+  Hard cap: 1520 body words > 1183 (target 1200, reserving 197 for FAQ) — truncating body
+  Truncated body to 1176 words
+  Semantic coverage: 0% (6 terms, 6 missing: ['total environment reviews bangalore', 'total environment reviews reddit', 'total environment group reviews', 'total environment customer reviews', 'total environment builder reviews'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1373 clean words (target: 1200, raw was 2035)
++- [lead_writer] complete in 55.83s ($0.0221, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Reviews: What Buyers, Residents and Employees Really Say
+  Extracted 23 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 15 unsourced / 7 conflicting (4% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 44.99s ($0.0297, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Reviews: What Buyers, Residents and Employees Really Say
+  Readability: 35.6
+  Signals: composite=5.87, em_dashes=0, cites=0
+  SEO compliance: 0.5 (semantic=0%, PAA=75%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.19 (signals: 5.87, LLM: 6.4)
++- [brand_auditor] complete in 36.76s ($0.0187, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Reviews: What Buyers, Residents and Employees Really Say — 22 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1377 words
++- [rewriter] complete in 25.31s ($0.0138, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Reviews: What Buyers, Residents and Employees Really Say
+  Extracted 25 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  2 sourced / 13 unsourced / 10 conflicting (8% sourced)
++- [fact_verifier] complete in 47.17s ($0.0356, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Reviews: What Buyers, Residents and Employees Really Say
+  Readability: 36.5
+  Signals: composite=6.15, em_dashes=0, cites=0
+  SEO compliance: 0.5 (semantic=0%, PAA=75%, keyword_in_opening=True)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 7.02 (signals: 6.15, LLM: 7.6)
++- [brand_auditor] complete in 29.26s ($0.0154, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Reviews: What Buyers, Residents and Employees Really Say
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 17.11s ($0.0108, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-e486cc16-cfe iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Bangalore Rent: What to Expect and Is It Worth It?
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 35 markers (1716 clean words vs 1786 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for in property management?'
+  Hard cap: 1415 body words > 1179 (target 1200, reserving 201 for FAQ) — truncating body
+  Truncated body to 1112 words
+  Semantic coverage: 0% (4 terms, 4 missing: ['total environment rental properties', 'total environment investment potential', 'total environment rental yield', 'total environment lease terms'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1313 clean words (target: 1200, raw was 1786)
++- [lead_writer] complete in 48.01s ($0.0202, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore Rent: What to Expect and Is It Worth It?
+  Extracted 22 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  6 sourced / 11 unsourced / 5 conflicting (27% sourced)
++- [fact_verifier] complete in 46.09s ($0.0292, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore Rent: What to Expect and Is It Worth It?
+  Readability: 42.3
+  Signals: composite=6.5, em_dashes=0, cites=1
+  SEO compliance: 0.4 (semantic=0%, PAA=50%, keyword_in_opening=True)
+  Engagement: 8.6 (deterministic=10.0, llm=7.67)
+  Final brand score: 6.56 (signals: 6.5, LLM: 6.6)
++- [brand_auditor] complete in 26.75s ($0.0137, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Bangalore Rent: What to Expect and Is It Worth It? — 16 fact issues, 9 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1180 words
++- [rewriter] complete in 19.68s ($0.0107, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore Rent: What to Expect and Is It Worth It?
+  Extracted 13 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 6 unsourced / 4 conflicting (23% sourced)
++- [fact_verifier] complete in 23.97s ($0.0182, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore Rent: What to Expect and Is It Worth It?
+  Readability: 35.7
+  Signals: composite=6.23, em_dashes=0, cites=1
+  SEO compliance: 0.4 (semantic=0%, PAA=50%, keyword_in_opening=True)
+  Engagement: 8.0 (deterministic=10.0, llm=6.67)
+  Final brand score: 6.33 (signals: 6.23, LLM: 6.4)
++- [brand_auditor] complete in 32.7s ($0.0175, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Bangalore Rent: What to Expect and Is It Worth It?
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 15.65s ($0.0108, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-a9e8873c-f67 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  [run-scoped] 386 facts -- 383 from doc, 3 supplementary
+  KB facts retrieved: 386
+  Citation stripper: removed 39 markers (1567 clean words vs 1645 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the CEO of Total Environment?'
+  Semantic coverage: 0% (5 terms, 5 missing: ['who is the founder of total environment bangalore', 'who is the owner of total environment', 'who is the owner of total environment group', 'total environment company history', 'total environment leadership team'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1354 clean words (target: 1200, raw was 1645)
++- [lead_writer] complete in 47.87s ($0.0180, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story
+  Extracted 13 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 10 unsourced / 3 conflicting (0% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 24.8s ($0.0173, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story
+  Readability: 28.3
+  Signals: composite=3.84, em_dashes=0, cites=0
+  SEO compliance: 0.3 (semantic=0%, PAA=75%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 4.3 (signals: 3.84, LLM: 4.6)
++- [brand_auditor] complete in 26.77s ($0.0132, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story — 13 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1410 words
++- [rewriter] complete in 25.84s ($0.0119, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story
+  Extracted 14 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 12 unsourced / 2 conflicting (0% sourced)
++- [fact_verifier] complete in 24.12s ($0.0176, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story
+  Readability: 28.4
+  Signals: composite=4.1, em_dashes=0, cites=0
+  SEO compliance: 0.3 (semantic=0%, PAA=75%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 4.76 (signals: 4.1, LLM: 5.2)
++- [brand_auditor] complete in 32.34s ($0.0161, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Who Is the CEO and Founder of Total Environment? Leadership, Vision and Company Story
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 15.77s ($0.0108, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-0547cd5e-557 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 8
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 32 markers (1463 clean words vs 1527 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is Total Environment so expensive in JP Nagar and Indiranagar?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of Total Environment homes in Hennur and Yelahanka?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the founder of Total Environment Bangalore?'
+  Hard cap: 1151 body words > 1078 (target 1080, reserving 164 for FAQ) — truncating body
+  Truncated body to 1033 words
+  Semantic coverage: 0% (5 terms, 5 missing: ['total environment jp nagar', 'total environment indiranagar', 'total environment hennur', 'total environment yelahanka', 'total environment locality-specific projects'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1197 clean words (target: 1080, raw was 1527)
++- [lead_writer] complete in 45.85s ($0.0183, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka
+  Extracted 17 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  2 sourced / 12 unsourced / 3 conflicting (12% sourced)
++- [fact_verifier] complete in 36.22s ($0.0240, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka
+  Readability: 28.0
+  Signals: composite=5.58, em_dashes=0, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 7.2 (deterministic=10.0, llm=5.33)
+  Final brand score: 5.83 (signals: 5.58, LLM: 6.0)
++- [brand_auditor] complete in 28.57s ($0.0144, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka — 15 fact issues, 12 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1350 words
++- [rewriter] complete in 22.89s ($0.0126, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka
+  Extracted 24 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 16 unsourced / 8 conflicting (0% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 49.21s ($0.0308, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka
+  Readability: 28.1
+  Signals: composite=6.1, em_dashes=0, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.6 (deterministic=10.0, llm=4.33)
+  Final brand score: 6.52 (signals: 6.1, LLM: 6.8)
++- [brand_auditor] complete in 32.69s ($0.0167, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Projects by Locality: JP Nagar, Indiranagar, Hennur and Yelahanka
+  [meta_tagger] title/description need correction: {'title_too_long': True, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 16.74s ($0.0115, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-19aef0a6-b16 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 42 markers (1426 clean words vs 1510 raw)
+  Hard cap: 1138 body words > 851 (target 960, reserving 253 for FAQ) — truncating body
+  Truncated body to 825 words
+  Semantic coverage: 0% (5 terms, 5 missing: ['total environment windmills of your mind', 'total environment in that quiet earth', 'total environment pursuit of a radical rhapsody', 'total environment down by the water', 'total environment raindrops apartment'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1078 clean words (target: 960, raw was 1510)
++- [lead_writer] complete in 54.74s ($0.0189, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More
+  Extracted 17 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 15 unsourced / 2 conflicting (0% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 30.43s ($0.0223, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More
+  Readability: 36.1
+  Signals: composite=5.33, em_dashes=1, cites=0
+  SEO compliance: 0.6 (semantic=0%, PAA=100%, keyword_in_opening=True)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 5.73 (signals: 5.33, LLM: 6.0)
++- [brand_auditor] complete in 27.8s ($0.0141, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More — 17 fact issues, 11 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1098 words
++- [rewriter] complete in 21.41s ($0.0096, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More
+  Extracted 14 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 11 unsourced / 3 conflicting (0% sourced)
++- [fact_verifier] complete in 22.59s ($0.0176, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More
+  Readability: 37.0
+  Signals: composite=4.58, em_dashes=2, cites=0
+  SEO compliance: 0.6 (semantic=0%, PAA=100%, keyword_in_opening=True)
+  Engagement: 7.2 (deterministic=10.0, llm=5.33)
+  Final brand score: 5.19 (signals: 4.58, LLM: 5.6)
++- [brand_auditor] complete in 29.55s ($0.0173, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Project Names Explained: Windmills of Your Mind, In That Quiet Earth, Down by the Water and More
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': False, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 17.64s ($0.0121, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-5a9e2613-eb4 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 33 markers (1613 clean words vs 1679 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is Total Environment so expensive and does it translate to better ROI?'
+  Hard cap: 1190 body words > 888 (target 960, reserving 216 for FAQ) — truncating body
+  Truncated body to 878 words
+  Semantic coverage: 0% (4 terms, 4 missing: ['total environment rental yield', 'total environment resale value', 'total environment bangalore price appreciation', 'luxury real estate investment bangalore'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1094 clean words (target: 960, raw was 1679)
++- [lead_writer] complete in 56.05s ($0.0190, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis
+  Extracted 20 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 11 unsourced / 6 conflicting (15% sourced)
++- [fact_verifier] complete in 42.3s ($0.0260, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis
+  Readability: 36.4
+  Signals: composite=4.36, em_dashes=0, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 4.74 (signals: 4.36, LLM: 5.0)
++- [brand_auditor] complete in 40.24s ($0.0211, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis — 17 fact issues, 17 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1273 words
++- [rewriter] complete in 25.26s ($0.0134, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Extracted 3 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  0 sourced / 1 unsourced / 2 conflicting (0% sourced)
++- [fact_verifier] complete in 26.16s ($0.0043, 0 SERP, 2 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis
+  Readability: 38.9
+  Signals: composite=6.21, em_dashes=0, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.68 (signals: 6.21, LLM: 7.0)
++- [brand_auditor] complete in 39.95s ($0.0211, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Is Total Environment a Good Investment? Rental Yield, Resale Value and ROI Analysis
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 16.46s ($0.0115, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-3c55090a-b2f iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 68 markers (1845 clean words vs 1981 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Why is Total Environment so expensive compared to other builders?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the price of Total Environment homes across Bangalore localities?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the founder of Total Environment Bangalore?'
+  Semantic coverage: 0% (5 terms, 5 missing: ['total environment whitefield', 'total environment jp nagar', 'total environment hennur', 'total environment yelahanka', 'total environment indiranagar'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1663 clean words (target: 1500, raw was 1981)
++- [lead_writer] complete in 63.71s ($0.0268, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide
+  Extracted 23 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 14 unsourced / 8 conflicting (4% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 48.15s ($0.0321, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide
+  Readability: 37.2
+  Signals: composite=6.12, em_dashes=0, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.29 (signals: 6.12, LLM: 6.4)
++- [brand_auditor] complete in 29.16s ($0.0157, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide — 22 fact issues, 10 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1695 words
++- [rewriter] complete in 31.01s ($0.0159, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide
+  Extracted 28 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 22 unsourced / 5 conflicting (4% sourced)
++- [fact_verifier] complete in 46.39s ($0.0350, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide
+  Readability: 37.6
+  Signals: composite=6.18, em_dashes=0, cites=0
+  SEO compliance: 0.4 (semantic=0%, PAA=100%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.55 (signals: 6.18, LLM: 6.8)
++- [brand_auditor] complete in 30.63s ($0.0165, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Locality Hub: Whitefield, JP Nagar, Hennur and Beyond – A Complete Guide
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 16.47s ($0.0107, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+[lead_writer] article=art-b1f25bad-7e0 iter=0
+
++- [lead_writer] starting (run=prun-96de4664-1af)
+[lead_writer] Writing: Total Environment Bangalore FAQ: 25 Most Asked Questions Answered
+  SEO brief: schema=Article | format=paragraph | PAA questions=3
+  FAQs to embed: 7
+  [run-scoped] 383 facts -- 383 from doc, 0 supplementary
+  KB facts retrieved: 383
+  Citation stripper: removed 58 markers (1942 clean words vs 2058 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Does Total Environment negotiate on price?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company overall?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is Total Environment a good company to work for?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who is the owner of Total Environment company?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the names of Total Environment projects?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'How many projects has Total Environment delivered in Bangalore?'
+  Semantic coverage: 60% (5 terms, 2 missing: ['total environment pricing', 'is total environment a good builder'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1563 clean words (target: 1500, raw was 2058)
++- [lead_writer] complete in 54.64s ($0.0244, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore FAQ: 25 Most Asked Questions Answered
+  Extracted 21 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 16 unsourced / 4 conflicting (5% sourced)
++- [fact_verifier] complete in 34.84s ($0.0251, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore FAQ: 25 Most Asked Questions Answered
+  Readability: 37.6
+  Signals: composite=5.26, em_dashes=0, cites=0
+  SEO compliance: 0.84 (semantic=60%, PAA=100%, keyword_in_opening=True)
+  Engagement: 5.6 (deterministic=7.0, llm=4.67)
+  Final brand score: 5.7 (signals: 5.26, LLM: 6.0)
++- [brand_auditor] complete in 31.03s ($0.0159, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-96de4664-1af)
+[rewriter] Total Environment Bangalore FAQ: 25 Most Asked Questions Answered — 20 fact issues, 9 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1518 words
++- [rewriter] complete in 24.55s ($0.0139, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-96de4664-1af)
+[fact_verifier] Checking: Total Environment Bangalore FAQ: 25 Most Asked Questions Answered
+  Extracted 23 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 18 unsourced / 4 conflicting (4% sourced)
++- [fact_verifier] complete in 36.28s ($0.0285, 0 SERP, 6 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-96de4664-1af)
+[brand_auditor] Auditing: Total Environment Bangalore FAQ: 25 Most Asked Questions Answered
+  Readability: 38.7
+  Signals: composite=5.36, em_dashes=0, cites=0
+  SEO compliance: 0.84 (semantic=60%, PAA=100%, keyword_in_opening=True)
+  Engagement: 5.6 (deterministic=7.0, llm=4.67)
+  Final brand score: 5.98 (signals: 5.36, LLM: 6.4)
++- [brand_auditor] complete in 35.99s ($0.0144, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-96de4664-1af)
+[meta_tagger] Tagging: Total Environment Bangalore FAQ: 25 Most Asked Questions Answered
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': True, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': False}
+  [ok] Meta tagged
++- [meta_tagger] complete in 11.12s ($0.0080, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-96de4664-1af] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 15 articles to data\published_articles\cl-d285796b-522
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 15 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 148 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=15 changed=0 unchanged=0 matches=148 anchors_passed=96
+[post-L3] Cluster cl-d285796b-522 ready for interlink review.
+[bg] completed orchestrator.run_layer3

@@ -1,0 +1,188 @@
+{
+  "article_id": "art-82606ff0-b22",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "Send written reminders within 5-7 days of the due date",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses the timing of written reminders relative to due dates; the KB facts cover due dates themselves and legal notice periods (15-30 days) but not reminder timing.",
+      "category": "legal",
+      "numeric_value": "5-7 days",
+      "location": "Bengaluru"
+    },
+    {
+      "claim_text": "A clause stating '\u20b9500 per day late fee' may be challenged as unreasonable if the monthly rent is \u20b910,000",
+      "status": "unsourced",
+      "kb_fact_id": "fact-b3b41f60-cbe",
+      "kb_fact_text": null,
+      "reason": "While KB fact-7e6e4765-3cf confirms that late-rent interest is bounded by reasonableness under the Indian Contract Act, no KB fact provides guidance on whether \u20b9500 per day (\u20b915,000 per month) on \u20b910,000 rent would be deemed unreasonable.",
+      "category": "finance",
+      "numeric_value": "\u20b9500 per day, \u20b910,000 monthly",
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "2% per month (\u20b9200) would likely hold up",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses whether a 2% per month interest rate or \u20b9200 monthly compensation would be legally or practically sustainable.",
+      "category": "finance",
+      "numeric_value": "2%, \u20b9200",
+      "location": null
+    },
+    {
+      "claim_text": "If your tenant earns above \u20b950,000 per month, you are required to deduct tax at source (TDS) under Section 194-IB at 2% of the rent",
+      "status": "conflicting",
+      "kb_fact_id": "fact-2da27ce2-036",
+      "kb_fact_text": "Resident landlords in India are only subject to TDS above \u20b950,000/month rent.",
+      "reason": "The KB fact confirms TDS applies above \u20b950,000/month for resident landlords, but fact-4e6de19d-880 and fact-927f6419-2ce indicate NRI landlords must deduct TDS from the first rupee under Section 195, not Section 194-IB, creating a conflicting regulatory framework.",
+      "category": "finance",
+      "numeric_value": "\u20b950,000, 2%",
+      "location": "Bangalore"
+    },
+    {
+      "claim_text": "A written reminder sent within 5-7 days of the due date, referencing the specific clause in the rental agreement, is more effective than verbal reminders",
+      "status": "unsourced",
+      "kb_fact_id": "fact-7d994412-65e",
+      "kb_fact_text": null,
+      "reason": "No KB fact compares the effectiveness of written reminders sent within 5-7 days versus verbal reminders.",
+      "category": "legal",
+      "numeric_value": "5-7 days",
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "If rent is not paid by the 5th of each month, a penalty of 2% per month on the overdue amount shall apply from the 6th onwards",
+      "status": "unsourced",
+      "kb_fact_id": "fact-cb841b00-64d",
+      "kb_fact_text": null,
+      "reason": "No KB fact specifies the 5th of the month as a due date or confirms the specific timing of when 2% monthly penalty begins; KB facts only mention that 1.5\u20132% per month is commonly used but do not verify this specific claim's conditions.",
+      "category": "finance",
+      "numeric_value": "5th, 2%, 6th",
+      "location": null,
+      "prelinked": true
+    },
+    {
+      "claim_text": "If rent is not paid within 15 days of the due date, the landlord may issue a notice of demand",
+      "status": "unsourced",
+      "kb_fact_id": "fact-7d994412-65e",
+      "kb_fact_text": null,
+      "reason": "No KB fact confirms that a notice of demand may be issued specifically if rent is not paid within 15 days of the due date; KB facts mention 15 days as a common notice period for tenancies but do not verify this specific trigger condition.",
+      "category": "legal",
+      "numeric_value": "15 days",
+      "location": null,
+      "prelinked": true
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "Bank transfers and cheques remain the most common rent collection methods in Bangalore, as they create a documented payment trail useful for TDS compliance and dispute resolution.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about TDS compliance lack citation to specific tax authority guidance or legal source.",
+      "suggested_rewrite": "Bank transfers and cheques remain the most common rent collection methods in Bangalore. They create a documented payment trail, which is essential under Section 194-IB of the Income Tax Act (2% TDS applies on rent above \u20b950,000 per month) and helps resolve disputes if they arise."
+    },
+    {
+      "original_text": "If your tenant earns above \u20b950,000 per month, you are required to deduct tax at source (TDS) under Section 194-IB at 2% of the rent.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Conflates tenant income with rental amount; TDS is triggered by rent amount, not tenant salary.",
+      "suggested_rewrite": "If the monthly rent exceeds \u20b950,000, you are required to deduct tax at source (TDS) under Section 194-IB at 2% of the rent, regardless of the tenant's income."
+    },
+    {
+      "original_text": "Digital payment platforms such as UPI and online banking have gained adoption among Bangalore landlords, though informal cash payments still occur and complicate tax reporting under Section 194-I.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Section 194-I applies to commission/brokerage, not rent; rent falls under 194-IB. Factually incorrect.",
+      "suggested_rewrite": "Digital payment platforms such as UPI and online banking have gained adoption among Bangalore landlords. However, informal cash payments complicate tax reporting under Section 194-IB and leave no audit trail if the Income Tax Department questions your TDS filings."
+    },
+    {
+      "original_text": "Rent Collection in Bengaluru: A Landlord's Guide to Getting Paid on Time, Every Time",
+      "dimension": "bangalore_native",
+      "score": 2,
+      "issue": "Uses 'Bengaluru' in title but article never references local landmarks, auto-rickshaw routes, locality names, or Bangalore-specific rental practices.",
+      "suggested_rewrite": "Rent Collection in Bangalore: A Landlord's Guide to Getting Paid on Time, Every Time (and keep the article grounded with references to Indiranagar, Koramangala, Whitefield, or other real Bangalore localities where rental disputes are common)."
+    },
+    {
+      "original_text": "Bank transfers and cheques remain the most common rent collection methods in Bangalore, as they create a documented payment trail useful for TDS compliance and dispute resolution.",
+      "dimension": "bangalore_native",
+      "score": 1,
+      "issue": "Generic advice; no mention of Bangalore-specific payment platforms (e.g., local bank partnerships, Bangalore Rent Registry), auto-pay systems used by IT companies in Whitefield, or locality-specific practices.",
+      "suggested_rewrite": "In Bangalore, bank transfers remain the gold standard for rent collection, especially if your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala). Many landlords in these localities now use auto-pay setups through HDFC or ICICI to ensure rent hits their account by the 1st of each month, creating an automatic audit trail for TDS."
+    },
+    {
+      "original_text": "A landlord can seek eviction if the tenant has neither paid nor tendered the whole of the arrears of rent within two months from the date on which a notice of demand has been served on him.",
+      "dimension": "conversational",
+      "score": 5,
+      "issue": "Formal legal language ('tendered the whole of the arrears') breaks conversational tone; uses 'him' (gendered).",
+      "suggested_rewrite": "You can seek eviction if your tenant hasn't paid or offered to settle all overdue rent within two months of receiving a formal notice of demand."
+    },
+    {
+      "original_text": "However, a tenant who has already benefited from the two-month cure once cannot claim it again for a repeat default on the same premises.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague reference to 'once' and 'repeat default'; no clarity on whether this applies per tenancy or per property.",
+      "suggested_rewrite": "However, a tenant can use the two-month cure period only once per tenancy. If they default a second time on the same property, you can proceed directly to eviction without offering another cure period."
+    },
+    {
+      "original_text": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Range given (1.5-2%) but no source or case law cited; no example of what courts have upheld in Bangalore.",
+      "suggested_rewrite": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount. For example, if rent is \u20b950,000 and due on the 1st, a 2% penalty (\u20b91,000) applied from the 6th onwards is generally enforceable by Bangalore courts, whereas a flat \u20b95,000 daily penalty would likely be challenged as unreasonable."
+    },
+    {
+      "original_text": "If a tenant does not pay rent on time, your first step is to send a written reminder within 5-7 days of the due date, referencing the specific clause in your rental agreement.",
+      "dimension": "conversational",
+      "score": 7,
+      "issue": "Impersonal opening; could use 'you' to address landlord directly.",
+      "suggested_rewrite": "If your tenant doesn't pay rent on time, your first step is to send a written reminder within 5-7 days of the due date, referencing the specific clause in your rental agreement."
+    },
+    {
+      "original_text": "Your rental agreement is your first line of defence.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "No concrete example of what a 'clear' rental agreement looks like; no template or sample clause provided.",
+      "suggested_rewrite": "Your rental agreement is your first line of defence. For example, it should state: 'Rent of \u20b950,000 is due on the 1st of each month via bank transfer to [account details]. If unpaid by the 5th, a penalty of 2% per month applies.'"
+    },
+    {
+      "original_text": "Include a clause that specifies what happens if rent is not paid within a set grace period, such as 5 days.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Advises a 5-day grace period but doesn't explain trade-off: longer grace = delayed cash flow, shorter grace = tenant friction.",
+      "suggested_rewrite": "Include a clause specifying a grace period (typically 5 days). A 5-day grace gives you time to follow up without straining the tenant relationship, but if cash flow is tight, consider a 2-3 day grace and offset it with a lower penalty rate (1.5% instead of 2%)."
+    },
+    {
+      "original_text": "Landlords should document all communications regarding overdue rent, including dates, amounts, and tenant responses, as this record becomes critical if eviction proceedings under Section 27 of the Karnataka Rent Control Act become necessary.",
+      "dimension": "conversational",
+      "score": 6,
+      "issue": "Shifts to third-person 'Landlords' after using 'you' throughout; inconsistent voice.",
+      "suggested_rewrite": "You should document all communications regarding overdue rent, including dates, amounts, and tenant responses. This record becomes critical if eviction proceedings under Section 27 of the Karnataka Rent Control Act become necessary."
+    },
+    {
+      "original_text": "File an eviction petition in the Rent Controller's court under Section 27 of the Karnataka Rent Control Act. The notice period for eviction is two months, not 15 or 30 days.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No mention of which Rent Controller's court (Bangalore has multiple benches); no timeline for filing or expected duration of proceedings.",
+      "suggested_rewrite": "File an eviction petition in the Rent Controller's court (Bangalore has benches in Whitefield, Indiranagar, and the city centre) under Section 27 of the Karnataka Rent Control Act. The statutory notice period for eviction is two months. Expect the full proceedings to take 6-12 months depending on the bench's caseload."
+    },
+    {
+      "original_text": "Important: Do not withhold essential services like electricity or water to force a tenant to pay or vacate. Section 48 explicitly bars landlords from withholding essential supply or service to compel a tenant to vacate or pay higher rent.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites Section 48 but does not specify which Act (Karnataka Rent Control Act, 1999?); no case law or enforcement example provided.",
+      "suggested_rewrite": "Important: Do not withhold essential services like electricity or water to force a tenant to pay or vacate. Section 48 of the Karnataka Rent Control Act, 1999 explicitly bars landlords from withholding essential supply or service. Violation can result in restoration orders and compensation awards against you."
+    },
+    {
+      "original_text": "Use simple language: \"If rent is not paid by the 5th of each month, a penalty of 2% per month on the overdue amount shall apply from the 6th onwards.\"",
+      "dimension": "specific",
+      "score": 9,
+      "issue": "Good example, but could add a numerical example to make it even clearer.",
+      "suggested_rewrite": "Use simple language: \"If rent of \u20b950,000 is not paid by the 5th of each month, a penalty of 2% per month (\u20b91,000) on the overdue amount shall apply from the 6th onwards.\" This makes the penalty amount concrete and harder to dispute."
+    }
+  ],
+  "readability_score": 60.9
+}

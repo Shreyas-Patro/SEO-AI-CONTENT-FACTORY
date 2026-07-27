@@ -1,0 +1,188 @@
+[bg] starting orchestrator.run_layer3 args=('prun-bb3cba01-d41',)
+
+============================================================
+[Pipeline prun-bb3cba01-d41] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 1 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-bcce209e-889 iter=0
+
++- [lead_writer] starting (run=prun-bb3cba01-d41)
+[lead_writer] Writing: How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide)
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  AEO article (score 90) has only 7 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 252 facts -- 253 from doc, 0 supplementary
+  KB facts retrieved: 252
+  Citation stripper: removed 43 markers (1983 clean words vs 2069 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Is it mandatory to declare rental income earned in India?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'How to maintain NRI status while living in India?'
+  Hard cap: 1789 body words > 1220 (target 1200, reserving 160 for FAQ) — truncating body
+  Truncated body to 1189 words
+  Semantic coverage: 33% (3 terms, 2 missing: ['how to repatriate rental income from India to abroad', 'NRI power of attorney for property management India'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1349 clean words (target: 1200, raw was 2069)
++- [lead_writer] complete in 53.94s ($0.0225, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-bb3cba01-d41)
+[fact_verifier] Checking: How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide)
+  Extracted 18 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  1 sourced / 15 unsourced / 2 conflicting (6% sourced)
++- [fact_verifier] complete in 37.56s ($0.0229, 0 SERP, 5 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-bb3cba01-d41)
+[brand_auditor] Auditing: How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide)
+  Readability: 56.0
+  Signals: composite=4.03, em_dashes=0, cites=0
+  SEO compliance: 0.43 (semantic=33%, PAA=75%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 5.57 (signals: 4.03, LLM: 6.6)
++- [brand_auditor] complete in 34.54s ($0.0176, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-bb3cba01-d41)
+[rewriter] How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide) — 17 fact issues, 15 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1575 words
++- [rewriter] complete in 27.9s ($0.0141, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-bb3cba01-d41)
+[fact_verifier] Checking: How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide)
+  Extracted 30 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 19 unsourced / 8 conflicting (10% sourced)
++- [fact_verifier] complete in 51.83s ($0.0359, 0 SERP, 7 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-bb3cba01-d41)
+[brand_auditor] Auditing: How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide)
+  Readability: 56.5
+  Signals: composite=4.71, em_dashes=1, cites=0
+  SEO compliance: 0.43 (semantic=33%, PAA=75%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.36 (signals: 4.71, LLM: 5.8)
++- [brand_auditor] complete in 41.97s ($0.0211, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-bb3cba01-d41)
+[meta_tagger] Tagging: How to Manage your Rental Property in Bengaluru while living Abroad (NRI Guide)
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 20.78s ($0.0119, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-bb3cba01-d41] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 1 articles to data\published_articles\cl-ea07f735-fd0
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 1 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=1 changed=0 unchanged=0 matches=0 anchors_passed=0
+[post-L3] Cluster cl-ea07f735-fd0 ready for interlink review.
+[bg] completed orchestrator.run_layer3

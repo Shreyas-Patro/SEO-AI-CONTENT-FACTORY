@@ -1,0 +1,384 @@
+{
+  "article_id": "art-9430815a-104",
+  "fact_check_score": 0.24324324324324326,
+  "verification": {
+    "total_claims": 37,
+    "sourced": 9,
+    "unsourced": 17,
+    "conflicting": 11,
+    "overall_score": 0.24324324324324326,
+    "claims": [
+      {
+        "claim_text": "Bengaluru property prices rose 8\u201312% in 2026 depending on locality",
+        "status": "conflicting",
+        "kb_fact_id": "fact-380868df-2ae",
+        "kb_fact_text": "Projected 6\u201310% price appreciation for Bengaluru residential real estate in 2026",
+        "reason": "The KB fact projects 6\u201310% appreciation for 2026, which does not overlap with the claimed 8\u201312% range; the upper bound of the claim (12%) exceeds the projected maximum (10%).",
+        "category": "property",
+        "numeric_value": "8\u201312%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "H1 2026 saw 27,968 units sold (5% YoY growth)",
+        "status": "sourced",
+        "kb_fact_id": "fact-d333bcbc-320",
+        "kb_fact_text": "H1 2026 housing sales of 27,968 units (+5% YoY)",
+        "reason": "The KB fact directly matches the claim with identical numbers and growth rate.",
+        "category": "property",
+        "numeric_value": "27,968 units",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "34,749 units launched (4% YoY growth)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides H1 2026 total unit launches of 34,749 with 4% YoY growth; the only relevant fact mentions Q1 2026 launches of 17,185 units (4% YoY), which is half-year data, not full H1 data.",
+        "category": "property",
+        "numeric_value": "34,749 units",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "RBI rate cuts of 125 basis points in 2025 reduced home loan EMIs by \u20b93,600 to \u20b93,900 per month for \u20b950 lakh loans",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers RBI rate cuts in 2025, the specific basis point reduction, or the resulting EMI reduction for \u20b950 lakh loans.",
+        "category": "finance",
+        "numeric_value": "125 basis points",
+        "location": null
+      },
+      {
+        "claim_text": "Electronic City offers highest rental yield (5.0% gross) among IT corridors",
+        "status": "sourced",
+        "kb_fact_id": "fact-8e6b4105-e3a",
+        "kb_fact_text": "Electronic City has a rental yield of 4.5\u20135.5%.",
+        "reason": "The claimed 5.0% gross rental yield falls within the KB fact's range of 4.5\u20135.5%, and multiple KB facts confirm Electronic City's rental yield is in this range.",
+        "category": "property",
+        "numeric_value": "5.0%",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Unsold inventory rose 23% to 64,863 units by end-2025",
+        "status": "sourced",
+        "kb_fact_id": "fact-4f15d1d3-81e",
+        "kb_fact_text": "Bengaluru's unsold stock rose to 64,863 units at end-2025, up 23% from 52,807 units a year earlier (ANAROCK)",
+        "reason": "KB fact directly confirms both the 23% rise and the 64,863 units figure for end-2025.",
+        "category": "property",
+        "numeric_value": "23%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "mid-segment (\u20b960 lakh to \u20b91.5 crore) oversupply is the main risk",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses oversupply risk in the \u20b960 lakh to \u20b91.5 crore segment; available facts cover other price segments or topics.",
+        "category": "property",
+        "numeric_value": "\u20b960 lakh to \u20b91.5 crore",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Bengaluru property prices rose between 8% and 12% in 2026 depending on locality, with sales volumes growing 5% year-on-year in H1 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-380868df-2ae",
+        "kb_fact_text": "Projected 6\u201310% price appreciation for Bengaluru residential real estate in 2026",
+        "reason": "KB fact projects 6\u201310% price appreciation for 2026, which does not overlap with the claimed 8\u201312% range; the 5% YoY sales growth in H1 2026 is sourced separately (fact-d333bcbc-320) but the price claim conflicts.",
+        "category": "property",
+        "numeric_value": "8\u201312%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Unsold inventory surged 23% to 64,863 units by end-2025",
+        "status": "sourced",
+        "kb_fact_id": "fact-4f15d1d3-81e",
+        "kb_fact_text": "Bengaluru's unsold stock rose to 64,863 units at end-2025, up 23% from 52,807 units a year earlier (ANAROCK)",
+        "reason": "KB fact directly confirms both the 23% surge and the 64,863 units figure for end-2025.",
+        "category": "property",
+        "numeric_value": "23%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Builders launched 34,749 units in H1 2026, a 4% increase year-on-year",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts show Q1 2026 launches of 17,185 units (+4% YoY) but no fact provides the H1 2026 total of 34,749 units; the specific H1 figure is not covered.",
+        "category": "property",
+        "numeric_value": "34,749 units",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "only 27,968 units sold in the same period",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a figure of 27,968 units; available facts cite 108,970 units (Q4 2025), 90,715 units (Q2 2026), and various smaller project-specific figures, but none match this claim.",
+        "category": "property",
+        "numeric_value": "27,968 units",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Bengaluru property prices rose 9% year-on-year, whilst Anarock's Q3 2025 analysis confirmed similar momentum at 10% YoY growth",
+        "status": "conflicting",
+        "kb_fact_id": "fact-d79c919b-a51",
+        "kb_fact_text": "Bengaluru's city-wide residential prices rose approximately 9% year-on-year in early 2024.",
+        "reason": "The 9% figure is sourced to early 2024 (fact-d79c919b-a51), but the claim attributes it to Q3 2025 and pairs it with Anarock's 10% figure; KB facts show Anarock cited 10\u201315% for 2023\u20132024 (fact-636d0c7b-571), not specifically Q3 2025, creating a temporal mismatch.",
+        "category": "property",
+        "numeric_value": "9%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Both firms track RERA-registered transactions across 7,000+ projects",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions any firm tracking RERA-registered transactions across 7,000+ projects; available facts discuss RERA registration requirements and fraud flags but not tracking scope.",
+        "category": "property",
+        "numeric_value": "7,000+",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Whitefield (14% appreciation)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-6dcdc88a-554",
+        "kb_fact_text": "Whitefield appreciated 13% YoY per HexaHome's 2026 tracker.",
+        "reason": "KB fact cites 13% YoY appreciation for Whitefield (fact-6dcdc88a-554), not 14%; the claim's 14% figure conflicts with the sourced 13% figure.",
+        "category": "property",
+        "numeric_value": "14%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Sarjapur Road (12%)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-57fe0787-47f",
+        "kb_fact_text": "Sarjapur Road rental appreciation was +15% YoY in 2026",
+        "reason": "KB fact cites 15% YoY appreciation for Sarjapur Road (fact-57fe0787-47f), not 12%; the claim's 12% figure conflicts with the sourced 15% figure.",
+        "category": "property",
+        "numeric_value": "12%",
+        "location": "Sarjapur Road"
+      },
+      {
+        "claim_text": "Hebbal (10%)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-62bb3902-5af",
+        "kb_fact_text": "Hebbal has a rental yield commonly cited at 5\u20137%.",
+        "reason": "The KB facts indicate Hebbal rental yields are 5\u20137% or 3\u20134%, not 10%, which is significantly higher than the cited ranges.",
+        "category": "property",
+        "numeric_value": "10%",
+        "location": "Hebbal"
+      },
+      {
+        "claim_text": "In Q1 2026, Bengaluru and the Mumbai Metropolitan Region together accounted for 51% of all new launches across the top 7 cities",
+        "status": "sourced",
+        "kb_fact_id": "fact-cccbe1f8-cb4",
+        "kb_fact_text": "Bengaluru and MMR together accounted for 51% of all new launches in Q1 2026",
+        "reason": "The KB fact directly supports this claim with the exact same percentage and time period.",
+        "category": "property",
+        "numeric_value": "51%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Bengaluru saw 10.4 million sq ft of Grade-A office completions, the highest half-year addition since 2019",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions 10.4 million sq ft of Grade-A office completions or half-year office completions data; the KB facts only cover office leasing and H1 2026 transactions (14.1 million sq ft).",
+        "category": "infrastructure",
+        "numeric_value": "10.4 million sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "a 0.8x multiplier effect observed in 2025-26",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions a 0.8x multiplier effect; the KB facts discuss price uplifts and appreciation rates but not this specific multiplier metric.",
+        "category": "property",
+        "numeric_value": "0.8x",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Bengaluru was one of only three cities (with Kolkata and Hyderabad) to post positive year-on-year sales growth in Q2 2026, whilst the top-7-city average fell 6% YoY",
+        "status": "conflicting",
+        "kb_fact_id": "fact-48b75559-a5d",
+        "kb_fact_text": "By Q2 2026, Bengaluru was one of only three cities (with Kolkata and Hyderabad) to post sales growth.",
+        "reason": "The KB fact confirms the first part of the claim but does not mention the top-7-city average falling 6% YoY, so the second part is unsourced and cannot be verified.",
+        "category": "property",
+        "numeric_value": "6%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "The RBI cut the repo rate four times in 2025 (February, April, June, and December) for a cumulative 125 basis points, reducing the rate from 6.50% to 5.25%",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm the final rate is 5.25% and the last cut was in December 2025, but provide no information about the specific timing of cuts in 2025 (February, April, June) or the starting rate of 6.50%.",
+        "category": "finance",
+        "numeric_value": "125 basis points",
+        "location": null
+      },
+      {
+        "claim_text": "For a floating-rate (EBLR-linked) \u20b950 lakh, 20-year home loan, the full 125 basis points of cuts translates to roughly \u20b93,600 to \u20b93,900 less per month",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts provide general EMI calculations and eligibility information but do not contain specific data on the monthly EMI reduction from a 125 basis point rate cut for a \u20b950 lakh loan.",
+        "category": "finance",
+        "numeric_value": "\u20b950 lakh",
+        "location": null
+      },
+      {
+        "claim_text": "in February 2026, the RBI's Monetary Policy Committee held the rate steady at 5.25% with a neutral stance",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm the rate has been held steady at 5.25% since December 2025 and mention June 2026 meeting details, but provide no specific information about a February 2026 MPC meeting or its stance.",
+        "category": "finance",
+        "numeric_value": "5.25%",
+        "location": null
+      },
+      {
+        "claim_text": "The April 2026 meeting reaffirmed this neutral stance",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts contain no information about an April 2026 MPC meeting or any stance decision from that meeting.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "The Q2 2025 overhang stood at approximately 12 months",
+        "status": "sourced",
+        "kb_fact_id": "fact-0efd71bd-e53",
+        "kb_fact_text": "ANAROCK pegged Bengaluru's overall inventory overhang at approximately 12 months as of Q2 2025.",
+        "reason": "KB fact directly confirms that Bengaluru's inventory overhang was approximately 12 months in Q2 2025, matching the claim exactly.",
+        "category": "property",
+        "numeric_value": "12 months",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Prestige Group leads with 23.87 million sq ft of registered projects",
+        "status": "conflicting",
+        "kb_fact_id": "fact-e312eac2-085",
+        "kb_fact_text": "Prestige Group has delivered 300 projects totaling around 188\u2013190 million sq ft across cities such as Bengaluru, Hyderabad, Chennai, Mumbai, Kochi, Mangaluru, Calicut and Goa.",
+        "reason": "KB facts show Prestige Group has delivered 188\u2013190 million sq ft across 300 projects, not 23.87 million sq ft as claimed.",
+        "category": "property",
+        "numeric_value": "23.87 million sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Godrej Properties (13.04 million sq ft)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about Godrej Properties' total project portfolio size of 13.04 million sq ft; available facts only cover specific property rates and individual project details.",
+        "category": "property",
+        "numeric_value": "13.04 million sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Sobha (10.77 million sq ft)",
+        "status": "sourced",
+        "kb_fact_id": "fact-11de824b-aab",
+        "kb_fact_text": "Sobha Realty has 10.77 mn sq ft of supply with a value of \u20b921,193 crore and a 5.0% market share.",
+        "reason": "KB fact directly confirms Sobha Realty has 10.77 million sq ft of supply, matching the claim exactly.",
+        "category": "property",
+        "numeric_value": "10.77 million sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Koramangala and Indiranagar have delivered steady appreciation of 6\u20138% in 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-615e6f06-03c",
+        "kb_fact_text": "Koramangala and Indiranagar localities with 3\u20133.5% gross yield would net closer to 2\u20133%.",
+        "reason": "KB fact indicates these localities have 3\u20133.5% gross yield (netting 2\u20133%), not 6\u20138% appreciation as claimed.",
+        "category": "property",
+        "numeric_value": "6\u20138%",
+        "location": "Koramangala"
+      },
+      {
+        "claim_text": "Both localities maintain price-to-rent ratios above 25x",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific price-to-rent ratio figures for Koramangala and Indiranagar; available facts only mention that ratios are reported but do not state the actual values.",
+        "category": "property",
+        "numeric_value": "25x",
+        "location": "Koramangala"
+      },
+      {
+        "claim_text": "Electronic City has a gross rental yield of approximately 5.0%",
+        "status": "sourced",
+        "kb_fact_id": "fact-8e6b4105-e3a",
+        "kb_fact_text": "Electronic City has a rental yield of 4.5\u20135.5%.",
+        "reason": "The claim of 5.0% falls within the 4.5\u20135.5% range stated in the KB fact, consistent with the range provided.",
+        "category": "property",
+        "numeric_value": "5.0%",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "A locality with a 5% gross rental yield implies a price-to-annual-rent ratio of about 20x",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact establishes the mathematical relationship between gross rental yield percentage and price-to-annual-rent ratio.",
+        "category": "property",
+        "numeric_value": "20x",
+        "location": null
+      },
+      {
+        "claim_text": "Whitefield and Sarjapur Road offer the best combination of current liquidity and IT-driven rental demand, with capital appreciation of 12\u201314% in 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-2859780c-200",
+        "kb_fact_text": "Fast-growing metro-linked corridors (Sarjapur Road, Whitefield) show rental appreciation of 8\u201315%.",
+        "reason": "The KB fact states rental appreciation of 8\u201315% for these corridors, but the claim specifies capital appreciation of 12\u201314% in 2026; the KB fact covers rental appreciation, not capital appreciation, and uses a broader range.",
+        "category": "property",
+        "numeric_value": "12\u201314%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "The Karnataka government revised guidance values upward by an average of 15\u201320% in April 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-59271eed-aac",
+        "kb_fact_text": "Karnataka announced a plan to adjust guidance values by around 5 percent annually from April 2025.",
+        "reason": "The KB fact indicates a planned 5% annual adjustment from April 2025, not a 15\u201320% revision in April 2026; the claim's percentage is significantly higher than the KB guidance.",
+        "category": "legal",
+        "numeric_value": "15\u201320%",
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "Analysts project 7\u201310% annual appreciation through 2028",
+        "status": "sourced",
+        "kb_fact_id": "fact-5951e6c5-f7c",
+        "kb_fact_text": "Most 2026 sources describe 6\u201310% projected appreciation for the year ahead.",
+        "reason": "The claim of 7\u201310% falls within the 6\u201310% range stated in the KB fact, consistent with analyst projections.",
+        "category": "property",
+        "numeric_value": "7\u201310%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "the luxury segment (\u20b92 crore and above) sales growing 22% year-on-year",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a specific 22% year-on-year growth rate for the \u20b92 crore and above luxury segment; available facts mention price increases in other segments (11.2% for \u20b91-5 crore) and overall luxury sales value rising, but not the specific 22% growth claim.",
+        "category": "property",
+        "numeric_value": "22%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "2025 was described by Knight Frank as Bengaluru's strongest annual residential performance in over a decade",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts confirm Knight Frank's positive assessments of Bengaluru's housing market performance and rankings, no fact explicitly states that Knight Frank described 2025 as Bengaluru's strongest annual residential performance in over a decade.",
+        "category": "property",
+        "numeric_value": null,
+        "location": "Bengaluru"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

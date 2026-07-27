@@ -1,0 +1,384 @@
+{
+  "article_id": "art-69c04d9f-1eb",
+  "fact_check_score": 0.4594594594594595,
+  "verification": {
+    "total_claims": 37,
+    "sourced": 17,
+    "unsourced": 8,
+    "conflicting": 12,
+    "overall_score": 0.4594594594594595,
+    "claims": [
+      {
+        "claim_text": "Bengaluru prices rose 24.2% year-on-year from Q1 2025 to Q1 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-e8e74673-4d6",
+        "kb_fact_text": "Bengaluru's residential prices rose about 8% YoY in Q1 2026 versus Hyderabad's 6% and Pune's 5%",
+        "reason": "KB fact states Q1 2026 YoY growth was about 8%, not 24.2%, representing a significant conflict.",
+        "category": "property",
+        "numeric_value": "24.2%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "expect 8-10% growth in 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-620dae1c-8e6",
+        "kb_fact_text": "Most sources project continued growth of 6\u201310% per year through the rest of 2026.",
+        "reason": "KB fact projects 6\u201310% growth for 2026, which encompasses the 8\u201310% range claimed.",
+        "category": "property",
+        "numeric_value": "8-10%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "East and Central zones average \u20b913,450-13,750/sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f8d17d38-e1c",
+        "kb_fact_text": "Central Bangalore averaging around \u20b913,960/sq ft.",
+        "reason": "KB fact shows Central Bangalore at \u20b913,960/sq ft, which is above the claimed upper range of \u20b913,750/sq ft; no East zone data provided to verify the full claim.",
+        "category": "property",
+        "numeric_value": "\u20b913,450-13,750/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "outer areas \u20b911,150-11,300/sq ft as of June 2026",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifically addresses outer areas pricing in June 2026; the citywide range fact does not isolate outer areas.",
+        "category": "property",
+        "numeric_value": "\u20b911,150-11,300/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "RBI rate cuts (December 2025: 5.25%)",
+        "status": "sourced",
+        "kb_fact_id": "fact-f39be1e2-638",
+        "kb_fact_text": "RBI cut rates in December 2025 from 5.50% to 5.25%.",
+        "reason": "KB fact directly confirms RBI cut rates to 5.25% in December 2025.",
+        "category": "finance",
+        "numeric_value": "5.25%",
+        "location": null
+      },
+      {
+        "claim_text": "SBI home loans now ~7.25-7.50% p.a.",
+        "status": "sourced",
+        "kb_fact_id": "fact-abbabd80-2f7",
+        "kb_fact_text": "As of July 2026, aggregators show roughly: SBI ~7.25%\u20139.05% p.a.",
+        "reason": "The claim's range of 7.25-7.50% falls within the KB fact's stated range of 7.25\u20139.05% p.a., and multiple KB facts confirm SBI rates starting around 7.25-7.50%.",
+        "category": "finance",
+        "numeric_value": "7.25-7.50%",
+        "location": null
+      },
+      {
+        "claim_text": "Prices rose from roughly \u20b910,650/sq ft in June 2025 to \u20b912,100/sq ft by March 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-4b09369e-d3a",
+        "kb_fact_text": "up from ~\u20b910,653/sq ft in June 2025",
+        "reason": "The June 2025 figure of \u20b910,650/sq ft matches the KB fact of ~\u20b910,653/sq ft, and the March 2026 figure of \u20b912,100/sq ft is consistent with KB facts citing \u20b912,000\u201312,150/sq ft and \u20b912,119/sq ft for that period.",
+        "category": "property",
+        "numeric_value": "\u20b910,650/sq ft to \u20b912,100/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "expect moderating growth of 8-10% through 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-620dae1c-8e6",
+        "kb_fact_text": "most sources project continued \u2014 if more moderate \u2014 growth (6\u201310%/year) through the rest of 2026",
+        "reason": "The claim's range of 8-10% falls within the KB fact's stated range of 6\u201310% growth through 2026, representing the upper portion of the expected moderate growth.",
+        "category": "property",
+        "numeric_value": "8-10%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Citywide average residential prices sit at \u20b912,000-12,150/sq ft as of March-June 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-597abbb2-ae3",
+        "kb_fact_text": "Estimates cluster around **\u20b912,000\u201312,150/sq ft** citywide as of March\u2013June 2026",
+        "reason": "The claim exactly matches the KB fact's stated range and time period.",
+        "category": "property",
+        "numeric_value": "\u20b912,000-12,150/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "East Bengaluru leads at \u20b913,750/sq ft",
+        "status": "sourced",
+        "kb_fact_id": "fact-6ce2e8c4-93a",
+        "kb_fact_text": "East Bengaluru led at \u20b913,750 per sq ft (sale)",
+        "reason": "The claim directly matches the KB fact stating East Bengaluru led residential sales at \u20b913,750 per sq ft.",
+        "category": "property",
+        "numeric_value": "\u20b913,750/sq ft",
+        "location": "East Bengaluru"
+      },
+      {
+        "claim_text": "Central at \u20b913,450/sq ft",
+        "status": "sourced",
+        "kb_fact_id": "fact-f656c3ea-941",
+        "kb_fact_text": "Central Bengaluru residential sales price was \u20b913,450 per sq ft.",
+        "reason": "KB fact directly states Central Bengaluru at \u20b913,450 per sq ft, matching the claim exactly.",
+        "category": "property",
+        "numeric_value": "\u20b913,450/sq ft",
+        "location": "Central Bengaluru"
+      },
+      {
+        "claim_text": "South, North, and West zones cluster around \u20b911,150-11,300/sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides pricing information for South, North, or West zones; the available facts cover Central, East, Peripheral zones, and specific projects only.",
+        "category": "property",
+        "numeric_value": "\u20b911,150-11,300/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Ready-to-move 3BHK flats in Hoodi and Kadugodi average \u20b99,500-11,000/sq ft on roughly 1,600 sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific pricing data for 3BHK flats in Hoodi and Kadugodi; available facts cover other areas like Indiranagar, Koramangala, and GR Samskruthi.",
+        "category": "property",
+        "numeric_value": "\u20b99,500-11,000/sq ft",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Premium new launches on Whitefield Main Road command \u20b914,000-16,000/sq ft (\u20b91.6 crore+)",
+        "status": "sourced",
+        "kb_fact_id": "fact-d6eca61d-c83",
+        "kb_fact_text": "Premium new launch 3BHK flats on Whitefield Main Road/Varthur are priced at \u20b91.6 crore+ with rates of \u20b914,000\u201316,000/sq ft.",
+        "reason": "KB fact directly matches the claim with identical price range (\u20b914,000\u201316,000/sq ft) and total price (\u20b91.6 crore+) for premium new launches on Whitefield Main Road.",
+        "category": "property",
+        "numeric_value": "\u20b914,000-16,000/sq ft",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Ultra-premium projects like Godrej Air NXT and Adarsh Palm Meadows have listed prices around \u20b920,000-20,050/sq ft",
+        "status": "sourced",
+        "kb_fact_id": "fact-5ec599e7-bda, fact-099961da-fd5",
+        "kb_fact_text": "Godrej Air NXT is priced at \u20b920,050/sq ft in Whitefield. Adarsh Palm Meadows is priced at \u20b920,000/sq ft in Whitefield.",
+        "reason": "KB facts directly confirm both projects with exact prices: Godrej Air NXT at \u20b920,050/sq ft and Adarsh Palm Meadows at \u20b920,000/sq ft, matching the claim.",
+        "category": "property",
+        "numeric_value": "\u20b920,000-20,050/sq ft",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "sustained in-migration of roughly 3-4 lakh new residents annually",
+        "status": "sourced",
+        "kb_fact_id": "fact-2e40fd95-117",
+        "kb_fact_text": "Sustained in-migration to Bangalore is cited at roughly 3\u20134 lakh new residents annually.",
+        "reason": "KB fact directly matches the claim with identical numbers and phrasing.",
+        "category": "lifestyle",
+        "numeric_value": "3-4 lakh",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Bengaluru's rental yield of 3-6% exceeds the national average of 2-3%",
+        "status": "sourced",
+        "kb_fact_id": "fact-77b2694d-df1",
+        "kb_fact_text": "City-wide, Bangalore's rental yield is cited at 3\u20136%, above the national average of 2\u20133%.",
+        "reason": "KB fact directly supports the claim with matching rental yield range (3-6%) and national average (2-3%).",
+        "category": "rental",
+        "numeric_value": "3-6%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "RBI's December 2025 rate cut to 5.25% (down from 5.50% in June 2025)",
+        "status": "sourced",
+        "kb_fact_id": "fact-f39be1e2-638",
+        "kb_fact_text": "RBI cut rates in December 2025 (from 5.50% to 5.25%)",
+        "reason": "KB facts confirm both the December 2025 cut to 5.25% and the June 2025 rate of 5.50%, supporting the complete claim.",
+        "category": "finance",
+        "numeric_value": "5.25%",
+        "location": null
+      },
+      {
+        "claim_text": "SBI home loan rates start around 7.25-7.50% p.a. as of March 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-8f3be4d6-d25",
+        "kb_fact_text": "SBI: roughly 7.25\u20139.05% p.a. (various trackers cite a 7.50\u20138.70% or 7.25% starting range)",
+        "reason": "KB fact confirms SBI starting rates around 7.25-7.50% p.a., consistent with the claim's range.",
+        "category": "finance",
+        "numeric_value": "7.25-7.50%",
+        "location": null
+      },
+      {
+        "claim_text": "Bengaluru property rates are forecast to rise 8-10% in 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-380868df-2ae",
+        "kb_fact_text": "Multiple 2026 market-guide sources converge on a projected 6\u201310% price appreciation for Bengaluru residential real estate in 2026",
+        "reason": "KB fact projects 6\u201310% appreciation, not 8\u201310%; the lower bound of 6% differs from the claim's 8% lower bound.",
+        "category": "property",
+        "numeric_value": "8-10%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "The city recorded roughly 24.2% year-on-year appreciation from Q1 2025 to Q1 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-915c548b-c32",
+        "kb_fact_text": "City-wide residential price growth is 4\u20138% YoY in Q1 2026.",
+        "reason": "The KB fact states city-wide YoY price growth is 4\u20138% in Q1 2026, which is significantly lower than the claimed 24.2% and falls outside the acceptable 10% variance range.",
+        "category": "property",
+        "numeric_value": "24.2%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "climbing from \u20b910,650/sq ft to \u20b912,100/sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific price points of \u20b910,650/sq ft climbing to \u20b912,100/sq ft; while related price ranges exist, this specific price trajectory is not documented.",
+        "category": "property",
+        "numeric_value": "\u20b910,650/sq ft to \u20b912,100/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "The city attracts roughly 3-4 lakh new residents annually",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses annual new resident migration or population growth figures for the city.",
+        "category": "lifestyle",
+        "numeric_value": "3-4 lakh",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Rental yields of 3-6%",
+        "status": "sourced",
+        "kb_fact_id": "fact-e6859d14-b6f",
+        "kb_fact_text": "Rental yields: 3\u20136% depending on micro-market, above the national average",
+        "reason": "The KB fact directly matches the claim with identical range of 3\u20136% rental yields depending on micro-market.",
+        "category": "rental",
+        "numeric_value": "3-6%",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "the Purple Line's delayed completion (originally 2023, finished 2024)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ae59ac3f-12d",
+        "kb_fact_text": "The KR Puram\u2013Whitefield stretch of the Purple Line opened in 2023.",
+        "reason": "The KB facts indicate the Purple Line's KR Puram\u2013Whitefield stretch opened in 2023, not 2024 as claimed, contradicting the stated completion year.",
+        "category": "infrastructure",
+        "numeric_value": null,
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "pushed expected appreciation timelines back by 12-18 months",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts discuss rebate deadline extensions (3-4 months), not appreciation timeline delays of 12-18 months.",
+        "category": "property",
+        "numeric_value": "12-18 months",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Prices are forecast to rise 8-10% in 2026, and 8-12% annually in key corridors",
+        "status": "conflicting",
+        "kb_fact_id": "fact-83bc059f-cfe",
+        "kb_fact_text": "Price levels are elevated but still rising with 6\u201310% projected for 2026.",
+        "reason": "The KB fact projects 6\u201310% for 2026 (not 8-10%), and key corridor data shows 7\u20138% annual growth or mid-to-high single digits, not 8-12%.",
+        "category": "property",
+        "numeric_value": "8-10%",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Home loan rates are at a 12-month low following the RBI's December 2025 cut",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB confirms an RBI cut in December 2025 but does not state that rates are at a 12-month low; it actually indicates further reductions look unlikely.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Yelahanka, for example, averages \u20b97,500-10,500/sq ft (as of June 2026)",
+        "status": "conflicting",
+        "kb_fact_id": "fact-5f6c703a-f0f",
+        "kb_fact_text": "Booknewproperty reports Yelahanka property rates at \u20b97,050\u201311,900/sq ft with actual transactions averaging \u20b97,458/sq ft in 2026.",
+        "reason": "The KB fact shows a range of \u20b97,050\u201311,900/sq ft and actual transactions averaging \u20b97,458/sq ft, which differs from the claimed \u20b97,500-10,500/sq ft range.",
+        "category": "property",
+        "numeric_value": "\u20b97,500-10,500/sq ft",
+        "location": "Yelahanka"
+      },
+      {
+        "claim_text": "Whitefield premium projects exceed \u20b920,000/sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-83a1604d-37b",
+        "kb_fact_text": "In Whitefield, the approximate price range is \u20b97,000 \u2013 \u20b918,050 per sq ft in Q1 2026, with average ~\u20b913,000-14,050 and premium projects \u20b917,600-18,800.",
+        "reason": "The KB fact states premium projects in Whitefield are \u20b917,600-18,800/sq ft, which does not exceed \u20b920,000/sq ft.",
+        "category": "property",
+        "numeric_value": "\u20b920,000/sq ft",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "The Karnataka government revised guidance values upward by 20-30% in select zones for 2025-26",
+        "status": "conflicting",
+        "kb_fact_id": "fact-59271eed-aac",
+        "kb_fact_text": "Karnataka announced a plan to adjust guidance values by around 5 percent annually from April 2025.",
+        "reason": "The KB fact states guidance values would be adjusted by around 5% annually from April 2025, which conflicts with the claim of 20-30% upward revision for 2025-26.",
+        "category": "legal",
+        "numeric_value": "20-30%",
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "Actual market prices typically exceed guidance value by 10-25% in Bengaluru's prime zones",
+        "status": "sourced",
+        "kb_fact_id": "fact-6ad06b6a-13f",
+        "kb_fact_text": "In most active Bangalore micro-markets the market rate sits above the guidance value.",
+        "reason": "The KB fact confirms that market rates sit above guidance values in active Bangalore micro-markets, supporting the claim that prices exceed guidance values, though the specific 10-25% range is not quantified in the KB.",
+        "category": "property",
+        "numeric_value": "10-25%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Expect 8-10% appreciation city-wide, with East and Central zones leading at \u20b913,450-13,750/sq ft",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific appreciation rate forecasts of 8-10% city-wide or price ranges of \u20b913,450-13,750/sq ft for East and Central zones.",
+        "category": "property",
+        "numeric_value": "8-10%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Mumbai holds the top spot at \u20b930,000\u2013\u20b960,000 per sq ft",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f0bd0151-1c9",
+        "kb_fact_text": "The Mumbai Metropolitan Region (MMR) averages around \u20b912,600\u201315,120/sq ft.",
+        "reason": "The KB fact states MMR averages \u20b912,600\u201315,120/sq ft, which is significantly lower than the claimed \u20b930,000\u2013\u20b960,000 per sq ft range.",
+        "category": "property",
+        "numeric_value": "\u20b930,000\u2013\u20b960,000/sq ft",
+        "location": "Mumbai"
+      },
+      {
+        "claim_text": "Bengaluru ranks third nationally, averaging \u20b98,000\u2013\u20b918,000 per sq ft in 2026",
+        "status": "sourced",
+        "kb_fact_id": "fact-873343e2-a98",
+        "kb_fact_text": "By absolute price per sq ft, Bengaluru typically ranks behind Mumbai and Delhi NCR, roughly 3rd among major metros.",
+        "reason": "The KB fact confirms Bengaluru ranks third nationally by absolute price per sq ft, and the price range \u20b98,000\u2013\u20b918,000 is consistent with cited averages of \u20b98,952\u2013\u20b912,100/sq ft in the KB facts.",
+        "category": "property",
+        "numeric_value": "\u20b98,000\u2013\u20b918,000/sq ft",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Yelahanka averages \u20b97,500\u2013\u20b910,500 per sq ft in 2026",
+        "status": "conflicting",
+        "kb_fact_id": "fact-b5f3a39c-3a1",
+        "kb_fact_text": "In Yelahanka: Approx. \u20b9/sqft range (2026) is ~\u20b96,000\u2013\u20b98,500",
+        "reason": "KB fact states the 2026 price range is \u20b96,000\u2013\u20b98,500, which does not overlap with the claimed \u20b97,500\u2013\u20b910,500 range; the upper bound differs significantly (\u20b98,500 vs \u20b910,500).",
+        "category": "property",
+        "numeric_value": "\u20b97,500\u2013\u20b910,500/sq ft",
+        "location": "Yelahanka"
+      },
+      {
+        "claim_text": "up ~18% from 2024",
+        "status": "conflicting",
+        "kb_fact_id": "fact-5951e6c5-f7c",
+        "kb_fact_text": "Most 2026 sources describe 6\u201310% projected appreciation for the year ahead",
+        "reason": "KB fact indicates 2026 appreciation is projected at 6\u201310%, which is significantly lower than the claimed ~18% increase from 2024.",
+        "category": "property",
+        "numeric_value": "18%",
+        "location": "Yelahanka"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

@@ -1,0 +1,224 @@
+{
+  "article_id": "art-4814e8b0-b37",
+  "fact_check_score": 0.2857142857142857,
+  "verification": {
+    "total_claims": 21,
+    "sourced": 6,
+    "unsourced": 7,
+    "conflicting": 8,
+    "overall_score": 0.2857142857142857,
+    "claims": [
+      {
+        "claim_text": "An occupancy certificate is issued by city corporations (Bengaluru North, South, East, West, Central), BDA, or BMRDA after physical inspection and compliance checks.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-228e79c0-a11",
+        "kb_fact_text": "The relevant Bengaluru city corporation under GBA, formerly BBMP, issues the OC (Occupancy Certificate).",
+        "reason": "The KB facts state OC is issued by the relevant Bengaluru city corporation (under GBA) or BDA, not by named divisions (North, South, East, West, Central) or BMRDA, which conflicts with the claim's specific issuing authorities.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Missing OC reduces value by 10-15% and blocks loan approval.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-4091b650-26d",
+        "kb_fact_text": "Most banks will not approve resale home loans without an OC.",
+        "reason": "KB facts confirm loan approval is blocked without OC, but no KB fact supports the specific 10-15% value reduction claim, making that portion unsourced and the overall claim partially conflicting.",
+        "category": "finance",
+        "numeric_value": "10-15%",
+        "location": null
+      },
+      {
+        "claim_text": "Processing takes 30 days normally; expect 45-60 days now due to BBMP-to-GBA transition (September 2025).",
+        "status": "conflicting",
+        "kb_fact_id": "fact-833db367-eb8",
+        "kb_fact_text": "The BBMP\u2192GBA transition has produced inconsistent processing times through 2026.",
+        "reason": "KB facts confirm transition delays but cite inconsistent times and border-zone cases taking 140-180 days, not the 45-60 day estimate claimed, and do not specify a September 2025 date.",
+        "category": "legal",
+        "numeric_value": "30 days, 45-60 days",
+        "location": null
+      },
+      {
+        "claim_text": "An occupancy certificate is issued under Section 300 of the Karnataka Municipal Corporations Act, 1976.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts reference the Karnataka Municipal Corporations Act, 1976 and Section 11(4)(b) of RERA, no KB fact specifically confirms that OC is issued under Section 300 of the 1976 Act.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Fire clearance from the Fire Department is required for buildings above 15 metres.",
+        "status": "unsourced",
+        "kb_fact_id": "fact-9c2bf61d-974",
+        "kb_fact_text": "Builder must submit the approved building plan, a completion certificate from the architect/engineer, fire safety certificate (for high-rises), structural stability certificate, and other NOCs as part",
+        "reason": "KB facts confirm fire safety clearance is required for high-rises as part of OC process, but do not specify the 15-metre threshold mentioned in the claim.",
+        "category": "legal",
+        "numeric_value": "15 metres",
+        "location": null
+      },
+      {
+        "claim_text": "The authority must respond within 30 days of receiving a complete application as per the Karnataka Building Bye-Laws, 2003.",
+        "status": "sourced",
+        "kb_fact_id": "fact-9d94f7af-744",
+        "kb_fact_text": "The bye-law-specified statutory timeline is 30 days from the date of a complete application per Section 5.6 of the Bangalore Municipal Building Bye-laws, 2003.",
+        "reason": "KB fact directly confirms the 30-day statutory timeline from a complete application under the Bangalore Municipal Building Bye-laws, 2003.",
+        "category": "legal",
+        "numeric_value": "30 days",
+        "location": null
+      },
+      {
+        "claim_text": "BBMP was officially dissolved in September 2025 and replaced by the Greater Bengaluru Authority and five new city corporations: Bengaluru North, South, East, West, and Central.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-d0f569d7-84e",
+        "kb_fact_text": "As of September 2, 2025, BBMP (Bruhat Bengaluru Mahanagara Palike) was formally dissolved and replaced by the Greater Bengaluru Authority (GBA) under the Greater Bengaluru Governance Act, 2024.",
+        "reason": "KB facts confirm BBMP dissolution in September 2025 and replacement by the Greater Bengaluru Authority, but do not mention the five new city corporations (Bengaluru North, South, East, West, and Central).",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "If you are applying for an OC now, expect processing to take 45-60 days instead of the standard 30 days due to this transition.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about OC processing timelines of 45-60 days or any impact from the BBMP transition on OC processing times.",
+        "category": "legal",
+        "numeric_value": "45-60 days, 30 days",
+        "location": null
+      },
+      {
+        "claim_text": "Without an OC, you cannot obtain a Khata (property tax record) from the revenue department.",
+        "status": "sourced",
+        "kb_fact_id": "fact-a0ee801a-c48",
+        "kb_fact_text": "Khata (A Khata) is not automatically available without checking OC status first; the corporation generally will not issue Khata without a valid OC.",
+        "reason": "KB fact confirms that the corporation will not issue Khata (A Khata) without a valid OC, supporting the claim that OC is required to obtain Khata.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "You cannot register the sale deed with the Sub-Registrar without raising questions about the property's legal status, as the OC is a mandatory supporting document for registration under the Karnataka Registration Act, 1957.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3c0acf44-85c",
+        "kb_fact_text": "Registration of the sale deed is handled by the Sub-Registrar as a separate transaction step from OC requirements.",
+        "reason": "KB fact indicates that OC has not always been a mandatory precondition for sale deed registration, contradicting the claim that OC is mandatory for registration under the Karnataka Registration Act, 1957.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Section 24(b) of the Income Tax Act, 1961 allows deductions for home loan interest on properties that are 'under construction' or 'completed'.",
+        "status": "sourced",
+        "kb_fact_id": "fact-f8646fe6-7d2",
+        "kb_fact_text": "Section 24(b) deductions depend on completion or possession of construction and the five-year completion window from the loan's financial year, not specifically on holding an OC.",
+        "reason": "KB facts confirm that Section 24(b) allows deductions for both under-construction properties (with pre-construction interest claimed in installments) and completed/possessed properties, supporting the claim's core assertion.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Most banks and NBFCs (including HDFC, ICICI, Axis, and SBI) require a valid occupancy certificate before disbursing the final home loan instalment for a new property.",
+        "status": "sourced",
+        "kb_fact_id": "fact-20481169-4f8",
+        "kb_fact_text": "Occupancy certificate is described as a standard mandatory document banks and housing finance companies require, especially for ready-to-move-in properties and for final/full disbursement.",
+        "reason": "KB fact directly confirms that banks and housing finance companies require OC as a standard mandatory document for final/full loan disbursement, though specific bank names are not mentioned in KB.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "A flat without an OC typically sees a 10-15% reduction in resale value.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB fact explicitly states that no source has quantified a specific percentage discount for flats without OC, only that reduced resale value occurs; the 10-15% figure is not supported by any KB fact.",
+        "category": "property",
+        "numeric_value": "10-15%",
+        "location": null
+      },
+      {
+        "claim_text": "Utility providers like BESCOM and BWSSB have tightened OC requirements for buildings above 15 metres (typically 4+ storeys) since 2023.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-5255adca-090",
+        "kb_fact_text": "A Bengaluru Urban Development Department circular effective December 1, 2014 first made OC mandatory for BESCOM and BWSSB connections.",
+        "reason": "KB facts show OC requirements were tightened in 2014, not 2023; the claim's date of 'since 2023' conflicts with the documented 2014 circular that established the requirement.",
+        "category": "infrastructure",
+        "numeric_value": "15 metres, 4+ storeys",
+        "location": null
+      },
+      {
+        "claim_text": "Without an OC, you may face delays of 30-45 days or refusal when applying for electricity or water connections.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm OC is required for BESCOM/BWSSB connections but do not specify the duration of delays (30-45 days) or document refusal procedures when OC is absent.",
+        "category": "infrastructure",
+        "numeric_value": "30-45 days",
+        "location": null
+      },
+      {
+        "claim_text": "In Bangalore, the five city corporations typically respond within 30 days of receiving a complete application.",
+        "status": "sourced",
+        "kb_fact_id": "fact-9d94f7af-744",
+        "kb_fact_text": "The bye-law-specified statutory timeline is 30 days from the date of a complete application per Section 5.6 of the Bangalore Municipal Building Bye-laws, 2003.",
+        "reason": "KB facts confirm the 30-day statutory timeline from complete application under Bangalore Municipal Building Bye-laws, 2003.",
+        "category": "legal",
+        "numeric_value": "30 days",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Due to the ongoing BBMP-to-GBA transition, expect 45-60 days.",
+        "status": "sourced",
+        "kb_fact_id": "fact-1bf97e29-d09",
+        "kb_fact_text": "GBA corporation offices (successor to BBMP) issue property documents for properties within municipal/city-corporation limits via the BPAS portal with typically 30\u201360 days processing time.",
+        "reason": "KB fact states GBA (successor to BBMP) has 30\u201360 days processing time, which encompasses the 45-60 day range claimed and aligns with the transition context.",
+        "category": "legal",
+        "numeric_value": "45-60 days",
+        "location": null
+      },
+      {
+        "claim_text": "Fire clearance is mandatory for buildings above 15 metres as per the Karnataka Building Bye-Laws, 2003.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm fire clearance is required for high-rises and applicable buildings, but do not specify the 15-metre threshold or cite the Karnataka Building Bye-Laws, 2003 as the source.",
+        "category": "legal",
+        "numeric_value": "15 metres",
+        "location": null
+      },
+      {
+        "claim_text": "Under the Karnataka Registration Act, 1957, the Sub-Registrar may accept a sale deed without an OC.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-412b88e7-a0b",
+        "kb_fact_text": "Sale deed registration generally does not happen before the flat exists or OC is issued in Karnataka.",
+        "reason": "KB facts indicate that sale deed registration generally does not occur without OC in Karnataka, contradicting the claim that Sub-Registrars may accept a sale deed without OC.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Banks typically refuse home loans on OC-less properties, citing RBI guidelines on mortgage lending standards.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3ac6679f-3fa",
+        "kb_fact_text": "A specific RBI or National Housing Bank circular making OC a formal, named regulatory requirement for loan disbursement was not independently located in this research pass.",
+        "reason": "While KB confirms banks refuse loans without OC, it explicitly states no specific RBI guideline was found making OC a formal regulatory requirement, contradicting the claim's citation of RBI guidelines.",
+        "category": "finance",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Builders face penalties up to 5% of project cost if they do not provide an occupancy certificate.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses penalties, fines, or consequences for builders failing to provide an occupancy certificate; the KB facts only discuss OC requirements and its importance for loans and registration.",
+        "category": "legal",
+        "numeric_value": "5%",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

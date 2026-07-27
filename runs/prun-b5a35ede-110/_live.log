@@ -1,0 +1,111 @@
+[bg] starting orchestrator.run_focused_l1 args=('prun-b5a35ede-110',)
+[focused_intel_planner] Extracting core topic + query portfolio for: 'How to do bda site documents verification/Due diligence'
+  core_topic: 'BDA site documents verification' | 12 queries planned | 6 competitor domains
+
+============================================================
+[Pipeline prun-b5a35ede-110] Focused L1 (LangGraph)
+============================================================
+
+------------------------------------------------------------
+[Trend Scout v2] Analyzing: BDA site documents verification
+------------------------------------------------------------
+  [1/6] Classifying topic...
+    Type: property_document
+    Categories: ['property_document', 'govt_office_process']
+  [2/6] Generating queries (budget: 15 SERP calls)...
+    Using 12 pre-planned queries (focused mode)
+  [3/6] Fetching Google Trends...
+    Trends: no timeline data returned
+    Trends unavailable: no_data
+  [4/6] Running 12 SERP searches...
+    [1/12] (core) BDA site documents verification
+    SerpAPI error for 'BDA site documents verification': Your account has run out of searches.
+    SerpAPI error for 'BDA site documents verification': SerpAPI: Your account has run out of searches.
+    [2/12] (core) BDA site due diligence Bangalore
+    SerpAPI error for 'BDA site due diligence Bangalore': Your account has run out of searches.
+    SerpAPI error for 'BDA site due diligence Bangalore': SerpAPI: Your account has run out of searches.
+    [3/12] (core) BDA site documents verification 2026
+    SerpAPI error for 'BDA site documents verification 2026': Your account has run out of searches.
+    SerpAPI error for 'BDA site documents verification 2026': SerpAPI: Your account has run out of searches.
+    [4/12] (how_to) how to verify BDA site documents online
+    SerpAPI error for 'how to verify BDA site documents online': Your account has run out of searches.
+    SerpAPI error for 'how to verify BDA site documents online': SerpAPI: Your account has run out of searches.
+    [5/12] (how_to) how to do due diligence before buying BDA plot
+    SerpAPI error for 'how to do due diligence before buying BDA plot': Your account has run out of searches.
+    SerpAPI error for 'how to do due diligence before buying BDA plot': SerpAPI: Your account has run out of searches.
+    [6/12] (faq_paa) what documents to check before buying BDA site
+    SerpAPI error for 'what documents to check before buying BDA site': Your account has run out of searches.
+    SerpAPI error for 'what documents to check before buying BDA site': SerpAPI: Your account has run out of searches.
+    [7/12] (faq_paa) what is BDA allotment letter
+    SerpAPI error for 'what is BDA allotment letter': Your account has run out of searches.
+    SerpAPI error for 'what is BDA allotment letter': SerpAPI: Your account has run out of searches.
+    [8/12] (faq_paa) why is BDA site document verification important
+    SerpAPI error for 'why is BDA site document verification important': Your account has run out of searches.
+    SerpAPI error for 'why is BDA site document verification important': SerpAPI: Your account has run out of searches.
+    [9/12] (long_tail) BDA site documents list Bangalore
+    SerpAPI error for 'BDA site documents list Bangalore': Your account has run out of searches.
+    SerpAPI error for 'BDA site documents list Bangalore': SerpAPI: Your account has run out of searches.
+    [10/12] (long_tail) BDA site registration process Bangalore
+    SerpAPI error for 'BDA site registration process Bangalore': Your account has run out of searches.
+    SerpAPI error for 'BDA site registration process Bangalore': SerpAPI: Your account has run out of searches.
+    [11/12] (long_tail) BDA sale deed verification process
+    SerpAPI error for 'BDA sale deed verification process': Your account has run out of searches.
+    SerpAPI error for 'BDA sale deed verification process': SerpAPI: Your account has run out of searches.
+    [12/12] (long_tail) how to check BDA site is genuine or fake
+    SerpAPI error for 'how to check BDA site is genuine or fake': Your account has run out of searches.
+    SerpAPI error for 'how to check BDA site is genuine or fake': SerpAPI: Your account has run out of searches.
+    Total PAA questions: 0
+    Total related searches: 0
+    Enriching trend data with SERP proxy signals...
+  [5/6] Skipping autocomplete (focused mode — article brief defines scope)
+  [6/6] Running LLM analysis...
+
+  --------------------------------------------------
+  [ok] Trend Scout v2 complete
+     Topic type: property_document
+     PAA questions: 0
+     Related searches: 0
+     Autocomplete: 0
+     High AEO opportunities: 12
+     Competitor coverage: {}
+     SERP calls used: 12/15
+     Cost: $0.0106
+  --------------------------------------------------
+  [ok] trend_scout
+
++- [competitor_spy] starting (run=prun-b5a35ede-110)
+[competitor_spy] Analyzing: BDA site documents verification
+  Using 6 topic-specific competitor domains (focused mode)
+  Reusing 12 SERP result sets from trend_scout (focused mode, 0 additional calls)
+  Running LLM intelligence synthesis...
+  'BDA site documents verification': cleartax=0, bankbazaar=0, legaldesk=0, indiafilings=0, commonfloor=0, timesofindia=0 | 12 uncovered | 0 URLs found | ~0 est. impressions/mo
++- [competitor_spy] complete in 78.84s ($0.0767, 0 SERP, 1 LLM)
+  [ok] competitor_spy
+
++- [keyword_mapper] starting (run=prun-b5a35ede-110)
+[keyword_mapper] Mapping keywords for: BDA site documents verification
+  trend_data keys: ['topic', 'classification', 'raw_data', 'analysis', 'competitor_tracker', 'serp_calls_used', 'autocomplete_calls_used', 'cost_usd']
+  competitor_data keys: ['topic', 'competitor_coverage', 'raw_results', 'uncovered_queries', 'url_inventory', 'domain_stats', 'analysis', 'coverage_gaps', 'serp_ownership', 'aeo_opportunities', 'strategic_brief', 'summary']
+  Payload contains: 0 PAA, 0 related, 0 autocomplete, 12 uncovered
+  Calling LLM (prompt: 6296 chars)
+  LLM: $0.0058 (2163→1007 tokens, model=claude-haiku-4-5-20251001)
+  Extracted 7 keyword groups
+  [ok] 7 clean keyword groups produced
++- [keyword_mapper] complete in 7.07s ($0.0058, 0 SERP, 1 LLM)
+  [ok] keyword_mapper
+
++- [seo_intelligence_engine] starting (run=prun-b5a35ede-110)
+[seo_intelligence_engine] Processing: 'BDA site documents verification'
+  Signals loaded: 12 AEO scores | 0 PAA questions | 0 competitor URLs | 7 keyword groups
+  SERP ownership map: 12 queries
+  Snippet sniper: 0 targets (0 high-priority ≥70)
+  Schema vacuums: 12 found
+  AEO quick wins: 24 (score ≥ 70)
+  Fetching keyword volumes...
+  [seo_intel] Calling Google Keyword Planner...
+  Content brief signals: 7 keyword groups enriched
+  Keyword plan: 7 groups | top keyword: bda site documents verification (10/mo)
+  'BDA site documents verification': 0 high-priority snippet targets | 12 schema vacuums | 24 AEO quick wins | volumes via Google Keyword Planner | top keyword: bda site documents verification (10/mo)
++- [seo_intelligence_engine] complete in 4.01s ($0.0000, 0 SERP, 0 LLM)
+  [ok] seo_intelligence_engine
+[bg] completed orchestrator.run_focused_l1

@@ -1,0 +1,364 @@
+{
+  "master_research_prompt": "You are a senior real estate research analyst. Produce a comprehensive, citation-rich research document on PRIMARY vs RESALE PROPERTY in Bangalore, India, as of 2026. This document will populate a knowledge graph for a real estate content platform and must be exhaustive enough to win Google featured snippets and AEO positions. Use British Indian English throughout: use 'flat' not 'apartment', 'lakh'/'crore' for currency, reference BBMP, RERA Karnataka, BDA, and Indian Income Tax Act where relevant. All data must be from the last 18 months (July 2024\u20132026) unless the claim is inherently historical. Cite every factual claim with a source URL in markdown format. Demand SPECIFIC numbers: exact prices in rupees per sqft, exact tax percentages, exact GST rates, exact RERA registration numbers where illustrative, named localities in Bangalore, named developers, named government schemes.\n\n---\n\nSECTION 1 ,  DEFINITIONS AND CORE DIFFERENCES (UNCOVERED QUERY ,  DOUBLE DEPTH REQUIRED)\n\nThis is a zero-competition ranking opportunity. Produce more comprehensive research here than any other section.\n\n1a. Define 'primary property' (new launch / under-construction / ready-to-move from developer) and 'resale property' (previously owned flat being sold by an individual) in the Indian real estate context. Cite RERA Karnataka definitions where applicable from [rera.karnataka.gov.in].\n1b. Produce a detailed comparison table covering: price per sqft (primary vs resale, Bangalore-wide average Q1 2026), GST applicability, stamp duty rates in Karnataka 2025\u201326, registration charges, loan eligibility, possession timeline, RERA protection, age of building, negotiability, and hidden costs. Source from [magicbricks.com], [anarock.com], [knightfrank.co.in], [economictimes.indiatimes.com].\n1c. Provide locality-specific price data for both primary and resale flats in: Whitefield, HSR Layout, Sarjapur Road, Hebbal, Electronic City, Koramangala, Bannerghatta Road, and Yelahanka ,  average price per sqft for 2BHK and 3BHK as of Q1 2026. Source from [magicbricks.com], [nobroker.in], [anarock.com].\n1d. Answer explicitly: What is the difference between primary and resale property? Why is a resale flat more expensive than a new launch in some Bangalore micro-markets? Is a resale flat cheaper overall? Provide named examples with prices.\n1e. Structure the core comparison as a markdown comparison table (for featured snippet targeting).\n\n---\n\nSECTION 2 ,  UNDER CONSTRUCTION vs RESALE FLAT (UNCOVERED QUERY ,  DOUBLE DEPTH REQUIRED)\n\n2a. List all risks of buying an under-construction flat in Bangalore in 2025\u201326: builder delays (cite RERA Karnataka complaint statistics, number of delayed projects registered on rera.karnataka.gov.in as of 2025), cost escalation, GST liability, and loan disbursement risks.\n2b. List all advantages of under-construction: lower entry price, payment flexibility, customisation, RERA protection under Karnataka RERA Act.\n2c. List all risks of buying a resale flat: older construction standards, potential structural issues, pending dues (BBMP property tax arrears, society maintenance dues), encumbrance issues, higher stamp duty base value.\n2d. Answer explicitly: Is it worth buying a 10-year-old flat in Bangalore in 2026? Provide a numbered-steps checklist a buyer must follow before purchasing a 10-year-old flat (title search, encumbrance certificate from kar.nic.in, BBMP khata verification, structural audit, society NOC, loan eligibility check). This checklist must be formatted as numbered steps for HowTo schema.\n2e. Answer: Is it good to buy a 25-year-old flat in Bangalore? What is the 12-year rule on property in India (depreciation, bank loan eligibility for older flats)? Cite RBI guidelines on home loan eligibility for older properties from [rbi.org.in].\n2f. Provide data: What percentage of Bangalore home buyers chose resale vs primary in 2024\u201325? Source from [anarock.com], [jll.co.in], or [knightfrank.co.in].\n\n---\n\nSECTION 3 ,  GST APPLICABILITY ON RESALE PROPERTY IN INDIA (UNCOVERED QUERY ,  DOUBLE DEPTH REQUIRED)\n\n3a. State clearly and with legal citation: Does GST apply on resale of a flat in India? Cite the GST Act, CBIC notifications, and any Supreme Court or AAR rulings as of 2025. Answer must be structured as a definition paragraph for featured snippet.\n3b. Provide the exact GST rates for: under-construction flats (affordable housing vs non-affordable), ready-to-move-in flats (completion certificate obtained), and resale flats sold by individuals. Cite [incometax.gov.in] and CBIC circulars.\n3c. What is the GST rate on under-construction flats in 2025\u201326? Affordable housing (carpet area \u226460 sqm in metros, price \u2264Rs 45 lakh): exact rate. Non-affordable: exact rate. Source the notification number.\n3d. Explain stamp duty and registration charges on resale property in Karnataka 2025\u201326: exact percentages, any gender-based concessions, BBMP vs BDA vs panchayat area differences. Source from [bbmp.gov.in], [kar.nic.in].\n3e. Answer: Why is a resale flat more expensive when GST does not apply? Break down the true cost components.\n\n---\n\nSECTION 4 ,  TAX BENEFITS: PRIMARY vs RESALE PROPERTY (UNCOVERED QUERY ,  DOUBLE DEPTH REQUIRED)\n\n4a. Tax deductions available when BUYING a primary (under-construction) flat: Section 80C (principal repayment, exact annual limit in Rs), Section 24(b) (interest deduction, exact limit for self-occupied vs let-out), Section 80EEA (first-time buyer additional deduction ,  is it still active in FY2025\u201326?), pre-construction interest deduction rules. Cite [incometax.gov.in].\n4b. Tax deductions available when BUYING a resale flat: same sections, any differences, any restrictions on age of property.\n4c. Produce a comparison table: Tax benefit | Primary Property | Resale Property | Applicable Section | Annual Limit (Rs). Format as markdown table.\n4d. Capital gains tax when SELLING a property in India 2025\u201326: Short-term capital gains (STCG) ,  holding period threshold (post-Budget 2024 changes, exact months/years), exact tax rate. Long-term capital gains (LTCG) ,  exact rate, indexation benefit availability post-Finance Act 2024 amendments. Cite Finance Act 2024 and [incometax.gov.in].\n4e. Answer: How much tax do I pay when I sell my property in India? Provide a worked numerical example: a flat bought for Rs 60 lakh in 2019, sold for Rs 1.2 crore in 2026 ,  calculate LTCG with and without indexation, tax payable.\n4f. Answer: Can I sell a property and buy another to avoid capital gains tax in India? Explain Section 54 (residential property reinvestment exemption), Section 54EC (capital gains bonds ,  NHAI/REC, exact investment limit Rs 50 lakh, lock-in period), Section 54F. Cite exact conditions and timelines.\n4g. Answer: Can I sell my resale flat before 5 years? What are the tax consequences of selling within 2 years (STCG) vs 2\u20135 years vs after 5 years? Note: clarify the holding period rule change from 3 years to 2 years if applicable post-Budget 2024.\n4h. Answer: Should I buy a new launch or resale flat from a tax optimisation perspective in 2026?\n\n---\n\nSECTION 5 ,  DISADVANTAGES OF BUYING RESALE PROPERTY\n\n5a. Produce a definition paragraph (for featured snippet) answering: What are the disadvantages of buying a resale property in Bangalore? Include: higher effective cost (no GST but higher market price), older amenities, potential legal encumbrances, limited customisation, higher maintenance costs, loan eligibility issues for older buildings, no RERA protection for resale transactions between individuals.\n5b. List specific legal due diligence steps for resale flat purchase in Bangalore as numbered steps: (1) Obtain Encumbrance Certificate (EC) for minimum 13 years from Sub-Registrar office / kar.nic.in, (2) Verify BBMP Khata (A-Khata vs B-Khata distinction ,  explain difference and implications), (3) Check RERA registration if original project was post-May 2017, (4) Verify property tax paid up to date on bbmp.gov.in, (5) Society NOC and share certificate, (6) Check for any pending litigation on eCourts, (7) Structural audit for buildings over 15 years old. Cite BBMP and Karnataka Registration Department sources.\n5c. What are common hidden costs in a resale flat transaction in Bangalore? Provide itemised list with approximate Rs amounts or percentages: stamp duty (exact %), registration fee (exact %), legal fees, society transfer charges (typical range Rs), brokerage (typical %).\n\n---\n\nSECTION 6 ,  PMAY AND GOVERNMENT SCHEMES\n\n6a. Answer: Can I avail PMAY (Pradhan Mantri Awas Yojana) on a resale property in 2026? State the exact eligibility rules under PMAY-Urban 2.0 (launched 2024) for resale flats. Cite the Ministry of Housing and Urban Affairs notification and [nhb.org.in].\n6b. What is the current PMAY-Urban 2.0 interest subsidy amount and income eligibility criteria as of 2025\u201326?\n\n---\n\nSECTION 7 ,  MARKET TIMING AND SEASONAL DATA\n\n7a. Answer: What is the hardest month to sell a house (flat) in Bangalore? Provide data on seasonal transaction volumes ,  which months see lowest buyer activity (typically monsoon months June\u2013August, or auspicious calendar effects). Source from [magicbricks.com], [anarock.com], or [99acres.com] transaction data 2024\u201325.\n7b. What is the current state of Bangalore's primary and resale property market in Q1 2026? Overall price appreciation YoY (%), new launch volumes, resale transaction volumes. Source from [anarock.com], [knightfrank.co.in], [jll.co.in].\n7c. Which Bangalore localities have seen the highest resale price appreciation in the last 2 years (2024\u20132026)? Provide top 5 with percentage appreciation figures.\n\n---\n\nSECTION 8 ,  HOW TO SELL A FLAT IN BANGALORE (HowTo Schema ,  Numbered Steps)\n\n8a. Produce a numbered-steps guide (minimum 8 steps) for how to sell a flat in Bangalore in 2026, covering: (1) property valuation methods, (2) legal document preparation (title deed, EC, khata, OC/CC), (3) RERA registration requirement for sellers (if applicable), (4) listing on platforms, (5) negotiation, (6) sale agreement drafting, (7) stamp duty and registration process at Sub-Registrar office, (8) capital gains tax filing. Each step must cite a specific source URL.\n8b. What documents are required to sell a flat in Bangalore? Provide exhaustive list.\n8c. What are typical brokerage charges for selling a flat in Bangalore in 2026?\n\n---\n\nFAQ SECTION ,  PAA-WINNING ANSWERS (each answer 80\u2013150 words, structured for featured snippet)\n\nAnswer each of the following questions with a direct, factual answer followed by supporting detail and a source URL:\nQ1: Is it worth buying a 10-year-old flat in Bangalore in 2026?\nQ2: Can I avail PMAY on a resale property?\nQ3: Can I sell my resale flat before 5 years? What are the tax implications?\nQ4: How much tax do I pay when I sell my property in India?\nQ5: What is the hardest month to sell a house in Bangalore?\nQ6: Why is a resale flat more expensive than a new launch?\nQ7: Does resale of flat attract GST in India?\nQ8: Is a resale flat cheaper than a primary flat?\nQ9: Is it good to buy a 25-year-old flat in Bangalore?\nQ10: What is the 12-year rule on property in India?\n\n---\n\nFORMATTING REQUIREMENTS FOR SNIPPET CAPTURE:\n- Section 1 core comparison: markdown comparison table\n- Section 2d checklist: numbered steps (HowTo schema)\n- Section 3a GST answer: definition paragraph\n- Section 4c tax benefits: markdown comparison table\n- Section 5a disadvantages: definition paragraph\n- Section 8a selling guide: numbered steps (HowTo schema)\n- All FAQ answers: direct answer first, then elaboration\n\nSOURCE REQUIREMENTS: Every factual claim must include a citation. Prioritise in order: rera.karnataka.gov.in, bbmp.gov.in, kar.nic.in, incometax.gov.in, rbi.org.in, nhb.org.in, then anarock.com, knightfrank.co.in, jll.co.in, magicbricks.com, nobroker.in, economictimes.indiatimes.com, livemint.com, business-standard.com. Do not cite Wikipedia or unverified blogs. All data must be from July 2024\u20132026 unless inherently historical.",
+  "research_questions": [
+    {
+      "section": "Section 1 \u2014 Definitions and Core Differences",
+      "questions": [
+        "What is the legal definition of primary property vs resale property under RERA Karnataka?",
+        "What is the average price per sqft for primary vs resale 2BHK flats in Whitefield, HSR Layout, Sarjapur Road, Hebbal, Electronic City, Koramangala, Bannerghatta Road, and Yelahanka in Q1 2026?",
+        "What is the difference between primary and resale property in India?",
+        "Why is a resale flat more expensive than a new launch in some Bangalore micro-markets?",
+        "Is a resale flat cheaper overall than a primary flat in Bangalore?"
+      ]
+    },
+    {
+      "section": "Section 2 \u2014 Under Construction vs Resale",
+      "questions": [
+        "How many RERA Karnataka projects were delayed as of 2025?",
+        "Is it worth buying a 10-year-old flat in Bangalore in 2026?",
+        "What is the step-by-step checklist for buying a 10-year-old resale flat in Bangalore?",
+        "Is it good to buy a 25-year-old flat in Bangalore?",
+        "What is the 12-year rule on property in India regarding bank loans and depreciation?",
+        "What percentage of Bangalore home buyers chose resale vs primary in 2024\u201325?",
+        "What are RBI guidelines on home loan eligibility for older properties?"
+      ]
+    },
+    {
+      "section": "Section 3 \u2014 GST on Resale Property",
+      "questions": [
+        "Does GST apply on resale of a flat in India in 2026?",
+        "What is the exact GST rate on under-construction affordable vs non-affordable flats in 2025\u201326?",
+        "What CBIC notification number governs GST on under-construction flats?",
+        "What are stamp duty and registration charges on resale property in Karnataka 2025\u201326?",
+        "What is the BBMP vs BDA vs panchayat area stamp duty difference in Karnataka?"
+      ]
+    },
+    {
+      "section": "Section 4 \u2014 Tax Benefits Primary vs Resale",
+      "questions": [
+        "What is the Section 80C annual limit for home loan principal repayment in FY2025\u201326?",
+        "What is the Section 24(b) interest deduction limit for self-occupied vs let-out property in FY2025\u201326?",
+        "Is Section 80EEA still active in FY2025\u201326?",
+        "What are the STCG and LTCG tax rates on property sale in India post-Finance Act 2024?",
+        "What is the holding period for LTCG on immovable property post-Budget 2024?",
+        "Is indexation benefit available on property LTCG post-Finance Act 2024 amendments?",
+        "How does Section 54 exemption work for reinvestment in residential property?",
+        "What is the Section 54EC bond investment limit and lock-in period?",
+        "Can I sell my resale flat before 5 years and what are the tax consequences?",
+        "How much tax is payable on selling a flat bought for Rs 60 lakh in 2019 and sold for Rs 1.2 crore in 2026?"
+      ]
+    },
+    {
+      "section": "Section 5 \u2014 Disadvantages of Resale Property",
+      "questions": [
+        "What are the main disadvantages of buying a resale property in Bangalore?",
+        "What is the difference between BBMP A-Khata and B-Khata and why does it matter for resale buyers?",
+        "What are typical hidden costs in a resale flat transaction in Bangalore (stamp duty %, registration fee, brokerage %)?",
+        "What legal due diligence steps are required before buying a resale flat in Bangalore?"
+      ]
+    },
+    {
+      "section": "Section 6 \u2014 PMAY and Government Schemes",
+      "questions": [
+        "Can I avail PMAY on a resale property in 2026 under PMAY-Urban 2.0?",
+        "What are the income eligibility criteria and interest subsidy amount under PMAY-Urban 2.0 in 2025\u201326?"
+      ]
+    },
+    {
+      "section": "Section 7 \u2014 Market Timing and Seasonal Data",
+      "questions": [
+        "What is the hardest month to sell a flat in Bangalore based on transaction volume data 2024\u201325?",
+        "What is the overall Bangalore property market price appreciation YoY in Q1 2026?",
+        "Which Bangalore localities have seen the highest resale price appreciation in 2024\u20132026?"
+      ]
+    },
+    {
+      "section": "Section 8 \u2014 How to Sell a Flat in Bangalore",
+      "questions": [
+        "What are the step-by-step stages to sell a flat in Bangalore in 2026?",
+        "What documents are required to sell a flat in Bangalore?",
+        "What are typical brokerage charges for selling a flat in Bangalore in 2026?",
+        "Is RERA registration required for individual sellers of resale flats in Karnataka?"
+      ]
+    },
+    {
+      "section": "FAQ / PAA Questions",
+      "questions": [
+        "Is it worth buying a 10-year-old flat in Bangalore in 2026?",
+        "Can I avail PMAY on a resale property?",
+        "Can I sell my resale flat before 5 years?",
+        "How much tax do I pay when I sell my property in India?",
+        "What is the hardest month to sell a house in Bangalore?",
+        "Why is a resale flat more expensive than a new launch?",
+        "Does resale of flat attract GST in India?",
+        "Is a resale flat cheaper than a primary flat?",
+        "Is it good to buy a 25-year-old flat in Bangalore?",
+        "What is the 12-year rule on property in India?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (July 2024 to mid-2026)",
+    "exceptions": "Historical claims such as RERA Act enactment (2016), GST introduction (2017), Section 54 legislative history, and pre-2024 capital gains tax regime may use any era with explicit date labelling"
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "kar.nic.in",
+    "incometax.gov.in",
+    "rbi.org.in",
+    "nhb.org.in",
+    "sebi.gov.in",
+    "anarock.com",
+    "knightfrank.co.in",
+    "knightfrank.com",
+    "jll.co.in",
+    "jll.com",
+    "magicbricks.com",
+    "nobroker.in",
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "thehindubusinessline.com",
+    "moneycontrol.com",
+    "propequity.in",
+    "cbre.com",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "savills.in",
+    "realtyplusmag.com",
+    "constructionworld.in",
+    "moneylife.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-8fa2b4b7-9e9",
+      "title": "Primary vs Resale property? Which one you should choose in 2026?",
+      "article_type": "comparison",
+      "primary_keyword": "how to sell flat in bangalore",
+      "supporting_keywords": [
+        "tax benefits primary vs resale property",
+        "is GST applicable on resale property in india",
+        "what are the disadvantages of buying resale property"
+      ],
+      "recommended_schema": "HowTo",
+      "snippet_format": "numbered-steps",
+      "paa_questions_to_answer": [
+        "What is the hardest month to sell a house?",
+        "Why is a resale flat more expensive?",
+        "Does resale of flat attract GST?",
+        "Can I sell my resale flat before 5 years?",
+        "Is resale flat cheaper?",
+        "Is it worth buying a 10 year old flat in Bangalore?",
+        "Can I avail PMAY on resale property?",
+        "Can I sell my resale flat before 5 years?"
+      ],
+      "paa_volumes": {
+        "What is the hardest month to sell a house?": 0,
+        "Why is a resale flat more expensive?": 0,
+        "Does resale of flat attract GST?": 0,
+        "Can I sell my resale flat before 5 years?": 0,
+        "Is resale flat cheaper?": 0,
+        "Is it worth buying a 10 year old flat in Bangalore?": 0,
+        "Can I avail PMAY on resale property?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 140,
+      "total_capturable_volume": 280,
+      "volume_range": "100-1K",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a one-sentence summary of the process, then a numbered step list. Each step: one bold verb phrase as the heading, then 2-3 sentences of detail. Add HowTo structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "how to sell flat in bangalore",
+        "primary_volume": 140,
+        "head_term": "sell flat in bangalore",
+        "head_term_volume": 140,
+        "effective_volume": 140,
+        "total_capturable_volume": 280,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "sell flat in bangalore",
+            "volume": 140,
+            "is_head_term": true
+          },
+          {
+            "keyword": "tax benefits primary vs resale property",
+            "volume": 0
+          },
+          {
+            "keyword": "is GST applicable on resale property in india",
+            "volume": 0
+          },
+          {
+            "keyword": "what are the disadvantages of buying resale property",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "how to sell flat in bangalore",
+            "target_count": 2,
+            "per_1000_words": 1.5
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "140/mo | head term 'sell flat in bangalore': 140/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "how to sell flat in bangalore": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "how to sell apartment in bangalore": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "primary vs resale property": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "primary vs resale property 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "tax benefits primary vs resale property": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is gst applicable on resale property in india": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what are the disadvantages of buying resale property": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "should i buy under construction or resale flat": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is it worth buying a 10 year old flat in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "can i avail pmay on resale property": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "can i sell my resale flat before 5 years": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "sell flat in bangalore": {
+      "avg_monthly_searches": 140,
+      "volume_range": "100-1K",
+      "competition": "medium",
+      "source": "Google Keyword Planner"
+    },
+    "what is the hardest month to sell a house": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why is a resale flat more expensive": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "does resale of flat attract gst": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is resale flat cheaper": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "What is the hardest month to sell a house?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Why is a resale flat more expensive?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Does resale of flat attract GST?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Can I sell my resale flat before 5 years?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is resale flat cheaper?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is it worth buying a 10 year old flat in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Can I avail PMAY on resale property?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

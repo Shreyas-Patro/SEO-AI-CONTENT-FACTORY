@@ -1124,6 +1124,7 @@ async def runs_list_partial(request: Request, user: dict = Depends(require_user)
 @app.get("/runs/{run_id}/agents", response_class=HTMLResponse)
 async def agents_partial(
     request: Request,
+    
     run_id: str,
     user: dict = Depends(require_user),
 ):

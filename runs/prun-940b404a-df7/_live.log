@@ -1,0 +1,111 @@
+[bg] starting orchestrator.run_layer3 args=('prun-940b404a-df7',)
+
+============================================================
+[Pipeline prun-940b404a-df7] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 1 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-f3c77722-c54 iter=0
+
++- [lead_writer] starting (run=prun-940b404a-df7)
+[lead_writer] Writing: What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year
+  SEO brief: schema=Article | format=paragraph | PAA questions=8
+  FAQs to embed: 7
+  AEO article (score 95) has only 7 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 349 facts -- 586 from doc, 0 supplementary
+  KB facts retrieved: 349
+  Citation stripper: removed 24 markers (2159 clean words vs 2207 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the expectations for the budget 2026 for real estate?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'How will budget 2026 affect housing loan?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the effects of Union Budget 2026?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What deductions are allowed in the new tax regime for FY 2026-27?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What is the long-term capital gains tax rate on property in India for 2026?'
+  Hard cap: 1728 body words > 1308 (target 1200, reserving 72 for FAQ) — truncating body
+  Truncated body to 1288 words
+  Semantic coverage: 33% (3 terms, 2 missing: ['capital gains tax property sale budget 2026', 'home loan tax deduction limit budget 2026'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1360 clean words (target: 1200, raw was 2207)
++- [lead_writer] complete in 159.53s ($0.0223, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-940b404a-df7)
+[fact_verifier] Checking: What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Extracted 3 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 0 unsourced / 0 conflicting (100% sourced)
++- [fact_verifier] complete in 25.84s ($0.0043, 0 SERP, 2 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-940b404a-df7)
+[brand_auditor] Auditing: What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year
+  Readability: 55.6
+  Signals: composite=6.35, em_dashes=0, cites=0
+  SEO compliance: 0.33 (semantic=33%, PAA=50%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.5 (signals: 6.35, LLM: 6.6)
++- [brand_auditor] complete in 31.14s ($0.0160, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-940b404a-df7)
+[rewriter] What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year — 0 fact issues, 10 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1325 words
++- [rewriter] complete in 22.86s ($0.0119, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-940b404a-df7)
+[fact_verifier] Checking: What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year
+⚠️  JSON parse failed on attempt 1/2. Retrying at temperature 0...
+  Extracted 3 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  3 sourced / 0 unsourced / 0 conflicting (100% sourced)
++- [fact_verifier] complete in 23.31s ($0.0041, 0 SERP, 2 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-940b404a-df7)
+[brand_auditor] Auditing: What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year
+  Readability: 55.0
+  Signals: composite=5.94, em_dashes=0, cites=0
+  SEO compliance: 0.33 (semantic=33%, PAA=50%, keyword_in_opening=False)
+  Engagement: 7.4 (deterministic=10.0, llm=5.67)
+  Final brand score: 6.22 (signals: 5.94, LLM: 6.4)
++- [brand_auditor] complete in 39.98s ($0.0187, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-940b404a-df7)
+[meta_tagger] Tagging: What	Union	Budget	Changes	Mean	for	Bengaluru	Property	Buyers	This	Year
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 14.78s ($0.0102, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-940b404a-df7] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 1 articles to data\published_articles\cl-38260c64-5f0
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 1 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 4 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=1 changed=0 unchanged=0 matches=4 anchors_passed=2
+[post-L3] Cluster cl-38260c64-5f0 ready for interlink review.
+[bg] completed orchestrator.run_layer3

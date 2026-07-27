@@ -1,0 +1,32 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-e9f8bd69-6ce',)
+
+============================================================
+[Pipeline prun-e9f8bd69-6ce] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-e9f8bd69-6ce)
+[outline_generator] Title: The	Hidden	Costs	of	Managing	Your	Own	Rental	Property	in	East	Bengaluru
+  Brief: (none)
+  Trimming outline 12 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-45b57dbe-41f, article art-978e7c76-481
++- [outline_generator] complete in 3.46s ($0.0014, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-e9f8bd69-6ce)
+[faq_architect] Generating FAQs for cluster cl-45b57dbe-41f
+  Found 1 articles in DB
+  [faq_architect] Dropping off-topic FAQ for art-978e7c76-481: 'Which area in Bangalore has the highest rental yield?'
+  [faq_architect] Dropping off-topic FAQ for art-978e7c76-481: 'What are the new rent rules in Bangalore 2026?'
+  [faq_architect] Dropping off-topic FAQ for art-978e7c76-481: 'Which is the cheapest area in Bangalore for rent?'
+  Done: 5 FAQs across 1/1 articles
++- [faq_architect] complete in 16.58s ($0.0171, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-e9f8bd69-6ce)
+[research_prompt_generator] Building research prompt for: 'The\tHidden\tCosts\tof\tManaging\tYour\tOwn\tRental\tProperty\tin\tEast\tBengaluru' (SEO-enriched)
+  [RPG] Fetched 17 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 97.44s ($0.0875, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2

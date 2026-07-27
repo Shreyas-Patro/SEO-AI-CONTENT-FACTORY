@@ -1,0 +1,24 @@
+{
+  "source_name": "rent-collection-brief-fact-check.md",
+  "total_facts": 41,
+  "stages": {
+    "extract": {
+      "char_count": 7156,
+      "word_count": 1133
+    },
+    "chunk": {
+      "chunk_count": 13,
+      "table_preprocessing": false
+    },
+    "fact_extract": {
+      "facts_extracted": 41,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.0386
+    },
+    "plausibility": {
+      "checked": 41,
+      "flagged": 3,
+      "cost_usd": 0.0131
+    }
+  }
+}

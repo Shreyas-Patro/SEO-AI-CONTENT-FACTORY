@@ -1,0 +1,31 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-046c986d-674',)
+
+============================================================
+[Pipeline prun-046c986d-674] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-046c986d-674)
+[outline_generator] Title: What is circle Rate? Meaning and how does it impact  how much pay for a new home in bangalore? 2026 guide
+  Brief: (none)
+  Trimming outline 16 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-c0f545aa-7b6, article art-558e0043-1dd
++- [outline_generator] complete in 3.09s ($0.0014, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-046c986d-674)
+[faq_architect] Generating FAQs for cluster cl-c0f545aa-7b6
+  Found 1 articles in DB
+  [faq_architect] Dropping off-topic FAQ for art-558e0043-1dd: 'How do I check the guidance value of a property in Bangalore online?'
+  [faq_architect] Dropping off-topic FAQ for art-558e0043-1dd: 'How often are circle rates revised in Karnataka?'
+  Done: 5 FAQs across 1/1 articles
++- [faq_architect] complete in 13.18s ($0.0137, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-046c986d-674)
+[research_prompt_generator] Building research prompt for: 'What is circle Rate? Meaning and how does it impact  how much pay for a new home in bangalore? 2026 guide' (SEO-enriched)
+  [RPG] Fetched 10 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 92.6s ($0.0816, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2

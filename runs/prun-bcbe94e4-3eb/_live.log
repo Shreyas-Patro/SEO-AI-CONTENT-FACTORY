@@ -1,0 +1,35 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-bcbe94e4-3eb',)
+
+============================================================
+[Pipeline prun-bcbe94e4-3eb] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-bcbe94e4-3eb)
+[outline_generator] Title: 	How	Bengaluru’s	IT	Hiring	Trends	Are	Shaping	Rental	Demand	in	2026
+  Brief: (none)
+  Trimming outline 11 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-54cb61c3-786, article art-5b0d8312-b92
++- [outline_generator] complete in 3.59s ($0.0014, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-bcbe94e4-3eb)
+[faq_architect] Generating FAQs for cluster cl-54cb61c3-786
+  Found 1 articles in DB
+  [faq_architect] Dropping off-topic FAQ for art-5b0d8312-b92: 'What are the new rent rules in Bangalore 2026?'
+  [faq_architect] Dropping off-topic FAQ for art-5b0d8312-b92: 'What is the rental market trend in Bangalore?'
+  [faq_architect] Dropping off-topic FAQ for art-5b0d8312-b92: 'What is the progress of IT sector in Bangalore city?'
+  [faq_architect] Dropping off-topic FAQ for art-5b0d8312-b92: 'How will AI affect real estate in Bangalore?'
+  [faq_architect] Dropping off-topic FAQ for art-5b0d8312-b92: 'Which area in Bangalore has the highest rental yield?'
+  [faq_architect] Dropping off-topic FAQ for art-5b0d8312-b92: 'Why are flats not selling in Bangalore?'
+  Done: 2 FAQs across 1/1 articles
++- [faq_architect] complete in 23.01s ($0.0168, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-bcbe94e4-3eb)
+[research_prompt_generator] Building research prompt for: '\tHow\tBengaluru’s\tIT\tHiring\tTrends\tAre\tShaping\tRental\tDemand\tin\t2026' (SEO-enriched)
+  [RPG] Fetched 13 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 86.31s ($0.0734, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2

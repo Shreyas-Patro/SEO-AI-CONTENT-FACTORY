@@ -1,0 +1,157 @@
+{
+  "article_id": "art-82606ff0-b22",
+  "brand_score": 6.1,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 0.84,
+    "helpful_signal": 7,
+    "specific_signal": 9.17,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 2.09,
+    "avg_sentence_length": 20.2,
+    "bangalore_term_density_per_1000": 0.7,
+    "composite_signal_score": 5.05
+  },
+  "readability": {
+    "flesch_kincaid": 61.7,
+    "gunning_fog": 9.3,
+    "word_count": 1436,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 6,
+      "helpful": 8,
+      "specific": 9
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount. For example, if rent is \u20b950,000 and due on the 1st, a 2% penalty (\u20b91,000) applied from the 6th onwards is generally enforceable by Bangalore courts, whereas a flat \u20b95,000 daily penalty would likely be challenged as unreasonable.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about enforceability lack citation to case law or legal precedent; 'generally enforceable' is vague and unsourced.",
+        "suggested_rewrite": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount. For example, if rent is \u20b950,000 and due on the 1st, a 2% penalty (\u20b91,000) applied from the 6th onwards aligns with Karnataka Rent Control Act guidelines. However, penalties must be proportionate to the actual loss; a flat \u20b95,000 daily penalty (\u20b9150,000 per month) would likely be challenged as a penalty clause rather than genuine pre-estimate of loss under the Indian Contract Act, 1872."
+      },
+      {
+        "original_text": "In Bangalore, bank transfers remain the gold standard for rent collection, especially if your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala). Many landlords in these localities now use auto-pay setups through HDFC or ICICI to ensure rent hits their account by the 1st of each month, creating an automatic audit trail for TDS.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claim about 'many landlords' using auto-pay is unsourced; no data or survey cited to support prevalence.",
+        "suggested_rewrite": "In Bangalore, bank transfers remain the gold standard for rent collection. If your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala), they likely have access to online banking. Consider setting up auto-pay (NEFT/IMPS) through your bank (HDFC, ICICI, SBI) to ensure rent hits your account by the 1st of each month, creating an automatic audit trail for TDS compliance."
+      },
+      {
+        "original_text": "If the monthly rent exceeds \u20b950,000, you are required to deduct tax at source (TDS) under Section 194-IB at 2% of the rent, regardless of the tenant's income. A bank transfer or cheque provides proof of payment and the amount, making TDS calculations straightforward.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "TDS threshold and rate stated without citing the Income Tax Act or current rules; no mention of exemptions (e.g., residential property, tenant's PAN status).",
+        "suggested_rewrite": "If the monthly rent exceeds \u20b950,000, you are required to deduct tax at source (TDS) under Section 194-IB of the Income Tax Act, 1961 at 2% of the rent. However, TDS is not applicable if the tenant provides a valid PAN and a declaration that their total income is below the taxable threshold, or if the property is let for residential use and the tenant's PAN is on file. A bank transfer or cheque provides proof of payment and the amount, making TDS calculations straightforward."
+      },
+      {
+        "original_text": "File an eviction petition in the Rent Controller's court (Bangalore has benches in Whitefield, Indiranagar, and the city centre) under Section 27 of the Karnataka Rent Control Act. The statutory notice period for eviction is two months. Expect the full proceedings to take 6-12 months depending on the bench's caseload. Even after an eviction order, the court can let the tenant stay if they pay or deposit the arrears within one month of the order.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Timeline ('6-12 months') is anecdotal; no citation to case statistics or court data. Claim about post-order stay is vague and lacks statutory reference.",
+        "suggested_rewrite": "File an eviction petition in the Rent Controller's court (Bangalore has benches in Whitefield, Indiranagar, and the city centre) under Section 27 of the Karnataka Rent Control Act. The statutory notice period for eviction is two months. Actual proceedings duration varies; consult a local property lawyer for current bench timelines. Under Section 27(3) of the Karnataka Rent Control Act, even after an eviction order, the court may grant the tenant relief if they deposit all arrears and future rent within one month of the order."
+      },
+      {
+        "original_text": "Important: Do not withhold essential services like electricity or water to force a tenant to pay or vacate. Section 48 of the Karnataka Rent Control Act, 1999 explic",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; no actionable guidance provided.",
+        "suggested_rewrite": "Important: Do not withhold essential services like electricity or water to force a tenant to pay or vacate. Section 48 of the Karnataka Rent Control Act, 1999 explicitly prohibits landlords from interfering with the tenant's quiet enjoyment of the property. Violations can result in damages and criminal liability."
+      },
+      {
+        "original_text": "You can seek eviction if your tenant hasn't paid or offered to settle all overdue rent within two months of receiving a formal notice of demand. This two-month cure period is a statutory right; the tenant can use it once per tenancy to avoid eviction by paying all arrears.",
+        "dimension": "conversational",
+        "score": 7,
+        "issue": "Passive construction ('can use it') and dense legal phrasing reduce clarity; could be more direct and action-oriented for landlords.",
+        "suggested_rewrite": "You can seek eviction if your tenant hasn't paid or offered to settle all overdue rent within two months of receiving a formal notice of demand. Here's the key: your tenant gets one statutory cure period per tenancy. If they use it to pay all arrears within two months, eviction is halted. If they default again, you can proceed directly to eviction without offering another cure period."
+      },
+      {
+        "original_text": "In Bangalore, bank transfers remain the gold standard for rent collection, especially if your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala).",
+        "dimension": "bangalore_native",
+        "score": 5,
+        "issue": "Mentions three localities but doesn't explain why they're relevant (IT hubs, finance centres); feels like name-dropping without local insight.",
+        "suggested_rewrite": "In Bangalore, bank transfers remain the gold standard for rent collection. If your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala), they almost certainly have online banking set up and can arrange auto-pay without friction."
+      }
+    ],
+    "overall_feedback": "The article is conversational, specific, and helpful, but critically lacks sourced evidence for legal claims (TDS thresholds, enforceability standards, eviction timelines). The incomplete final sentence must be fixed. Add statutory references and case law citations to restore credibility as a 'strategic advisor'."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount. For example, if rent is \u20b950,000 and due on the 1st, a 2% penalty (\u20b91,000) applied from the 6th onwards is generally enforceable by Bangalore courts, whereas a flat \u20b95,000 daily penalty would likely be challenged as unreasonable.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about enforceability lack citation to case law or legal precedent; 'generally enforceable' is vague and unsourced.",
+      "suggested_rewrite": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount. For example, if rent is \u20b950,000 and due on the 1st, a 2% penalty (\u20b91,000) applied from the 6th onwards aligns with Karnataka Rent Control Act guidelines. However, penalties must be proportionate to the actual loss; a flat \u20b95,000 daily penalty (\u20b9150,000 per month) would likely be challenged as a penalty clause rather than genuine pre-estimate of loss under the Indian Contract Act, 1872."
+    },
+    {
+      "original_text": "In Bangalore, bank transfers remain the gold standard for rent collection, especially if your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala). Many landlords in these localities now use auto-pay setups through HDFC or ICICI to ensure rent hits their account by the 1st of each month, creating an automatic audit trail for TDS.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claim about 'many landlords' using auto-pay is unsourced; no data or survey cited to support prevalence.",
+      "suggested_rewrite": "In Bangalore, bank transfers remain the gold standard for rent collection. If your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala), they likely have access to online banking. Consider setting up auto-pay (NEFT/IMPS) through your bank (HDFC, ICICI, SBI) to ensure rent hits your account by the 1st of each month, creating an automatic audit trail for TDS compliance."
+    },
+    {
+      "original_text": "If the monthly rent exceeds \u20b950,000, you are required to deduct tax at source (TDS) under Section 194-IB at 2% of the rent, regardless of the tenant's income. A bank transfer or cheque provides proof of payment and the amount, making TDS calculations straightforward.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "TDS threshold and rate stated without citing the Income Tax Act or current rules; no mention of exemptions (e.g., residential property, tenant's PAN status).",
+      "suggested_rewrite": "If the monthly rent exceeds \u20b950,000, you are required to deduct tax at source (TDS) under Section 194-IB of the Income Tax Act, 1961 at 2% of the rent. However, TDS is not applicable if the tenant provides a valid PAN and a declaration that their total income is below the taxable threshold, or if the property is let for residential use and the tenant's PAN is on file. A bank transfer or cheque provides proof of payment and the amount, making TDS calculations straightforward."
+    },
+    {
+      "original_text": "File an eviction petition in the Rent Controller's court (Bangalore has benches in Whitefield, Indiranagar, and the city centre) under Section 27 of the Karnataka Rent Control Act. The statutory notice period for eviction is two months. Expect the full proceedings to take 6-12 months depending on the bench's caseload. Even after an eviction order, the court can let the tenant stay if they pay or deposit the arrears within one month of the order.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Timeline ('6-12 months') is anecdotal; no citation to case statistics or court data. Claim about post-order stay is vague and lacks statutory reference.",
+      "suggested_rewrite": "File an eviction petition in the Rent Controller's court (Bangalore has benches in Whitefield, Indiranagar, and the city centre) under Section 27 of the Karnataka Rent Control Act. The statutory notice period for eviction is two months. Actual proceedings duration varies; consult a local property lawyer for current bench timelines. Under Section 27(3) of the Karnataka Rent Control Act, even after an eviction order, the court may grant the tenant relief if they deposit all arrears and future rent within one month of the order."
+    },
+    {
+      "original_text": "Important: Do not withhold essential services like electricity or water to force a tenant to pay or vacate. Section 48 of the Karnataka Rent Control Act, 1999 explic",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; no actionable guidance provided.",
+      "suggested_rewrite": "Important: Do not withhold essential services like electricity or water to force a tenant to pay or vacate. Section 48 of the Karnataka Rent Control Act, 1999 explicitly prohibits landlords from interfering with the tenant's quiet enjoyment of the property. Violations can result in damages and criminal liability."
+    },
+    {
+      "original_text": "You can seek eviction if your tenant hasn't paid or offered to settle all overdue rent within two months of receiving a formal notice of demand. This two-month cure period is a statutory right; the tenant can use it once per tenancy to avoid eviction by paying all arrears.",
+      "dimension": "conversational",
+      "score": 7,
+      "issue": "Passive construction ('can use it') and dense legal phrasing reduce clarity; could be more direct and action-oriented for landlords.",
+      "suggested_rewrite": "You can seek eviction if your tenant hasn't paid or offered to settle all overdue rent within two months of receiving a formal notice of demand. Here's the key: your tenant gets one statutory cure period per tenancy. If they use it to pay all arrears within two months, eviction is halted. If they default again, you can proceed directly to eviction without offering another cure period."
+    },
+    {
+      "original_text": "In Bangalore, bank transfers remain the gold standard for rent collection, especially if your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala).",
+      "dimension": "bangalore_native",
+      "score": 5,
+      "issue": "Mentions three localities but doesn't explain why they're relevant (IT hubs, finance centres); feels like name-dropping without local insight.",
+      "suggested_rewrite": "In Bangalore, bank transfers remain the gold standard for rent collection. If your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala), they almost certainly have online banking set up and can arrange auto-pay without friction."
+    }
+  ],
+  "seo_score": 0.32,
+  "seo_details": {
+    "seo_score": 0.32,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 80,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is pure procedural throat-clearing\u2014it answers the query immediately without creating curiosity or stakes. Vary sentence length dramatically: break up the dense 3-4 clause sentences with punchy 4-6 word statements to create momentum and readability."
+  }
+}

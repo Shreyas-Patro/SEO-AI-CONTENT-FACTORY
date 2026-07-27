@@ -1,0 +1,420 @@
+{
+  "master_research_prompt": "You are a senior real estate research analyst. Produce a comprehensive, citation-rich research document on the Bengaluru real estate market as of Q3 2026 (July\u2013September 2026). All data must be from the last 18 months (January 2025\u2013September 2026) unless explicitly labelled as historical context. Use British Indian English throughout: write 'flat' not 'apartment', use 'lakh' and 'crore' for Indian currency, reference 'BBMP', 'BDA', 'RERA Karnataka', 'guidance value', and 'carpet area'. Every factual claim must include a source URL in markdown format. Only cite authoritative sources from this approved list: rera.karnataka.gov.in, bbmp.gov.in, bda.karnataka.gov.in, kar.nic.in, incometax.gov.in, rbi.org.in, nhb.org.in, moneycontrol.com, knightfrank.co.in, knightfrank.com, jll.co.in, jll.com, anarock.com, cbre.com, cushmanwakefield.com, colliers.com, savills.in, propequity.in, livemint.com, economictimes.indiatimes.com, business-standard.com, thehindubusinessline.com, magicbricks.com, nobroker.in. Do not cite Wikipedia, blogs, or unverified portals.\n\nSTRUCTURE YOUR RESPONSE INTO THE FOLLOWING SECTIONS. Each section must contain specific numbers, named localities, named developers, exact dates, and percentage figures. Vague generalisations are not acceptable.\n\n---\n\nSECTION 1 ,  RENTAL MARKET PERFORMANCE IN Q3 2026 [DOUBLE DEPTH REQUIRED ,  UNCOVERED QUERY]\nProvide a bulleted-list of the top 8\u201310 Bengaluru localities ranked by rental yield in 2026. For each locality include: (a) average monthly rent for a 2BHK flat in INR, (b) average monthly rent for a 3BHK flat in INR, (c) gross rental yield percentage, (d) year-on-year rent change percentage vs Q3 2025, (e) primary tenant profile (IT professionals, students, families, etc.). Cover: Whitefield, Sarjapur Road, HSR Layout, Koramangala, Marathahalli, Electronic City, Hebbal, Yelahanka, Bannerghatta Road, and Kanakapura Road. Answer explicitly: Which area in Bengaluru has the highest rental yield in 2026? Structure this as a ranked bulleted-list suitable for a featured snippet and ItemList schema.\n\nSECTION 2 ,  RESALE PROPERTY TRENDS AND PRICE MOVEMENTS [DOUBLE DEPTH REQUIRED ,  UNCOVERED QUERY]\nProvide a definition-paragraph answering: What is the average property price in Bengaluru in 2026? Then provide a comparison table with the following columns for each of the 10 localities listed above plus Devanahalli, Bagalur, and North Bengaluru corridors: (a) average resale price per sq ft (carpet area) in INR for Q3 2026, (b) average resale price per sq ft in Q3 2025, (c) percentage price change year-on-year, (d) average ticket size for a 2BHK flat in INR lakhs, (e) average ticket size for a 3BHK flat in INR lakhs. Also answer: Is Bangalore real estate price coming down? Are property prices falling in Bengaluru? Will property rates go down in Bengaluru in 2026? Provide the BBMP guidance value (circle rate) for at least 5 key localities as of 2026, with the source URL from kar.nic.in or bbmp.gov.in. Cite the most recent RERA Karnataka registration data showing volume of resale transactions in Q3 2026 vs Q3 2025.\n\nSECTION 3 ,  NEW LAUNCH ACTIVITY ACROSS KEY LOCALITIES [DOUBLE DEPTH REQUIRED ,  UNCOVERED QUERY]\nList all major new residential project launches in Bengaluru between January 2025 and September 2026. For each project provide: (a) project name, (b) developer name, (c) locality, (d) RERA registration number, (e) total units, (f) launch price per sq ft, (g) configuration types (1BHK/2BHK/3BHK/4BHK), (h) possession date. Cover at minimum: North Bengaluru (Devanahalli, Hebbal, Yelahanka), East Bengaluru (Whitefield, Sarjapur, Marathahalli), South Bengaluru (Electronic City, Bannerghatta Road, Kanakapura Road), and Central/West Bengaluru. Provide total new supply numbers in units for Q1\u2013Q3 2026 vs the same period in 2025, citing Anarock, JLL, or Knight Frank quarterly reports. Which area is booming in Bengaluru for property investment right now? Answer this explicitly with data.\n\nSECTION 4 ,  IS IT A GOOD TIME TO BUY PROPERTY IN BANGALORE IN 2026? [DOUBLE DEPTH REQUIRED ,  UNCOVERED QUERY]\nWrite a paragraph-format answer (suitable for a featured snippet) to the question: Is it a good time to buy property in Bangalore? Then provide two sub-sections: (4a) Market conditions favouring buyers ,  list at least 6 specific, data-backed reasons with numbers (e.g., current RBI repo rate as of mid-2026, home loan interest rates from major banks, unsold inventory levels in months, any government incentives or stamp duty concessions in Karnataka 2025\u20132026). (4b) Risk factors to consider before investing ,  list at least 5 specific risks with data (e.g., percentage of projects delayed in Karnataka per RERA data, infrastructure bottlenecks, traffic congestion indices, water scarcity data for specific localities). Answer: Should you buy property in 2026 in Bangalore? Is 2026 going to be good for real estate?\n\nSECTION 5 ,  WHY ARE PROPERTY PRICES RISING IN BENGALURU? [DOUBLE DEPTH REQUIRED ,  UNCOVERED QUERY]\nWrite a paragraph-format answer suitable for a featured snippet. Then list the specific demand and supply drivers with exact data points: (a) IT/ITeS employment growth in Bengaluru in 2025\u20132026 ,  number of new jobs, named companies expanding (e.g., specific tech firms announcing office expansions), (b) net migration data into Bengaluru, (c) infrastructure projects driving price appreciation ,  name each project (metro Phase 3, Peripheral Ring Road, STRR, airport expansion) with current completion status and projected completion date, (d) land scarcity data ,  percentage of developable land remaining in key corridors, (e) construction cost inflation ,  percentage increase in steel, cement, and labour costs in Karnataka in 2025\u20132026, (f) NRI investment trends ,  percentage of new launches sold to NRI buyers in 2025\u20132026.\n\nSECTION 6 ,  BENGALURU REAL ESTATE MARKET 2026 FORECAST [DOUBLE DEPTH REQUIRED ,  UNCOVERED QUERY]\nProvide a paragraph-format forecast answering: What is the future of Bangalore real estate? Include: (a) projected price appreciation percentage for FY2026\u201327 by locality, citing Knight Frank, JLL, Anarock, or CBRE forecasts, (b) projected rental yield trends for the next 12 months, (c) which micro-markets are expected to outperform ,  name at least 5 with reasons and data, (d) risk scenarios that could cause price correction ,  name at least 3 with probability assessments if available, (e) Will property prices fall in 2026 in India broadly, and in Bengaluru specifically? Answer with data from RBI, NHB, or reputable research houses.\n\nSECTION 7 ,  BEST AREAS FOR REAL ESTATE INVESTMENT IN BENGALURU 2026 [DOUBLE DEPTH REQUIRED ,  SCHEMA VACUUM ,  ItemList format]\nThis is a zero-competition SERP opportunity. Produce a numbered list of the top 8 areas in Bengaluru best for real estate investment in 2026. For each area provide: (a) current average price per sq ft, (b) 3-year historical price CAGR, (c) rental yield, (d) key infrastructure catalyst, (e) typical buyer profile, (f) one risk factor, (g) recommended flat configuration for investment. Structure this as a numbered list with clear sub-points so it can be directly converted to ItemList schema markup. Answer: Which area in Bengaluru is best for real estate investment in 2026? Which area is booming in Bangalore?\n\nSECTION 8 ,  GUIDANCE VALUE AND REGULATORY CONTEXT [DOUBLE DEPTH ,  SCHEMA VACUUM]\nProvide the current BBMP/BDA guidance value (circle rate) for residential property in at least 8 Bengaluru localities as of 2026, with exact INR per sq ft figures and the effective date of the last revision. Cite kar.nic.in or bbmp.gov.in. Answer: What is the guidance value of property in Bangalore 2026? Also provide: (a) current stamp duty and registration charges in Karnataka for residential property purchases in 2026 (percentage rates, any gender-based concessions), (b) number of RERA-registered projects in Karnataka as of Q3 2026, (c) number of RERA complaints filed and resolved in Karnataka in 2025\u20132026, (d) any new Karnataka government housing policies or amendments announced in 2025\u20132026 affecting buyers.\n\nSECTION 9 ,  FAQ ANSWERS FOR PAA AND AEO [paragraph format for each]\nAnswer each of the following questions in a standalone paragraph of 40\u201380 words, structured to win a Google featured snippet or People Also Ask box. Each answer must contain at least one specific number or data point and one source citation:\n1. Is Bangalore real estate price coming down?\n2. What is the future of Bangalore real estate?\n3. Is Bangalore real estate prices falling?\n4. Is 2026 going to be good for real estate?\n5. Which area in Bengaluru has the highest rental yield in 2026?\n6. Which area is booming in Bangalore for property investment right now?\n7. Will property rates go down in Bengaluru in 2026?\n8. Should you buy property in 2026 in Bangalore?\n9. What is the guidance value of property in Bangalore 2026?\n10. Will property prices fall in 2026 in India?\n\nFINAL REQUIREMENTS: Every section must include at least 2 source URLs in markdown format. All prices in INR using lakh/crore notation. All percentages rounded to one decimal place. All dates in DD Month YYYY format. Flag any data point where the most recent available data is older than 6 months. Do not pad with generalisations ,  if a specific number is unavailable, state the closest available proxy and its date.",
+  "research_questions": [
+    {
+      "section": "Section 1 \u2014 Rental Market Performance Q3 2026",
+      "questions": [
+        "What is the average monthly rent for a 2BHK flat in Whitefield, HSR Layout, Koramangala, Sarjapur Road, Marathahalli, Electronic City, Hebbal, Yelahanka, Bannerghatta Road, and Kanakapura Road in Q3 2026?",
+        "What is the gross rental yield percentage for each of these localities in 2026?",
+        "Which area in Bengaluru has the highest rental yield in 2026?",
+        "What is the year-on-year rent change percentage in Bengaluru's top localities from Q3 2025 to Q3 2026?",
+        "What is the primary tenant profile (IT professionals, students, families) in each major Bengaluru locality?"
+      ]
+    },
+    {
+      "section": "Section 2 \u2014 Resale Property Trends and Price Movements",
+      "questions": [
+        "What is the average property price per sq ft (carpet area) in Bengaluru in Q3 2026 across key localities?",
+        "What is the average ticket size for a 2BHK and 3BHK flat in Whitefield, HSR Layout, Koramangala, Sarjapur Road, Devanahalli, and Electronic City in 2026?",
+        "What is the year-on-year percentage price change in Bengaluru resale market from Q3 2025 to Q3 2026?",
+        "Is Bangalore real estate price coming down in 2026?",
+        "Are property prices falling in Bengaluru in 2026?",
+        "What is the BBMP guidance value (circle rate) for residential property in at least 5 Bengaluru localities as of 2026?",
+        "What is the volume of resale transactions registered with RERA Karnataka in Q3 2026 vs Q3 2025?"
+      ]
+    },
+    {
+      "section": "Section 3 \u2014 New Launch Activity",
+      "questions": [
+        "Which major residential projects were launched in Bengaluru between January 2025 and September 2026, with RERA registration numbers, developer names, localities, unit counts, and launch prices?",
+        "What is the total new residential supply in units launched in Bengaluru in Q1\u2013Q3 2026 vs the same period in 2025?",
+        "Which area is booming in Bangalore for new property launches in 2026?",
+        "What are the top developers active in Bengaluru new launches in 2025\u20132026?"
+      ]
+    },
+    {
+      "section": "Section 4 \u2014 Is It a Good Time to Buy Property in Bangalore 2026?",
+      "questions": [
+        "What is the current RBI repo rate as of mid-2026 and what are home loan interest rates from major banks?",
+        "What is the unsold residential inventory level in Bengaluru in months as of Q3 2026?",
+        "Are there any stamp duty concessions or government housing incentives in Karnataka in 2025\u20132026?",
+        "What percentage of residential projects in Karnataka are delayed per RERA data in 2025\u20132026?",
+        "Is 2026 going to be good for real estate in Bengaluru?",
+        "Should you buy property in 2026 in Bangalore?"
+      ]
+    },
+    {
+      "section": "Section 5 \u2014 Why Are Property Prices Rising in Bengaluru?",
+      "questions": [
+        "How many new IT/ITeS jobs were created in Bengaluru in 2025\u20132026 and which companies are expanding?",
+        "What is the net migration data into Bengaluru in 2024\u20132026?",
+        "What is the current status and projected completion date of Bengaluru Metro Phase 3, Peripheral Ring Road, STRR, and Kempegowda International Airport expansion?",
+        "What is the percentage increase in construction costs (steel, cement, labour) in Karnataka in 2025\u20132026?",
+        "What percentage of new launches in Bengaluru were sold to NRI buyers in 2025\u20132026?"
+      ]
+    },
+    {
+      "section": "Section 6 \u2014 Bengaluru Real Estate Market 2026 Forecast",
+      "questions": [
+        "What is the projected price appreciation percentage for Bengaluru residential property in FY2026\u201327 by locality, per Knight Frank, JLL, Anarock, or CBRE?",
+        "What is the projected rental yield trend for Bengaluru over the next 12 months?",
+        "Which Bengaluru micro-markets are expected to outperform in 2026\u20132027 and why?",
+        "Will property prices fall in 2026 in India and specifically in Bengaluru?",
+        "What risk scenarios could cause a price correction in Bengaluru real estate?"
+      ]
+    },
+    {
+      "section": "Section 7 \u2014 Best Areas for Real Estate Investment in Bengaluru 2026",
+      "questions": [
+        "Which area in Bengaluru is best for real estate investment in 2026 with supporting data on price per sq ft, rental yield, and 3-year price CAGR?",
+        "What is the 3-year historical price CAGR for Whitefield, Sarjapur Road, Devanahalli, Hebbal, HSR Layout, Electronic City, Kanakapura Road, and Yelahanka?",
+        "What is the key infrastructure catalyst driving price appreciation in each of the top investment localities?"
+      ]
+    },
+    {
+      "section": "Section 8 \u2014 Guidance Value and Regulatory Context",
+      "questions": [
+        "What is the current BBMP/BDA guidance value per sq ft for residential property in at least 8 Bengaluru localities as of 2026, and when was it last revised?",
+        "What are the current stamp duty and registration charges in Karnataka for residential property in 2026, including any gender-based concessions?",
+        "How many projects are currently RERA-registered in Karnataka as of Q3 2026?",
+        "What new Karnataka government housing policies or amendments were announced in 2025\u20132026?"
+      ]
+    },
+    {
+      "section": "Section 9 \u2014 FAQ / PAA Answers",
+      "questions": [
+        "Is Bangalore real estate price coming down?",
+        "What is the future of Bangalore real estate?",
+        "Is Bangalore real estate prices falling?",
+        "Is 2026 going to be good for real estate?",
+        "Which area in Bengaluru has the highest rental yield in 2026?",
+        "Which area is booming in Bangalore for property investment right now?",
+        "Will property rates go down in Bengaluru in 2026?",
+        "Should you buy property in 2026 in Bangalore?",
+        "What is the guidance value of property in Bangalore 2026?",
+        "Will property prices fall in 2026 in India?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (January 2025 \u2013 September 2026)",
+    "exceptions": "Historical price CAGR calculations may reference data from 2022 onwards; infrastructure project timelines may reference original announcement dates; guidance value history may reference prior revision dates for context"
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "kar.nic.in",
+    "rbi.org.in",
+    "nhb.org.in",
+    "incometax.gov.in",
+    "knightfrank.co.in",
+    "knightfrank.com",
+    "jll.co.in",
+    "jll.com",
+    "anarock.com",
+    "cbre.com",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "savills.in",
+    "propequity.in",
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "thehindubusinessline.com",
+    "moneycontrol.com",
+    "magicbricks.com",
+    "nobroker.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-a3520a91-6af",
+      "title": ".\tBengaluru\tReal\tEstate\tMarket\tReport:\tQ3\t2026\tTrends\tAcross\tRental,\tResale,\tand\tNew Launches",
+      "article_type": "guide",
+      "primary_keyword": "bangalore real estate market graph",
+      "supporting_keywords": [
+        "which area in Bengaluru is best for real estate investment 2026",
+        "Is it a good time to buy property in Bangalore",
+        "Why are property prices rising in Bengaluru"
+      ],
+      "recommended_schema": "Article",
+      "snippet_format": "paragraph",
+      "paa_questions_to_answer": [
+        "Is Bangalore real estate price coming down?",
+        "What is the future of Bangalore real estate?",
+        "Should you buy property in 2026 in Bangalore?",
+        "What is the guidance value of property in Bangalore 2026?",
+        "Will property prices fall in 2026 in India?",
+        "Is Bangalore real estate price coming down?",
+        "What is the future of Bangalore real estate?",
+        "Is Bangalore real estate prices falling?"
+      ],
+      "paa_volumes": {
+        "Is Bangalore real estate price coming down?": 0,
+        "What is the future of Bangalore real estate?": 0,
+        "Should you buy property in 2026 in Bangalore?": 0,
+        "What is the guidance value of property in Bangalore 2026?": 0,
+        "Will property prices fall in 2026 in India?": 0,
+        "Is Bangalore real estate prices falling?": 0
+      },
+      "has_schema_vacuum": false,
+      "aeo_opportunity_score": 0,
+      "est_monthly_searches": 20,
+      "total_capturable_volume": 70,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a direct answer to the query (\u226440 words, exact query phrase as H2). Then full body. Add Article structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "bangalore real estate market graph",
+        "primary_volume": 20,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 20,
+        "total_capturable_volume": 70,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "which area in Bengaluru is best for real estate investment 2026",
+            "volume": 0
+          },
+          {
+            "keyword": "Is it a good time to buy property in Bangalore",
+            "volume": 10
+          },
+          {
+            "keyword": "Why are property prices rising in Bengaluru",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [
+          {
+            "keyword": "is it a good time to buy property in bangalore",
+            "volume": 10,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "is it good time to buy property in bangalore",
+            "volume": 10,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "is it good time to buy flat in bangalore",
+            "volume": 10,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "is it good time to buy house in bangalore",
+            "volume": 10,
+            "volume_range": "<100",
+            "competition": "low"
+          },
+          {
+            "keyword": "is it good to buy flat in bangalore now",
+            "volume": 10,
+            "volume_range": "<100",
+            "competition": "unspecified"
+          }
+        ],
+        "density_targets": {
+          "primary": {
+            "keyword": "bangalore real estate market graph",
+            "target_count": 2,
+            "per_1000_words": 1.5
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "20/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "is it a good time to buy property in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is it good time to buy flat in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is it good time to buy house in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is it good time to buy property in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is it good to buy flat in bangalore now": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is it right time to buy apartment in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is it right time to buy flat in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is it right time to buy house in bangalore": {
+      "avg_monthly_searches": 10,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru real estate market report": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru real estate market report 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru real estate market 2026 forecast": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area in bengaluru is best for real estate investment 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why are property prices rising in bengaluru": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the average property price in bengaluru 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru rental market trends 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bengaluru property market report": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore real estate market graph": {
+      "avg_monthly_searches": 20,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "is bangalore real estate price coming down": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the future of bangalore real estate": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "should you buy property in 2026 in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the guidance value of property in bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "will property prices fall in 2026 in india": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "is bangalore real estate prices falling": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "Is Bangalore real estate price coming down?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the future of Bangalore real estate?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Should you buy property in 2026 in Bangalore?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the guidance value of property in Bangalore 2026?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Will property prices fall in 2026 in India?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "Is Bangalore real estate prices falling?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

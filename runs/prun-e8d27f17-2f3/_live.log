@@ -1,0 +1,146 @@
+[bg] starting orchestrator.run_layer3 args=('prun-e8d27f17-2f3',)
+
+============================================================
+[Pipeline prun-e8d27f17-2f3] Layer 3 (LangGraph + quality loop)
+============================================================
+[layer3_init] fresh-run: 1 planned/draft articles
+  [ok] layer3_init
+[lead_writer] article=art-1505ba80-594 iter=0
+
++- [lead_writer] starting (run=prun-e8d27f17-2f3)
+[lead_writer] Writing: What is a Joint Development Agreement in real estate?
+  SEO brief: schema=Article | format=definition-paragraph | PAA questions=8
+  FAQs to embed: 4
+  AEO article (score 80) has only 4 FAQs — writer will be instructed to generate ≥10
+  [run-scoped] 216 facts -- 216 from doc, 0 supplementary
+  KB facts retrieved: 216
+  Citation stripper: removed 40 markers (1748 clean words vs 1828 raw)
+  [lead_writer] Dropping FAQ duplicating a body heading: 'What are the risks of a joint development agreement?'
+  [lead_writer] Dropping FAQ duplicating a body heading: 'Who pays GST in a joint development agreement?'
+  Hard cap: 1417 body words > 1313 (target 1200, reserving 67 for FAQ) — truncating body
+  Truncated body to 1300 words
+  Semantic coverage: 33% (3 terms, 2 missing: ['how does joint development agreement work', 'joint development agreement tax implications India'])
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  Done: 1367 clean words (target: 1200, raw was 1828)
++- [lead_writer] complete in 83.14s ($0.0194, 0 SERP, 1 LLM)
+  [ok] lead_writer
+
++- [fact_verifier] starting (run=prun-e8d27f17-2f3)
+[fact_verifier] Checking: What is a Joint Development Agreement in real estate?
+  Extracted 11 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  8 sourced / 1 unsourced / 2 conflicting (73% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 27.09s ($0.0180, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-e8d27f17-2f3)
+[brand_auditor] Auditing: What is a Joint Development Agreement in real estate?
+  Readability: 44.0
+  Signals: composite=5.05, em_dashes=0, cites=0
+  SEO compliance: 0.48 (semantic=33%, PAA=88%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 5.38 (signals: 5.05, LLM: 5.6)
++- [brand_auditor] complete in 31.58s ($0.0158, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [rewriter] starting (run=prun-e8d27f17-2f3)
+[rewriter] What is a Joint Development Agreement in real estate? — 3 fact issues, 10 brand issues
+  Citation stripper: removed 0 markers from rewrite
+  [ok] Rewrite complete — 1636 words
++- [rewriter] complete in 28.84s ($0.0125, 0 SERP, 1 LLM)
+  [ok] rewriter
+
++- [fact_verifier] starting (run=prun-e8d27f17-2f3)
+[fact_verifier] Checking: What is a Joint Development Agreement in real estate?
+  Extracted 14 claims to verify
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+  4 sourced / 8 unsourced / 2 conflicting (29% sourced)
+  Warning: fact_citations insert failed: FOREIGN KEY constraint failed
++- [fact_verifier] complete in 32.95s ($0.0203, 0 SERP, 4 LLM)
+  [ok] fact_verifier
+
++- [brand_auditor] starting (run=prun-e8d27f17-2f3)
+[brand_auditor] Auditing: What is a Joint Development Agreement in real estate?
+  Readability: 44.9
+  Signals: composite=5.42, em_dashes=2, cites=0
+  SEO compliance: 0.48 (semantic=33%, PAA=88%, keyword_in_opening=False)
+  Engagement: 6.8 (deterministic=10.0, llm=4.67)
+  Final brand score: 6.25 (signals: 5.42, LLM: 6.8)
++- [brand_auditor] complete in 34.43s ($0.0198, 0 SERP, 2 LLM)
+  [ok] brand_auditor
+  [ok] supervisor
+
++- [meta_tagger] starting (run=prun-e8d27f17-2f3)
+[meta_tagger] Tagging: What is a Joint Development Agreement in real estate?
+  [meta_tagger] title/description need correction: {'title_too_long': False, 'title_too_short': False, 'desc_too_long': False, 'desc_too_short': True, 'keyword_missing_from_title': True}
+  [ok] Meta tagged
++- [meta_tagger] complete in 15.84s ($0.0094, 0 SERP, 2 LLM)
+  [ok] meta_tagger
+  [ok] advance_queue
+
+============================================================
+[Pipeline prun-e8d27f17-2f3] Post-L3: auto-interlink
+============================================================
+[post-L3] Exported 1 articles to data\published_articles\cl-ac4b845e-577
+[post-L3 ingest]   5% — Ingesting articles and extracting phrases...
+[post-L3 ingest]  30% — Chunking 1 article(s)...
+[post-L3 ingest]  50% — Computing chunk embeddings...
+[post-L3 ingest]  65% — Computing article representations...
+[post-L3 ingest]  75% — Finding semantic matches...
+[post-L3 ingest]  85% — Scoring 2 candidate link(s) with LLM...
+[post-L3 ingest] 100% — Complete.
+[post-L3] Ingest complete: new=1 changed=0 unchanged=0 matches=2 anchors_passed=0
+[post-L3] Cluster cl-ac4b845e-577 ready for interlink review.
+[bg] completed orchestrator.run_layer3

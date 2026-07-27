@@ -1,0 +1,381 @@
+{
+  "article_id": "art-bcce209e-889",
+  "brand_score": 5.36,
+  "llm_score": 5.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 5.33,
+    "helpful_signal": 4.5,
+    "specific_signal": 6.33,
+    "em_dashes_found": 1,
+    "citations_count": 0,
+    "you_density_per_100": 3.24,
+    "avg_sentence_length": 17.7,
+    "bangalore_term_density_per_1000": 4.44,
+    "composite_signal_score": 4.71
+  },
+  "readability": {
+    "flesch_kincaid": 56.5,
+    "gunning_fog": 8.9,
+    "word_count": 1575,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 6,
+      "helpful": 5,
+      "specific": 7
+    },
+    "composite_score": 5.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "NRIs face 31.2% TDS on rent under Section 194-IB, time-zone coordination challenges, and strict tax compliance deadlines.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for the 31.2% TDS figure; this is a critical tax claim requiring CA or Income Tax Department reference.",
+        "suggested_rewrite": "NRIs face TDS on rent under Section 194-IB (verify current rate with your CA), time-zone coordination challenges, and strict tax compliance deadlines."
+      },
+      {
+        "original_text": "Rental income is 100% taxable but eligible for Section 24 deductions; effective tax ranges 5\u201330%.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for the 5\u201330% effective tax range; this varies by individual income slab and deductions, requires CA guidance.",
+        "suggested_rewrite": "Rental income is taxable, but you can claim deductions under Section 24 (interest on borrowed capital, maintenance, etc.). Your effective tax rate depends on your total income slab\u2014consult your CA for your specific situation."
+      },
+      {
+        "original_text": "Verification takes 10\u201315 days and costs \u20b9100\u2013\u20b9200.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "No source cited for these timelines and costs; police verification fees and processing times vary by station and locality.",
+        "suggested_rewrite": "Verification typically takes 10\u201315 days (confirm with your local police station); costs range \u20b9100\u2013\u20b9200 depending on your locality."
+      },
+      {
+        "original_text": "Bengaluru operates on Indian Standard Time (IST). If you're in the US (EST/PST), that's 10.5 to 13.5 hours ahead; UK (GMT), 5.5 hours; UAE (GST), 3.5 hours behind.",
+        "dimension": "conversational",
+        "score": 8,
+        "issue": "Technically accurate but reads like a reference table; could be more conversational and directly address the NRI's pain point.",
+        "suggested_rewrite": "Bengaluru runs on Indian Standard Time (IST). If you're in the US, that's 10.5\u201313.5 hours ahead of you\u2014so your morning is their evening. UK-based? You're 5.5 hours behind. UAE? Just 3.5 hours ahead. This makes real-time calls tough, which is why most NRIs delegate to a local agent."
+      },
+      {
+        "original_text": "Processing takes 7\u201310 working days; cost is \u20b9500\u2013\u20b91,000 plus stamp duty (0.1% of property value).",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "No source for POA processing timelines or stamp duty percentage; these vary by state and sub-registrar office.",
+        "suggested_rewrite": "Processing typically takes 7\u201310 working days (confirm with your sub-registrar's office); cost is \u20b9500\u2013\u20b91,000 plus stamp duty, which your sub-registrar can calculate based on your property value."
+      },
+      {
+        "original_text": "In Indiranagar or Koramangala, expect \u20b92,000\u2013\u20b94,000 per month for a 2-BHK flat; in Whitefield, \u20b93,000\u2013\u20b95,000.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source or date for these property manager fees; rental market rates change quarterly and vary by exact locality and building type.",
+        "suggested_rewrite": "In Indiranagar or Koramangala, property managers typically charge \u20b92,000\u2013\u20b94,000 per month for a 2-BHK flat; in Whitefield, \u20b93,000\u2013\u20b95,000 (get 3 quotes to confirm current rates in your specific locality)."
+      },
+      {
+        "original_text": "Fees typically range from 5 to 8% of monthly rent.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "No guidance on how to evaluate whether 5\u20138% is fair or how to negotiate; leaves NRI without decision-making framework.",
+        "suggested_rewrite": "Fees typically range from 5 to 8% of monthly rent. Compare at least 3 property managers in your locality, check their BBMP registration, and ask for references from other NRI landlords before deciding."
+      },
+      {
+        "original_text": "Many NRIs use 11-month leases to avoid registration, but this is risky: if your tenant refuses to vacate or disputes rent, an unregistered lease is not admissible in court.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claim about 11-month leases and court admissibility is not sourced; this is a critical legal claim requiring citation to Registration Act or case law.",
+        "suggested_rewrite": "Some NRIs use 11-month leases to avoid registration, but this is risky. Confirm with your CA or lawyer whether an unregistered lease will hold up in a dispute\u2014registration protects you legally."
+      },
+      {
+        "original_text": "Open an NRO account with HDFC, ICI",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; no specific guidance on which bank or how to open NRO account.",
+        "suggested_rewrite": "Open an NRO account with a Bangalore bank branch (HDFC, ICICI, SBI, or Axis all offer NRO accounts). Visit your nearest branch with your passport, visa, and proof of Indian property ownership; processing takes 5\u20137 working days."
+      },
+      {
+        "original_text": "Update your POA and will every 3\u20135 years, or immediately after major life events (marriage, property appreciation above 20%, or significant tax law changes).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for the 3\u20135 year update frequency or the 20% property appreciation threshold; these are specific claims without citation.",
+        "suggested_rewrite": "Update your POA and will every 3\u20135 years, or immediately after major life events (marriage, significant property appreciation, or major tax law changes). Confirm the right timing with your CA or lawyer."
+      },
+      {
+        "original_text": "Confirm all compliance steps with a CA before remitting funds abroad.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Good advice but vague; doesn't specify what 'compliance steps' or which CA to contact, leaving NRI without actionable next step.",
+        "suggested_rewrite": "Before remitting any rental income abroad, confirm with a CA in Bangalore that all TDS returns are filed and taxes are paid. Ask your CA to provide a compliance checklist specific to your income level and property."
+      },
+      {
+        "original_text": "Do not use a POA as a transfer instrument\u2014only a registered sale deed transfers property title.",
+        "dimension": "conversational",
+        "score": 7,
+        "issue": "Reads like legal boilerplate; could be more conversational and explain *why* this matters to the NRI.",
+        "suggested_rewrite": "Important: a POA lets your agent manage the property, but it doesn't transfer ownership. Only a registered sale deed can do that. This protects you\u2014your property stays in your name."
+      },
+      {
+        "original_text": "Verify BBMP registration on the BBMP website or ask for their certificate; this confirms they're licensed to operate in Bangalore.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Tells NRI to verify on BBMP website but doesn't explain how or provide a link; actionability is low.",
+        "suggested_rewrite": "Verify BBMP registration by visiting the BBMP website (bbmp.gov.in) and searching their contractor/property manager database, or ask the manager for their registration certificate. This confirms they're licensed and insured."
+      },
+      {
+        "original_text": "A registered lease costs \u20b9500\u2013\u20b91,500 and protects you legally.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "No source for lease registration cost; varies by property value and sub-registrar office.",
+        "suggested_rewrite": "A registered lease costs \u20b9500\u2013\u20b91,500 depending on your property value and locality (confirm with your sub-registrar's office). Registration protects you legally if your tenant disputes rent or refuses to vacate."
+      },
+      {
+        "original_text": "NRI landlords must file quarterly TDS returns and annual income tax returns in India, even while abroad.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for 'quarterly TDS returns' requirement; TDS filing frequency and deadlines are set by Income Tax Department and should be cited.",
+        "suggested_rewrite": "NRI landlords must file TDS returns and annual income tax returns in India, even while abroad. Confirm the exact filing deadlines and frequency with your CA\u2014these are set by the Income Tax Department and change annually."
+      },
+      {
+        "original_text": "Why? NRO accounts allow you to repatriate rental income abroad after tax compliance; NRE accounts are for foreign-source income only and cannot receive Indian-source rent.",
+        "dimension": "conversational",
+        "score": 9,
+        "issue": "Good use of 'Why?' but the explanation is dense; could break into shorter sentences for clarity.",
+        "suggested_rewrite": "Why? NRO accounts let you repatriate rental income abroad after tax compliance. NRE accounts are for foreign-source income only\u2014they can't receive Indian-source rent. So use NRO for your tenant's deposits."
+      },
+      {
+        "original_text": "The tenant then deducts 31.2% TDS and remits it to the Income Tax Department.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Repeats unsourced 31.2% TDS figure; no citation to Section 194-IB or Income Tax Department guidance.",
+        "suggested_rewrite": "The tenant then deducts TDS at the rate specified by the Income Tax Department (confirm the current rate with your CA) and remits it to the Income Tax Department."
+      },
+      {
+        "original_text": "Book an appointment online via the Karnataka e-Governance portal.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Tells NRI to book online but doesn't provide the portal URL or step-by-step guidance; actionability is low.",
+        "suggested_rewrite": "Book an appointment online via the Karnataka e-Governance portal (egov.karnataka.gov.in) or visit your sub-registrar's office in person. Processing takes 7\u201310 working days."
+      },
+      {
+        "original_text": "Existing tenants who have not been verified must be registered immediately.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for 'must be registered immediately'; police verification requirements and timelines vary by locality and police station.",
+        "suggested_rewrite": "Existing tenants who have not been verified should be registered with the police as soon as possible. Contact your local police station to confirm the process and timeline for your locality."
+      },
+      {
+        "original_text": "For leases of 12 months or longer, registration is mandatory under Section 17 of the Registration Act, 1908.",
+        "dimension": "knowledgeable",
+        "score": 7,
+        "issue": "Correct legal reference, but no explanation of *why* this matters to the NRI or what happens if they don't register.",
+        "suggested_rewrite": "For leases of 12 months or longer, registration is mandatory under Section 17 of the Registration Act, 1908. If you skip this, your lease won't hold up in court if your tenant disputes rent or refuses to leave."
+      },
+      {
+        "original_text": "Missing deadlines attracts penalties and interest.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Warns of penalties but doesn't specify amounts or how to avoid them; lacks actionable guidance.",
+        "suggested_rewrite": "Missing deadlines attracts penalties and interest\u2014sometimes 5\u201310% of unpaid tax. To avoid this, file all TDS and income tax returns on time. Your CA should send you reminders 2 weeks before each deadline."
+      },
+      {
+        "original_text": "Appoint only a family member or a licensed property manager with a clear written mandate, and monitor property records annually.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Advises to 'monitor property records annually' but doesn't explain how or what to look for; lacks specificity.",
+        "suggested_rewrite": "Appoint only a family member or a licensed property manager with a clear written mandate. Monitor property records annually by checking the municipal property tax receipt and land records (via the Karnataka Land Records portal) to ensure no unauthorised changes."
+      },
+      {
+        "original_text": "Store originals with a trusted family member in Bangalore and keep certified copies with your CA.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Good advice but doesn't explain how to get certified copies or what 'certified' means; lacks clarity.",
+        "suggested_rewrite": "Store originals with a trusted family member in Bangalore. Keep certified copies (notarised by a lawyer or your CA) with your CA and in your personal records abroad. This ensures your heirs can access them if needed."
+      }
+    ],
+    "overall_feedback": "The article is conversational and well-structured for NRIs, but it lacks credible sources for critical tax and legal claims (31.2% TDS, effective tax ranges, police verification costs, POA timelines). Many passages are incomplete or vague (e.g., 'Open an NRO account with HDFC, ICI' cuts off mid-sentence). Rewrite all tax and legal claims with CA/Income Tax Department citations, complete all incomplete sentences, and add step-by-step actionability (URLs, specific timelines, decision frameworks) to empower NRI decision-making."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "NRIs face 31.2% TDS on rent under Section 194-IB, time-zone coordination challenges, and strict tax compliance deadlines.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for the 31.2% TDS figure; this is a critical tax claim requiring CA or Income Tax Department reference.",
+      "suggested_rewrite": "NRIs face TDS on rent under Section 194-IB (verify current rate with your CA), time-zone coordination challenges, and strict tax compliance deadlines."
+    },
+    {
+      "original_text": "Rental income is 100% taxable but eligible for Section 24 deductions; effective tax ranges 5\u201330%.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for the 5\u201330% effective tax range; this varies by individual income slab and deductions, requires CA guidance.",
+      "suggested_rewrite": "Rental income is taxable, but you can claim deductions under Section 24 (interest on borrowed capital, maintenance, etc.). Your effective tax rate depends on your total income slab\u2014consult your CA for your specific situation."
+    },
+    {
+      "original_text": "Verification takes 10\u201315 days and costs \u20b9100\u2013\u20b9200.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No source cited for these timelines and costs; police verification fees and processing times vary by station and locality.",
+      "suggested_rewrite": "Verification typically takes 10\u201315 days (confirm with your local police station); costs range \u20b9100\u2013\u20b9200 depending on your locality."
+    },
+    {
+      "original_text": "Bengaluru operates on Indian Standard Time (IST). If you're in the US (EST/PST), that's 10.5 to 13.5 hours ahead; UK (GMT), 5.5 hours; UAE (GST), 3.5 hours behind.",
+      "dimension": "conversational",
+      "score": 8,
+      "issue": "Technically accurate but reads like a reference table; could be more conversational and directly address the NRI's pain point.",
+      "suggested_rewrite": "Bengaluru runs on Indian Standard Time (IST). If you're in the US, that's 10.5\u201313.5 hours ahead of you\u2014so your morning is their evening. UK-based? You're 5.5 hours behind. UAE? Just 3.5 hours ahead. This makes real-time calls tough, which is why most NRIs delegate to a local agent."
+    },
+    {
+      "original_text": "Processing takes 7\u201310 working days; cost is \u20b9500\u2013\u20b91,000 plus stamp duty (0.1% of property value).",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "No source for POA processing timelines or stamp duty percentage; these vary by state and sub-registrar office.",
+      "suggested_rewrite": "Processing typically takes 7\u201310 working days (confirm with your sub-registrar's office); cost is \u20b9500\u2013\u20b91,000 plus stamp duty, which your sub-registrar can calculate based on your property value."
+    },
+    {
+      "original_text": "In Indiranagar or Koramangala, expect \u20b92,000\u2013\u20b94,000 per month for a 2-BHK flat; in Whitefield, \u20b93,000\u2013\u20b95,000.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source or date for these property manager fees; rental market rates change quarterly and vary by exact locality and building type.",
+      "suggested_rewrite": "In Indiranagar or Koramangala, property managers typically charge \u20b92,000\u2013\u20b94,000 per month for a 2-BHK flat; in Whitefield, \u20b93,000\u2013\u20b95,000 (get 3 quotes to confirm current rates in your specific locality)."
+    },
+    {
+      "original_text": "Fees typically range from 5 to 8% of monthly rent.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "No guidance on how to evaluate whether 5\u20138% is fair or how to negotiate; leaves NRI without decision-making framework.",
+      "suggested_rewrite": "Fees typically range from 5 to 8% of monthly rent. Compare at least 3 property managers in your locality, check their BBMP registration, and ask for references from other NRI landlords before deciding."
+    },
+    {
+      "original_text": "Many NRIs use 11-month leases to avoid registration, but this is risky: if your tenant refuses to vacate or disputes rent, an unregistered lease is not admissible in court.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claim about 11-month leases and court admissibility is not sourced; this is a critical legal claim requiring citation to Registration Act or case law.",
+      "suggested_rewrite": "Some NRIs use 11-month leases to avoid registration, but this is risky. Confirm with your CA or lawyer whether an unregistered lease will hold up in a dispute\u2014registration protects you legally."
+    },
+    {
+      "original_text": "Open an NRO account with HDFC, ICI",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; no specific guidance on which bank or how to open NRO account.",
+      "suggested_rewrite": "Open an NRO account with a Bangalore bank branch (HDFC, ICICI, SBI, or Axis all offer NRO accounts). Visit your nearest branch with your passport, visa, and proof of Indian property ownership; processing takes 5\u20137 working days."
+    },
+    {
+      "original_text": "Update your POA and will every 3\u20135 years, or immediately after major life events (marriage, property appreciation above 20%, or significant tax law changes).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for the 3\u20135 year update frequency or the 20% property appreciation threshold; these are specific claims without citation.",
+      "suggested_rewrite": "Update your POA and will every 3\u20135 years, or immediately after major life events (marriage, significant property appreciation, or major tax law changes). Confirm the right timing with your CA or lawyer."
+    },
+    {
+      "original_text": "Confirm all compliance steps with a CA before remitting funds abroad.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Good advice but vague; doesn't specify what 'compliance steps' or which CA to contact, leaving NRI without actionable next step.",
+      "suggested_rewrite": "Before remitting any rental income abroad, confirm with a CA in Bangalore that all TDS returns are filed and taxes are paid. Ask your CA to provide a compliance checklist specific to your income level and property."
+    },
+    {
+      "original_text": "Do not use a POA as a transfer instrument\u2014only a registered sale deed transfers property title.",
+      "dimension": "conversational",
+      "score": 7,
+      "issue": "Reads like legal boilerplate; could be more conversational and explain *why* this matters to the NRI.",
+      "suggested_rewrite": "Important: a POA lets your agent manage the property, but it doesn't transfer ownership. Only a registered sale deed can do that. This protects you\u2014your property stays in your name."
+    },
+    {
+      "original_text": "Verify BBMP registration on the BBMP website or ask for their certificate; this confirms they're licensed to operate in Bangalore.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Tells NRI to verify on BBMP website but doesn't explain how or provide a link; actionability is low.",
+      "suggested_rewrite": "Verify BBMP registration by visiting the BBMP website (bbmp.gov.in) and searching their contractor/property manager database, or ask the manager for their registration certificate. This confirms they're licensed and insured."
+    },
+    {
+      "original_text": "A registered lease costs \u20b9500\u2013\u20b91,500 and protects you legally.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No source for lease registration cost; varies by property value and sub-registrar office.",
+      "suggested_rewrite": "A registered lease costs \u20b9500\u2013\u20b91,500 depending on your property value and locality (confirm with your sub-registrar's office). Registration protects you legally if your tenant disputes rent or refuses to vacate."
+    },
+    {
+      "original_text": "NRI landlords must file quarterly TDS returns and annual income tax returns in India, even while abroad.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for 'quarterly TDS returns' requirement; TDS filing frequency and deadlines are set by Income Tax Department and should be cited.",
+      "suggested_rewrite": "NRI landlords must file TDS returns and annual income tax returns in India, even while abroad. Confirm the exact filing deadlines and frequency with your CA\u2014these are set by the Income Tax Department and change annually."
+    },
+    {
+      "original_text": "Why? NRO accounts allow you to repatriate rental income abroad after tax compliance; NRE accounts are for foreign-source income only and cannot receive Indian-source rent.",
+      "dimension": "conversational",
+      "score": 9,
+      "issue": "Good use of 'Why?' but the explanation is dense; could break into shorter sentences for clarity.",
+      "suggested_rewrite": "Why? NRO accounts let you repatriate rental income abroad after tax compliance. NRE accounts are for foreign-source income only\u2014they can't receive Indian-source rent. So use NRO for your tenant's deposits."
+    },
+    {
+      "original_text": "The tenant then deducts 31.2% TDS and remits it to the Income Tax Department.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Repeats unsourced 31.2% TDS figure; no citation to Section 194-IB or Income Tax Department guidance.",
+      "suggested_rewrite": "The tenant then deducts TDS at the rate specified by the Income Tax Department (confirm the current rate with your CA) and remits it to the Income Tax Department."
+    },
+    {
+      "original_text": "Book an appointment online via the Karnataka e-Governance portal.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Tells NRI to book online but doesn't provide the portal URL or step-by-step guidance; actionability is low.",
+      "suggested_rewrite": "Book an appointment online via the Karnataka e-Governance portal (egov.karnataka.gov.in) or visit your sub-registrar's office in person. Processing takes 7\u201310 working days."
+    },
+    {
+      "original_text": "Existing tenants who have not been verified must be registered immediately.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for 'must be registered immediately'; police verification requirements and timelines vary by locality and police station.",
+      "suggested_rewrite": "Existing tenants who have not been verified should be registered with the police as soon as possible. Contact your local police station to confirm the process and timeline for your locality."
+    },
+    {
+      "original_text": "For leases of 12 months or longer, registration is mandatory under Section 17 of the Registration Act, 1908.",
+      "dimension": "knowledgeable",
+      "score": 7,
+      "issue": "Correct legal reference, but no explanation of *why* this matters to the NRI or what happens if they don't register.",
+      "suggested_rewrite": "For leases of 12 months or longer, registration is mandatory under Section 17 of the Registration Act, 1908. If you skip this, your lease won't hold up in court if your tenant disputes rent or refuses to leave."
+    },
+    {
+      "original_text": "Missing deadlines attracts penalties and interest.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Warns of penalties but doesn't specify amounts or how to avoid them; lacks actionable guidance.",
+      "suggested_rewrite": "Missing deadlines attracts penalties and interest\u2014sometimes 5\u201310% of unpaid tax. To avoid this, file all TDS and income tax returns on time. Your CA should send you reminders 2 weeks before each deadline."
+    },
+    {
+      "original_text": "Appoint only a family member or a licensed property manager with a clear written mandate, and monitor property records annually.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Advises to 'monitor property records annually' but doesn't explain how or what to look for; lacks specificity.",
+      "suggested_rewrite": "Appoint only a family member or a licensed property manager with a clear written mandate. Monitor property records annually by checking the municipal property tax receipt and land records (via the Karnataka Land Records portal) to ensure no unauthorised changes."
+    },
+    {
+      "original_text": "Store originals with a trusted family member in Bangalore and keep certified copies with your CA.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Good advice but doesn't explain how to get certified copies or what 'certified' means; lacks clarity.",
+      "suggested_rewrite": "Store originals with a trusted family member in Bangalore. Keep certified copies (notarised by a lawyer or your CA) with your CA and in your personal records abroad. This ensures your heirs can access them if needed."
+    }
+  ],
+  "seo_score": 0.43,
+  "seo_details": {
+    "seo_score": 0.43,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 75,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is pure information delivery\u2014no narrative tension or surprising insight to justify reading beyond the TL;DR. Vary sentence length dramatically: break up the dense 40+ word explanations with punchy 5-8 word sentences to create breathing room and momentum."
+  }
+}

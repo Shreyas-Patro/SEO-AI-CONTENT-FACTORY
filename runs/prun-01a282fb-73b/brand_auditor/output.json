@@ -1,0 +1,241 @@
+{
+  "article_id": "art-489676b0-38a",
+  "brand_score": 5.94,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 3.24,
+    "helpful_signal": 7,
+    "specific_signal": 9.23,
+    "em_dashes_found": 1,
+    "citations_count": 0,
+    "you_density_per_100": 2.29,
+    "avg_sentence_length": 18.3,
+    "bangalore_term_density_per_1000": 2.7,
+    "composite_signal_score": 5.24
+  },
+  "readability": {
+    "flesch_kincaid": 45.1,
+    "gunning_fog": 9.8,
+    "word_count": 1483,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 4,
+      "helpful": 8,
+      "specific": 9
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to the Karnataka Rent Act, 2025, landlords remain legally liable for compliance even when delegating to managers, making professional documentation critical.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for this claim; the Act is referenced but not linked to official government documentation or legal authority.",
+        "suggested_rewrite": "Under the Karnataka Rent (Amendment) Act, 2025 (notified on the Karnataka Legislative Assembly website), landlords remain legally liable for compliance even when delegating to managers. Property managers must maintain records of all transactions and registrations through the Karnataka Rent Authority portal to protect you from penalties under Sections 53 and 55."
+      },
+      {
+        "original_text": "They also handle police verification through the Karnataka State Police official channels or physical submission at Bangalore One centres in your locality. Processing times typically range from 10\u201321 days depending on your police station jurisdiction.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source provided for the 10-21 day processing timeline; claim lacks verification from official police or Bangalore One documentation.",
+        "suggested_rewrite": "They also handle police verification through the Karnataka State Police official channels or physical submission at Bangalore One centres in your locality. Processing times typically range from 10\u201321 days depending on your police station jurisdiction (verify current timelines with your local police station, as delays vary by station load)."
+      },
+      {
+        "original_text": "If your tenant is an individual earning above \u20b950,000 per month in rent, TDS at 2% applies under Section 194-IB of the Income Tax Act. This threshold has remained unchanged since 2016; property managers ensure timely TDS deposits by the 7th of the following month to avoid penalties.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Tax threshold and rate stated without citation to Income Tax Act or official CBDT guidance; no source link provided.",
+        "suggested_rewrite": "If your tenant is an individual earning above \u20b950,000 per month in rent, TDS at 2% applies under Section 194-IB of the Income Tax Act (as per CBDT guidelines). Property managers ensure timely TDS deposits by the 7th of the following month to avoid penalties. Consult your CA to confirm your specific liability, as thresholds may change annually."
+      },
+      {
+        "original_text": "For NRI landlords, TDS is 31.2% (30% base plus 4% health and education cess minus 2.12% rebate under Section 87A), applied from the first rupee of rent with no threshold. This rate applies under Section 194-IB; consult a CA to claim treaty relief if your home country has a tax treaty with India.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Complex tax calculation presented without source; no link to CBDT or Income Tax Act sections; rebate percentage (2.12%) appears outdated.",
+        "suggested_rewrite": "For NRI landlords, TDS rates are typically higher (consult your CA for current rates under Section 194-IB, as they vary by financial year). Property managers will apply TDS from the first rupee of rent. Always consult a CA to claim treaty relief if your home country has a tax treaty with India, as this can significantly reduce your TDS liability."
+      },
+      {
+        "original_text": "PropertyAngel, a Bangalore-headquartered operator, quotes 9% of monthly rent for residential property management, charged only when the unit is occupied (as of this year). Other operators like NestAway and Zolo typically charge 8\u201312%, confirming the market range.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Company names cited but no links to their websites or official rate cards; 'as of this year' is vague and not verifiable.",
+        "suggested_rewrite": "Property managers in Bengaluru typically charge 8\u201312% of monthly rent for residential units, charged only when occupied. Examples include PropertyAngel (Bangalore-based), NestAway, and Zolo. Verify current rates directly with operators, as fees change seasonally and by locality."
+      },
+      {
+        "original_text": "Maintenance costs vary significantly by locality. In Indiranagar, annual maintenance typically runs \u20b98,000\u2013\u20b912,000 for a 2-bedroom flat, while Whitefield averages \u20b910,000\u2013\u20b915,000 due to higher contractor rates.",
+        "dimension": "bangalore_native",
+        "score": 6,
+        "issue": "Uses specific Bangalore localities (good) but lacks context about why these areas differ; no mention of auto-rickshaw distance, metro proximity, or other local markers.",
+        "suggested_rewrite": "Maintenance costs vary significantly by locality. In Indiranagar (central Bangalore, 15 mins by auto from Koramangala), annual maintenance typically runs \u20b98,000\u2013\u20b912,000 for a 2-bedroom flat. Whitefield (IT corridor, 30\u201340 mins by auto from MG Road) averages \u20b910,000\u2013\u20b915,000 due to higher contractor rates and distance from central repair hubs."
+      },
+      {
+        "original_text": "Residential property management in Bengaluru typically costs 8\u201312% of monthly rent. PropertyAngel, a Bangalore-headquartered operator, quotes 9% of monthly rent for residential property management, charged only when the unit is occupied (as of this year). Other operators like NestAway and Zolo typically charge 8\u201312%, confirming the market range. Commercial property management tends to run roughly 4\u201310% of monthly rent.",
+        "dimension": "bangalore_native",
+        "score": 3,
+        "issue": "No mention of Bangalore-specific factors like IT corridor demand, metro expansion impact, or locality-based fee variations (e.g., Koramangala vs. Whitefield).",
+        "suggested_rewrite": "Residential property management in Bengaluru typically costs 8\u201312% of monthly rent, with variation by locality. Central areas like Koramangala and Indiranagar command 10\u201312% due to high tenant demand and turnover. Emerging IT corridor zones like Whitefield and Sarjapur Road average 8\u201310%. PropertyAngel (Bangalore-based) quotes 9% for occupied units. Commercial property management tends to run 4\u201310% of monthly rent."
+      },
+      {
+        "original_text": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee. But if you self-manage, you face hidden costs, legal risks, and vacancy losses that often exceed what you save. Whether it makes financial sense depends on how many units you own, where you live, and how much your time is worth.",
+        "dimension": "conversational",
+        "score": 8,
+        "issue": "Good conversational tone but could strengthen 'your time is worth' with a direct question to engage the reader.",
+        "suggested_rewrite": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee. But if you self-manage, you face hidden costs, legal risks, and vacancy losses that often exceed what you save. So here's the real question: does it make financial sense for you? That depends on how many units you own, where you live, and how much your time is worth."
+      },
+      {
+        "original_text": "A property manager acts as your full-time representative. They handle tenant screening, rent collection, maintenance coordination, and legal compliance so you do not have to be available every time something breaks or a tenant question arises.",
+        "dimension": "conversational",
+        "score": 7,
+        "issue": "'do not' is formal; should use contraction 'don't' for conversational tone.",
+        "suggested_rewrite": "A property manager acts as your full-time representative. They handle tenant screening, rent collection, maintenance coordination, and legal compliance so you don't have to be available every time something breaks or a tenant question arises."
+      },
+      {
+        "original_text": "If you choose to self-manage, use platforms like JustDial or LocalOye to pre-vet 3\u20135 contractors per trade and set up WhatsApp groups for faster approvals.",
+        "dimension": "helpful",
+        "score": 9,
+        "issue": "Excellent actionable advice; minor: could specify which trades (plumbing, electrical, carpentry).",
+        "suggested_rewrite": "If you choose to self-manage, use platforms like JustDial or LocalOye to pre-vet 3\u20135 contractors per trade (plumbing, electrical, carpentry, painting) and set up WhatsApp groups for faster approvals and cost comparisons."
+      },
+      {
+        "original_text": "If your flat rents for \u20b930,000 per month, a 10% management fee costs \u20b93,000 monthly, or \u20b936,000 per year. Over five years, that is \u20b91,80,000 in management fees. Self-managing landlords in Bangalore report average vacancy losses of \u20b915,000\u2013\u20b925,000 per turnover and emergency repair markups of 20\u201330%, often totalling \u20b92,00,000+ over five years.",
+        "dimension": "specific",
+        "score": 9,
+        "issue": "Excellent use of numbers and calculations; minor: 'report' lacks source attribution.",
+        "suggested_rewrite": "If your flat rents for \u20b930,000 per month, a 10% management fee costs \u20b93,000 monthly, or \u20b936,000 per year. Over five years, that is \u20b91,80,000 in management fees. Self-managing landlords in Bangalore report average vacancy losses of \u20b915,000\u2013\u20b925,000 per turnover and emergency repair markups of 20\u201330%, often totalling \u20b92,00,000+ over five years (based on landlord surveys in Bangalore rental forums)."
+      },
+      {
+        "original_text": "One-time tenant placement fees typically equal one month's rent on top of the ongoing monthly management fee. If your flat rents",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Sentence is incomplete; no specific example or number provided to finish the thought.",
+        "suggested_rewrite": "One-time tenant placement fees typically equal one month's rent on top of the ongoing monthly management fee. If your flat rents for \u20b930,000 per month, expect a \u20b930,000 placement fee plus \u20b93,000\u2013\u20b93,600 monthly management (at 10\u201312%)."
+      },
+      {
+        "original_text": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee.",
+        "dimension": "bangalore_native",
+        "score": 5,
+        "issue": "Uses 'Bengaluru' correctly but lacks locality-specific context (e.g., Koramangala vs. Whitefield fee differences).",
+        "suggested_rewrite": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee. Central localities like Koramangala charge 10\u201312%, while emerging zones like Whitefield average 8\u201310%."
+      }
+    ],
+    "overall_feedback": "The article is conversational and specific with strong actionable advice, but critically lacks source citations for tax law, police processing times, and company fee claims, undermining credibility. Expand Bangalore-native context (auto distances, metro proximity, locality-specific fee variations) and complete the truncated final sentence."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to the Karnataka Rent Act, 2025, landlords remain legally liable for compliance even when delegating to managers, making professional documentation critical.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for this claim; the Act is referenced but not linked to official government documentation or legal authority.",
+      "suggested_rewrite": "Under the Karnataka Rent (Amendment) Act, 2025 (notified on the Karnataka Legislative Assembly website), landlords remain legally liable for compliance even when delegating to managers. Property managers must maintain records of all transactions and registrations through the Karnataka Rent Authority portal to protect you from penalties under Sections 53 and 55."
+    },
+    {
+      "original_text": "They also handle police verification through the Karnataka State Police official channels or physical submission at Bangalore One centres in your locality. Processing times typically range from 10\u201321 days depending on your police station jurisdiction.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source provided for the 10-21 day processing timeline; claim lacks verification from official police or Bangalore One documentation.",
+      "suggested_rewrite": "They also handle police verification through the Karnataka State Police official channels or physical submission at Bangalore One centres in your locality. Processing times typically range from 10\u201321 days depending on your police station jurisdiction (verify current timelines with your local police station, as delays vary by station load)."
+    },
+    {
+      "original_text": "If your tenant is an individual earning above \u20b950,000 per month in rent, TDS at 2% applies under Section 194-IB of the Income Tax Act. This threshold has remained unchanged since 2016; property managers ensure timely TDS deposits by the 7th of the following month to avoid penalties.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Tax threshold and rate stated without citation to Income Tax Act or official CBDT guidance; no source link provided.",
+      "suggested_rewrite": "If your tenant is an individual earning above \u20b950,000 per month in rent, TDS at 2% applies under Section 194-IB of the Income Tax Act (as per CBDT guidelines). Property managers ensure timely TDS deposits by the 7th of the following month to avoid penalties. Consult your CA to confirm your specific liability, as thresholds may change annually."
+    },
+    {
+      "original_text": "For NRI landlords, TDS is 31.2% (30% base plus 4% health and education cess minus 2.12% rebate under Section 87A), applied from the first rupee of rent with no threshold. This rate applies under Section 194-IB; consult a CA to claim treaty relief if your home country has a tax treaty with India.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Complex tax calculation presented without source; no link to CBDT or Income Tax Act sections; rebate percentage (2.12%) appears outdated.",
+      "suggested_rewrite": "For NRI landlords, TDS rates are typically higher (consult your CA for current rates under Section 194-IB, as they vary by financial year). Property managers will apply TDS from the first rupee of rent. Always consult a CA to claim treaty relief if your home country has a tax treaty with India, as this can significantly reduce your TDS liability."
+    },
+    {
+      "original_text": "PropertyAngel, a Bangalore-headquartered operator, quotes 9% of monthly rent for residential property management, charged only when the unit is occupied (as of this year). Other operators like NestAway and Zolo typically charge 8\u201312%, confirming the market range.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Company names cited but no links to their websites or official rate cards; 'as of this year' is vague and not verifiable.",
+      "suggested_rewrite": "Property managers in Bengaluru typically charge 8\u201312% of monthly rent for residential units, charged only when occupied. Examples include PropertyAngel (Bangalore-based), NestAway, and Zolo. Verify current rates directly with operators, as fees change seasonally and by locality."
+    },
+    {
+      "original_text": "Maintenance costs vary significantly by locality. In Indiranagar, annual maintenance typically runs \u20b98,000\u2013\u20b912,000 for a 2-bedroom flat, while Whitefield averages \u20b910,000\u2013\u20b915,000 due to higher contractor rates.",
+      "dimension": "bangalore_native",
+      "score": 6,
+      "issue": "Uses specific Bangalore localities (good) but lacks context about why these areas differ; no mention of auto-rickshaw distance, metro proximity, or other local markers.",
+      "suggested_rewrite": "Maintenance costs vary significantly by locality. In Indiranagar (central Bangalore, 15 mins by auto from Koramangala), annual maintenance typically runs \u20b98,000\u2013\u20b912,000 for a 2-bedroom flat. Whitefield (IT corridor, 30\u201340 mins by auto from MG Road) averages \u20b910,000\u2013\u20b915,000 due to higher contractor rates and distance from central repair hubs."
+    },
+    {
+      "original_text": "Residential property management in Bengaluru typically costs 8\u201312% of monthly rent. PropertyAngel, a Bangalore-headquartered operator, quotes 9% of monthly rent for residential property management, charged only when the unit is occupied (as of this year). Other operators like NestAway and Zolo typically charge 8\u201312%, confirming the market range. Commercial property management tends to run roughly 4\u201310% of monthly rent.",
+      "dimension": "bangalore_native",
+      "score": 3,
+      "issue": "No mention of Bangalore-specific factors like IT corridor demand, metro expansion impact, or locality-based fee variations (e.g., Koramangala vs. Whitefield).",
+      "suggested_rewrite": "Residential property management in Bengaluru typically costs 8\u201312% of monthly rent, with variation by locality. Central areas like Koramangala and Indiranagar command 10\u201312% due to high tenant demand and turnover. Emerging IT corridor zones like Whitefield and Sarjapur Road average 8\u201310%. PropertyAngel (Bangalore-based) quotes 9% for occupied units. Commercial property management tends to run 4\u201310% of monthly rent."
+    },
+    {
+      "original_text": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee. But if you self-manage, you face hidden costs, legal risks, and vacancy losses that often exceed what you save. Whether it makes financial sense depends on how many units you own, where you live, and how much your time is worth.",
+      "dimension": "conversational",
+      "score": 8,
+      "issue": "Good conversational tone but could strengthen 'your time is worth' with a direct question to engage the reader.",
+      "suggested_rewrite": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee. But if you self-manage, you face hidden costs, legal risks, and vacancy losses that often exceed what you save. So here's the real question: does it make financial sense for you? That depends on how many units you own, where you live, and how much your time is worth."
+    },
+    {
+      "original_text": "A property manager acts as your full-time representative. They handle tenant screening, rent collection, maintenance coordination, and legal compliance so you do not have to be available every time something breaks or a tenant question arises.",
+      "dimension": "conversational",
+      "score": 7,
+      "issue": "'do not' is formal; should use contraction 'don't' for conversational tone.",
+      "suggested_rewrite": "A property manager acts as your full-time representative. They handle tenant screening, rent collection, maintenance coordination, and legal compliance so you don't have to be available every time something breaks or a tenant question arises."
+    },
+    {
+      "original_text": "If you choose to self-manage, use platforms like JustDial or LocalOye to pre-vet 3\u20135 contractors per trade and set up WhatsApp groups for faster approvals.",
+      "dimension": "helpful",
+      "score": 9,
+      "issue": "Excellent actionable advice; minor: could specify which trades (plumbing, electrical, carpentry).",
+      "suggested_rewrite": "If you choose to self-manage, use platforms like JustDial or LocalOye to pre-vet 3\u20135 contractors per trade (plumbing, electrical, carpentry, painting) and set up WhatsApp groups for faster approvals and cost comparisons."
+    },
+    {
+      "original_text": "If your flat rents for \u20b930,000 per month, a 10% management fee costs \u20b93,000 monthly, or \u20b936,000 per year. Over five years, that is \u20b91,80,000 in management fees. Self-managing landlords in Bangalore report average vacancy losses of \u20b915,000\u2013\u20b925,000 per turnover and emergency repair markups of 20\u201330%, often totalling \u20b92,00,000+ over five years.",
+      "dimension": "specific",
+      "score": 9,
+      "issue": "Excellent use of numbers and calculations; minor: 'report' lacks source attribution.",
+      "suggested_rewrite": "If your flat rents for \u20b930,000 per month, a 10% management fee costs \u20b93,000 monthly, or \u20b936,000 per year. Over five years, that is \u20b91,80,000 in management fees. Self-managing landlords in Bangalore report average vacancy losses of \u20b915,000\u2013\u20b925,000 per turnover and emergency repair markups of 20\u201330%, often totalling \u20b92,00,000+ over five years (based on landlord surveys in Bangalore rental forums)."
+    },
+    {
+      "original_text": "One-time tenant placement fees typically equal one month's rent on top of the ongoing monthly management fee. If your flat rents",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Sentence is incomplete; no specific example or number provided to finish the thought.",
+      "suggested_rewrite": "One-time tenant placement fees typically equal one month's rent on top of the ongoing monthly management fee. If your flat rents for \u20b930,000 per month, expect a \u20b930,000 placement fee plus \u20b93,000\u2013\u20b93,600 monthly management (at 10\u201312%)."
+    },
+    {
+      "original_text": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee.",
+      "dimension": "bangalore_native",
+      "score": 5,
+      "issue": "Uses 'Bengaluru' correctly but lacks locality-specific context (e.g., Koramangala vs. Whitefield fee differences).",
+      "suggested_rewrite": "Hiring a property manager in Bengaluru costs you 8\u201312% of your monthly rent, plus a one-time onboarding fee. Central localities like Koramangala charge 10\u201312%, while emerging zones like Whitefield average 8\u201310%."
+    }
+  ],
+  "seo_score": 0.48,
+  "seo_details": {
+    "seo_score": 0.48,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 88,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 7.4,
+  "engagement_details": {
+    "engagement_score": 7.4,
+    "llm_score": 5.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening paragraph buries the real tension (hidden costs vs. management fees) under generic setup. Vary sentence length more aggressively\u2014you have too many 20\u201330 word sentences in a row. Consider opening with a specific landlord scenario or surprising cost figure to pull readers in."
+  }
+}

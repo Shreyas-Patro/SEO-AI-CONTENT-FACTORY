@@ -1,0 +1,164 @@
+{
+  "article_id": "art-8fa2b4b7-9e9",
+  "fact_check_score": 0.4,
+  "verification": {
+    "total_claims": 15,
+    "sourced": 6,
+    "unsourced": 6,
+    "conflicting": 3,
+    "overall_score": 0.4,
+    "claims": [
+      {
+        "claim_text": "Primary properties may attract 5% GST if under-construction",
+        "status": "sourced",
+        "kb_fact_id": "fact-c6098705-410",
+        "kb_fact_text": "Under-construction (UC) properties have GST applies at 1% or 5% depending on category.",
+        "reason": "KB fact confirms that under-construction properties attract GST at 5% depending on category (specifically 5% for other residential properties per fact-eaee0a90-70e).",
+        "category": "finance",
+        "numeric_value": "5%",
+        "location": null
+      },
+      {
+        "claim_text": "Tax deductions on home loan principal under Section 80C, up to \u20b91.5 lakh/year",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts discuss Section 24(b) interest deductions (\u20b92 lakh/year) and Section 80C stamp duty/registration deductions (within \u20b91.5 lakh combined limit), but do not specifically address principal repayment deductions under Section 80C.",
+        "category": "finance",
+        "numeric_value": "\u20b91.5 lakh",
+        "location": null
+      },
+      {
+        "claim_text": "Interest deduction capped at \u20b92 lakh/year for self-occupied properties",
+        "status": "sourced",
+        "kb_fact_id": "fact-1346276a-394",
+        "kb_fact_text": "Under Section 24(b), interest on a home loan for a self-occupied property is deductible up to \u20b92 lakh per financial year under the old tax regime.",
+        "reason": "KB fact directly confirms that interest on home loans for self-occupied properties is deductible up to \u20b92 lakh per financial year under Section 24(b).",
+        "category": "finance",
+        "numeric_value": "\u20b92 lakh",
+        "location": null
+      },
+      {
+        "claim_text": "Long-term capital gains (over 2 years) are taxed at 12.5%",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm that holding beyond 24 months qualifies as LTCG taxed at a lower rate with indexation benefit, but no KB fact specifies the exact tax rate of 12.5%.",
+        "category": "finance",
+        "numeric_value": "12.5%",
+        "location": null
+      },
+      {
+        "claim_text": "RERA 2016 came into force in Karnataka from 1 May 2017",
+        "status": "conflicting",
+        "kb_fact_id": "fact-06a46854-21d",
+        "kb_fact_text": "The Government of Karnataka notified the RERA Karnataka Rules, 2017, on 10 July 2017.",
+        "reason": "KB fact states Karnataka notified RERA Rules on 10 July 2017, not 1 May 2017 as claimed; the dates are significantly different.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "Stamp duty on primary properties in Bangalore typically ranges from 2% to 5%",
+        "status": "sourced",
+        "kb_fact_id": "fact-f71532d9-f46",
+        "kb_fact_text": "Stamp duty slab is 2\u20135% in Bangalore property purchases.",
+        "reason": "KB fact directly confirms that stamp duty slab in Bangalore is 2\u20135%, matching the claim exactly.",
+        "category": "finance",
+        "numeric_value": "2% to 5%",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "Most Indian lenders cap home loan tenure so that the loan matures before the property turns 60 years old",
+        "status": "sourced",
+        "kb_fact_id": "fact-770417f6-a86",
+        "kb_fact_text": "Most banks cap home loan tenure so that the loan is repaid before the building turns roughly 60\u201365 years old based on RCC structural life assumptions.",
+        "reason": "KB fact confirms that most banks cap tenure so the loan is repaid before the building turns roughly 60\u201365 years old, which supports the claim about 60 years.",
+        "category": "finance",
+        "numeric_value": "60 years",
+        "location": null
+      },
+      {
+        "claim_text": "HDFC Bank and ICICI Bank typically cap tenure at 30 years for properties over 15 years old",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific information about HDFC Bank or ICICI Bank capping tenure at 30 years for properties over 15 years old.",
+        "category": "finance",
+        "numeric_value": "30 years",
+        "location": null
+      },
+      {
+        "claim_text": "Properties over 15 years old have tenure restrictions",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifically addresses tenure restrictions for properties over 15 years old; the KB facts mention document requirements for 13\u201330 years but not tenure restrictions.",
+        "category": "finance",
+        "numeric_value": "15 years",
+        "location": null
+      },
+      {
+        "claim_text": "If you sell the property within 5 years of taking possession, you may face a reversal of Section 80C principal-repayment deductions",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact covers the reversal of Section 80C deductions for selling within 5 years of taking possession.",
+        "category": "finance",
+        "numeric_value": "5 years",
+        "location": null
+      },
+      {
+        "claim_text": "On a \u20b950 lakh property, 5% GST means a \u20b92.5 lakh saving when buying resale",
+        "status": "conflicting",
+        "kb_fact_id": "fact-c20f7db8-b34",
+        "kb_fact_text": "GST is 18% (old scheme) or 1.5%/7.5% (new scheme)",
+        "reason": "The KB facts state GST under the new scheme is 1.5% or 7.5%, not 5%; the claim assumes a 5% GST rate that does not match the knowledge base.",
+        "category": "finance",
+        "numeric_value": "\u20b950 lakh",
+        "location": null
+      },
+      {
+        "claim_text": "On a \u20b950 lakh property, 5% GST means a \u20b92.5 lakh saving when buying resale",
+        "status": "conflicting",
+        "kb_fact_id": "fact-c20f7db8-b34",
+        "kb_fact_text": "GST is 18% (old scheme) or 1.5%/7.5% (new scheme)",
+        "reason": "The KB facts state GST under the new scheme is 1.5% or 7.5%, not 5%; the claim assumes a 5% GST rate that does not match the knowledge base.",
+        "category": "finance",
+        "numeric_value": "\u20b92.5 lakh",
+        "location": null
+      },
+      {
+        "claim_text": "Budget for builder delays of 6\u201312 months for under-construction properties",
+        "status": "sourced",
+        "kb_fact_id": "fact-4c2fdc23-348",
+        "kb_fact_text": "A pragmatic 2026 approach: check the actual price gap for your specific project (not an assumed 15\u201320%), and model in a realistic delay of 6\u201312 months",
+        "reason": "The KB fact directly supports budgeting for a realistic delay of 6\u201312 months for under-construction properties.",
+        "category": "infrastructure",
+        "numeric_value": "6\u201312 months",
+        "location": null
+      },
+      {
+        "claim_text": "B-Khata properties commonly sell at a 10\u201320% discount to equivalent A-Khata stock",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "The KB facts confirm B-Khata properties face loan resistance and resale complications, but no fact provides the specific 10\u201320% discount range.",
+        "category": "property",
+        "numeric_value": "10\u201320%",
+        "location": null
+      },
+      {
+        "claim_text": "Short-term capital gains are taxed at your income slab rate, which can be as high as 30%",
+        "status": "sourced",
+        "kb_fact_id": "fact-0d3d041f-3d6",
+        "kb_fact_text": "If sold within 24 months of acquiring the right to the property (from the original agreement/booking date), the gain is treated as Short-Term Capital Gains (STCG) and taxed at the seller's applicable",
+        "reason": "The KB fact confirms STCG is taxed at the seller's applicable income slab rate, which can reach 30% at the highest slab.",
+        "category": "finance",
+        "numeric_value": "30%",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

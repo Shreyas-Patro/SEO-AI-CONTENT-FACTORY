@@ -1,0 +1,29 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-13ec7478-fb1',)
+
+============================================================
+[Pipeline prun-13ec7478-fb1] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-13ec7478-fb1)
+[outline_generator] Title: Circle Rate in Bangalore 2026: Zone-wise Guide Value, Calculation,
+  Brief: (none)
+  Trimming outline 17 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-f517eb5a-99a, article art-c9e514a1-b49
++- [outline_generator] complete in 2.95s ($0.0014, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-13ec7478-fb1)
+[faq_architect] Generating FAQs for cluster cl-f517eb5a-99a
+  Found 1 articles in DB
+  Done: 8 FAQs across 1/1 articles
++- [faq_architect] complete in 16.15s ($0.0157, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-13ec7478-fb1)
+[research_prompt_generator] Building research prompt for: 'Circle Rate in Bangalore 2026: Zone-wise Guide Value, Calculation,' (SEO-enriched)
+  [RPG] Fetched 10 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 105.39s ($0.0881, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2

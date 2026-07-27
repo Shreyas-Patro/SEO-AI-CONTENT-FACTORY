@@ -1,0 +1,299 @@
+{
+  "master_research_prompt": "You are a senior real estate research analyst producing a comprehensive, citation-heavy research document for a Bangalore property investment guide titled 'The New Growth Map of Bangalore: Areas to Watch, Buy, and Invest' (current year: 2026). This document will populate a knowledge graph and feed article writers. Every factual claim must be cited with a source URL in markdown format. All data must be from the last 18 months (July 2024\u2013June 2026) unless the claim is inherently historical. Use British Indian English throughout: write 'flat' not 'apartment', use 'lakh' and 'crore' for currency, reference BBMP, BMRCL, BDA, and Karnataka RERA by their correct names. Prices must be in Indian Rupees (\u20b9). Be exhaustive ,  this is a zero-competition SERP opportunity and depth is the moat.\n\nSECTION 1 ,  EMERGING LOCALITIES IN BANGALORE 2026 (UNCOVERED QUERY + SCHEMA VACUUM: produce double-depth research, structure as a numbered ItemList of at least 8 localities with individual data points for each)\nFor each emerging locality, provide: (a) current average price per sqft for residential flats as of Q1 2026, (b) year-on-year price appreciation percentage from 2024 to 2026, (c) the single biggest infrastructure trigger driving growth, (d) distance in km from nearest metro station or proposed metro corridor, (e) top 2\u20133 residential projects launched or under construction as of 2025\u20132026 with developer names and RERA registration numbers where available, (f) average rental yield percentage, (g) typical 2BHK flat price range in lakhs. Cover at minimum: Devanahalli, Bagalur, Hoskote, Sarjapur Road (outer stretch beyond Carmelaram), Budigere Cross, Thanisandra Main Road, Jigani\u2013Bommasandra corridor, Kanakapura Road (beyond NICE Road junction), Attibele, and Neopolis/Aerospace Park zone near Devanahalli. Cite Anarock, Knight Frank India, JLL India, MagicBricks, NoBroker, PropEquity, and Karnataka RERA project databases. Structure the answer as a numbered list so it can be reproduced as an ItemList schema.\n\nSECTION 2 ,  WHY IS NORTH BANGALORE REAL ESTATE GROWING FAST (UNCOVERED QUERY + SCHEMA VACUUM: double-depth, structure as a paragraph answer followed by a numbered list of growth drivers)\nProvide a concise 60\u201380 word paragraph answer suitable for a Google featured snippet, then expand with numbered growth drivers. Include: (a) exact status and timeline of Namma Metro Phase 2 and Phase 2A/2B lines serving North Bangalore as of 2026 ,  name the specific stations, opening dates, and km of track, citing BMRCL official announcements; (b) Kempegowda International Airport Terminal 2 ,  opening date, passenger capacity in millions per annum, and its impact on surrounding property prices with specific percentage figures; (c) KIADB Aerospace SEZ and IT parks in Devanahalli ,  named companies that have set up offices, total employment generated (exact numbers), and acreage of the SEZ; (d) Peripheral Ring Road (PRR) and Satellite Town Ring Road (STRR) ,  current construction status, expected completion year, and which North Bangalore localities they connect; (e) BIAL IT Investment Region (ITIR) ,  current status, total planned investment in crores, and projected job creation; (f) year-on-year residential price appreciation in Devanahalli, Hebbal, Yelahanka, and Thanisandra from 2023 to 2026 with exact percentages. Cite BMRCL, BDA, KIADB, Karnataka government press releases, Economic Times, Business Standard, and Anarock reports.\n\nSECTION 3 ,  BEST AREAS TO INVEST IN BANGALORE REAL ESTATE (UNCOVERED QUERY + SCHEMA VACUUM: double-depth, structure as a bulleted list of at least 10 areas with investment rationale for each)\nFor each area produce a bullet with: current price per sqft range, 2-year appreciation forecast if available from any analyst report, rental yield, target buyer profile (end-user vs investor, budget segment), and one named upcoming infrastructure project. Areas to cover: Whitefield, Sarjapur Road, Electronic City Phase 1 and 2, Devanahalli, Hebbal, Yelahanka, Thanisandra, Kanakapura Road, Bannerghatta Road, Hoskote, Budigere Cross, and Bagalur. Also answer: What is the minimum budget in lakhs to start investing in Bangalore real estate in 2026 for a 1BHK flat in an emerging locality? What budget is needed for a 2BHK in a mid-tier established locality? Cite MagicBricks Q1 2026 data, NoBroker market reports, Anarock Bangalore residential reports, JLL India residential market updates, and Knight Frank India Wealth Report 2025\u20132026.\n\nSECTION 4 ,  SARJAPUR ROAD VS WHITEFIELD PROPERTY INVESTMENT (UNCOVERED QUERY: double-depth, structure as a comparison table with at least 10 parameters)\nProduce a detailed comparison table with the following rows: (1) Current average price per sqft for a 2BHK flat (Q1 2026), (2) Price appreciation over last 2 years (percentage), (3) Average rental yield (percentage per annum), (4) Average monthly rent for a 2BHK flat (\u20b9), (5) Nearest metro connectivity ,  line name, station, and operational status, (6) Key IT/commercial employers within 5 km, (7) Top 3 residential projects with developer name and approximate price per sqft, (8) Social infrastructure quality (hospitals, schools, malls ,  name specific ones), (9) Traffic congestion index or average commute time to MG Road in minutes, (10) RERA-registered projects count as of 2025\u20132026, (11) Typical buyer profile, (12) Investment risk rating (low/medium/high with rationale). Also answer: Which area gives better returns for a 5-year investment horizon ,  Sarjapur Road or Whitefield ,  and why? Cite PropEquity, Anarock, JLL, MagicBricks, and Karnataka RERA portal data.\n\nSECTION 5 ,  BANGALORE PROPERTY PRICE TRENDS BY AREA 2026 (UNCOVERED QUERY: double-depth, structure as a paragraph followed by area-wise data)\nProvide a 60\u201380 word paragraph answer for the featured snippet on Bangalore property price trends in 2026. Then provide area-wise data: for each of the following localities state the average price per sqft in Q4 2024, Q4 2025, and Q1 2026, plus the percentage change: Whitefield, Sarjapur Road, Electronic City, Devanahalli, Hebbal, Koramangala, Indiranagar, HSR Layout, Marathahalli, Yelahanka, Kanakapura Road, Bannerghatta Road. Also provide: (a) Bangalore city-wide average residential price per sqft in Q1 2026 and year-on-year growth rate; (b) total residential units launched in Bangalore in 2025 (exact number); (c) total residential units sold in Bangalore in 2025 (exact number); (d) unsold inventory levels in months; (e) share of luxury (above \u20b91 crore) vs affordable (below \u20b950 lakh) launches in 2025 as a percentage. Cite Anarock Bangalore Residential Market Report 2025, JLL India Residential Market Update Q4 2025, Knight Frank India Real Estate Report 2025, PropEquity data, and MagicBricks PropIndex.\n\nSECTION 6 ,  INFRASTRUCTURE AND CONNECTIVITY DRIVING GROWTH (city-level and locality-specific)\nProvide exact details on: (a) Namma Metro Phase 2, 2A, 2B, and 3 ,  for each line state the corridors, total km, stations, current operational status as of June 2026, and which residential localities benefit most; (b) Peripheral Ring Road ,  total km, current completion percentage, expected opening year, and localities connected; (c) Steel Flyover and signal-free corridor projects ,  named projects, status, and localities impacted; (d) Bangalore Suburban Rail Project (BSRP) ,  corridors, status, and expected completion; (e) NICE Road extensions ,  current status; (f) Proposed Bangalore\u2013Chennai Expressway ,  alignment through Bangalore and impact on Hoskote and Sarjapur. Cite BMRCL, BDA, NHAI, Karnataka PWD, and news reports from Economic Times, Business Standard, and Livemint dated 2024\u20132026.\n\nSECTION 7 ,  FAQ ANSWERS (answer each at PAA-winning depth of 80\u2013120 words per answer, with at least one cited source per answer)\n1. Which area in Bangalore has the highest property appreciation in 2026? (Provide exact percentage figures and name the top 3 areas in rank order.)\n2. What are the upcoming areas in Bangalore for property investment? (Name at least 6 specific localities with one data point each.)\n3. What is the average property price forecast for Bangalore in 2026? (Provide city-wide average price per sqft and projected growth percentage for full year 2026.)\n4. How does Sarjapur Road compare to Whitefield for property investment returns? (Provide specific yield and appreciation figures for both.)\n5. What is the best budget to start investing in Bangalore real estate in 2026? (Give specific lakh figures for 1BHK and 2BHK in emerging vs established localities.)\n6. How many metro lines are expanding in Bangalore to drive real estate growth? (Name each line, km, and status.)\n7. Why is Devanahalli considered a top Bangalore investment hotspot in 2026? (Cite airport, SEZ, metro, and price data.)\n8. What rental yield can investors expect in Bangalore's emerging localities? (Provide locality-specific yield percentages for at least 5 areas.)\n\nSECTION 8 ,  REGULATORY AND MARKET CONTEXT\nProvide: (a) current Karnataka RERA registration requirements for new residential projects ,  any 2024\u20132026 amendments; (b) BBMP property tax rates applicable to residential flats in 2025\u20132026 and any recent revision; (c) stamp duty and registration charges in Karnataka as of 2026 ,  exact percentages for properties above and below \u20b945 lakh; (d) RBI repo rate as of June 2026 and its impact on home loan interest rates ,  current range from major banks (SBI, HDFC, ICICI); (e) any Karnataka government housing schemes or subsidies announced in 2025\u20132026 Budget relevant to Bangalore property buyers. Cite rera.karnataka.gov.in, bbmp.gov.in, rbi.org.in, incometax.gov.in, and Karnataka Budget 2025\u20132026 documents.\n\nFRESHNESS REQUIREMENT: All data must be from July 2024 to June 2026. If a figure is older, flag it explicitly. Prefer Q1 2026 data where available. Every statistic must have a source URL in markdown hyperlink format. Do not use vague ranges ,  provide specific numbers. Use 'flat' not 'apartment', 'lakh'/'crore' not 'million'/'billion' for Indian currency, and refer to local bodies by their correct names (BBMP, BMRCL, BDA, KIADB, Karnataka RERA).",
+  "research_questions": [
+    {
+      "section": "Emerging Localities in Bangalore 2026",
+      "questions": [
+        "What is the current average price per sqft for residential flats in Devanahalli, Bagalur, Hoskote, Budigere Cross, and Thanisandra Main Road as of Q1 2026?",
+        "What is the year-on-year price appreciation percentage for each emerging locality from 2024 to 2026?",
+        "Which RERA-registered residential projects were launched in emerging Bangalore localities in 2025\u20132026?",
+        "What is the average rental yield in Bangalore's emerging localities in 2026?",
+        "What is the typical 2BHK flat price range in lakhs in Sarjapur Road outer stretch, Jigani\u2013Bommasandra, and Kanakapura Road beyond NICE Road junction?"
+      ]
+    },
+    {
+      "section": "Why Is North Bangalore Real Estate Growing Fast",
+      "questions": [
+        "What is the exact status and timeline of Namma Metro Phase 2A and 2B lines serving North Bangalore as of June 2026?",
+        "When did Kempegowda International Airport Terminal 2 open and what is its annual passenger capacity?",
+        "How many companies have set up offices in KIADB Aerospace SEZ Devanahalli and how many jobs have been created?",
+        "What is the current construction status and expected completion year of the Peripheral Ring Road and Satellite Town Ring Road?",
+        "What is the year-on-year residential price appreciation in Devanahalli, Hebbal, Yelahanka, and Thanisandra from 2023 to 2026?"
+      ]
+    },
+    {
+      "section": "Best Areas to Invest in Bangalore Real Estate",
+      "questions": [
+        "What is the current price per sqft range in Whitefield, Electronic City, Hebbal, and Kanakapura Road as of Q1 2026?",
+        "What is the minimum budget in lakhs to buy a 1BHK flat in an emerging Bangalore locality in 2026?",
+        "What budget is needed for a 2BHK flat in a mid-tier established Bangalore locality in 2026?",
+        "Which Bangalore localities have the highest 2-year appreciation forecast according to Anarock, JLL, or Knight Frank reports published in 2025\u20132026?",
+        "What is the rental yield in Electronic City, Bannerghatta Road, and Hoskote in 2026?"
+      ]
+    },
+    {
+      "section": "Sarjapur Road vs Whitefield Property Investment",
+      "questions": [
+        "What is the average price per sqft for a 2BHK flat on Sarjapur Road vs Whitefield in Q1 2026?",
+        "What is the 2-year price appreciation percentage on Sarjapur Road vs Whitefield from 2024 to 2026?",
+        "What is the average monthly rent for a 2BHK flat on Sarjapur Road vs Whitefield in 2026?",
+        "Which metro stations serve Sarjapur Road and Whitefield and what is their current operational status?",
+        "How many RERA-registered projects are active on Sarjapur Road vs Whitefield as of 2025\u20132026?",
+        "Which area gives better returns for a 5-year investment horizon \u2014 Sarjapur Road or Whitefield?"
+      ]
+    },
+    {
+      "section": "Bangalore Property Price Trends by Area 2026",
+      "questions": [
+        "What is the Bangalore city-wide average residential price per sqft in Q1 2026 and the year-on-year growth rate?",
+        "What is the price per sqft in Koramangala, Indiranagar, HSR Layout, and Marathahalli in Q4 2024, Q4 2025, and Q1 2026?",
+        "How many residential units were launched and sold in Bangalore in 2025?",
+        "What is the unsold residential inventory level in Bangalore in months as of Q1 2026?",
+        "What percentage of residential launches in Bangalore in 2025 were in the luxury segment (above \u20b91 crore) vs affordable segment (below \u20b950 lakh)?"
+      ]
+    },
+    {
+      "section": "Infrastructure and Connectivity",
+      "questions": [
+        "What are the corridors, total km, stations, and operational status of Namma Metro Phase 2, 2A, 2B, and 3 as of June 2026?",
+        "What is the current completion percentage and expected opening year of the Peripheral Ring Road?",
+        "What is the current status of the Bangalore Suburban Rail Project corridors?",
+        "How does the proposed Bangalore\u2013Chennai Expressway alignment affect Hoskote and Sarjapur real estate?"
+      ]
+    },
+    {
+      "section": "Regulatory and Market Context",
+      "questions": [
+        "What are the current stamp duty and registration charges in Karnataka for residential properties above and below \u20b945 lakh as of 2026?",
+        "What is the RBI repo rate as of June 2026 and the current home loan interest rate range from SBI, HDFC, and ICICI?",
+        "Were there any Karnataka RERA amendments in 2024\u20132026 affecting residential project registration?",
+        "What are the BBMP property tax rates for residential flats in 2025\u20132026?"
+      ]
+    },
+    {
+      "section": "FAQs",
+      "questions": [
+        "Which area in Bangalore has the highest property appreciation in 2026 \u2014 name the top 3 with exact percentages?",
+        "What are the upcoming areas in Bangalore for property investment in 2026?",
+        "What is the average property price forecast for Bangalore for full year 2026?",
+        "How does Sarjapur Road compare to Whitefield for property investment returns in 2026?",
+        "What is the best budget in lakhs to start investing in Bangalore real estate in 2026?",
+        "How many metro lines are expanding in Bangalore in 2026 and what are their names and km?",
+        "Why is Devanahalli considered a top Bangalore investment hotspot in 2026?",
+        "What rental yield can investors expect in Bangalore's emerging localities in 2026?"
+      ]
+    }
+  ],
+  "freshness_requirements": {
+    "default": "last 18 months (July 2024 \u2013 June 2026)",
+    "exceptions": "Historical context such as original metro Phase 1 launch dates, KIADB SEZ establishment history, or pre-2024 price baselines may use older data but must be flagged as historical",
+    "preferred_recency": "Q1 2026 data prioritised where available; Q4 2025 acceptable as fallback"
+  },
+  "source_priority": [
+    "rera.karnataka.gov.in",
+    "bbmp.gov.in",
+    "bda.karnataka.gov.in",
+    "bmrc.co.in",
+    "kiadb.in",
+    "kar.nic.in",
+    "rbi.org.in",
+    "incometax.gov.in",
+    "anarock.com",
+    "knightfrank.co.in",
+    "jll.co.in",
+    "propequity.in",
+    "cushmanwakefield.com",
+    "colliers.com",
+    "cbre.com",
+    "savills.in",
+    "magicbricks.com",
+    "nobroker.in",
+    "economictimes.indiatimes.com",
+    "livemint.com",
+    "business-standard.com",
+    "thehindubusinessline.com",
+    "moneycontrol.com",
+    "realtyplusmag.com",
+    "constructionworld.in"
+  ],
+  "estimated_perplexity_queries": 1,
+  "estimated_perplexity_cost_usd": 0.2,
+  "article_seo_briefs": [
+    {
+      "article_id": "art-d7abe9d6-7af",
+      "title": "The New Growth Map of Bangalore: Areas to Watch, Buy, and Invest",
+      "article_type": "guide",
+      "primary_keyword": "best place to invest in real estate in bangalore",
+      "supporting_keywords": [
+        "best areas to invest in Bangalore real estate",
+        "why is north Bangalore real estate growing fast",
+        "Bangalore property price trends by area 2026"
+      ],
+      "recommended_schema": "ItemList",
+      "snippet_format": "bulleted-list",
+      "paa_questions_to_answer": [
+        "Which area in Bangalore has the highest property appreciation in 2026?",
+        "What are the upcoming areas in Bangalore for property investment?",
+        "What is the average property price forecast for Bangalore in 2026?"
+      ],
+      "paa_volumes": {
+        "Which area in Bangalore has the highest property appreciation in 2026?": 0,
+        "What are the upcoming areas in Bangalore for property investment?": 0,
+        "What is the average property price forecast for Bangalore in 2026?": 0
+      },
+      "has_schema_vacuum": true,
+      "aeo_opportunity_score": 95,
+      "est_monthly_searches": 30,
+      "total_capturable_volume": 30,
+      "volume_range": "<100",
+      "volume_source": "Google Keyword Planner",
+      "competitor_to_beat": null,
+      "snippet_directive": "Open with a one-sentence intro. Then a bulleted list \u2014 each item bold + 1 sentence. Follow with a comparison table if 3+ items share common attributes. Add ItemList structured data markup.",
+      "keyword_density_plan": {
+        "primary_keyword": "best place to invest in real estate in bangalore",
+        "primary_volume": 30,
+        "head_term": null,
+        "head_term_volume": 0,
+        "effective_volume": 30,
+        "total_capturable_volume": 30,
+        "primary_target_count": 2,
+        "secondary_keywords": [
+          {
+            "keyword": "best areas to invest in Bangalore real estate",
+            "volume": 0
+          },
+          {
+            "keyword": "why is north Bangalore real estate growing fast",
+            "volume": 0
+          },
+          {
+            "keyword": "Bangalore property price trends by area 2026",
+            "volume": 0
+          }
+        ],
+        "long_tail_keywords": [],
+        "density_targets": {
+          "primary": {
+            "keyword": "best place to invest in real estate in bangalore",
+            "target_count": 2,
+            "per_1000_words": 1.5
+          },
+          "secondary": {
+            "target_count": 1
+          },
+          "lsi": {
+            "target_count": 1
+          },
+          "word_target_assumed": 2000
+        },
+        "primary_justification": "30/mo"
+      }
+    }
+  ],
+  "seo_enriched": true,
+  "volume_source": "Google Keyword Planner",
+  "keyword_volumes": {
+    "best place to invest in real estate in bangalore": {
+      "avg_monthly_searches": 30,
+      "volume_range": "<100",
+      "competition": "low",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore real estate growth areas": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore real estate growth areas 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "emerging localities in bangalore 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best areas to invest in bangalore real estate": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "why is north bangalore real estate growing fast": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore property price trends by area 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "sarjapur road vs whitefield property investment": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "bangalore metro corridor property investment": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "best areas to buy flat in bangalore for end use": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "affordable areas to buy property in bangalore": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "which area in bangalore has the highest property appreciation in 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what are the upcoming areas in bangalore for property investment": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "what is the average property price forecast for bangalore in 2026": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "unspecified",
+      "source": "Google Keyword Planner"
+    },
+    "Which area in Bangalore has the highest property appreciation in 2026?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What are the upcoming areas in Bangalore for property investment?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    },
+    "What is the average property price forecast for Bangalore in 2026?": {
+      "avg_monthly_searches": 0,
+      "volume_range": "<100",
+      "competition": "n/a",
+      "source": "not_in_gkp"
+    }
+  }
+}

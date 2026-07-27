@@ -1,0 +1,24 @@
+{
+  "source_name": "bengaluru.md",
+  "total_facts": 321,
+  "stages": {
+    "extract": {
+      "char_count": 40799,
+      "word_count": 5920
+    },
+    "chunk": {
+      "chunk_count": 79,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 321,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.3058
+    },
+    "plausibility": {
+      "checked": 321,
+      "flagged": 64,
+      "cost_usd": 0.1048
+    }
+  }
+}

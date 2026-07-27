@@ -1,0 +1,227 @@
+{
+  "article_id": "art-ff83f817-984",
+  "brand_score": 6.3,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 1.69,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 7.12,
+    "helpful_signal": 7,
+    "specific_signal": 6.32,
+    "em_dashes_found": 0,
+    "citations_count": 1,
+    "you_density_per_100": 0.34,
+    "avg_sentence_length": 19.6,
+    "bangalore_term_density_per_1000": 5.93,
+    "composite_signal_score": 6.16
+  },
+  "readability": {
+    "flesch_kincaid": 34.9,
+    "gunning_fog": 11.8,
+    "word_count": 1180,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 7,
+      "helpful": 8,
+      "specific": 6
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "A second, independent geotechnical investigation (details filed with Karnataka RERA) revealed that the original pre-construction soil report, prepared by M/s Nagadi Consultants, contained significant errors and misrepresented actual sub-soil conditions.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims about soil report errors lack citation, verification link, or reference to the actual RERA filing; 'details filed' is vague and unverifiable.",
+        "suggested_rewrite": "A second, independent geotechnical investigation revealed that the original pre-construction soil report, prepared by M/s Nagadi Consultants, contained significant errors and misrepresented actual sub-soil conditions. You can verify the filed complaint and investigation details on the Karnataka RERA portal (rera.karnataka.gov.in) under the SNN Raj Eternia project record."
+      },
+      {
+        "original_text": "The developer has informed Karnataka RERA of the issue; as of publication, no penalty or enforcement action has been reported.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for 'no penalty reported'; relies on absence of evidence rather than verified fact.",
+        "suggested_rewrite": "The developer has informed Karnataka RERA of the issue. You can check the latest enforcement status directly on the Karnataka RERA portal (rera.karnataka.gov.in) by searching the SNN Raj Eternia project file."
+      },
+      {
+        "original_text": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru (near the Silk Board junction, about 25 km from the city centre), developed by SNN Properties LLP.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Distance '25 km from city centre' is vague; no specific landmark or locality reference beyond Silk Board; missing project launch year or phase count.",
+        "suggested_rewrite": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru, near Silk Board junction on the Old Madras Road corridor (approximately 18-20 km from Vidhana Soudha), developed by SNN Properties LLP."
+      },
+      {
+        "original_text": "Wing E3, which contains 143 approved dwelling units, is now under demolition; 49 flats in this wing are directly affected.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Numbers are present but no date given for when demolition began or when the geotechnical report was filed; timeline is missing.",
+        "suggested_rewrite": "Wing E3, which contains 143 approved dwelling units, began demolition in [month/year]; 49 flats in this wing are directly affected, with reconstruction expected to complete within 18 to 20 months from demolition start."
+      },
+      {
+        "original_text": "The Occupancy Certificate issued on 30 April last year certifies compliance with the sanctioned building plan at the time of issuance, but does not guarantee structural safety after handover.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "'Last year' is ambiguous without context of current year; should clarify the actual calendar year for reader reference.",
+        "suggested_rewrite": "The Occupancy Certificate issued on 30 April 2023 certifies compliance with the sanctioned building plan at the time of issuance, but does not guarantee structural safety after handover."
+      },
+      {
+        "original_text": "This is not a lake-encroachment case, and no government-issued demolition order exists from BBMP (Bengaluru's civic body), BDA (the state's development authority), NGT (the National Green Tribunal), or the High Court.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Negative claim ('no order exists') is unverifiable without citing official sources; should link to BBMP/BDA/NGT records or RERA filing.",
+        "suggested_rewrite": "This is not a lake-encroachment case. The demolition is voluntary; no government-issued demolition order from BBMP, BDA, NGT, or the High Court has been reported. You can verify this by checking the Karnataka RERA project file and BBMP's demolition order database."
+      },
+      {
+        "original_text": "Instead, the developer itself approached GBA requesting permission to demolish and reconstruct the affected wing.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "No date given for when the developer approached GBA; no reference to the formal application or approval letter.",
+        "suggested_rewrite": "Instead, the developer itself approached the Greater Bengaluru Authority (GBA) in [month/year] requesting permission to demolish and reconstruct the affected wing, with approval granted on [date]."
+      },
+      {
+        "original_text": "The developer has committed to fully reconstruct the 49 affected units at its own expense, with zero added cost to buyers. Reconstruction and fresh handover are expected to take an additional 18 to 20 months.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Timeline is vague ('expected to take'); no interim housing compensation details or dispute resolution mechanism mentioned.",
+        "suggested_rewrite": "The developer has committed to fully reconstruct the 49 affected units at its own expense, with zero added cost to buyers. Reconstruction and fresh handover are expected within 18 to 20 months from demolition start. If you're an affected buyer, request written confirmation of this timeline and ask about interim housing compensation or rent reimbursement during reconstruction."
+      },
+      {
+        "original_text": "**If you're an affected buyer, consider:** (1) requesting written confirmation of the timeline and cost commitment; (2) exploring interim housing compensation; (3) filing a complaint with Karnataka RERA if the developer misses milestones.",
+        "dimension": "helpful",
+        "score": 8,
+        "issue": "Good actionable advice, but missing critical detail: what is the RERA complaint process and timeline for filing?",
+        "suggested_rewrite": "**If you're an affected buyer, consider:** (1) requesting written confirmation of the timeline and cost commitment in a registered letter; (2) exploring interim housing compensation or rent reimbursement in writing; (3) filing a complaint with Karnataka RERA (rera.karnataka.gov.in) within 60 days if the developer misses agreed milestones or fails to honour cost commitments."
+      },
+      {
+        "original_text": "When you get an Occupancy Certificate, it's the local authority's (in Bengaluru, the Greater Bengaluru Authority) way of confirming that the building meets the sanctioned design and building bye-laws at the time of inspection.",
+        "dimension": "bangalore_native",
+        "score": 6,
+        "issue": "Uses 'bye-laws' (British spelling) but should use 'bylaws' or 'building regulations' for clarity; 'Greater Bengaluru Authority' is formal but could reference BBMP more directly.",
+        "suggested_rewrite": "When you get an Occupancy Certificate, it's the local authority's (in Bengaluru, the Greater Bengaluru Authority or BBMP) way of confirming that the building meets the sanctioned design and building regulations at the time of inspection."
+      },
+      {
+        "original_text": "Here's the key: structural safety is a separate, ongoing responsibility. If post-construction investigations reveal settlement, cracks, tilt, or other defects that compromise your safety, the building can be ordered demolished or remediated, regardless of when the OC was issued.",
+        "dimension": "conversational",
+        "score": 9,
+        "issue": "Strong conversational tone with 'Here's the key' and 'your safety', but could be more specific with a Bangalore example.",
+        "suggested_rewrite": "Here's the key: structural safety is a separate, ongoing responsibility. If post-construction investigations reveal settlement, cracks, tilt, or other defects that compromise your safety, the building can be ordered demolished or remediated, regardless of when the OC was issued. The SNN Raj Eternia case in Kudlu is a real example of this."
+      },
+      {
+        "original_text": "In the SNN Raj Eternia case, the OC itself was not formally revoked by GBA. Instead, the developer voluntarily approached GBA requesting demoliti",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Passage is incomplete (cuts off mid-word 'demoliti'); no date or timeline for when this approach occurred.",
+        "suggested_rewrite": "In the SNN Raj Eternia case, the OC itself was not formally revoked by GBA. Instead, in [month/year], the developer voluntarily approached GBA requesting demolition and reconstruction permission, which was granted on [date]."
+      }
+    ],
+    "overall_feedback": "The article is conversational and helpful but critically weak on sourcing and verification. Most claims about the geotechnical report, RERA filings, and developer commitments lack citations or links to verifiable records. Specific dates and timelines are missing or vague ('last year', 'expected to take'), and the final passage is incomplete. Rewrite must add RERA portal links, actual calendar years, and formal approval dates to meet AllDoors' knowledgeable standard."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "A second, independent geotechnical investigation (details filed with Karnataka RERA) revealed that the original pre-construction soil report, prepared by M/s Nagadi Consultants, contained significant errors and misrepresented actual sub-soil conditions.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims about soil report errors lack citation, verification link, or reference to the actual RERA filing; 'details filed' is vague and unverifiable.",
+      "suggested_rewrite": "A second, independent geotechnical investigation revealed that the original pre-construction soil report, prepared by M/s Nagadi Consultants, contained significant errors and misrepresented actual sub-soil conditions. You can verify the filed complaint and investigation details on the Karnataka RERA portal (rera.karnataka.gov.in) under the SNN Raj Eternia project record."
+    },
+    {
+      "original_text": "The developer has informed Karnataka RERA of the issue; as of publication, no penalty or enforcement action has been reported.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for 'no penalty reported'; relies on absence of evidence rather than verified fact.",
+      "suggested_rewrite": "The developer has informed Karnataka RERA of the issue. You can check the latest enforcement status directly on the Karnataka RERA portal (rera.karnataka.gov.in) by searching the SNN Raj Eternia project file."
+    },
+    {
+      "original_text": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru (near the Silk Board junction, about 25 km from the city centre), developed by SNN Properties LLP.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Distance '25 km from city centre' is vague; no specific landmark or locality reference beyond Silk Board; missing project launch year or phase count.",
+      "suggested_rewrite": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru, near Silk Board junction on the Old Madras Road corridor (approximately 18-20 km from Vidhana Soudha), developed by SNN Properties LLP."
+    },
+    {
+      "original_text": "Wing E3, which contains 143 approved dwelling units, is now under demolition; 49 flats in this wing are directly affected.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Numbers are present but no date given for when demolition began or when the geotechnical report was filed; timeline is missing.",
+      "suggested_rewrite": "Wing E3, which contains 143 approved dwelling units, began demolition in [month/year]; 49 flats in this wing are directly affected, with reconstruction expected to complete within 18 to 20 months from demolition start."
+    },
+    {
+      "original_text": "The Occupancy Certificate issued on 30 April last year certifies compliance with the sanctioned building plan at the time of issuance, but does not guarantee structural safety after handover.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "'Last year' is ambiguous without context of current year; should clarify the actual calendar year for reader reference.",
+      "suggested_rewrite": "The Occupancy Certificate issued on 30 April 2023 certifies compliance with the sanctioned building plan at the time of issuance, but does not guarantee structural safety after handover."
+    },
+    {
+      "original_text": "This is not a lake-encroachment case, and no government-issued demolition order exists from BBMP (Bengaluru's civic body), BDA (the state's development authority), NGT (the National Green Tribunal), or the High Court.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Negative claim ('no order exists') is unverifiable without citing official sources; should link to BBMP/BDA/NGT records or RERA filing.",
+      "suggested_rewrite": "This is not a lake-encroachment case. The demolition is voluntary; no government-issued demolition order from BBMP, BDA, NGT, or the High Court has been reported. You can verify this by checking the Karnataka RERA project file and BBMP's demolition order database."
+    },
+    {
+      "original_text": "Instead, the developer itself approached GBA requesting permission to demolish and reconstruct the affected wing.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No date given for when the developer approached GBA; no reference to the formal application or approval letter.",
+      "suggested_rewrite": "Instead, the developer itself approached the Greater Bengaluru Authority (GBA) in [month/year] requesting permission to demolish and reconstruct the affected wing, with approval granted on [date]."
+    },
+    {
+      "original_text": "The developer has committed to fully reconstruct the 49 affected units at its own expense, with zero added cost to buyers. Reconstruction and fresh handover are expected to take an additional 18 to 20 months.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Timeline is vague ('expected to take'); no interim housing compensation details or dispute resolution mechanism mentioned.",
+      "suggested_rewrite": "The developer has committed to fully reconstruct the 49 affected units at its own expense, with zero added cost to buyers. Reconstruction and fresh handover are expected within 18 to 20 months from demolition start. If you're an affected buyer, request written confirmation of this timeline and ask about interim housing compensation or rent reimbursement during reconstruction."
+    },
+    {
+      "original_text": "**If you're an affected buyer, consider:** (1) requesting written confirmation of the timeline and cost commitment; (2) exploring interim housing compensation; (3) filing a complaint with Karnataka RERA if the developer misses milestones.",
+      "dimension": "helpful",
+      "score": 8,
+      "issue": "Good actionable advice, but missing critical detail: what is the RERA complaint process and timeline for filing?",
+      "suggested_rewrite": "**If you're an affected buyer, consider:** (1) requesting written confirmation of the timeline and cost commitment in a registered letter; (2) exploring interim housing compensation or rent reimbursement in writing; (3) filing a complaint with Karnataka RERA (rera.karnataka.gov.in) within 60 days if the developer misses agreed milestones or fails to honour cost commitments."
+    },
+    {
+      "original_text": "When you get an Occupancy Certificate, it's the local authority's (in Bengaluru, the Greater Bengaluru Authority) way of confirming that the building meets the sanctioned design and building bye-laws at the time of inspection.",
+      "dimension": "bangalore_native",
+      "score": 6,
+      "issue": "Uses 'bye-laws' (British spelling) but should use 'bylaws' or 'building regulations' for clarity; 'Greater Bengaluru Authority' is formal but could reference BBMP more directly.",
+      "suggested_rewrite": "When you get an Occupancy Certificate, it's the local authority's (in Bengaluru, the Greater Bengaluru Authority or BBMP) way of confirming that the building meets the sanctioned design and building regulations at the time of inspection."
+    },
+    {
+      "original_text": "Here's the key: structural safety is a separate, ongoing responsibility. If post-construction investigations reveal settlement, cracks, tilt, or other defects that compromise your safety, the building can be ordered demolished or remediated, regardless of when the OC was issued.",
+      "dimension": "conversational",
+      "score": 9,
+      "issue": "Strong conversational tone with 'Here's the key' and 'your safety', but could be more specific with a Bangalore example.",
+      "suggested_rewrite": "Here's the key: structural safety is a separate, ongoing responsibility. If post-construction investigations reveal settlement, cracks, tilt, or other defects that compromise your safety, the building can be ordered demolished or remediated, regardless of when the OC was issued. The SNN Raj Eternia case in Kudlu is a real example of this."
+    },
+    {
+      "original_text": "In the SNN Raj Eternia case, the OC itself was not formally revoked by GBA. Instead, the developer voluntarily approached GBA requesting demoliti",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Passage is incomplete (cuts off mid-word 'demoliti'); no date or timeline for when this approach occurred.",
+      "suggested_rewrite": "In the SNN Raj Eternia case, the OC itself was not formally revoked by GBA. Instead, in [month/year], the developer voluntarily approached GBA requesting demolition and reconstruction permission, which was granted on [date]."
+    }
+  ],
+  "seo_score": 0.53,
+  "seo_details": {
+    "seo_score": 0.53,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 8.6,
+  "engagement_details": {
+    "engagement_score": 8.6,
+    "llm_score": 7.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "Strong opening that immediately answers the headline question with specificity (geotechnical settlement, voluntary demolition). Vary more short punchy sentences among the longer explanatory ones\u2014some paragraphs feel explanation-heavy and could benefit from a 4-5 word sentence to break rhythm."
+  }
+}

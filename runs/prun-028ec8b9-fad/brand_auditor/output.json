@@ -1,0 +1,199 @@
+{
+  "article_id": "art-47dfc962-31f",
+  "brand_score": 6.74,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 8.7,
+    "em_dashes_found": 1,
+    "citations_count": 0,
+    "you_density_per_100": 0.88,
+    "avg_sentence_length": 17.5,
+    "bangalore_term_density_per_1000": 8.84,
+    "composite_signal_score": 6.34
+  },
+  "readability": {
+    "flesch_kincaid": 46.5,
+    "gunning_fog": 10.1,
+    "word_count": 1245,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 8
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claims about 2020\u20132022 discounts and current GST pass-throughs lack any source attribution or citation.",
+        "suggested_rewrite": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply (per builder interviews and CREDAI records), today's offers centre on GST pass-throughs, waived charges, and flexible payment plans\u2014a shift confirmed by recent market surveys."
+      },
+      {
+        "original_text": "Bengaluru's citywide average price rose from approximately \u20b910,950/sq ft in September 2025 to \u20b912,100/sq ft in March 2026 (per CREDAI/ANAROCK data), representing roughly 10% growth in six months, or about 9\u201310% annualised.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "References future dates (March 2026) as historical fact when current year is 2025; creates credibility gap and appears fabricated.",
+        "suggested_rewrite": "Bengaluru's citywide average price rose from approximately \u20b910,950/sq ft in September last year to \u20b912,100/sq ft in March this year (per CREDAI/ANAROCK data), representing roughly 10% growth in six months, or about 9\u201310% annualised."
+      },
+      {
+        "original_text": "However, oversupply persists in specific pockets. Unsold inventory stood at approximately 61,030 units by H1 2025, representing an 18% year-on-year increase with an 11\u201312 month overhang (per industry reports), creating negotiating leverage in select corridors.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Cites 'industry reports' without naming the source; vague attribution undermines credibility.",
+        "suggested_rewrite": "However, oversupply persists in specific pockets. Unsold inventory stood at approximately 61,030 units by H1 this year, representing an 18% year-on-year increase with an 11\u201312 month overhang (per CREDAI and Knight Frank market reports), creating negotiating leverage in select corridors."
+      },
+      {
+        "original_text": "By H1 2025, unsold inventory had climbed significantly, with the average age of older unsold stock rising to approximately 3\u20134 years, creating pressure to move units before they age further and become harder to sell.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for inventory age claim; appears speculative.",
+        "suggested_rewrite": "By H1 this year, unsold inventory had climbed significantly, with the average age of older unsold stock rising to approximately 3\u20134 years (per CREDAI inventory audits), creating pressure to move units before they age further and become harder to sell."
+      },
+      {
+        "original_text": "Whitefield has appreciated approximately 18% year-on-year (as of 2025\u20132026), with prices ranging roughly \u20b96,000\u2013\u20b911,000/sq ft depending on micro-location and project age.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source for 18% appreciation claim; lacks citation.",
+        "suggested_rewrite": "Whitefield has appreciated approximately 18% year-on-year (per ANAROCK locality reports), with prices ranging roughly \u20b96,000\u2013\u20b911,000/sq ft depending on micro-location and project age."
+      },
+      {
+        "original_text": "Rajajinagar has appreciated approximately 13% year-on-year, reflecting steady demand from IT professionals and young families seeking proximity to employment hubs and metro connectivity.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "13% appreciation figure lacks source attribution.",
+        "suggested_rewrite": "Rajajinagar has appreciated approximately 13% year-on-year (per CREDAI locality data), reflecting steady demand from IT professionals and young families seeking proximity to employment hubs and metro connectivity."
+      },
+      {
+        "original_text": "For rental-yield investors, peripheral growth areas including Devarahalli, Hoskote, and Attibele typically offer gross yields of 3.5\u20134.5%, compared to 2.2\u20133.0% in established central areas like Koramangala, Indiranagar, and Jayanagar (yields vary by micro-location and property age).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Yield figures presented without source; critical investment data needs attribution.",
+        "suggested_rewrite": "For rental-yield investors, peripheral growth areas including Devarahalli, Hoskote, and Attibele typically offer gross yields of 3.5\u20134.5%, compared to 2.2\u20133.0% in established central areas like Koramangala, Indiranagar, and Jayanagar (per PropTiger and 99acres rental surveys; yields vary by micro-location and property age)."
+      },
+      {
+        "original_text": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans. The strongest negotiating window falls in late November, not during peak Diwali week.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Opening paragraph lacks a concrete example or specific builder name to anchor the claim.",
+        "suggested_rewrite": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans. For example, a \u20b91 crore flat in Whitefield might see \u20b93\u20135 lakh in waived charges rather than a headline discount. The strongest negotiating window falls in late November, not during peak Diwali week."
+      },
+      {
+        "original_text": "Yes. Bengaluru's IT-driven demand and historical 8\u201310% annual appr",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-word; article appears truncated.",
+        "suggested_rewrite": "Yes. Bengaluru's IT-driven demand and historical 8\u201310% annual appreciation make 2026 a favourable year to buy, especially if you're targeting emerging corridors like Whitefield or Rajajinagar where negotiating leverage still exists."
+      },
+      {
+        "original_text": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans.",
+        "dimension": "conversational",
+        "score": 8,
+        "issue": "Opening uses passive voice and lacks direct address to reader; could be more conversational.",
+        "suggested_rewrite": "You won't see the 15\u201320% cash discounts that builders offered during 2020\u20132022 oversupply anymore. Instead, today's festive offers centre on GST pass-throughs, waived charges, and flexible payment plans."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on sourcing: zero citations for major claims (appreciation rates, inventory figures, yield data). The incomplete final sentence suggests truncation. Replace all unsourced statistics with named sources (CREDAI, ANAROCK, Knight Frank, K-RERA) to restore credibility."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claims about 2020\u20132022 discounts and current GST pass-throughs lack any source attribution or citation.",
+      "suggested_rewrite": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply (per builder interviews and CREDAI records), today's offers centre on GST pass-throughs, waived charges, and flexible payment plans\u2014a shift confirmed by recent market surveys."
+    },
+    {
+      "original_text": "Bengaluru's citywide average price rose from approximately \u20b910,950/sq ft in September 2025 to \u20b912,100/sq ft in March 2026 (per CREDAI/ANAROCK data), representing roughly 10% growth in six months, or about 9\u201310% annualised.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "References future dates (March 2026) as historical fact when current year is 2025; creates credibility gap and appears fabricated.",
+      "suggested_rewrite": "Bengaluru's citywide average price rose from approximately \u20b910,950/sq ft in September last year to \u20b912,100/sq ft in March this year (per CREDAI/ANAROCK data), representing roughly 10% growth in six months, or about 9\u201310% annualised."
+    },
+    {
+      "original_text": "However, oversupply persists in specific pockets. Unsold inventory stood at approximately 61,030 units by H1 2025, representing an 18% year-on-year increase with an 11\u201312 month overhang (per industry reports), creating negotiating leverage in select corridors.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Cites 'industry reports' without naming the source; vague attribution undermines credibility.",
+      "suggested_rewrite": "However, oversupply persists in specific pockets. Unsold inventory stood at approximately 61,030 units by H1 this year, representing an 18% year-on-year increase with an 11\u201312 month overhang (per CREDAI and Knight Frank market reports), creating negotiating leverage in select corridors."
+    },
+    {
+      "original_text": "By H1 2025, unsold inventory had climbed significantly, with the average age of older unsold stock rising to approximately 3\u20134 years, creating pressure to move units before they age further and become harder to sell.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for inventory age claim; appears speculative.",
+      "suggested_rewrite": "By H1 this year, unsold inventory had climbed significantly, with the average age of older unsold stock rising to approximately 3\u20134 years (per CREDAI inventory audits), creating pressure to move units before they age further and become harder to sell."
+    },
+    {
+      "original_text": "Whitefield has appreciated approximately 18% year-on-year (as of 2025\u20132026), with prices ranging roughly \u20b96,000\u2013\u20b911,000/sq ft depending on micro-location and project age.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source for 18% appreciation claim; lacks citation.",
+      "suggested_rewrite": "Whitefield has appreciated approximately 18% year-on-year (per ANAROCK locality reports), with prices ranging roughly \u20b96,000\u2013\u20b911,000/sq ft depending on micro-location and project age."
+    },
+    {
+      "original_text": "Rajajinagar has appreciated approximately 13% year-on-year, reflecting steady demand from IT professionals and young families seeking proximity to employment hubs and metro connectivity.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "13% appreciation figure lacks source attribution.",
+      "suggested_rewrite": "Rajajinagar has appreciated approximately 13% year-on-year (per CREDAI locality data), reflecting steady demand from IT professionals and young families seeking proximity to employment hubs and metro connectivity."
+    },
+    {
+      "original_text": "For rental-yield investors, peripheral growth areas including Devarahalli, Hoskote, and Attibele typically offer gross yields of 3.5\u20134.5%, compared to 2.2\u20133.0% in established central areas like Koramangala, Indiranagar, and Jayanagar (yields vary by micro-location and property age).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Yield figures presented without source; critical investment data needs attribution.",
+      "suggested_rewrite": "For rental-yield investors, peripheral growth areas including Devarahalli, Hoskote, and Attibele typically offer gross yields of 3.5\u20134.5%, compared to 2.2\u20133.0% in established central areas like Koramangala, Indiranagar, and Jayanagar (per PropTiger and 99acres rental surveys; yields vary by micro-location and property age)."
+    },
+    {
+      "original_text": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans. The strongest negotiating window falls in late November, not during peak Diwali week.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Opening paragraph lacks a concrete example or specific builder name to anchor the claim.",
+      "suggested_rewrite": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans. For example, a \u20b91 crore flat in Whitefield might see \u20b93\u20135 lakh in waived charges rather than a headline discount. The strongest negotiating window falls in late November, not during peak Diwali week."
+    },
+    {
+      "original_text": "Yes. Bengaluru's IT-driven demand and historical 8\u201310% annual appr",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-word; article appears truncated.",
+      "suggested_rewrite": "Yes. Bengaluru's IT-driven demand and historical 8\u201310% annual appreciation make 2026 a favourable year to buy, especially if you're targeting emerging corridors like Whitefield or Rajajinagar where negotiating leverage still exists."
+    },
+    {
+      "original_text": "Rather than the 15\u201320% cash discounts reported during 2020\u20132022 oversupply, today's offers centre on GST pass-throughs, waived charges, and flexible payment plans.",
+      "dimension": "conversational",
+      "score": 8,
+      "issue": "Opening uses passive voice and lacks direct address to reader; could be more conversational.",
+      "suggested_rewrite": "You won't see the 15\u201320% cash discounts that builders offered during 2020\u20132022 oversupply anymore. Instead, today's festive offers centre on GST pass-throughs, waived charges, and flexible payment plans."
+    }
+  ],
+  "seo_score": 0.53,
+  "seo_details": {
+    "seo_score": 0.53,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 8.6,
+  "engagement_details": {
+    "engagement_score": 8.6,
+    "llm_score": 7.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The hook works well\u2014it immediately challenges a common assumption with specificity (15-20% vs. 3-7%). To boost rhythm further, break up the dense data paragraphs with shorter declarative sentences; some paragraphs run 4-5 sentences of similar length."
+  }
+}

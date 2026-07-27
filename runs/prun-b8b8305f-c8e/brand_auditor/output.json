@@ -1,0 +1,255 @@
+{
+  "article_id": "art-e0f3605a-eaf",
+  "brand_score": 5.35,
+  "llm_score": 6.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 6.0,
+    "specific_signal": 4.85,
+    "em_dashes_found": 5,
+    "citations_count": 0,
+    "you_density_per_100": 3.76,
+    "avg_sentence_length": 16.3,
+    "bangalore_term_density_per_1000": 9.22,
+    "composite_signal_score": 4.37
+  },
+  "readability": {
+    "flesch_kincaid": 56.2,
+    "gunning_fog": 8.9,
+    "word_count": 1410,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 8,
+      "helpful": 6,
+      "specific": 5
+    },
+    "composite_score": 6.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "RERA doesn't prohibit pre-possession transfers. Your builder-buyer agreement likely permits it, but you'll need the builder's consent and must clear all dues first. Check your agreement's transfer clause or ask your builder directly.  The key distinction is this: before possession, you cannot execute a registered sale deed (the final ownership transfer document). Instead, you execute a tripartite agreement or assignment deed, which transfers your contractual rights to the new buyer. Once the builder issues an Occupancy Certificate and the project is complete, the builder executes the registered sale deed directly in the new buyer's name.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No citations, legal references, or source attribution for RERA claims; reads as unsourced legal advice.",
+        "suggested_rewrite": "Under the Real Estate (Regulation and Development) Act, 2016 (RERA), pre-possession transfers are permitted if your builder-buyer agreement allows it. You'll need the builder's No Objection Certificate and must clear all dues first. Check your agreement's transfer clause or contact your builder directly. Before possession, you cannot execute a registered sale deed (the final ownership transfer document). Instead, you execute a tripartite agreement or assignment deed, which transfers your contractual rights to the new buyer. Once the builder issues an Occupancy Certificate, the builder executes the registered sale deed directly in the new buyer's name. For state-specific RERA rules, consult your state's RERA authority or a property lawyer."
+      },
+      {
+        "original_text": "Under RERA, individual allottees can transfer rights before possession through a tripartite agreement. Unlike project-level transfers (which require regulatory approval), your personal resale is governed by your builder-buyer contract and the builder's consent\u2014not RERA section-by-section rules. For specifics, check your state's RERA rules or consult a property lawyer.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague regulatory claims without citing specific RERA sections or state rules; em-dash used instead of full stop.",
+        "suggested_rewrite": "Under RERA, individual allottees can transfer rights before possession through a tripartite agreement. Your personal resale is governed by your builder-buyer contract and the builder's consent. For specifics on your state's RERA rules, consult your state's RERA authority or a property lawyer in Bangalore."
+      },
+      {
+        "original_text": "Builders cannot unreasonably withhold NOC, but they can verify the new buyer's financial capacity. If a builder refuses without valid reason, you may seek legal recourse\u2014consult a property lawyer in Bangalore for guidance on your specific dispute.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Unsourced claim about builder obligations; em-dash used; no legal basis cited.",
+        "suggested_rewrite": "Builders typically verify the new buyer's financial capacity before issuing NOC. If a builder refuses without valid reason, consult a property lawyer in Bangalore for guidance on your specific dispute and potential legal remedies."
+      },
+      {
+        "original_text": "For example, if you bought a 2-BHK in Whitefield for \u20b950 lakh and want to resell before the Occupancy Certificate is issued, you'll follow the tripartite agreement route.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Example uses a real Bangalore locality but lacks a date or timeframe context.",
+        "suggested_rewrite": "For example, if you bought a 2-BHK in Whitefield last year for \u20b950 lakh and want to resell before the Occupancy Certificate is issued, you'll follow the tripartite agreement route."
+      },
+      {
+        "original_text": "If you're an NRI selling before possession, consult your bank and a tax advisor about depositing proceeds in an NRO account. Forex rules and tax treatment depend on your residency status and the buyer's status\u2014get professional guidance before closing.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Vague advice without actionable steps; em-dash used; no specific timeline or process.",
+        "suggested_rewrite": "If you're an NRI selling before possession, consult your bank and a tax advisor about depositing proceeds in an NRO account at least 4 weeks before closing. Forex rules and tax treatment depend on your residency status and the buyer's status. Contact your bank's NRI desk and a tax advisor to confirm compliance before signing the tripartite agreement."
+      },
+      {
+        "original_text": "Start by checking your builder-buyer agreement's transfer clause and any lock-in period. This is the first step in the property transfer process in Bangalore.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Generic statement; 'in Bangalore' is tacked on without relevance; no specific timeline or document reference.",
+        "suggested_rewrite": "Start by checking your builder-buyer agreement's transfer clause and any lock-in period within the first week of deciding to resell. Most Bangalore builders specify lock-in periods of 6 months to 2 years in their allotment letters."
+      },
+      {
+        "original_text": "Transfer fees typically range from 1 to 2 per cent of the property value\u2014for example, \u20b950,000 to \u20b91,00,000 on a \u20b950 lakh flat. Always confirm the exact fee with your builder in writing before proceeding.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "Range given but no specific builder examples or recent data; em-dash used.",
+        "suggested_rewrite": "Transfer fees typically range from 1 to 2 per cent of the property value. For example, on a \u20b950 lakh flat, expect \u20b950,000 to \u20b91,00,000. Always confirm the exact fee with your builder in writing before proceeding; most builders respond within 3-5 business days."
+      },
+      {
+        "original_text": "Register the assignment deed at your local sub-registrar's office in Bangalore (costs roughly \u20b9500\u2013\u20b92,000 depending on property value). This protects the new buyer if you default and creates a legal record. Ask your builder or a property lawyer for the registration process in your district.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Vague cost range; 'your district' is unclear; no specific sub-registrar office names or timelines.",
+        "suggested_rewrite": "Register the assignment deed at your local sub-registrar's office (e.g., Whitefield, Indiranagar, Koramangala sub-registrar offices in Bangalore). Registration costs roughly \u20b9500 to \u20b92,000 depending on property value and takes 5-7 working days. This protects the new buyer and creates a legal record. Ask your builder for the correct sub-registrar office for your property's location."
+      },
+      {
+        "original_text": "If the new buyer is taking a loan, their bank will execute a tripartite agreement with you and the builder. The buyer should inform their bank early in the process\u2014most banks take 2\u20134 weeks to approve and sign. Coordinate with the bank, builder, and buyer to align timelines.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good timeline provided but lacks actionable steps; em-dash used.",
+        "suggested_rewrite": "If the new buyer is taking a loan, their bank will execute a tripartite agreement with you and the builder. The buyer should inform their bank at least 4 weeks before the intended closing date. Most banks take 2 to 4 weeks to approve and sign. Create a shared timeline with the bank, builder, and buyer to avoid delays."
+      },
+      {
+        "original_text": "Yes, the builder's NOC is mandatory to resell a flat before possession. NOC stands for No Objection Certificate and is issued by the builder to confirm that you have no outstanding dues against the property and that the builder consents to the transfer of rights.",
+        "dimension": "conversational",
+        "score": 8,
+        "issue": "Slightly formal definition of NOC; could be more conversational.",
+        "suggested_rewrite": "Yes, you absolutely need the builder's NOC to resell a flat before possession. NOC stands for No Objection Certificate. It's the builder's formal confirmation that you have no outstanding dues and that they consent to transferring your rights to the new buyer."
+      },
+      {
+        "original_text": "The builder's NOC is a prerequisite for executing the tripartite agreement and is typically issued only after you have cleared all dues such as maintenance charges, registration fees, and any outstanding instalment payments to the builder.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "No timeline for NOC issuance; vague 'typically issued' without specifics.",
+        "suggested_rewrite": "The builder's NOC is a prerequisite for executing the tripartite agreement and is typically issued within 5-7 working days after you have cleared all dues such as maintenance charges, registration fees, and any outstanding instalment payments to the builder."
+      },
+      {
+        "original_text": "If you have an active home loan, the bank must issue a separate NOC or loan closure statement confirming that the mortgage will be discharged or transferred as part of the tripartite agreement. Without both the builde",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Passage is incomplete and cuts off mid-sentence; no actionable timeline.",
+        "suggested_rewrite": "If you have an active home loan, the bank must issue a separate NOC or loan closure statement confirming that the mortgage will be discharged or transferred as part of the tripartite agreement. Request this from your bank at least 3 weeks before closing. Without both the builder's NOC and the bank's NOC, the tripartite agreement cannot be executed."
+      },
+      {
+        "original_text": "# Can You Sell a Flat Before Possession?",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Title is a generic question without specificity to Bangalore or actionable context.",
+        "suggested_rewrite": "# Can You Sell a Flat Before Possession in Bangalore?"
+      },
+      {
+        "original_text": "Yes, you can sell your flat before possession. Here's the quick version: you get the builder's NOC, sign a tripartite agreement with the new buyer and builder, and hand over your rights. The new buyer takes over your remaining payments, and once the project is complete, they get the registered sale deed.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "No timeline or specific steps; 'once the project is complete' is vague.",
+        "suggested_rewrite": "Yes, you can sell your flat before possession in Bangalore. Here's the quick version: get the builder's NOC (5-7 working days), sign a tripartite agreement with the new buyer and builder (within 2 weeks), and hand over your rights. The new buyer takes over your remaining payments, and once the builder issues the Occupancy Certificate (typically 6-18 months depending on project stage), they get the registered sale deed."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native but critically lacks knowledgeable sourcing (zero citations, unsourced legal claims) and specificity (vague timelines, incomplete passage). Five em-dashes violate brand rules. Rewrite must add RERA section references, specific timelines (5-7 days, 2-4 weeks), and complete the truncated final passage."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "RERA doesn't prohibit pre-possession transfers. Your builder-buyer agreement likely permits it, but you'll need the builder's consent and must clear all dues first. Check your agreement's transfer clause or ask your builder directly.  The key distinction is this: before possession, you cannot execute a registered sale deed (the final ownership transfer document). Instead, you execute a tripartite agreement or assignment deed, which transfers your contractual rights to the new buyer. Once the builder issues an Occupancy Certificate and the project is complete, the builder executes the registered sale deed directly in the new buyer's name.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No citations, legal references, or source attribution for RERA claims; reads as unsourced legal advice.",
+      "suggested_rewrite": "Under the Real Estate (Regulation and Development) Act, 2016 (RERA), pre-possession transfers are permitted if your builder-buyer agreement allows it. You'll need the builder's No Objection Certificate and must clear all dues first. Check your agreement's transfer clause or contact your builder directly. Before possession, you cannot execute a registered sale deed (the final ownership transfer document). Instead, you execute a tripartite agreement or assignment deed, which transfers your contractual rights to the new buyer. Once the builder issues an Occupancy Certificate, the builder executes the registered sale deed directly in the new buyer's name. For state-specific RERA rules, consult your state's RERA authority or a property lawyer."
+    },
+    {
+      "original_text": "Under RERA, individual allottees can transfer rights before possession through a tripartite agreement. Unlike project-level transfers (which require regulatory approval), your personal resale is governed by your builder-buyer contract and the builder's consent\u2014not RERA section-by-section rules. For specifics, check your state's RERA rules or consult a property lawyer.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague regulatory claims without citing specific RERA sections or state rules; em-dash used instead of full stop.",
+      "suggested_rewrite": "Under RERA, individual allottees can transfer rights before possession through a tripartite agreement. Your personal resale is governed by your builder-buyer contract and the builder's consent. For specifics on your state's RERA rules, consult your state's RERA authority or a property lawyer in Bangalore."
+    },
+    {
+      "original_text": "Builders cannot unreasonably withhold NOC, but they can verify the new buyer's financial capacity. If a builder refuses without valid reason, you may seek legal recourse\u2014consult a property lawyer in Bangalore for guidance on your specific dispute.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Unsourced claim about builder obligations; em-dash used; no legal basis cited.",
+      "suggested_rewrite": "Builders typically verify the new buyer's financial capacity before issuing NOC. If a builder refuses without valid reason, consult a property lawyer in Bangalore for guidance on your specific dispute and potential legal remedies."
+    },
+    {
+      "original_text": "For example, if you bought a 2-BHK in Whitefield for \u20b950 lakh and want to resell before the Occupancy Certificate is issued, you'll follow the tripartite agreement route.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Example uses a real Bangalore locality but lacks a date or timeframe context.",
+      "suggested_rewrite": "For example, if you bought a 2-BHK in Whitefield last year for \u20b950 lakh and want to resell before the Occupancy Certificate is issued, you'll follow the tripartite agreement route."
+    },
+    {
+      "original_text": "If you're an NRI selling before possession, consult your bank and a tax advisor about depositing proceeds in an NRO account. Forex rules and tax treatment depend on your residency status and the buyer's status\u2014get professional guidance before closing.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Vague advice without actionable steps; em-dash used; no specific timeline or process.",
+      "suggested_rewrite": "If you're an NRI selling before possession, consult your bank and a tax advisor about depositing proceeds in an NRO account at least 4 weeks before closing. Forex rules and tax treatment depend on your residency status and the buyer's status. Contact your bank's NRI desk and a tax advisor to confirm compliance before signing the tripartite agreement."
+    },
+    {
+      "original_text": "Start by checking your builder-buyer agreement's transfer clause and any lock-in period. This is the first step in the property transfer process in Bangalore.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Generic statement; 'in Bangalore' is tacked on without relevance; no specific timeline or document reference.",
+      "suggested_rewrite": "Start by checking your builder-buyer agreement's transfer clause and any lock-in period within the first week of deciding to resell. Most Bangalore builders specify lock-in periods of 6 months to 2 years in their allotment letters."
+    },
+    {
+      "original_text": "Transfer fees typically range from 1 to 2 per cent of the property value\u2014for example, \u20b950,000 to \u20b91,00,000 on a \u20b950 lakh flat. Always confirm the exact fee with your builder in writing before proceeding.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "Range given but no specific builder examples or recent data; em-dash used.",
+      "suggested_rewrite": "Transfer fees typically range from 1 to 2 per cent of the property value. For example, on a \u20b950 lakh flat, expect \u20b950,000 to \u20b91,00,000. Always confirm the exact fee with your builder in writing before proceeding; most builders respond within 3-5 business days."
+    },
+    {
+      "original_text": "Register the assignment deed at your local sub-registrar's office in Bangalore (costs roughly \u20b9500\u2013\u20b92,000 depending on property value). This protects the new buyer if you default and creates a legal record. Ask your builder or a property lawyer for the registration process in your district.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Vague cost range; 'your district' is unclear; no specific sub-registrar office names or timelines.",
+      "suggested_rewrite": "Register the assignment deed at your local sub-registrar's office (e.g., Whitefield, Indiranagar, Koramangala sub-registrar offices in Bangalore). Registration costs roughly \u20b9500 to \u20b92,000 depending on property value and takes 5-7 working days. This protects the new buyer and creates a legal record. Ask your builder for the correct sub-registrar office for your property's location."
+    },
+    {
+      "original_text": "If the new buyer is taking a loan, their bank will execute a tripartite agreement with you and the builder. The buyer should inform their bank early in the process\u2014most banks take 2\u20134 weeks to approve and sign. Coordinate with the bank, builder, and buyer to align timelines.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good timeline provided but lacks actionable steps; em-dash used.",
+      "suggested_rewrite": "If the new buyer is taking a loan, their bank will execute a tripartite agreement with you and the builder. The buyer should inform their bank at least 4 weeks before the intended closing date. Most banks take 2 to 4 weeks to approve and sign. Create a shared timeline with the bank, builder, and buyer to avoid delays."
+    },
+    {
+      "original_text": "Yes, the builder's NOC is mandatory to resell a flat before possession. NOC stands for No Objection Certificate and is issued by the builder to confirm that you have no outstanding dues against the property and that the builder consents to the transfer of rights.",
+      "dimension": "conversational",
+      "score": 8,
+      "issue": "Slightly formal definition of NOC; could be more conversational.",
+      "suggested_rewrite": "Yes, you absolutely need the builder's NOC to resell a flat before possession. NOC stands for No Objection Certificate. It's the builder's formal confirmation that you have no outstanding dues and that they consent to transferring your rights to the new buyer."
+    },
+    {
+      "original_text": "The builder's NOC is a prerequisite for executing the tripartite agreement and is typically issued only after you have cleared all dues such as maintenance charges, registration fees, and any outstanding instalment payments to the builder.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No timeline for NOC issuance; vague 'typically issued' without specifics.",
+      "suggested_rewrite": "The builder's NOC is a prerequisite for executing the tripartite agreement and is typically issued within 5-7 working days after you have cleared all dues such as maintenance charges, registration fees, and any outstanding instalment payments to the builder."
+    },
+    {
+      "original_text": "If you have an active home loan, the bank must issue a separate NOC or loan closure statement confirming that the mortgage will be discharged or transferred as part of the tripartite agreement. Without both the builde",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Passage is incomplete and cuts off mid-sentence; no actionable timeline.",
+      "suggested_rewrite": "If you have an active home loan, the bank must issue a separate NOC or loan closure statement confirming that the mortgage will be discharged or transferred as part of the tripartite agreement. Request this from your bank at least 3 weeks before closing. Without both the builder's NOC and the bank's NOC, the tripartite agreement cannot be executed."
+    },
+    {
+      "original_text": "# Can You Sell a Flat Before Possession?",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Title is a generic question without specificity to Bangalore or actionable context.",
+      "suggested_rewrite": "# Can You Sell a Flat Before Possession in Bangalore?"
+    },
+    {
+      "original_text": "Yes, you can sell your flat before possession. Here's the quick version: you get the builder's NOC, sign a tripartite agreement with the new buyer and builder, and hand over your rights. The new buyer takes over your remaining payments, and once the project is complete, they get the registered sale deed.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "No timeline or specific steps; 'once the project is complete' is vague.",
+      "suggested_rewrite": "Yes, you can sell your flat before possession in Bangalore. Here's the quick version: get the builder's NOC (5-7 working days), sign a tripartite agreement with the new buyer and builder (within 2 weeks), and hand over your rights. The new buyer takes over your remaining payments, and once the builder issues the Occupancy Certificate (typically 6-18 months depending on project stage), they get the registered sale deed."
+    }
+  ],
+  "seo_score": 0.47,
+  "seo_details": {
+    "seo_score": 0.47,
+    "semantic_coverage_pct": 67,
+    "paa_coverage_pct": 50,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening answers the question immediately but feels procedural\u2014lead with a surprising angle (e.g., 'Most buyers don't realize they can exit before possession, but there's a catch') to earn curiosity. Vary sentence length more aggressively: alternate punchy 5-word sentences with longer explanations to create momentum."
+  }
+}

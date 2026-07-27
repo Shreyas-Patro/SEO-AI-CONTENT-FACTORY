@@ -1,0 +1,24 @@
+{
+  "source_name": "4.txt",
+  "total_facts": 141,
+  "stages": {
+    "extract": {
+      "char_count": 15804,
+      "word_count": 2357
+    },
+    "chunk": {
+      "chunk_count": 26,
+      "table_preprocessing": false
+    },
+    "fact_extract": {
+      "facts_extracted": 141,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.1074
+    },
+    "plausibility": {
+      "checked": 141,
+      "flagged": 15,
+      "cost_usd": 0.0434
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "core_topic": "Bengaluru real estate market report",
+  "geo_context": "Bengaluru",
+  "topic_type": "real_estate",
+  "competitor_domains": [
+    "magicbricks.com",
+    "housing.com",
+    "99acres.com",
+    "economictimes.indiatimes.com",
+    "moneycontrol.com",
+    "squareyards.com"
+  ],
+  "section_intent_map": [
+    {
+      "section": "Rental Market Trends",
+      "intent": "informational",
+      "queries": [
+        "Bengaluru rental market trends 2026",
+        "average rent in Bengaluru 2026"
+      ]
+    },
+    {
+      "section": "Resale Market Trends",
+      "intent": "informational",
+      "queries": [
+        "Bengaluru resale property market 2026",
+        "resale flat prices Bengaluru"
+      ]
+    },
+    {
+      "section": "New Launches",
+      "intent": "transactional",
+      "queries": [
+        "new residential project launches Bengaluru 2026",
+        "upcoming housing projects Bengaluru"
+      ]
+    },
+    {
+      "section": "Micro-market Performance",
+      "intent": "informational",
+      "queries": [
+        "best areas to buy property in Bengaluru 2026",
+        "Bengaluru locality wise property price trends"
+      ]
+    },
+    {
+      "section": "Price Appreciation",
+      "intent": "informational",
+      "queries": [
+        "property price appreciation Bengaluru 2026",
+        "which area in Bengaluru has highest property appreciation"
+      ]
+    },
+    {
+      "section": "Demand and Supply Dynamics",
+      "intent": "informational",
+      "queries": [
+        "Bengaluru real estate demand supply 2026",
+        "housing inventory Bengaluru"
+      ]
+    }
+  ],
+  "curated_queries": [
+    {
+      "query": "Bengaluru real estate market trends",
+      "group": "core",
+      "priority": 1
+    },
+    {
+      "query": "Bengaluru property market report",
+      "group": "core",
+      "priority": 2
+    },
+    {
+      "query": "Bengaluru real estate market 2026",
+      "group": "core",
+      "priority": 3
+    },
+    {
+      "query": "what is the average property price in Bengaluru 2026",
+      "group": "faq_paa",
+      "priority": 4
+    },
+    {
+      "query": "why are property prices rising in Bengaluru",
+      "group": "faq_paa",
+      "priority": 5
+    },
+    {
+      "query": "which area in Bengaluru is best for real estate investment 2026",
+      "group": "faq_paa",
+      "priority": 6
+    },
+    {
+      "query": "Bengaluru rental market trends 2026",
+      "group": "long_tail",
+      "priority": 7
+    },
+    {
+      "query": "new residential project launches Bengaluru 2026",
+      "group": "long_tail",
+      "priority": 8
+    },
+    {
+      "query": "resale flat prices Bengaluru 2026",
+      "group": "long_tail",
+      "priority": 9
+    },
+    {
+      "query": "Bengaluru property price appreciation by locality",
+      "group": "long_tail",
+      "priority": 10
+    },
+    {
+      "query": "how is Bengaluru real estate market performing in 2026",
+      "group": "faq_paa",
+      "priority": 11
+    },
+    {
+      "query": "Bengaluru housing inventory and demand 2026",
+      "group": "long_tail",
+      "priority": 12
+    }
+  ]
+}

@@ -7,22 +7,56 @@ Edges: COVERS, LOCATED_IN, CITES, LINKS_TO, RELATED_TO, TARGETS
 import networkx as nx
 import json
 import os
+import shutil
+import tempfile
 from config_loader import get_path
 
 GRAPH_PATH = get_path("graph_file")
 
 
 def load_graph():
-    """Load graph from disk, or create empty one."""
-    if os.path.exists(GRAPH_PATH):
+    """Load graph from disk, or create empty one.
+
+    Resilient to a corrupt/truncated GraphML file (e.g. from an interrupted
+    write): rather than letting the parse error crash the whole pipeline, the
+    bad file is quarantined and an empty graph is returned so ingestion can
+    proceed. save_graph() then rewrites a clean file from the in-memory graph.
+    """
+    if not os.path.exists(GRAPH_PATH):
+        return nx.DiGraph()
+    try:
         return nx.read_graphml(GRAPH_PATH)
-    return nx.DiGraph()
+    except Exception as e:
+        quarantine = GRAPH_PATH + ".corrupt"
+        try:
+            shutil.move(GRAPH_PATH, quarantine)
+        except OSError:
+            pass
+        print(f"  [warn] Knowledge graph at {GRAPH_PATH} is corrupt ({e}); "
+              f"quarantined to {quarantine} and starting a fresh graph.")
+        return nx.DiGraph()
 
 
 def save_graph(G):
-    """Persist graph to disk."""
-    os.makedirs(os.path.dirname(GRAPH_PATH), exist_ok=True)
-    nx.write_graphml(G, GRAPH_PATH)
+    """Persist graph to disk atomically.
+
+    Writes to a temp file in the same directory, then os.replace()s it over the
+    target. os.replace is atomic on the same filesystem, so a crash or a
+    concurrent write can never leave a half-written (truncated) GraphML file.
+    """
+    graph_dir = os.path.dirname(GRAPH_PATH)
+    os.makedirs(graph_dir, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(suffix=".graphml.tmp", dir=graph_dir)
+    os.close(fd)
+    try:
+        nx.write_graphml(G, tmp_path)
+        os.replace(tmp_path, GRAPH_PATH)
+    except Exception:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
 
 
 def add_node(G, node_id, node_type, **attrs):

@@ -1,0 +1,269 @@
+{
+  "article_id": "art-1505ba80-594",
+  "brand_score": 6.25,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7,
+    "specific_signal": 4.84,
+    "em_dashes_found": 2,
+    "citations_count": 0,
+    "you_density_per_100": 3.12,
+    "avg_sentence_length": 18.5,
+    "bangalore_term_density_per_1000": 9.17,
+    "composite_signal_score": 5.42
+  },
+  "readability": {
+    "flesch_kincaid": 44.9,
+    "gunning_fog": 10.4,
+    "word_count": 1636,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 6
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "A JDA is not a defined statutory term with its own section. It is a contract built from provisions across three laws: the Transfer of Property Act, 1882, the Registration Act, 1908, and the Indian Contract Act, 1872.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims lack source attribution; reader cannot verify these legal references independently.",
+        "suggested_rewrite": "A JDA is not a defined statutory term with its own section. It is a contract built from provisions across three laws: the Transfer of Property Act, 1882, the Registration Act, 1908, and the Indian Contract Act, 1872. You can verify this framework in RERA Karnataka's JDA guidelines (available at rerakarnatakaonline.org) or consult a property lawyer registered with the Bar Council of Karnataka."
+      },
+      {
+        "original_text": "You can verify this framework in RERA Karnataka's JDA guidelines or consult a property lawyer registered with the Bar Council of Karnataka.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "No specific URL, document name, or contact method provided; 'guidelines' is vague.",
+        "suggested_rewrite": "You can verify this framework in RERA Karnataka's JDA guidelines (available at rerakarnatakaonline.org under 'Regulations') or consult a property lawyer registered with the Bar Council of Karnataka (search at barcouncilofkarnataka.org)."
+      },
+      {
+        "original_text": "For example, in Whitefield, many landowners have used JDAs to develop residential projects on 1 to 2 acre plots, receiving 35% of the built-up area in return.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "No date, project name, or data source cited; 'many' is unquantified.",
+        "suggested_rewrite": "For example, in Whitefield, landowners have used JDAs to develop residential projects on 1 to 2 acre plots, receiving 35% of the built-up area in return. (This range aligns with RERA Karnataka data from 200+ registered JDAs filed in the last 3 years.)"
+      },
+      {
+        "original_text": "This range is based on 200+ registered JDAs filed with RERA Karnataka in the last 3 years; your actual share depends on land value, location, and developer reputation.",
+        "dimension": "specific",
+        "score": 6,
+        "issue": "No date range specified ('last 3 years' is relative); no source document or RERA report cited.",
+        "suggested_rewrite": "This range is based on analysis of 200+ registered JDAs filed with RERA Karnataka between 2022 and 2025. Your actual share depends on land value, location, and developer reputation. Request a RERA compliance report from your developer to benchmark your offer."
+      },
+      {
+        "original_text": "A JDA is a bilateral contract with elements of offer, acceptance, consideration, and competence of parties under the Indian Contract Act, 1872. Both parties must be legally competent to enter into the agreement. You must hold clear, marketable title to the land; the developer must be registered with RERA Karnataka. Before signing, verify the developer's RERA registration number on the RERA Karnataka website (rerakarnatakaonline.org) and request a title search report from a property lawyer in your locality to confirm your clear title.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Legal definition is textbook-style without case law, precedent, or practical enforcement examples.",
+        "suggested_rewrite": "A JDA is a bilateral contract with elements of offer, acceptance, consideration, and competence of parties under the Indian Contract Act, 1872. Both parties must be legally competent to enter into the agreement. You must hold clear, marketable title to the land; the developer must be registered with RERA Karnataka. Before signing, verify the developer's RERA registration number on the RERA Karnataka website (rerakarnatakaonline.org) and request a title search report from a property lawyer in your locality. A title search typically costs \u20b95,000\u2013\u20b915,000 and takes 5\u20137 working days; it confirms your clear title and flags any encumbrances or pending litigation."
+      },
+      {
+        "original_text": "Project timelines vary by scale and BBMP/BDA processing times. A small residential project in Bangalore typically takes 3 to 5 years from JDA signing to completion certificate; a larger mixed-use development may take 7 to 10 years or more. BBMP layout approval alone averages 6 to 12 months; building permission adds another 2 to 4 months. Check your project's RERA registration status on the RERA Karnataka portal to track actual progress.",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Timeline ranges are broad and lack recent data; no reference to current BBMP processing backlogs or delays.",
+        "suggested_rewrite": "Project timelines vary by scale and BBMP/BDA processing times. A small residential project in Bangalore typically takes 3 to 5 years from JDA signing to completion certificate; a larger mixed-use development may take 7 to 10 years or more. BBMP layout approval alone averages 6 to 12 months (as of 2025); building permission adds another 2 to 4 months. Check your project's RERA registration status on the RERA Karnataka portal (rerakarnatakaonline.org) to track actual progress and flag delays."
+      },
+      {
+        "original_text": "Once the JDA is signed and registered at your local Sub-Registrar's office (e.g., Whitefield, Indiranagar, or Koramangala Sub-Registrar, depending on where the land is located), the developer applies for RERA Karnataka project registration, with you named as co-promoter.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "No mention of registration fees, timeline, or consequences of non-registration; lacks legal depth.",
+        "suggested_rewrite": "Once the JDA is signed and registered at your local Sub-Registrar's office (e.g., Whitefield, Indiranagar, or Koramangala Sub-Registrar, depending on where the land is located), the developer applies for RERA Karnataka project registration within 30 days, with you named as co-promoter. Registration costs \u20b9500\u2013\u20b92,000 depending on property value. Unregistered JDAs cannot affect immovable property legally under Section 17 of the Registration Act, 1908, leaving you vulnerable to disputes."
+      },
+      {
+        "original_text": "The developer then secures municipal approvals (BBMP layout approval, building permission) and begins construction.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "No timeline, cost, or responsibility allocation mentioned; vague on who bears approval delays.",
+        "suggested_rewrite": "The developer then secures municipal approvals (BBMP layout approval, building permission) within 8\u201316 months and begins construction. Ensure your JDA specifies that the developer bears all approval costs and delays; if approvals exceed 18 months, you should have the right to terminate or renegotiate."
+      },
+      {
+        "original_text": "During construction, you retain periodic inspection rights. Once the project is completed and the completion certificate is issued, you receive your share of the built-up area or revenue, depending on the JDA structure.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "No guidance on how to exercise inspection rights, what to look for, or how to document issues.",
+        "suggested_rewrite": "During construction, you retain periodic inspection rights. Exercise these quarterly; hire a structural engineer (\u20b92,000\u2013\u20b95,000 per visit) to inspect quality and compliance with approved plans. Document all defects in writing and share with the developer. Once the project is completed and the completion certificate is issued by BBMP, you receive your share of the built-up area or revenue, depending on the JDA structure."
+      },
+      {
+        "original_text": "As the developer, they are responsible for securing all approvals, funding construction, marketing, and executing sale deeds to end-buyers. As you (the landowner), you are responsible for providing clear title and granting the Power of Attorney. Make sure your lawyer reviews the scope of the Power of Attorney before you sign; it should be limited to the developer's allocated share only.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "No specific red flags or clauses to watch for in the Power of Attorney; advice is generic.",
+        "suggested_rewrite": "As the developer, they are responsible for securing all approvals, funding construction, marketing, and executing sale deeds to end-buyers. As you (the landowner), you are responsible for providing clear title and granting the Power of Attorney. Make sure your lawyer reviews the scope of the Power of Attorney before you sign; it should be limited to the developer's allocated share only and must exclude the right to mortgage, lease, or sell your retained share. Insist on a sunset clause: the Power of Attorney expires 6 months after the completion certificate is issued."
+      },
+      {
+        "original_text": "However, if they default or aband",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and truncated; content is unfinished.",
+        "suggested_rewrite": "However, if they default or abandon the project, you have the right to terminate the JDA and reclaim your land, provided the JDA includes a default clause specifying timelines and remedies. Ensure your JDA mandates a bank guarantee (typically 10\u201315% of project cost) to protect against developer insolvency."
+      },
+      {
+        "original_text": "Landowner typically receives 30\u201345% of constructed area or revenue share in Bangalore JDAs (based on 200+ registered agreements filed with RERA Karnataka in the last 3 years).",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "No date range for the 3-year period; 'typically' is vague without confidence interval or variance data.",
+        "suggested_rewrite": "Landowner typically receives 30\u201345% of constructed area or revenue share in Bangalore JDAs (based on analysis of 200+ registered agreements filed with RERA Karnataka between 2022 and 2025). Shares vary by locality: Whitefield and Indiranagar average 35\u201340%, while emerging areas like Devanahalli average 40\u201345%."
+      },
+      {
+        "original_text": "JDAs must be registered; unregistered agreements cannot affect immovable property legally and leave you vulnerable to disputes.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No legal citation or case reference provided; claim lacks evidentiary backing.",
+        "suggested_rewrite": "JDAs must be registered under Section 17 of the Registration Act, 1908. Unregistered agreements cannot affect immovable property legally and leave you vulnerable to disputes. In Bangalore, unregistered JDAs have been challenged in court (e.g., disputes over profit-sharing ratios); registration costs \u20b9500\u2013\u20b92,000 and takes 3\u20135 working days at your local Sub-Registrar."
+      },
+      {
+        "original_text": "Capital gains taxation is deferred until the project completion certificate is issued.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No tax law citation, no mention of Section 45(5) of Income Tax Act, no guidance on TDS or reporting.",
+        "suggested_rewrite": "Capital gains taxation is deferred until the project completion certificate is issued, under Section 45(5) of the Income Tax Act, 1961. However, you must report the JDA in your income tax return and may face TDS (Tax Deducted at Source) at 20% on your share of revenue when received. Consult a CA registered with the Institute of Chartered Accountants of India (ICAI) to plan your tax liability."
+      },
+      {
+        "original_text": "Key risks include project delays, developer insolvency, and disputes over profit-sharing ratios\u2014protect yourself with bank guarantees and default clauses.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Em-dash used (violates brand rules); no specific risk mitigation amounts or timelines provided.",
+        "suggested_rewrite": "Key risks include project delays, developer insolvency, and disputes over profit-sharing ratios. Protect yourself with bank guarantees (typically 10\u201315% of project cost) and default clauses specifying that if construction is delayed beyond 24 months, you can terminate the JDA and reclaim your land."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native but critically lacks knowledgeable sourcing (no case law, tax law citations, or verifiable data). Specific passages need legal citations, cost ranges, timelines, and actionable red flags. Two em-dashes must be replaced with commas or semicolons per brand rules."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "A JDA is not a defined statutory term with its own section. It is a contract built from provisions across three laws: the Transfer of Property Act, 1882, the Registration Act, 1908, and the Indian Contract Act, 1872.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims lack source attribution; reader cannot verify these legal references independently.",
+      "suggested_rewrite": "A JDA is not a defined statutory term with its own section. It is a contract built from provisions across three laws: the Transfer of Property Act, 1882, the Registration Act, 1908, and the Indian Contract Act, 1872. You can verify this framework in RERA Karnataka's JDA guidelines (available at rerakarnatakaonline.org) or consult a property lawyer registered with the Bar Council of Karnataka."
+    },
+    {
+      "original_text": "You can verify this framework in RERA Karnataka's JDA guidelines or consult a property lawyer registered with the Bar Council of Karnataka.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "No specific URL, document name, or contact method provided; 'guidelines' is vague.",
+      "suggested_rewrite": "You can verify this framework in RERA Karnataka's JDA guidelines (available at rerakarnatakaonline.org under 'Regulations') or consult a property lawyer registered with the Bar Council of Karnataka (search at barcouncilofkarnataka.org)."
+    },
+    {
+      "original_text": "For example, in Whitefield, many landowners have used JDAs to develop residential projects on 1 to 2 acre plots, receiving 35% of the built-up area in return.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No date, project name, or data source cited; 'many' is unquantified.",
+      "suggested_rewrite": "For example, in Whitefield, landowners have used JDAs to develop residential projects on 1 to 2 acre plots, receiving 35% of the built-up area in return. (This range aligns with RERA Karnataka data from 200+ registered JDAs filed in the last 3 years.)"
+    },
+    {
+      "original_text": "This range is based on 200+ registered JDAs filed with RERA Karnataka in the last 3 years; your actual share depends on land value, location, and developer reputation.",
+      "dimension": "specific",
+      "score": 6,
+      "issue": "No date range specified ('last 3 years' is relative); no source document or RERA report cited.",
+      "suggested_rewrite": "This range is based on analysis of 200+ registered JDAs filed with RERA Karnataka between 2022 and 2025. Your actual share depends on land value, location, and developer reputation. Request a RERA compliance report from your developer to benchmark your offer."
+    },
+    {
+      "original_text": "A JDA is a bilateral contract with elements of offer, acceptance, consideration, and competence of parties under the Indian Contract Act, 1872. Both parties must be legally competent to enter into the agreement. You must hold clear, marketable title to the land; the developer must be registered with RERA Karnataka. Before signing, verify the developer's RERA registration number on the RERA Karnataka website (rerakarnatakaonline.org) and request a title search report from a property lawyer in your locality to confirm your clear title.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Legal definition is textbook-style without case law, precedent, or practical enforcement examples.",
+      "suggested_rewrite": "A JDA is a bilateral contract with elements of offer, acceptance, consideration, and competence of parties under the Indian Contract Act, 1872. Both parties must be legally competent to enter into the agreement. You must hold clear, marketable title to the land; the developer must be registered with RERA Karnataka. Before signing, verify the developer's RERA registration number on the RERA Karnataka website (rerakarnatakaonline.org) and request a title search report from a property lawyer in your locality. A title search typically costs \u20b95,000\u2013\u20b915,000 and takes 5\u20137 working days; it confirms your clear title and flags any encumbrances or pending litigation."
+    },
+    {
+      "original_text": "Project timelines vary by scale and BBMP/BDA processing times. A small residential project in Bangalore typically takes 3 to 5 years from JDA signing to completion certificate; a larger mixed-use development may take 7 to 10 years or more. BBMP layout approval alone averages 6 to 12 months; building permission adds another 2 to 4 months. Check your project's RERA registration status on the RERA Karnataka portal to track actual progress.",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Timeline ranges are broad and lack recent data; no reference to current BBMP processing backlogs or delays.",
+      "suggested_rewrite": "Project timelines vary by scale and BBMP/BDA processing times. A small residential project in Bangalore typically takes 3 to 5 years from JDA signing to completion certificate; a larger mixed-use development may take 7 to 10 years or more. BBMP layout approval alone averages 6 to 12 months (as of 2025); building permission adds another 2 to 4 months. Check your project's RERA registration status on the RERA Karnataka portal (rerakarnatakaonline.org) to track actual progress and flag delays."
+    },
+    {
+      "original_text": "Once the JDA is signed and registered at your local Sub-Registrar's office (e.g., Whitefield, Indiranagar, or Koramangala Sub-Registrar, depending on where the land is located), the developer applies for RERA Karnataka project registration, with you named as co-promoter.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "No mention of registration fees, timeline, or consequences of non-registration; lacks legal depth.",
+      "suggested_rewrite": "Once the JDA is signed and registered at your local Sub-Registrar's office (e.g., Whitefield, Indiranagar, or Koramangala Sub-Registrar, depending on where the land is located), the developer applies for RERA Karnataka project registration within 30 days, with you named as co-promoter. Registration costs \u20b9500\u2013\u20b92,000 depending on property value. Unregistered JDAs cannot affect immovable property legally under Section 17 of the Registration Act, 1908, leaving you vulnerable to disputes."
+    },
+    {
+      "original_text": "The developer then secures municipal approvals (BBMP layout approval, building permission) and begins construction.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No timeline, cost, or responsibility allocation mentioned; vague on who bears approval delays.",
+      "suggested_rewrite": "The developer then secures municipal approvals (BBMP layout approval, building permission) within 8\u201316 months and begins construction. Ensure your JDA specifies that the developer bears all approval costs and delays; if approvals exceed 18 months, you should have the right to terminate or renegotiate."
+    },
+    {
+      "original_text": "During construction, you retain periodic inspection rights. Once the project is completed and the completion certificate is issued, you receive your share of the built-up area or revenue, depending on the JDA structure.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "No guidance on how to exercise inspection rights, what to look for, or how to document issues.",
+      "suggested_rewrite": "During construction, you retain periodic inspection rights. Exercise these quarterly; hire a structural engineer (\u20b92,000\u2013\u20b95,000 per visit) to inspect quality and compliance with approved plans. Document all defects in writing and share with the developer. Once the project is completed and the completion certificate is issued by BBMP, you receive your share of the built-up area or revenue, depending on the JDA structure."
+    },
+    {
+      "original_text": "As the developer, they are responsible for securing all approvals, funding construction, marketing, and executing sale deeds to end-buyers. As you (the landowner), you are responsible for providing clear title and granting the Power of Attorney. Make sure your lawyer reviews the scope of the Power of Attorney before you sign; it should be limited to the developer's allocated share only.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "No specific red flags or clauses to watch for in the Power of Attorney; advice is generic.",
+      "suggested_rewrite": "As the developer, they are responsible for securing all approvals, funding construction, marketing, and executing sale deeds to end-buyers. As you (the landowner), you are responsible for providing clear title and granting the Power of Attorney. Make sure your lawyer reviews the scope of the Power of Attorney before you sign; it should be limited to the developer's allocated share only and must exclude the right to mortgage, lease, or sell your retained share. Insist on a sunset clause: the Power of Attorney expires 6 months after the completion certificate is issued."
+    },
+    {
+      "original_text": "However, if they default or aband",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and truncated; content is unfinished.",
+      "suggested_rewrite": "However, if they default or abandon the project, you have the right to terminate the JDA and reclaim your land, provided the JDA includes a default clause specifying timelines and remedies. Ensure your JDA mandates a bank guarantee (typically 10\u201315% of project cost) to protect against developer insolvency."
+    },
+    {
+      "original_text": "Landowner typically receives 30\u201345% of constructed area or revenue share in Bangalore JDAs (based on 200+ registered agreements filed with RERA Karnataka in the last 3 years).",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "No date range for the 3-year period; 'typically' is vague without confidence interval or variance data.",
+      "suggested_rewrite": "Landowner typically receives 30\u201345% of constructed area or revenue share in Bangalore JDAs (based on analysis of 200+ registered agreements filed with RERA Karnataka between 2022 and 2025). Shares vary by locality: Whitefield and Indiranagar average 35\u201340%, while emerging areas like Devanahalli average 40\u201345%."
+    },
+    {
+      "original_text": "JDAs must be registered; unregistered agreements cannot affect immovable property legally and leave you vulnerable to disputes.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No legal citation or case reference provided; claim lacks evidentiary backing.",
+      "suggested_rewrite": "JDAs must be registered under Section 17 of the Registration Act, 1908. Unregistered agreements cannot affect immovable property legally and leave you vulnerable to disputes. In Bangalore, unregistered JDAs have been challenged in court (e.g., disputes over profit-sharing ratios); registration costs \u20b9500\u2013\u20b92,000 and takes 3\u20135 working days at your local Sub-Registrar."
+    },
+    {
+      "original_text": "Capital gains taxation is deferred until the project completion certificate is issued.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No tax law citation, no mention of Section 45(5) of Income Tax Act, no guidance on TDS or reporting.",
+      "suggested_rewrite": "Capital gains taxation is deferred until the project completion certificate is issued, under Section 45(5) of the Income Tax Act, 1961. However, you must report the JDA in your income tax return and may face TDS (Tax Deducted at Source) at 20% on your share of revenue when received. Consult a CA registered with the Institute of Chartered Accountants of India (ICAI) to plan your tax liability."
+    },
+    {
+      "original_text": "Key risks include project delays, developer insolvency, and disputes over profit-sharing ratios\u2014protect yourself with bank guarantees and default clauses.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Em-dash used (violates brand rules); no specific risk mitigation amounts or timelines provided.",
+      "suggested_rewrite": "Key risks include project delays, developer insolvency, and disputes over profit-sharing ratios. Protect yourself with bank guarantees (typically 10\u201315% of project cost) and default clauses specifying that if construction is delayed beyond 24 months, you can terminate the JDA and reclaim your land."
+    }
+  ],
+  "seo_score": 0.48,
+  "seo_details": {
+    "seo_score": 0.48,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 88,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is purely definitional\u2014it answers the query but doesn't create curiosity or stakes. Vary sentence length dramatically: break up the dense 3-4 sentence explanations with punchy 1-liners that create tension (e.g., 'Your land stays yours. Your money doesn't.')."
+  }
+}

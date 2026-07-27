@@ -1,0 +1,34 @@
+{
+  "article_id": "art-e9613065-181",
+  "fact_check_score": 0.0,
+  "verification": {
+    "total_claims": 2,
+    "sourced": 0,
+    "unsourced": 0,
+    "conflicting": 2,
+    "overall_score": 0.0,
+    "claims": [
+      {
+        "claim_text": "HSR Layout stands for Hosur-Sarjapur Road Layout, a planned residential suburb in south-eastern Bangalore developed by the BDA in the mid-1980s.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-eda73429-523",
+        "kb_fact_text": "HSR Layout stands for Hosur\u2013Sarjapur Road Layout, named after the two arterial roads between which the neighbourhood was planned in south\u2011east Bengaluru.",
+        "reason": "The KB facts confirm the name and location but do not mention BDA as the developer or the mid-1980s timeframe; fact-af0e3a22-fec describes it as 'one of the more recent localities' which conflicts with the mid-1980s claim.",
+        "category": "infrastructure",
+        "numeric_value": "mid-1980s",
+        "location": "HSR Layout, Bangalore"
+      },
+      {
+        "claim_text": "Residential prices range from \u20b911,000 to \u20b918,000 per sq ft.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-2c2eed99-834",
+        "kb_fact_text": "Price range per sq ft ~\u20b96,880\u2013\u20b914,740 across listed apartments.",
+        "reason": "The KB fact shows a price range of \u20b96,880\u2013\u20b914,740, which differs significantly from the claimed \u20b911,000\u2013\u20b918,000 range; the upper bound in the claim exceeds the KB fact by approximately 22%.",
+        "category": "property",
+        "numeric_value": "\u20b911,000-\u20b918,000",
+        "location": "HSR Layout, Bangalore"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

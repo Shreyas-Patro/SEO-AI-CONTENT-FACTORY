@@ -1,0 +1,28 @@
+{
+  "filepath": "C:\\Users\\Shrey\\AppData\\Local\\Temp\\tmp7mfy87wu.docx",
+  "topic": "Total Environment",
+  "started_at": "2026-07-20T06:44:15.183550",
+  "stages": {
+    "extract": {
+      "char_count": 49566,
+      "word_count": 7074
+    },
+    "chunk": {
+      "chunk_count": 79,
+      "table_preprocessing": false
+    },
+    "fact_extract": {
+      "facts_extracted": 383,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.3261
+    },
+    "plausibility": {
+      "checked": 383,
+      "flagged": 57,
+      "cost_usd": 0.1201
+    }
+  },
+  "completed_at": "2026-07-20T07:05:24.198547",
+  "total_facts": 383,
+  "total_cost_usd": 0.4462
+}

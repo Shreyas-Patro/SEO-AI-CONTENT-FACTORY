@@ -1,0 +1,30 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-5c8a5769-1c7',)
+
+============================================================
+[Pipeline prun-5c8a5769-1c7] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-5c8a5769-1c7)
+[outline_generator] Title: .	Bengaluru	Real	Estate	Market	Report:	Q3	2026	Trends	Across	Rental,	Resale,	and	New Launches
+  Brief: (none)
+  Trimming outline 17 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-aaba2a88-b54, article art-a3520a91-6af
++- [outline_generator] complete in 3.52s ($0.0017, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-5c8a5769-1c7)
+[faq_architect] Generating FAQs for cluster cl-aaba2a88-b54
+  Found 1 articles in DB
+  [faq_architect] Dropping off-topic FAQ for art-a3520a91-6af: 'What is the highest per square foot rate in Bangalore in 2026?'
+  Done: 7 FAQs across 1/1 articles
++- [faq_architect] complete in 20.19s ($0.0173, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-5c8a5769-1c7)
+[research_prompt_generator] Building research prompt for: '.\tBengaluru\tReal\tEstate\tMarket\tReport:\tQ3\t2026\tTrends\tAcross\tRental,\tResale,\tand\tNew Launches' (SEO-enriched)
+  [RPG] Fetched 14 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 81.85s ($0.0805, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2

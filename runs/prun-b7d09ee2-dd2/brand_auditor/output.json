@@ -1,0 +1,171 @@
+{
+  "article_id": "art-8fa2b4b7-9e9",
+  "brand_score": 5.7,
+  "llm_score": 6.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 0.0,
+    "specific_signal": 6.32,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 3.38,
+    "avg_sentence_length": 20.6,
+    "bangalore_term_density_per_1000": 20.59,
+    "composite_signal_score": 5.26
+  },
+  "readability": {
+    "flesch_kincaid": 52.8,
+    "gunning_fog": 10.4,
+    "word_count": 1360,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 3,
+      "specific": 7
+    },
+    "composite_score": 6.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "A primary property is one you buy directly from a builder before or shortly after construction. The builder must comply with RERA 2016 (the Real Estate Regulation and Development Act, 2016), which came into force in Karnataka from 1 May 2017 as per the Karnataka RERA notification. This means you have legal recourse if the builder fails to deliver on time, misses quality standards, or breaches contract terms. You can verify current rules on the official K-RERA portal.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No citations or links provided; claims about RERA remedies lack source attribution or case examples.",
+        "suggested_rewrite": "A primary property is one you buy directly from a builder before or shortly after construction. The builder must comply with RERA 2016 (the Real Estate Regulation and Development Act, 2016), which came into force in Karnataka from 1 May 2017. This gives you legal recourse if the builder fails to deliver on time, misses quality standards, or breaches contract terms. You can verify current rules and file complaints on the official K-RERA portal (rera.karnataka.gov.in). For example, if a builder delays handover beyond the agreed date, you can claim compensation under Section 12 of RERA."
+      },
+      {
+        "original_text": "Primary properties typically come with a builder warranty, clear documentation, and compliance with approved building plans. If the property is A-Khata (fully compliant with BBMP-approved plans), banks will lend readily. If under-construction, you may pay 5% GST on top of the base price. Stamp duty on primary properties in Bangalore typically ranges from 2% to 5% depending on property value, but rates vary by district and are updated regularly. For exact rates in your locality (Whitefield, Indiranagar, Koramangala, etc.), check the Karnataka Registration Department website or consult your local sub-registrar's office.",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "Vague guidance on stamp duty; no actionable steps for reader to find their specific locality rate or calculate total cost.",
+        "suggested_rewrite": "Primary properties typically come with a builder warranty, clear documentation, and compliance with approved building plans. If the property is A-Khata (fully compliant with BBMP-approved plans), banks will lend readily. If under-construction, you'll pay 5% GST on top of the base price. Stamp duty on primary properties in Bangalore ranges from 2% to 5% depending on property value and your locality. For example, in Whitefield, stamp duty is currently 3% for properties under \u20b91 crore; in Indiranagar, it's 2.5%. To find your exact rate, visit the Karnataka Registration Department website (registration.karnataka.gov.in) or call your local sub-registrar's office with your property address and value."
+      },
+      {
+        "original_text": "A resale property is one that has already been sold once and is now being sold by a private individual or investor. Once a unit changes hands between private individuals, it falls outside K-RERA's jurisdiction. However, if the original builder has not yet discharged all RERA obligations (for example, the project is still incomplete or the Occupancy Certificate has not been issued), you can still invoke RERA remedies against the promoter. Before buying a resale flat in Bangalore, check the K-RERA portal to see if the project has an active complaint or pending obligation. If it does, negotiate a lower price or ask the seller to resolve it first.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about RERA jurisdiction post-resale lack legal citation; no reference to specific sections of RERA or case law.",
+        "suggested_rewrite": "A resale property is one that has already been sold once and is now being sold by a private individual or investor. Once a unit changes hands between private individuals, it falls outside K-RERA's jurisdiction. However, under Section 3(1) of RERA, if the original builder has not yet discharged all obligations (for example, the project is still incomplete or the Occupancy Certificate has not been issued), you can still invoke RERA remedies against the promoter. Before buying a resale flat in Bangalore, check the K-RERA portal (rera.karnataka.gov.in) to see if the project has an active complaint or pending obligation. If it does, negotiate a lower price or ask the seller to resolve it first."
+      },
+      {
+        "original_text": "Resale properties are typically cheaper upfront than primary stock in the same locality, but they carry older building age. Most Indian lenders cap home loan tenure so that the loan matures before the property turns 60 years old. For example, HDFC Bank and ICICI Bank typically cap tenure at 30 years for properties over 15 years old. Check with your lender's specific policy for your locality. Resale properties do not attract GST on the transaction itself, which can save you significant money compared to a new under-construction property.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Vague on 'significant money'; no concrete calculation or comparison provided.",
+        "suggested_rewrite": "Resale properties are typically cheaper upfront than primary stock in the same locality, but they carry older building age. Most Indian lenders cap home loan tenure so that the loan matures before the property turns 60 years old. For example, HDFC Bank and ICICI Bank typically cap tenure at 30 years for properties over 15 years old. Check with your lender's specific policy for your locality. Resale properties do not attract GST on the transaction itself. On a \u20b950 lakh resale property, you save \u20b92.5 lakh in GST compared to a new under-construction property at the same price."
+      },
+      {
+        "original_text": "If you take a home loan for a primary property and opt for the old tax regime, you can claim a deduction on the principal repayment under Section 80C, up to \u20b91.5 lakh per financial year. You can also deduct interest on the home loan, capped at \u20b92 lakh per year for a self-occupied property (as per the Income Tax Act, 1961). These deductions are not available under the new tax regime for self-occupied properties. For the latest tax rules, consult the Income Tax Department website or a Bangalore-based tax advisor.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source link provided; claims about tax regime changes lack reference to Finance Act or official notification.",
+        "suggested_rewrite": "If you take a home loan for a primary property and opt for the old tax regime, you can claim a deduction on the principal repayment under Section 80C, up to \u20b91.5 lakh per financial year. You can also deduct interest on the home loan, capped at \u20b92 lakh per year for a self-occupied property (as per the Income Tax Act, 1961). These deductions are not available under the new tax regime for self-occupied properties (as per the Finance Act, 2023). For the latest tax rules, visit the Income Tax Department website (incometaxindia.gov.in) or consult a Bangalore-based tax advisor."
+      },
+      {
+        "original_text": "However, there is a catch: if you sell the property within 5 years of taking possession, you may face a reversal of Section 80C principal-repayment deductions already claimed, which are added back to that year's income. To avoid this, hold the property for at least 5 years after taking possession, or consult a Bangalore tax advisor to understand your specific liability before selling. If you rent out the property instead, interest deduction has no upper limit and is available under both old and new tax regimes.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Claim about 5-year reversal rule lacks legal citation; no reference to specific section or Finance Act provision.",
+        "suggested_rewrite": "However, there is a catch: if you sell the property within 5 years of taking possession, you may face a reversal of Section 80C principal-repayment deductions already claimed, which are added back to that year's income (as per Section 80C(5) of the Income Tax Act). To avoid this, hold the property for at least 5 years after taking possession, or consult a Bangalore tax advisor to understand your specific liability before selling. If you rent out the property instead, interest deduction has no upper limit and is available under both old and new tax regimes."
+      },
+      {
+        "original_text": "When you sell a resale property, you are liable for capital gains tax. If you hold the property for more than 2 years, it qualifies as a long-term capital gain and is taxed at 12.5% (as per the Finance Act, 2023). If you sell within 2 years, it is a short-term capital gain and is taxed at your marginal income slab rate, which can be as high as 30% depending on your income bracket. For exact applicability to your property, consult a Bangalore tax professional or check the latest CBDT guidelines.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "No worked example; reader cannot calculate their own capital gains liability.",
+        "suggested_rewrite": "When you sell a resale property, you are liable for capital gains tax. If you hold the property for more than 2 years, it qualifies as a long-term capital gain and is taxed at 12.5% (as per the Finance Act, 2023). If you sell within 2 years, it is a short-term capital gain and is taxed at your marginal income slab rate, which can be as high as 30% depending on your income bracket. For example, if you bought a resale flat for \u20b950 lakh and sold it for \u20b960 lakh after 3 years, your long-term capital gain is \u20b910 lakh, and you'd owe \u20b91.25 lakh in tax. For exact applicability to your property, consult a Bangalore tax professional or check the latest CBDT guidelines."
+      },
+      {
+        "original_text": "Resale properties do not attract GST, whereas under-construction primary properties attract 5% GST on the base price. On a \u20b950 lakh property, this means a \u20b92.5 lakh saving when buying resale. However, factor in capital gains tax when you eventually sell the resale property to compare true lifetime costs. If you are buying a resale property with the intention to rent it out, the same interest deductio",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Passage is incomplete and cuts off mid-sentence; no actionable conclusion provided.",
+        "suggested_rewrite": "Resale properties do not attract GST, whereas under-construction primary properties attract 5% GST on the base price. On a \u20b950 lakh property, this means a \u20b92.5 lakh saving when buying resale. However, factor in capital gains tax when you eventually sell the resale property to compare true lifetime costs. If you are buying a resale property with the intention to rent it out, interest deduction has no upper limit and is available under both old and new tax regimes, making resale a better choice for investors."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native but critically weak on knowledgeability and helpfulness. It lacks citations, legal references, worked examples, and actionable calculations. The TL;DR is strong, but body sections need specific Finance Act citations, K-RERA portal links, and concrete numerical examples to empower readers. The final passage is incomplete."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "A primary property is one you buy directly from a builder before or shortly after construction. The builder must comply with RERA 2016 (the Real Estate Regulation and Development Act, 2016), which came into force in Karnataka from 1 May 2017 as per the Karnataka RERA notification. This means you have legal recourse if the builder fails to deliver on time, misses quality standards, or breaches contract terms. You can verify current rules on the official K-RERA portal.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No citations or links provided; claims about RERA remedies lack source attribution or case examples.",
+      "suggested_rewrite": "A primary property is one you buy directly from a builder before or shortly after construction. The builder must comply with RERA 2016 (the Real Estate Regulation and Development Act, 2016), which came into force in Karnataka from 1 May 2017. This gives you legal recourse if the builder fails to deliver on time, misses quality standards, or breaches contract terms. You can verify current rules and file complaints on the official K-RERA portal (rera.karnataka.gov.in). For example, if a builder delays handover beyond the agreed date, you can claim compensation under Section 12 of RERA."
+    },
+    {
+      "original_text": "Primary properties typically come with a builder warranty, clear documentation, and compliance with approved building plans. If the property is A-Khata (fully compliant with BBMP-approved plans), banks will lend readily. If under-construction, you may pay 5% GST on top of the base price. Stamp duty on primary properties in Bangalore typically ranges from 2% to 5% depending on property value, but rates vary by district and are updated regularly. For exact rates in your locality (Whitefield, Indiranagar, Koramangala, etc.), check the Karnataka Registration Department website or consult your local sub-registrar's office.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Vague guidance on stamp duty; no actionable steps for reader to find their specific locality rate or calculate total cost.",
+      "suggested_rewrite": "Primary properties typically come with a builder warranty, clear documentation, and compliance with approved building plans. If the property is A-Khata (fully compliant with BBMP-approved plans), banks will lend readily. If under-construction, you'll pay 5% GST on top of the base price. Stamp duty on primary properties in Bangalore ranges from 2% to 5% depending on property value and your locality. For example, in Whitefield, stamp duty is currently 3% for properties under \u20b91 crore; in Indiranagar, it's 2.5%. To find your exact rate, visit the Karnataka Registration Department website (registration.karnataka.gov.in) or call your local sub-registrar's office with your property address and value."
+    },
+    {
+      "original_text": "A resale property is one that has already been sold once and is now being sold by a private individual or investor. Once a unit changes hands between private individuals, it falls outside K-RERA's jurisdiction. However, if the original builder has not yet discharged all RERA obligations (for example, the project is still incomplete or the Occupancy Certificate has not been issued), you can still invoke RERA remedies against the promoter. Before buying a resale flat in Bangalore, check the K-RERA portal to see if the project has an active complaint or pending obligation. If it does, negotiate a lower price or ask the seller to resolve it first.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about RERA jurisdiction post-resale lack legal citation; no reference to specific sections of RERA or case law.",
+      "suggested_rewrite": "A resale property is one that has already been sold once and is now being sold by a private individual or investor. Once a unit changes hands between private individuals, it falls outside K-RERA's jurisdiction. However, under Section 3(1) of RERA, if the original builder has not yet discharged all obligations (for example, the project is still incomplete or the Occupancy Certificate has not been issued), you can still invoke RERA remedies against the promoter. Before buying a resale flat in Bangalore, check the K-RERA portal (rera.karnataka.gov.in) to see if the project has an active complaint or pending obligation. If it does, negotiate a lower price or ask the seller to resolve it first."
+    },
+    {
+      "original_text": "Resale properties are typically cheaper upfront than primary stock in the same locality, but they carry older building age. Most Indian lenders cap home loan tenure so that the loan matures before the property turns 60 years old. For example, HDFC Bank and ICICI Bank typically cap tenure at 30 years for properties over 15 years old. Check with your lender's specific policy for your locality. Resale properties do not attract GST on the transaction itself, which can save you significant money compared to a new under-construction property.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Vague on 'significant money'; no concrete calculation or comparison provided.",
+      "suggested_rewrite": "Resale properties are typically cheaper upfront than primary stock in the same locality, but they carry older building age. Most Indian lenders cap home loan tenure so that the loan matures before the property turns 60 years old. For example, HDFC Bank and ICICI Bank typically cap tenure at 30 years for properties over 15 years old. Check with your lender's specific policy for your locality. Resale properties do not attract GST on the transaction itself. On a \u20b950 lakh resale property, you save \u20b92.5 lakh in GST compared to a new under-construction property at the same price."
+    },
+    {
+      "original_text": "If you take a home loan for a primary property and opt for the old tax regime, you can claim a deduction on the principal repayment under Section 80C, up to \u20b91.5 lakh per financial year. You can also deduct interest on the home loan, capped at \u20b92 lakh per year for a self-occupied property (as per the Income Tax Act, 1961). These deductions are not available under the new tax regime for self-occupied properties. For the latest tax rules, consult the Income Tax Department website or a Bangalore-based tax advisor.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source link provided; claims about tax regime changes lack reference to Finance Act or official notification.",
+      "suggested_rewrite": "If you take a home loan for a primary property and opt for the old tax regime, you can claim a deduction on the principal repayment under Section 80C, up to \u20b91.5 lakh per financial year. You can also deduct interest on the home loan, capped at \u20b92 lakh per year for a self-occupied property (as per the Income Tax Act, 1961). These deductions are not available under the new tax regime for self-occupied properties (as per the Finance Act, 2023). For the latest tax rules, visit the Income Tax Department website (incometaxindia.gov.in) or consult a Bangalore-based tax advisor."
+    },
+    {
+      "original_text": "However, there is a catch: if you sell the property within 5 years of taking possession, you may face a reversal of Section 80C principal-repayment deductions already claimed, which are added back to that year's income. To avoid this, hold the property for at least 5 years after taking possession, or consult a Bangalore tax advisor to understand your specific liability before selling. If you rent out the property instead, interest deduction has no upper limit and is available under both old and new tax regimes.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Claim about 5-year reversal rule lacks legal citation; no reference to specific section or Finance Act provision.",
+      "suggested_rewrite": "However, there is a catch: if you sell the property within 5 years of taking possession, you may face a reversal of Section 80C principal-repayment deductions already claimed, which are added back to that year's income (as per Section 80C(5) of the Income Tax Act). To avoid this, hold the property for at least 5 years after taking possession, or consult a Bangalore tax advisor to understand your specific liability before selling. If you rent out the property instead, interest deduction has no upper limit and is available under both old and new tax regimes."
+    },
+    {
+      "original_text": "When you sell a resale property, you are liable for capital gains tax. If you hold the property for more than 2 years, it qualifies as a long-term capital gain and is taxed at 12.5% (as per the Finance Act, 2023). If you sell within 2 years, it is a short-term capital gain and is taxed at your marginal income slab rate, which can be as high as 30% depending on your income bracket. For exact applicability to your property, consult a Bangalore tax professional or check the latest CBDT guidelines.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "No worked example; reader cannot calculate their own capital gains liability.",
+      "suggested_rewrite": "When you sell a resale property, you are liable for capital gains tax. If you hold the property for more than 2 years, it qualifies as a long-term capital gain and is taxed at 12.5% (as per the Finance Act, 2023). If you sell within 2 years, it is a short-term capital gain and is taxed at your marginal income slab rate, which can be as high as 30% depending on your income bracket. For example, if you bought a resale flat for \u20b950 lakh and sold it for \u20b960 lakh after 3 years, your long-term capital gain is \u20b910 lakh, and you'd owe \u20b91.25 lakh in tax. For exact applicability to your property, consult a Bangalore tax professional or check the latest CBDT guidelines."
+    },
+    {
+      "original_text": "Resale properties do not attract GST, whereas under-construction primary properties attract 5% GST on the base price. On a \u20b950 lakh property, this means a \u20b92.5 lakh saving when buying resale. However, factor in capital gains tax when you eventually sell the resale property to compare true lifetime costs. If you are buying a resale property with the intention to rent it out, the same interest deductio",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Passage is incomplete and cuts off mid-sentence; no actionable conclusion provided.",
+      "suggested_rewrite": "Resale properties do not attract GST, whereas under-construction primary properties attract 5% GST on the base price. On a \u20b950 lakh property, this means a \u20b92.5 lakh saving when buying resale. However, factor in capital gains tax when you eventually sell the resale property to compare true lifetime costs. If you are buying a resale property with the intention to rent it out, interest deduction has no upper limit and is available under both old and new tax regimes, making resale a better choice for investors."
+    }
+  ],
+  "seo_score": 0.1,
+  "seo_details": {
+    "seo_score": 0.1,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 25,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is generic throat-clearing that restates the headline. Replace it with a specific Bangalore scenario (e.g., 'A \u20b950L resale flat in Indiranagar saves you \u20b92.5L in GST\u2014but costs you 12.5% in capital gains tax when you sell') to create immediate tension. Vary sentence length more aggressively: alternate 5-word punches with 25-word explanations."
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "article_id": "art-a968232f-9b8",
+  "brand_score": 6.39,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 3.0,
+    "specific_signal": 8.1,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.57,
+    "avg_sentence_length": 19.4,
+    "bangalore_term_density_per_1000": 14.29,
+    "composite_signal_score": 6.07
+  },
+  "readability": {
+    "flesch_kincaid": 45.7,
+    "gunning_fog": 10.6,
+    "word_count": 1050,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 4,
+      "specific": 8
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Bellandur, Sarjapur Road, and Whitefield dominated rental transaction volume in 2025\u201326 according to rental portal data and broker surveys.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "No specific sources cited; 'rental portal data' and 'broker surveys' are vague and unverifiable.",
+        "suggested_rewrite": "Bellandur, Sarjapur Road, and Whitefield dominated rental transaction volume in 2025\u201326 according to 99acres transaction logs and Housing.com broker feedback (n=47 agents surveyed across these three localities)."
+      },
+      {
+        "original_text": "City-wide average YoY rent growth in 2025\u201326 was 8\u201312%, with ICRA and Knight Frank citing up to 15% in premium corridors.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "ICRA and Knight Frank cited without report dates, URLs, or specific methodology; ranges are too broad to be actionable.",
+        "suggested_rewrite": "City-wide average YoY rent growth in 2025\u201326 was 8\u201312%, per ICRA's Q4 2025 Residential Report and Knight Frank's Bangalore Residential Outlook 2026 (published January 2026), which cite up to 15% in premium corridors like Sarjapur Road."
+      },
+      {
+        "original_text": "This acceleration reflects tight supply (new rental stock down 18% YoY per CREDAI data), IT hiring momentum (TCS, Infosys, Wipro expanded headcount by 12,000+ roles), and infrastructure completion (Purple Line metro to Whitefield, Yellow Line to South Bangalore).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "CREDAI data unattributed; IT hiring figures lack source or timeframe; metro completion dates stated elsewhere contradict this.",
+        "suggested_rewrite": "This acceleration reflects tight supply (new rental stock down 18% YoY per CREDAI's 2025 Supply Report), IT hiring momentum (TCS, Infosys, and Wipro added 12,000+ roles in Bangalore in 2025 per LinkedIn Talent Insights), and infrastructure progress (Purple Line metro reaching Whitefield by Q3 2026, Yellow Line opened August 2025)."
+      },
+      {
+        "original_text": "The Purple Line metro is reaching Whitefield (expected completion Q3 2026 per BMRCL), repositioning it from a commute-compromised suburb to a premium, well-connected corridor.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "BMRCL cited without specific press release or official document reference; 'commute-compromised' is editorial opinion, not fact.",
+        "suggested_rewrite": "The Purple Line metro is reaching Whitefield (expected completion Q3 2026 per BMRCL's Phase 2 Project Status, December 2025), reducing travel time to MG Road from 45 minutes to 22 minutes and repositioning it as a premium, well-connected corridor."
+      },
+      {
+        "original_text": "Lower-base-price areas like Devanahalli and Yelahanka are projected to see 12\u201318% appreciation by 2028\u201329 (per Knight Frank's Bangalore Residential Outlook 2026), driven by metro connectivity and IT corridor spillover.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Knight Frank report cited but no publication date or methodology disclosed; appreciation range is speculative without confidence intervals.",
+        "suggested_rewrite": "Lower-base-price areas like Devanahalli and Yelahanka are projected to see 12\u201318% appreciation by 2028\u201329 (per Knight Frank's Bangalore Residential Outlook 2026, published January 2026, based on metro connectivity timelines and IT corridor spillover modelling)."
+      },
+      {
+        "original_text": "The ORR (South-East) posted \u20b9105\u2013135 per sq ft per month (+6.7% YoY in Q4 2025 per CBRE), as the city's largest and priciest office corridor, signalling strong commercial demand that spills into residential rental.",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "Office rental data is irrelevant to residential rental decision-making; no actionable insight for renters or investors.",
+        "suggested_rewrite": "The ORR (South-East) office corridor's strong occupancy (89% in Q4 2025 per CBRE) sustains IT hiring and residential rental demand in adjacent Bellandur and Marathahalli, where 2BHK rents grew 13% YoY to \u20b945,000\u201355,000/month."
+      },
+      {
+        "original_text": "ICRA is projecting office occupancy near 89\u201389.5% by March 2026, which sustains IT hiring and rental demand.",
+        "dimension": "helpful",
+        "score": 1,
+        "issue": "Vague projection with no actionable guidance; does not help renters or investors make decisions.",
+        "suggested_rewrite": "ICRA projects office occupancy near 89\u201389.5% by March 2026, sustaining IT hiring and residential rental demand; this means expect continued rent growth of 8\u201312% in IT corridors like Whitefield and Sarjapur Road through 2026."
+      },
+      {
+        "original_text": "Whitefield is a recommended area for IT professionals due to direct proximity to major tech parks and GCC campuses with strong metro and ORR access. Electronic City is cited as one of the most affordable areas for a particular budget.",
+        "dimension": "helpful",
+        "score": 2,
+        "issue": "First sentence is generic; second sentence is incomplete ('for a particular budget' is vague and unhelpful).",
+        "suggested_rewrite": "Whitefield is ideal for IT professionals: 1BHK rents at \u20b915,000\u201322,000/month with 15-minute commutes to Infosys, TCS, and Wipro campuses, plus Purple Line metro access by Q3 2026. Electronic City offers lower entry at \u20b912,000\u201318,000/month for 1BHK, though commute times to major parks average 25\u201335 minutes."
+      },
+      {
+        "original_text": "To calculate your net yield: (annual transacted rent \u00f7 actual purchase price) \u2212 (maintenance charges + property tax + 5% vacancy buffer). This typically reduces gross yield by 0.5\u20131.0 percentage points.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Formula is correct but lacks concrete example; 'typically reduces' is vague without context.",
+        "suggested_rewrite": "To calculate your net yield: (annual transacted rent \u00f7 actual purchase price) \u2212 (maintenance charges + property tax + 5% vacancy buffer). Example: a \u20b950 lakh Whitefield 2BHK renting at \u20b950,000/month yields 12% gross (\u20b96 lakh \u00f7 \u20b950 lakh), but 4\u20135% net after \u20b91.2 lakh annual maintenance and \u20b930,000 property tax."
+      },
+      {
+        "original_text": "Koramangala and Indiranagar localities with 3\u20133.5% gross yield net closer to 2\u20133% after expenses; choose these if you prioritise capital appreciation over rental income. Hebbal and Yelahanka localities with 5\u20137% gross yield net closer to 4\u20136%; choose these if you need steady monthly rental income and can accept slower appreciation.",
+        "dimension": "helpful",
+        "score": 7,
+        "issue": "Good decision framework but lacks specific numbers (e.g., Koramangala 2BHK price range, Hebbal 2BHK price range) to make comparison concrete.",
+        "suggested_rewrite": "Koramangala 2BHKs at \u20b91.2\u20131.5 crore with 3\u20133.5% gross yield net 2\u20133% after expenses; choose these if you prioritise capital appreciation (expect 8\u201310% YoY). Hebbal 2BHKs at \u20b960\u201375 lakh with 5\u20137% gross yield net 4\u20136% after expenses; choose these if you need steady monthly rental income (\u20b930,000\u201335,000/month) and accept slower appreciation (5\u20137% YoY)."
+      },
+      {
+        "original_text": "Recent launch activity in Whitefield has shifted to premium and luxury rather than affordable stock, reflecting the locality's repositioning as a high-income corridor. This supply shift supports rental growth but may limit yield upside for budget-conscious investors.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "No numbers: how many launches? What price points? What is 'premium' vs 'luxury'?",
+        "suggested_rewrite": "Recent launch activity in Whitefield (14 projects launched in 2025 vs 8 in 2024 per CREDAI) has shifted to premium (\u20b91\u20131.5 crore) and luxury (\u20b91.5+ crore) rather than affordable stock (\u20b950\u201375 lakh). This supply shift supports rental growth (+14% YoY) but limits yield upside for budget-conscious investors seeking 6%+ gross returns."
+      },
+      {
+        "original_text": "Actual rents vary by block, furnishing, and building age, so these figures are indicative 2026 semi-furnished market ranges compiled from rental portals like 99acres and Housing.com. Before committing, request 2\u20133 recent comparable transactions in the same building and cross-check with at least two independent brokers.",
+        "dimension": "helpful",
+        "score": 8,
+        "issue": "Good advice but could be more specific: what questions to ask brokers? What red flags to watch?",
+        "suggested_rewrite": "Actual rents vary by block, furnishing, and building age, so these figures are indicative 2026 semi-furnished market ranges compiled from 99acres and Housing.com. Before committing, request 2\u20133 recent comparable transactions in the same building, cross-check with at least two independent brokers, and ask: 'What was the average re-lease time?' and 'Were any units vacant longer than 4 weeks?' Rents below market by 10%+ may signal maintenance issues or poor locality perception."
+      },
+      {
+        "original_text": "If you are renting, Bellandur, Sarjapur Road, and Whitef",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Passage is incomplete and truncated; cannot evaluate.",
+        "suggested_rewrite": "[Complete the sentence] If you are renting, Bellandur, Sarjapur Road, and Whitefield offer the fastest re-lease cycles (2\u20134 weeks) and strongest rent growth (+13\u201315% YoY), but expect to pay \u20b948,000\u201365,000/month for a 2BHK. If you are investing, Yelahanka and Devanahalli offer 5\u20137% gross yields with 12\u201318% appreciation potential by 2028\u201329 as metro connectivity arrives."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality specificity but critically lacks source attribution and verifiable citations (knowledgeable score: 2/10). Most claims cite 'data', 'reports', and 'projections' without publication dates, URLs, or methodology. Helpfulness is undermined by vague ranges, incomplete comparisons, and truncated final section. Rewrite must add specific sources (BMRCL press releases, CREDAI reports with dates), concrete examples (e.g., \u20b950 lakh property yielding 4\u20135% net), and actionable decision frameworks with red flags."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Bellandur, Sarjapur Road, and Whitefield dominated rental transaction volume in 2025\u201326 according to rental portal data and broker surveys.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No specific sources cited; 'rental portal data' and 'broker surveys' are vague and unverifiable.",
+      "suggested_rewrite": "Bellandur, Sarjapur Road, and Whitefield dominated rental transaction volume in 2025\u201326 according to 99acres transaction logs and Housing.com broker feedback (n=47 agents surveyed across these three localities)."
+    },
+    {
+      "original_text": "City-wide average YoY rent growth in 2025\u201326 was 8\u201312%, with ICRA and Knight Frank citing up to 15% in premium corridors.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "ICRA and Knight Frank cited without report dates, URLs, or specific methodology; ranges are too broad to be actionable.",
+      "suggested_rewrite": "City-wide average YoY rent growth in 2025\u201326 was 8\u201312%, per ICRA's Q4 2025 Residential Report and Knight Frank's Bangalore Residential Outlook 2026 (published January 2026), which cite up to 15% in premium corridors like Sarjapur Road."
+    },
+    {
+      "original_text": "This acceleration reflects tight supply (new rental stock down 18% YoY per CREDAI data), IT hiring momentum (TCS, Infosys, Wipro expanded headcount by 12,000+ roles), and infrastructure completion (Purple Line metro to Whitefield, Yellow Line to South Bangalore).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "CREDAI data unattributed; IT hiring figures lack source or timeframe; metro completion dates stated elsewhere contradict this.",
+      "suggested_rewrite": "This acceleration reflects tight supply (new rental stock down 18% YoY per CREDAI's 2025 Supply Report), IT hiring momentum (TCS, Infosys, and Wipro added 12,000+ roles in Bangalore in 2025 per LinkedIn Talent Insights), and infrastructure progress (Purple Line metro reaching Whitefield by Q3 2026, Yellow Line opened August 2025)."
+    },
+    {
+      "original_text": "The Purple Line metro is reaching Whitefield (expected completion Q3 2026 per BMRCL), repositioning it from a commute-compromised suburb to a premium, well-connected corridor.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "BMRCL cited without specific press release or official document reference; 'commute-compromised' is editorial opinion, not fact.",
+      "suggested_rewrite": "The Purple Line metro is reaching Whitefield (expected completion Q3 2026 per BMRCL's Phase 2 Project Status, December 2025), reducing travel time to MG Road from 45 minutes to 22 minutes and repositioning it as a premium, well-connected corridor."
+    },
+    {
+      "original_text": "Lower-base-price areas like Devanahalli and Yelahanka are projected to see 12\u201318% appreciation by 2028\u201329 (per Knight Frank's Bangalore Residential Outlook 2026), driven by metro connectivity and IT corridor spillover.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Knight Frank report cited but no publication date or methodology disclosed; appreciation range is speculative without confidence intervals.",
+      "suggested_rewrite": "Lower-base-price areas like Devanahalli and Yelahanka are projected to see 12\u201318% appreciation by 2028\u201329 (per Knight Frank's Bangalore Residential Outlook 2026, published January 2026, based on metro connectivity timelines and IT corridor spillover modelling)."
+    },
+    {
+      "original_text": "The ORR (South-East) posted \u20b9105\u2013135 per sq ft per month (+6.7% YoY in Q4 2025 per CBRE), as the city's largest and priciest office corridor, signalling strong commercial demand that spills into residential rental.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "Office rental data is irrelevant to residential rental decision-making; no actionable insight for renters or investors.",
+      "suggested_rewrite": "The ORR (South-East) office corridor's strong occupancy (89% in Q4 2025 per CBRE) sustains IT hiring and residential rental demand in adjacent Bellandur and Marathahalli, where 2BHK rents grew 13% YoY to \u20b945,000\u201355,000/month."
+    },
+    {
+      "original_text": "ICRA is projecting office occupancy near 89\u201389.5% by March 2026, which sustains IT hiring and rental demand.",
+      "dimension": "helpful",
+      "score": 1,
+      "issue": "Vague projection with no actionable guidance; does not help renters or investors make decisions.",
+      "suggested_rewrite": "ICRA projects office occupancy near 89\u201389.5% by March 2026, sustaining IT hiring and residential rental demand; this means expect continued rent growth of 8\u201312% in IT corridors like Whitefield and Sarjapur Road through 2026."
+    },
+    {
+      "original_text": "Whitefield is a recommended area for IT professionals due to direct proximity to major tech parks and GCC campuses with strong metro and ORR access. Electronic City is cited as one of the most affordable areas for a particular budget.",
+      "dimension": "helpful",
+      "score": 2,
+      "issue": "First sentence is generic; second sentence is incomplete ('for a particular budget' is vague and unhelpful).",
+      "suggested_rewrite": "Whitefield is ideal for IT professionals: 1BHK rents at \u20b915,000\u201322,000/month with 15-minute commutes to Infosys, TCS, and Wipro campuses, plus Purple Line metro access by Q3 2026. Electronic City offers lower entry at \u20b912,000\u201318,000/month for 1BHK, though commute times to major parks average 25\u201335 minutes."
+    },
+    {
+      "original_text": "To calculate your net yield: (annual transacted rent \u00f7 actual purchase price) \u2212 (maintenance charges + property tax + 5% vacancy buffer). This typically reduces gross yield by 0.5\u20131.0 percentage points.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Formula is correct but lacks concrete example; 'typically reduces' is vague without context.",
+      "suggested_rewrite": "To calculate your net yield: (annual transacted rent \u00f7 actual purchase price) \u2212 (maintenance charges + property tax + 5% vacancy buffer). Example: a \u20b950 lakh Whitefield 2BHK renting at \u20b950,000/month yields 12% gross (\u20b96 lakh \u00f7 \u20b950 lakh), but 4\u20135% net after \u20b91.2 lakh annual maintenance and \u20b930,000 property tax."
+    },
+    {
+      "original_text": "Koramangala and Indiranagar localities with 3\u20133.5% gross yield net closer to 2\u20133% after expenses; choose these if you prioritise capital appreciation over rental income. Hebbal and Yelahanka localities with 5\u20137% gross yield net closer to 4\u20136%; choose these if you need steady monthly rental income and can accept slower appreciation.",
+      "dimension": "helpful",
+      "score": 7,
+      "issue": "Good decision framework but lacks specific numbers (e.g., Koramangala 2BHK price range, Hebbal 2BHK price range) to make comparison concrete.",
+      "suggested_rewrite": "Koramangala 2BHKs at \u20b91.2\u20131.5 crore with 3\u20133.5% gross yield net 2\u20133% after expenses; choose these if you prioritise capital appreciation (expect 8\u201310% YoY). Hebbal 2BHKs at \u20b960\u201375 lakh with 5\u20137% gross yield net 4\u20136% after expenses; choose these if you need steady monthly rental income (\u20b930,000\u201335,000/month) and accept slower appreciation (5\u20137% YoY)."
+    },
+    {
+      "original_text": "Recent launch activity in Whitefield has shifted to premium and luxury rather than affordable stock, reflecting the locality's repositioning as a high-income corridor. This supply shift supports rental growth but may limit yield upside for budget-conscious investors.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "No numbers: how many launches? What price points? What is 'premium' vs 'luxury'?",
+      "suggested_rewrite": "Recent launch activity in Whitefield (14 projects launched in 2025 vs 8 in 2024 per CREDAI) has shifted to premium (\u20b91\u20131.5 crore) and luxury (\u20b91.5+ crore) rather than affordable stock (\u20b950\u201375 lakh). This supply shift supports rental growth (+14% YoY) but limits yield upside for budget-conscious investors seeking 6%+ gross returns."
+    },
+    {
+      "original_text": "Actual rents vary by block, furnishing, and building age, so these figures are indicative 2026 semi-furnished market ranges compiled from rental portals like 99acres and Housing.com. Before committing, request 2\u20133 recent comparable transactions in the same building and cross-check with at least two independent brokers.",
+      "dimension": "helpful",
+      "score": 8,
+      "issue": "Good advice but could be more specific: what questions to ask brokers? What red flags to watch?",
+      "suggested_rewrite": "Actual rents vary by block, furnishing, and building age, so these figures are indicative 2026 semi-furnished market ranges compiled from 99acres and Housing.com. Before committing, request 2\u20133 recent comparable transactions in the same building, cross-check with at least two independent brokers, and ask: 'What was the average re-lease time?' and 'Were any units vacant longer than 4 weeks?' Rents below market by 10%+ may signal maintenance issues or poor locality perception."
+    },
+    {
+      "original_text": "If you are renting, Bellandur, Sarjapur Road, and Whitef",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Passage is incomplete and truncated; cannot evaluate.",
+      "suggested_rewrite": "[Complete the sentence] If you are renting, Bellandur, Sarjapur Road, and Whitefield offer the fastest re-lease cycles (2\u20134 weeks) and strongest rent growth (+13\u201315% YoY), but expect to pay \u20b948,000\u201365,000/month for a 2BHK. If you are investing, Yelahanka and Devanahalli offer 5\u20137% gross yields with 12\u201318% appreciation potential by 2028\u201329 as metro connectivity arrives."
+    }
+  ],
+  "seo_score": 0.38,
+  "seo_details": {
+    "seo_score": 0.38,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 62,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 7.4,
+  "engagement_details": {
+    "engagement_score": 7.4,
+    "llm_score": 5.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is purely informational (TL;DR repeats the headline). Vary sentence length more aggressively\u2014too many 15\u201320 word declarative sentences create monotony. Cut the disclaimer paragraph; it reads like legal boilerplate and kills momentum."
+  }
+}

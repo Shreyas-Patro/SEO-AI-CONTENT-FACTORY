@@ -1,0 +1,24 @@
+{
+  "source_name": "bellandur verified.txt",
+  "total_facts": 316,
+  "stages": {
+    "extract": {
+      "char_count": 41633,
+      "word_count": 5595
+    },
+    "chunk": {
+      "chunk_count": 76,
+      "table_preprocessing": false
+    },
+    "fact_extract": {
+      "facts_extracted": 316,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.294
+    },
+    "plausibility": {
+      "checked": 316,
+      "flagged": 35,
+      "cost_usd": 0.096
+    }
+  }
+}

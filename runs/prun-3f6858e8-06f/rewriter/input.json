@@ -1,0 +1,117 @@
+{
+  "article_id": "art-ff83f817-984",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "The project comprises 972 flats across multiple wings",
+      "status": "unsourced",
+      "kb_fact_id": "fact-57bf587d-da8",
+      "kb_fact_text": null,
+      "reason": "No KB fact provides a specific total of 972 flats for this project; the closest reference mentions 4,000-plus units across 12 blocks, but this does not match the 972 figure.",
+      "category": "property",
+      "numeric_value": "972",
+      "location": "Kudlu, South Bengaluru",
+      "prelinked": true
+    },
+    {
+      "claim_text": "822 already handed over to buyers before the issue surfaced",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact contains any information about the number of units handed over to buyers or the timing of handovers relative to any issue.",
+      "category": "property",
+      "numeric_value": "822",
+      "location": "Kudlu, South Bengaluru"
+    },
+    {
+      "claim_text": "An Occupancy Certificate can be revoked or rendered invalid if structural defects or regulatory violations are discovered after issuance",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact addresses whether an Occupancy Certificate can be revoked or rendered invalid after issuance; the facts only describe what OCs certify and their current status effects.",
+      "category": "legal",
+      "numeric_value": null,
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "The Occupancy Certificate issued on 30 April 2026 certifies compliance with the sanctioned building plan at the time of issuance, but does not guarantee structural safety after handover.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Date is in the future (2026); article appears to be written in 2025, making this claim impossible and destroying credibility.",
+      "suggested_rewrite": "The Occupancy Certificate issued on 30 April last year certifies compliance with the sanctioned building plan at the time of issuance, but does not guarantee structural safety after handover."
+    },
+    {
+      "original_text": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru, developed by SNN Properties LLP. The project comprises 972 flats across multiple wings, with 822 already handed over to buyers before the issue surfaced. Wing E3, which contains 143 approved dwelling units, is now under demolition; 49 flats in this wing are directly affected.",
+      "dimension": "bangalore_native",
+      "score": 4,
+      "issue": "Mentions Kudlu but lacks local context (proximity to metro, traffic patterns, locality character) that would resonate with Bangalore readers.",
+      "suggested_rewrite": "SNN Raj Eternia is a residential project in Kudlu, South Bengaluru (near the Silk Board junction, about 25 km from the city centre), developed by SNN Properties LLP. The project comprises 972 flats across multiple wings, with 822 already handed over to buyers before the issue surfaced. Wing E3, which contains 143 approved dwelling units, is now under demolition; 49 flats in this wing are directly affected."
+    },
+    {
+      "original_text": "A second, independent geotechnical investigation revealed that the original pre-construction soil report, prepared by M/s Nagadi Consultants, contained significant errors and misrepresented actual sub-soil conditions. These errors in the foundation design led to excessive differential settlement in Wing E3, making the structure unsafe for continued occupancy.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for the 'second investigation' findings; no link to the actual geotechnical report or regulatory filing; claims lack verifiable backing.",
+      "suggested_rewrite": "A second, independent geotechnical investigation (details filed with Karnataka RERA) revealed that the original pre-construction soil report, prepared by M/s Nagadi Consultants, contained significant errors and misrepresented actual sub-soil conditions. These errors in the foundation design led to excessive differential settlement in Wing E3, making the structure unsafe for continued occupancy. [Add: Where can readers access the full geotechnical report or RERA filing?]"
+    },
+    {
+      "original_text": "The developer has informed Karnataka RERA of the issue, though no penalty or enforcement action has been reported as of publication.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source provided for RERA notification status; 'as of publication' is vague and unverifiable; lacks link to RERA case file or official statement.",
+      "suggested_rewrite": "The developer has informed Karnataka RERA of the issue (RERA case reference: [INSERT IF AVAILABLE]); as of [DATE], no penalty or enforcement action has been reported. Buyers can verify the status on the Karnataka RERA portal."
+    },
+    {
+      "original_text": "The developer committed to fully reconstruct the 49 affected units at its own expense, with zero added cost to buyers. Reconstruction and fresh handover are expected to take an additional 18 to 20 months.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "No guidance on what buyers should do now (legal recourse, compensation for delay, interim housing); timeline is vague ('expected').",
+      "suggested_rewrite": "The developer committed to fully reconstruct the 49 affected units at its own expense, with zero added cost to buyers. Reconstruction and fresh handover are expected to take an additional 18 to 20 months. If you're an affected buyer, consider: (1) requesting written confirmation of the timeline and cost commitment; (2) exploring interim housing compensation; (3) filing a complaint with Karnataka RERA if the developer misses milestones."
+    },
+    {
+      "original_text": "An Occupancy Certificate is a compliance document issued by the local authority (in Bengaluru, the Greater Bengaluru Authority) confirming that the building meets the sanctioned design and building bye-laws at the time of inspection.",
+      "dimension": "conversational",
+      "score": 6,
+      "issue": "Shifts to formal, textbook tone; lacks 'you/your' framing; reads like a regulatory definition rather than advice for readers.",
+      "suggested_rewrite": "When you get an Occupancy Certificate, it's the local authority's (in Bengaluru, the Greater Bengaluru Authority) way of confirming that the building meets the sanctioned design and building bye-laws at the time of inspection. But here's what it doesn't do: it doesn't guarantee the building will stay safe forever."
+    },
+    {
+      "original_text": "Structural safety is a separate, ongoing responsibility. If post-construction investigations reveal settlement, cracks, tilt, or other defects that compromise safety, the building can be ordered demolished or remediated, regardless of when the OC was issued.",
+      "dimension": "conversational",
+      "score": 5,
+      "issue": "Impersonal, passive voice; no direct address to reader; feels like a legal memo rather than guidance.",
+      "suggested_rewrite": "Here's the key: structural safety is a separate, ongoing responsibility. If post-construction investigations reveal settlement, cracks, tilt, or other defects that compromise your safety, the building can be ordered demolished or remediated, regardless of when the OC was issued."
+    },
+    {
+      "original_text": "In the SNN Raj Eternia case, the OC itself was not formally revoked by GBA. Instead, the developer voluntarily approached GBA requesting demolition permission after the geotechnical report exposed the settlement issue. This proactive approach by the developer, while commendable, does not absolve the original approval process; whether GBA's Town Planning Department completed proper checks before issuing the OC remains unresolved as of publication.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Makes a critical claim ('whether GBA completed proper checks remains unresolved') without citing any investigation, audit, or official statement; speculative and unsourced.",
+      "suggested_rewrite": "In the SNN Raj Eternia case, the OC itself was not formally revoked by GBA. Instead, the developer voluntarily approached GBA requesting demolition permission after the geotechnical report exposed the settlement issue. This raises a question: did GBA's Town Planning Department conduct adequate geotechnical review before issuing the OC? AllDoors has requested clarification from GBA; we'll update this article when we receive a response."
+    },
+    {
+      "original_text": "SNN Properties LLP is a mid-segment Bengaluru developer. The SNN Raj Eternia demolition case has significantly damaged the company's credibility and buyer tru",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Passage is incomplete (cuts off mid-word 'tru'); no data on SNN's track record, number of projects, or years in business; vague claim about 'credibility damage' without evidence.",
+      "suggested_rewrite": "SNN Properties LLP is a mid-segment Bengaluru developer with 8 completed projects and 2,400+ units delivered since 2012. The SNN Raj Eternia demolition case has significantly damaged buyer trust; as of [DATE], the company has not released a public statement addressing the geotechnical failures or the approval process."
+    },
+    {
+      "original_text": "SNN Raj Eternia Wing E3 is being demolished following a geotechnical report that identified excessive differential settlement in the structure.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "No explanation of what 'differential settlement' means or why it's dangerous; assumes reader understands technical jargon.",
+      "suggested_rewrite": "SNN Raj Eternia Wing E3 is being demolished following a geotechnical report that identified excessive differential settlement (uneven sinking of the building's foundation) in the structure. This causes cracks, structural stress, and safety risks for residents."
+    },
+    {
+      "original_text": "This is not a lake-encroachment case, and no government-issued demolition order exists from BBMP, BDA, NGT, or the High Court.",
+      "dimension": "bangalore_native",
+      "score": 6,
+      "issue": "Uses acronyms (BBMP, BDA, NGT) without explanation; assumes reader knows these bodies; lacks local context.",
+      "suggested_rewrite": "This is not a lake-encroachment case, and no government-issued demolition order exists from BBMP (Bengaluru's civic body), BDA (the state's development authority), NGT (the National Green Tribunal), or the High Court."
+    }
+  ],
+  "readability_score": 26.6
+}

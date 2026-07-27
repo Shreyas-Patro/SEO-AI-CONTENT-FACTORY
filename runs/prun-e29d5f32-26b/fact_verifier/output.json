@@ -1,0 +1,354 @@
+{
+  "article_id": "art-92d5c895-6ad",
+  "fact_check_score": 0.35294117647058826,
+  "verification": {
+    "total_claims": 34,
+    "sourced": 12,
+    "unsourced": 8,
+    "conflicting": 14,
+    "overall_score": 0.35294117647058826,
+    "claims": [
+      {
+        "claim_text": "Metro-adjacent properties in Bengaluru appreciate 50\u201370% cumulatively from announcement through opening, based on Phase 2 station performance (2019\u20132024).",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides cumulative appreciation figures of 50\u201370% for metro-adjacent properties over the announcement-to-opening period; available facts only cite 6\u201310% annual appreciation for 2026 and 8\u201312% premiums near operational stations.",
+        "category": "property",
+        "numeric_value": "50\u201370%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Phase 3A (Red Line, Sarjapur, Hebbal) construction likely starts 2027\u201328; completion projected 2032\u201333 (per BMRCL official timeline).",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3590bfc7-ebf",
+        "kb_fact_text": "The Red Line (Sarjapur\u2013Hebbal, Phase 3A) is expected to become operational around December 2030.",
+        "reason": "KB fact states Phase 3A Red Line is expected to be operational around December 2030, which conflicts with the claim's projected completion of 2032\u201333.",
+        "category": "infrastructure",
+        "numeric_value": null,
+        "location": "Sarjapur, Hebbal"
+      },
+      {
+        "claim_text": "Properties within 800m of announced stations carry premiums before construction begins.",
+        "status": "sourced",
+        "kb_fact_id": "fact-36fd68c8-6ba",
+        "kb_fact_text": "Metro premiums are typically highest within 500m and can exceed 10\u201315% in some hot corridors.",
+        "reason": "KB facts confirm that metro-adjacent properties carry premiums (8\u201312% near operational stations, 5\u201315% for under-construction projects), though the specific 800m radius is not explicitly stated; the 500m fact supports the general principle of distance-based premiums.",
+        "category": "property",
+        "numeric_value": "800m",
+        "location": null
+      },
+      {
+        "claim_text": "RBI repo rate held at 5.25%.",
+        "status": "sourced",
+        "kb_fact_id": "fact-5a1ef304-2df",
+        "kb_fact_text": "RBI repo rate is at 5.25% as of April 2026, with home loan rates from banks like SBI starting around 7.5%.",
+        "reason": "Multiple KB facts confirm the RBI repo rate is held steady at 5.25% as of April\u2013June 2026.",
+        "category": "finance",
+        "numeric_value": "5.25%",
+        "location": null
+      },
+      {
+        "claim_text": "Properties within 500 metres of operational metro stations have appreciated 20\u201335% faster than the broader Bengaluru market average over the past 5 years (2021\u20132026).",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a comparative appreciation rate of 20\u201335% faster for metro-adjacent properties versus the broader market over 2021\u20132026; available facts only cite general premiums (8\u201312%) and annual appreciation rates (6\u201310% for 2026, 14\u201315% for 2024\u20132025) without the specific 5-year comparative claim.",
+        "category": "property",
+        "numeric_value": "20\u201335%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Indiranagar median prices rose from approximately \u20b911,500 per sqft in 2016 to \u20b922,000 per sqft in 2026, representing roughly 91% cumulative growth.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9f3f12f7-056",
+        "kb_fact_text": "In Indiranagar, average price per sq ft in Q1 2026 is approximately \u20b98,000\u201318,000.",
+        "reason": "The KB fact shows Q1 2026 prices in Indiranagar at \u20b98,000\u201318,000 per sqft, which conflicts with the claim's assertion of \u20b922,000 per sqft in 2026; additionally, no KB fact provides 2016 baseline data to verify the 91% growth calculation.",
+        "category": "property",
+        "numeric_value": "\u20b911,500 per sqft, \u20b922,000 per sqft, 91%",
+        "location": "Indiranagar"
+      },
+      {
+        "claim_text": "Properties within 0\u20132 km of metro corridors outperform less-connected locations by 5\u201325% in capital appreciation over a 5\u20137 year cycle.",
+        "status": "sourced",
+        "kb_fact_id": "fact-f89e7577-b15",
+        "kb_fact_text": "A 5-year holding period (2026\u20132031) aligned with metro construction and ring-road progress milestones is projected to deliver 35\u201340% capital appreciation at 6\u20137% CAGR, with rental income contributing",
+        "reason": "The KB fact supports metro-aligned properties delivering significant capital appreciation over a 5-year cycle, and fact-676a1387-228 confirms metro-connected nodes see significant appreciation increases, consistent with the claim's 5\u201325% range.",
+        "category": "property",
+        "numeric_value": "5\u201325%",
+        "location": null
+      },
+      {
+        "claim_text": "Metro-adjacent homes also command 10\u201320% higher rental demand, with achievable rents 10\u201315% above comparable non-metro properties.",
+        "status": "sourced",
+        "kb_fact_id": "fact-36fd68c8-6ba",
+        "kb_fact_text": "Metro premiums are typically highest within 500m (can exceed 10\u201315% in some hot corridors).",
+        "reason": "The KB fact directly supports the 10\u201315% rental premium claim for metro-adjacent properties, and fact-81a801a1-f09 confirms 10\u201320% amenity premiums on base rent, aligning with the claim's stated ranges.",
+        "category": "rental",
+        "numeric_value": "10\u201320%, 10\u201315%",
+        "location": null
+      },
+      {
+        "claim_text": "Metro-adjacent homes in Bengaluru command 15\u201325% higher prices than comparable non-metro properties.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3442bb61-bbb",
+        "kb_fact_text": "Reported premiums for projects near operational metro stations run roughly 8\u201312% over comparable properties farther from the line.",
+        "reason": "The KB fact states metro premiums are 8\u201312%, which is significantly lower than the claim's assertion of 15\u201325% higher prices for metro-adjacent homes.",
+        "category": "property",
+        "numeric_value": "15\u201325%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Cumulative appreciation from announcement through operational start reaches 50\u201370%, based on Phase 2 station performance (2019\u20132024).",
+        "status": "conflicting",
+        "kb_fact_id": "fact-0bebaea2-83d",
+        "kb_fact_text": "Total appreciation since 2018 launch is roughly 65\u2013110% over 7-8 years depending on which price-per-sqft figures you trust.",
+        "reason": "The KB fact shows 65\u2013110% appreciation over 7\u20138 years (2018\u20132026), which exceeds the claim's 50\u201370% range and covers a longer timeframe than the stated 2019\u20132024 Phase 2 period.",
+        "category": "property",
+        "numeric_value": "50\u201370%",
+        "location": null
+      },
+      {
+        "claim_text": "Within 500\u20131 km of Phase 2 stations, Whitefield saw an 8\u201312% price bump in the 12 months following Purple Line opening in March 2024.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-ec1f8f34-435",
+        "kb_fact_text": "Whitefield Main Road experienced a year-over-year price jump of approximately 54.8%.",
+        "reason": "The KB fact reports a 54.8% YoY price jump in Whitefield, which is significantly higher than the claimed 8\u201312% range and conflicts with the specific timeframe and location assertion.",
+        "category": "property",
+        "numeric_value": "8\u201312%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Phase 3A (the Red Line) spans Sarjapur to Hebbal, covering approximately 36.59 km with 22 stations along ORR West.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-b8f1acf8-fbf",
+        "kb_fact_text": "The Red Line (Sarjapur\u2013Hebbal, Phase 3A) is 37 km long with 28 stations.",
+        "reason": "The KB fact states Phase 3A is 37 km with 28 stations, but the claim asserts 36.59 km with 22 stations; both the length and station count differ significantly.",
+        "category": "infrastructure",
+        "numeric_value": "36.59 km, 22 stations",
+        "location": "Sarjapur, Hebbal"
+      },
+      {
+        "claim_text": "Construction is likely to begin in 2027\u201328, with completion projected for 2032\u201333.",
+        "status": "sourced",
+        "kb_fact_id": "fact-6a6a6778-296",
+        "kb_fact_text": "Construction on a transit line has not started as of early 2026, with work expected to begin around 2027 and completion possibly around 2033.",
+        "reason": "The KB fact supports construction beginning around 2027 and completion around 2033, which is consistent with the claimed 2027\u201328 start and 2032\u201333 completion timeline.",
+        "category": "infrastructure",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "Phase 3 also includes a second corridor running from Hosahalli to Kadabagere via Magadi Road, spanning 12.5 km with 9 stations.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a Hosahalli\u2013Kadabagere corridor via Magadi Road with 12.5 km and 9 stations.",
+        "category": "infrastructure",
+        "numeric_value": "12.5 km, 9 stations",
+        "location": "Hosahalli, Kadabagere, Magadi Road"
+      },
+      {
+        "claim_text": "Together, these corridors will add over 31 new stations to underserved micromarkets across the city's periphery.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides a specific total station count across multiple Phase 3 corridors or confirms the 'over 31 stations' assertion.",
+        "category": "infrastructure",
+        "numeric_value": "31 stations",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Hebbal currently trades at \u20b97,500\u201313,000 per sqft (2BHK\u20133BHK mix) with rental yields of 2.8\u20133.4% as of Q1 2026.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-f79bf769-c77, fact-7cbb2b18-079, fact-73d4abd0-836",
+        "kb_fact_text": "In Hebbal, the approximate price range is \u20b95,500 \u2013 \u20b911,000 per sq ft in Q1 2026 (North Bengaluru range); also \u20b99,000\u2013\u20b914,000 per sqft in 2026; and \u20b99,000\u201313,000 per sq ft.",
+        "reason": "The claim's lower bound of \u20b97,500 falls outside the Q1 2026 range of \u20b95,500\u2013\u20b911,000 documented in fact-f79bf769-c77, and the rental yield figures (2.8\u20133.4%) are not covered by any KB fact.",
+        "category": "property",
+        "numeric_value": "\u20b97,500\u201313,000 per sqft, 2.8\u20133.4%",
+        "location": "Hebbal"
+      },
+      {
+        "claim_text": "Hebbal will benefit from direct metro access, likely driving 10\u201320% price appreciation once construction begins.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm metro connectivity (Green/Blue Line) and price premium factors, but no KB fact provides the specific 10\u201320% price appreciation projection.",
+        "category": "property",
+        "numeric_value": "10\u201320%",
+        "location": "Hebbal"
+      },
+      {
+        "claim_text": "Sarjapur Road peripheral pockets (Sarjapur Village, Dommasandra) currently trade at \u20b96,500\u20137,500 per sqft, whilst premium gated communities (Prestige, Godrej) exceed \u20b910,000 per sqft as of Q1 2026.",
+        "status": "sourced",
+        "kb_fact_id": "fact-86ee77d5-af4",
+        "kb_fact_text": "In Sarjapur Road: Approx. \u20b9/sqft range (2026) is \u20b97,200\u2013\u20b912,000; premium gated ~\u20b910,000+; peripheral ~\u20b96,500\u2013\u20b97,500",
+        "reason": "Fact-86ee77d5-af4 directly matches the claim's peripheral range (\u20b96,500\u2013\u20b97,500) and premium gated community threshold (\u20b910,000+) for Sarjapur Road in 2026.",
+        "category": "property",
+        "numeric_value": "\u20b96,500\u20137,500 per sqft, \u20b910,000 per sqft",
+        "location": "Sarjapur Road, Sarjapur Village, Dommasandra"
+      },
+      {
+        "claim_text": "Bellandur, Marathahalli, Panathur, and Kadugodi trade in a similar \u20b97,000\u201312,000 per sqft band (2BHK\u20133BHK) as adjoining Whitefield and Sarjapur pockets, per Q1 2026 market data.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-9e24439e-d9d, fact-f6538fa7-414",
+        "kb_fact_text": "Bellandur price range is \u20b910,500\u2013\u20b915,000/sq ft; Sarjapur Road is \u20b97,500-12,000 per sqft (IT corridor band).",
+        "reason": "Bellandur's documented range (\u20b910,500\u2013\u20b915,000/sq ft) is significantly higher than the claimed \u20b97,000\u201312,000 band, indicating these localities do not trade in a similar band.",
+        "category": "property",
+        "numeric_value": "\u20b97,000\u201312,000 per sqft",
+        "location": "Bellandur, Marathahalli, Panathur, Kadugodi, Whitefield, Sarjapur"
+      },
+      {
+        "claim_text": "Anarock's Q1 2026 Bengaluru Residential Market Report cites 8% year-on-year price growth across micro-markets with metro connectivity.",
+        "status": "sourced",
+        "kb_fact_id": "fact-d684d3f3-7c3",
+        "kb_fact_text": "ANAROCK's Q1 2026 data shows Bangalore among the stronger-performing of the top cities, with YoY price growth reported at 8%.",
+        "reason": "Fact-d684d3f3-7c3 directly confirms ANAROCK's Q1 2026 report citing 8% YoY price growth for Bangalore.",
+        "category": "property",
+        "numeric_value": "8%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "The RBI holding the repo rate at 5.25%.",
+        "status": "sourced",
+        "kb_fact_id": "fact-0e7b0f0d-332",
+        "kb_fact_text": "At the June 2026 MPC meeting, the RBI held the repo rate steady at 5.25%.",
+        "reason": "Multiple KB facts confirm the RBI repo rate is at 5.25%, including recent June 2026 MPC meeting confirmation.",
+        "category": "finance",
+        "numeric_value": "5.25%",
+        "location": null
+      },
+      {
+        "claim_text": "Approximately 12,600 units were launched in Q1 2026, representing a 4% quarter-on-quarter increase.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-25f6387c-08f",
+        "kb_fact_text": "In Q1 2026, 126,265 new units were launched in top 7 cities, up 26% YoY.",
+        "reason": "KB fact shows 126,265 units launched in Q1 2026 (not 12,600) with 26% YoY growth; the claim's figure is off by an order of magnitude and growth metric differs.",
+        "category": "property",
+        "numeric_value": "12,600 units, 4%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Whitefield premium 2BHK stock trades at \u20b915,000\u201318,000 per sqft with rental yields of 3.5\u20134.2% as of Q1 2026.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-7f75608f-384",
+        "kb_fact_text": "Ready-to-move stock in Whitefield averages 7,000\u201312,000 per sq ft for 2- and 3-BHKs.",
+        "reason": "KB fact shows Whitefield 2-3BHK ready-to-move stock at \u20b97,000\u201312,000/sqft, significantly lower than the claimed \u20b915,000\u201318,000 range.",
+        "category": "property",
+        "numeric_value": "\u20b915,000\u201318,000 per sqft, 3.5\u20134.2%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Electronic City offers value with current pricing of \u20b94,500\u20139,600 per sqft (1BHK\u20133BHK) and yields of 4\u20135.5% as of Q1 2026.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-3d3be033-81a",
+        "kb_fact_text": "In Electronic City, the approximate price range on a super built-up basis is \u20b95,000 \u2013 \u20b99,000 per sq ft.",
+        "reason": "KB fact shows Electronic City pricing at \u20b95,000\u20139,000/sqft, not \u20b94,500\u20139,600; the lower bound differs and rental yield data is unsourced.",
+        "category": "property",
+        "numeric_value": "\u20b94,500\u20139,600 per sqft, 4\u20135.5%",
+        "location": "Electronic City"
+      },
+      {
+        "claim_text": "Devanahalli (North, airport corridor) trades at \u20b99,150\u201314,000 per sqft with rental yields of 3.5\u20134.8%.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-280370bb-99a",
+        "kb_fact_text": "In Devanahalli town/NH-44 corridor, the approximate rate is \u20b96,000\u2013\u20b99,000 per sq ft.",
+        "reason": "KB fact shows Devanahalli NH-44 corridor pricing at \u20b96,000\u20139,000/sqft, significantly lower than the claimed \u20b99,150\u201314,000 range.",
+        "category": "property",
+        "numeric_value": "\u20b99,150\u201314,000 per sqft, 3.5\u20134.8%",
+        "location": "Devanahalli"
+      },
+      {
+        "claim_text": "Sarjapur Road peripheral pockets at \u20b96,500\u20137,500 per sqft offer entry-level value before Phase 3A construction begins.",
+        "status": "sourced",
+        "kb_fact_id": "fact-86ee77d5-af4",
+        "kb_fact_text": "In Sarjapur Road: Approx. \u20b9/sqft range (2026) is \u20b97,200\u2013\u20b912,000; premium gated ~\u20b910,000+; peripheral ~\u20b96,500\u2013\u20b97,500",
+        "reason": "KB fact directly confirms peripheral areas in Sarjapur Road are priced at \u20b96,500\u2013\u20b97,500 per sqft, matching the claim exactly.",
+        "category": "property",
+        "numeric_value": "\u20b96,500\u20137,500 per sqft",
+        "location": "Sarjapur Road"
+      },
+      {
+        "claim_text": "Once construction commences in 2027\u201328, expect 15\u201330% appreciation during the build phase alone.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides specific appreciation expectations for the 2027\u201328 construction phase; available facts cite 6\u201310% for 2026, 10\u201325% discounts for under-construction properties, and 25\u201330% by 2030 in Whitefield, but none directly support 15\u201330% during the build phase.",
+        "category": "property",
+        "numeric_value": "15\u201330%",
+        "location": null
+      },
+      {
+        "claim_text": "A longer-term Phase 3B corridor (68 km, Kalena Agrahara to Attibele) is under planning as of Q1 2026, with expected approval by 2028.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-72e82702-777",
+        "kb_fact_text": "The 68-km metro corridor from Kalena Agrahara to Varthur Kodi is at feasibility-study stage and reflects long-term metro planning rather than near-term commitment.",
+        "reason": "KB fact describes the 68-km corridor as running from Kalena Agrahara to Varthur Kodi (not Attibele) and characterizes it as feasibility-study stage with no approval timeline mentioned, conflicting with the claim's endpoint and approval-by-2028 expectation.",
+        "category": "infrastructure",
+        "numeric_value": "68 km",
+        "location": "Kalena Agrahara, Attibele"
+      },
+      {
+        "claim_text": "The Green Line currently terminates at Madavara (BIEC), still approximately 10\u201312 km short of Nelamangala on NH-48.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a Green Line, its terminus at Madavara, or its distance to Nelamangala; the KB facts describe Red, Pink, Yellow, and Purple lines but not a Green Line.",
+        "category": "infrastructure",
+        "numeric_value": "10\u201312 km",
+        "location": "Madavara, Nelamangala, NH-48"
+      },
+      {
+        "claim_text": "Phase 3 completion is expected to push prices up 10\u201320% in key micromarkets by 2032\u201333.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact directly links Phase 3 completion to 10\u201320% price appreciation by 2032\u201333; available facts mention Phase 3 completion around 2029\u20132031 and general 6\u201310% appreciation for 2026, but not the specific 10\u201320% appreciation claim for 2032\u201333.",
+        "category": "property",
+        "numeric_value": "10\u201320%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Whitefield's existing metro access and premium positioning drive sustained 3.5\u20134.2% rental yields.",
+        "status": "sourced",
+        "kb_fact_id": "fact-06b64f44-83c",
+        "kb_fact_text": "Whitefield delivers rental yields of 3.5\u20134.5%.",
+        "reason": "The claim's range of 3.5\u20134.2% falls within the KB fact's range of 3.5\u20134.5%, which is consistent with the stated rental yields for Whitefield.",
+        "category": "rental",
+        "numeric_value": "3.5\u20134.2%",
+        "location": "Whitefield"
+      },
+      {
+        "claim_text": "Sarjapur's lower entry prices (\u20b96,500\u20137,500 per sqft) combined with imminent Phase 3A construction create the highest upside potential for investors with a 5\u20137 year horizon.",
+        "status": "sourced",
+        "kb_fact_id": "fact-86ee77d5-af4",
+        "kb_fact_text": "In Sarjapur Road: Approx. \u20b9/sqft range (2026) is \u20b97,200\u2013\u20b912,000; premium gated ~\u20b910,000+; peripheral ~\u20b96,500\u2013\u20b97,500",
+        "reason": "The KB fact confirms that peripheral areas in Sarjapur Road have prices at \u20b96,500\u2013\u20b97,500 per sqft, matching the claim's stated entry price range.",
+        "category": "property",
+        "numeric_value": "\u20b96,500\u20137,500 per sqft",
+        "location": "Sarjapur"
+      },
+      {
+        "claim_text": "Phase 3 completion is expected to push prices up 10\u201320% in key micromarkets by 2026.",
+        "status": "conflicting",
+        "kb_fact_id": "fact-83bc059f-cfe",
+        "kb_fact_text": "Price levels: elevated but still rising (6\u201310% projected for 2026); no city-wide correction expected",
+        "reason": "The KB fact projects 6\u201310% price growth for 2026, which is lower than the claim's stated 10\u201320% range, representing a significant discrepancy.",
+        "category": "property",
+        "numeric_value": "10\u201320%",
+        "location": "Bengaluru"
+      },
+      {
+        "claim_text": "Namma Metro Phase 3 covers approximately 44 km across two corridors, adding over 31 new stations.",
+        "status": "sourced",
+        "kb_fact_id": "fact-f7593f48-f81",
+        "kb_fact_text": "Namma Metro Phase 3 (Orange & Red Lines): 44.65 km, 31 stations",
+        "reason": "The KB fact confirms Phase 3 comprises two corridors (Orange & Red Lines) with 44.65 km (approximately 44 km) and 31 stations, matching the claim.",
+        "category": "infrastructure",
+        "numeric_value": "44 km, 31 stations",
+        "location": "Bengaluru"
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

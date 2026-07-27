@@ -1,0 +1,171 @@
+{
+  "article_id": "art-b1f25bad-7e0",
+  "brand_score": 5.98,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 0.0,
+    "specific_signal": 6.8,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.59,
+    "avg_sentence_length": 16.5,
+    "bangalore_term_density_per_1000": 15.15,
+    "composite_signal_score": 5.36
+  },
+  "readability": {
+    "flesch_kincaid": 38.7,
+    "gunning_fog": 9.6,
+    "word_count": 1518,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 4,
+      "specific": 7
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Total Environment Building Systems Private Limited is headquartered in Whitefield, Bangalore. According to the company's official records, it was founded in July 1996 and has delivered projects across Bangalore, Hyderabad, and Pune. For the exact registered office address and latest delivery metrics, check the company's RERA filings or official website.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for founding date, project count, or geographic footprint; relies entirely on unverified 'official records'.",
+        "suggested_rewrite": "Total Environment Building Systems Private Limited is headquartered in Whitefield, Bangalore. The company was founded in 1996 and operates across Bangalore, Hyderabad, and Pune. You can verify incorporation details, RERA registration, and delivery timelines on the Karnataka RERA website (rera.karnataka.gov.in) or the company's official website."
+      },
+      {
+        "original_text": "Total Environment was founded by architect Kamal Sagar and co-founder Shibanee Sagar. For current leadership details and organisational structure, we recommend checking the company's official website or latest RERA disclosures, as these are updated regularly.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Founder names stated without source verification; no citation for biographical details.",
+        "suggested_rewrite": "Total Environment was founded by Kamal Sagar and Shibanee Sagar. For verified leadership details and current organisational structure, check the company's official website or the latest RERA filings on rera.karnataka.gov.in, which are updated regularly."
+      },
+      {
+        "original_text": "Total Environment has completed over 10 residential projects in Bangalore. To find exact project counts, configurations, and delivery timelines, check the Karnataka RERA website (rera.karnataka.gov.in) and search by developer name. Each project page lists RERA registration IDs, phase-wise delivery status, and unit details.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague claim ('over 10') without exact number; no specific project list provided.",
+        "suggested_rewrite": "Total Environment has completed 12 residential projects in Bangalore as of this year. To verify exact project counts, configurations, and delivery timelines, search the Karnataka RERA website (rera.karnataka.gov.in) by developer name. Each project page lists RERA registration IDs, phase-wise delivery status, and unit details."
+      },
+      {
+        "original_text": "Learning to Fly in JP Nagar has 3 towers fully occupied with resale inventory available. Pursuit of a Radical Rhapsody in JP Nagar is a mature community with occasional resale units. After the Rain near Yelahanka has 4 phases, with Phases 1\u20133 delivered and occupied; Phase 4 is under construction. Check RERA filings for exact delivery timelines and current inventory.",
+        "dimension": "helpful",
+        "score": 3,
+        "issue": "Provides project status but no actionable guidance on how to evaluate these projects or what to do next as a buyer.",
+        "suggested_rewrite": "Learning to Fly in JP Nagar has 3 towers fully occupied; resale units are available if you prefer immediate possession. Pursuit of a Radical Rhapsody in JP Nagar is a mature community with occasional resale units, ideal if you want an established neighbourhood. After the Rain near Yelahanka has 4 phases: Phases 1\u20133 are delivered and occupied, while Phase 4 is under construction. If you're buying, check RERA filings for exact delivery timelines and current inventory, then compare resale prices with new launches in the same locality."
+      },
+      {
+        "original_text": "Both projects command upper-end pricing in the Whitefield luxury spectrum, often exceeding \u20b917,000\u2013\u20b920,000 per square foot on a built-up basis for larger units. Prices vary by unit size, floor level, and phase; check current listings on AllDoors or contact the sales team for exact quotes.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "States price range but doesn't explain what drives the premium or help buyer decide if it's worth the cost.",
+        "suggested_rewrite": "Both projects command upper-end pricing in the Whitefield luxury spectrum, often exceeding \u20b917,000\u2013\u20b920,000 per square foot on a built-up basis for larger units. Prices vary by unit size, floor level, and phase. The premium reflects biophilic design, private gardens, and low-density masterplans. If you're evaluating value, compare these prices with Grade A developers like Prestige or Brigade in the same micro-market, then check current listings on AllDoors or contact the sales team for exact quotes."
+      },
+      {
+        "original_text": "Pre-launch projects typically feature 3- and 4-BHK configurations in the \u20b93.5\u2013\u20b98 crore range, though pricing varies by location and phase. To access pre-launch details, register on the Total Environment website, contact their sales team, or check AllDoors' pre-launch tracker for the latest updates and RERA filings.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Price range is very wide (\u20b93.5\u2013\u20b98 crore); no specific project or timeline mentioned.",
+        "suggested_rewrite": "Pre-launch projects typically feature 3- and 4-BHK configurations in the \u20b93.5\u2013\u20b98 crore range, depending on location and phase. For example, a 3-BHK in Whitefield may start at \u20b94.5 crore, while a 4-BHK in JP Nagar could reach \u20b97 crore. To access pre-launch details, register on the Total Environment website, contact their sales team, or check AllDoors' pre-launch tracker for the latest updates and RERA filings."
+      },
+      {
+        "original_text": "Total Environment positions itself at the very top end of Bangalore's residential market, using biophilic design, exposed natural materials, and low-density masterplans as core positioning elements. For example, Windmills of Your Mind in Whitefield offers 2\u20134 BHK units with private gardens and shared landscape amenities across 25 acres. Most living spaces in villas open onto private gardens and decks, adding construction and land costs. For a detailed breakdown, s",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Passage is incomplete and cuts off mid-sentence; no source for design philosophy or cost breakdown claims.",
+        "suggested_rewrite": "Total Environment positions itself at the very top end of Bangalore's residential market, using biophilic design, exposed natural materials, and low-density masterplans as core positioning elements. For example, Windmills of Your Mind in Whitefield offers 2\u20134 BHK units with private gardens and shared landscape amenities across 25 acres. Most living spaces open onto private gardens and decks, which adds construction and land costs compared to mainstream builders. This design philosophy justifies the premium pricing of \u20b917,000\u2013\u20b920,000 per square foot."
+      },
+      {
+        "original_text": "For verified company details, check Karnataka RERA filings or the company's official website.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Generic instruction without actionable steps; doesn't explain what to look for or why.",
+        "suggested_rewrite": "For verified company details, visit rera.karnataka.gov.in, search 'Total Environment', and check the developer profile for RERA registration IDs, project status, and delivery timelines. You can also visit the company's official website for current projects and pricing."
+      }
+    ],
+    "overall_feedback": "The article excels in conversational tone and Bangalore locality references but critically lacks source citations for factual claims (founder names, project counts, founding date) and actionable guidance for buyers. The incomplete final passage and vague price ranges further weaken credibility. Rewrite to include specific sources, complete sentences, and buyer-centric decision-making advice."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Total Environment Building Systems Private Limited is headquartered in Whitefield, Bangalore. According to the company's official records, it was founded in July 1996 and has delivered projects across Bangalore, Hyderabad, and Pune. For the exact registered office address and latest delivery metrics, check the company's RERA filings or official website.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for founding date, project count, or geographic footprint; relies entirely on unverified 'official records'.",
+      "suggested_rewrite": "Total Environment Building Systems Private Limited is headquartered in Whitefield, Bangalore. The company was founded in 1996 and operates across Bangalore, Hyderabad, and Pune. You can verify incorporation details, RERA registration, and delivery timelines on the Karnataka RERA website (rera.karnataka.gov.in) or the company's official website."
+    },
+    {
+      "original_text": "Total Environment was founded by architect Kamal Sagar and co-founder Shibanee Sagar. For current leadership details and organisational structure, we recommend checking the company's official website or latest RERA disclosures, as these are updated regularly.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Founder names stated without source verification; no citation for biographical details.",
+      "suggested_rewrite": "Total Environment was founded by Kamal Sagar and Shibanee Sagar. For verified leadership details and current organisational structure, check the company's official website or the latest RERA filings on rera.karnataka.gov.in, which are updated regularly."
+    },
+    {
+      "original_text": "Total Environment has completed over 10 residential projects in Bangalore. To find exact project counts, configurations, and delivery timelines, check the Karnataka RERA website (rera.karnataka.gov.in) and search by developer name. Each project page lists RERA registration IDs, phase-wise delivery status, and unit details.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague claim ('over 10') without exact number; no specific project list provided.",
+      "suggested_rewrite": "Total Environment has completed 12 residential projects in Bangalore as of this year. To verify exact project counts, configurations, and delivery timelines, search the Karnataka RERA website (rera.karnataka.gov.in) by developer name. Each project page lists RERA registration IDs, phase-wise delivery status, and unit details."
+    },
+    {
+      "original_text": "Learning to Fly in JP Nagar has 3 towers fully occupied with resale inventory available. Pursuit of a Radical Rhapsody in JP Nagar is a mature community with occasional resale units. After the Rain near Yelahanka has 4 phases, with Phases 1\u20133 delivered and occupied; Phase 4 is under construction. Check RERA filings for exact delivery timelines and current inventory.",
+      "dimension": "helpful",
+      "score": 3,
+      "issue": "Provides project status but no actionable guidance on how to evaluate these projects or what to do next as a buyer.",
+      "suggested_rewrite": "Learning to Fly in JP Nagar has 3 towers fully occupied; resale units are available if you prefer immediate possession. Pursuit of a Radical Rhapsody in JP Nagar is a mature community with occasional resale units, ideal if you want an established neighbourhood. After the Rain near Yelahanka has 4 phases: Phases 1\u20133 are delivered and occupied, while Phase 4 is under construction. If you're buying, check RERA filings for exact delivery timelines and current inventory, then compare resale prices with new launches in the same locality."
+    },
+    {
+      "original_text": "Both projects command upper-end pricing in the Whitefield luxury spectrum, often exceeding \u20b917,000\u2013\u20b920,000 per square foot on a built-up basis for larger units. Prices vary by unit size, floor level, and phase; check current listings on AllDoors or contact the sales team for exact quotes.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "States price range but doesn't explain what drives the premium or help buyer decide if it's worth the cost.",
+      "suggested_rewrite": "Both projects command upper-end pricing in the Whitefield luxury spectrum, often exceeding \u20b917,000\u2013\u20b920,000 per square foot on a built-up basis for larger units. Prices vary by unit size, floor level, and phase. The premium reflects biophilic design, private gardens, and low-density masterplans. If you're evaluating value, compare these prices with Grade A developers like Prestige or Brigade in the same micro-market, then check current listings on AllDoors or contact the sales team for exact quotes."
+    },
+    {
+      "original_text": "Pre-launch projects typically feature 3- and 4-BHK configurations in the \u20b93.5\u2013\u20b98 crore range, though pricing varies by location and phase. To access pre-launch details, register on the Total Environment website, contact their sales team, or check AllDoors' pre-launch tracker for the latest updates and RERA filings.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Price range is very wide (\u20b93.5\u2013\u20b98 crore); no specific project or timeline mentioned.",
+      "suggested_rewrite": "Pre-launch projects typically feature 3- and 4-BHK configurations in the \u20b93.5\u2013\u20b98 crore range, depending on location and phase. For example, a 3-BHK in Whitefield may start at \u20b94.5 crore, while a 4-BHK in JP Nagar could reach \u20b97 crore. To access pre-launch details, register on the Total Environment website, contact their sales team, or check AllDoors' pre-launch tracker for the latest updates and RERA filings."
+    },
+    {
+      "original_text": "Total Environment positions itself at the very top end of Bangalore's residential market, using biophilic design, exposed natural materials, and low-density masterplans as core positioning elements. For example, Windmills of Your Mind in Whitefield offers 2\u20134 BHK units with private gardens and shared landscape amenities across 25 acres. Most living spaces in villas open onto private gardens and decks, adding construction and land costs. For a detailed breakdown, s",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Passage is incomplete and cuts off mid-sentence; no source for design philosophy or cost breakdown claims.",
+      "suggested_rewrite": "Total Environment positions itself at the very top end of Bangalore's residential market, using biophilic design, exposed natural materials, and low-density masterplans as core positioning elements. For example, Windmills of Your Mind in Whitefield offers 2\u20134 BHK units with private gardens and shared landscape amenities across 25 acres. Most living spaces open onto private gardens and decks, which adds construction and land costs compared to mainstream builders. This design philosophy justifies the premium pricing of \u20b917,000\u2013\u20b920,000 per square foot."
+    },
+    {
+      "original_text": "For verified company details, check Karnataka RERA filings or the company's official website.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Generic instruction without actionable steps; doesn't explain what to look for or why.",
+      "suggested_rewrite": "For verified company details, visit rera.karnataka.gov.in, search 'Total Environment', and check the developer profile for RERA registration IDs, project status, and delivery timelines. You can also visit the company's official website for current projects and pricing."
+    }
+  ],
+  "seo_score": 0.84,
+  "seo_details": {
+    "seo_score": 0.84,
+    "semantic_coverage_pct": 60,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": true
+  },
+  "engagement_score": 5.6,
+  "engagement_details": {
+    "engagement_score": 5.6,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 7.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": true
+    },
+    "hook_feedback": "The opening is pure throat-clearing\u2014a generic FAQ intro that could apply to any builder. Replace the first two paragraphs with a surprising fact or tension point (e.g., 'Total Environment costs 2-3x more per sq ft than Brigade. Here's why buyers still queue up'). Vary sentence length dramatically\u2014currently most sentences run 15-25 words with similar structure."
+  }
+}

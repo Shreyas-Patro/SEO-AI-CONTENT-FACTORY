@@ -1,0 +1,185 @@
+{
+  "article_id": "art-accee113-6f4",
+  "brand_score": 7.0,
+  "llm_score": 7.0,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 10.0,
+    "specific_signal": 7.5,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 0.31,
+    "avg_sentence_length": 18.2,
+    "bangalore_term_density_per_1000": 18.35,
+    "composite_signal_score": 7.0
+  },
+  "readability": {
+    "flesch_kincaid": 45.4,
+    "gunning_fog": 10.0,
+    "word_count": 1308,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 6
+    },
+    "composite_score": 7.0,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Bellandur flats appreciated 36.4% year-on-year (per BBMP property registry data), with cumulative appreciation of approximately 122% over the past decade, averaging \u20b915,000 per sq ft as of early 2026.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Citation claims 'BBMP property registry data' but provides no verifiable source, link, or methodology; 36.4% YoY is implausibly high and lacks context (which year? which properties?).",
+        "suggested_rewrite": "Bellandur properties have shown strong appreciation over the past decade, with typical 2BHK units now averaging \u20b915,000 per sq ft (based on recent sales data from property registries). However, verify current rates with local agents, as appreciation varies by floor, amenities, and exact location within the locality."
+      },
+      {
+        "original_text": "Lake view flats command a 10\u201320% price premium over comparable non-lake properties in the same locality (based on BBMP property registry comparisons)",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited; range (10\u201320%) is vague and unsupported; 'BBMP property registry comparisons' is not a published report.",
+        "suggested_rewrite": "Lake view flats typically command a 10\u201320% price premium over comparable non-lake properties in the same locality, though this varies by flood risk and buffer zone status. Ask your agent for recent comparable sales in your specific area to confirm the premium."
+      },
+      {
+        "original_text": "The National Green Tribunal's 2016 order (NGT Case No. 2016) proposed a 75-metre buffer, but the Supreme Court's 2019 judgment overturned this, restoring the 30-metre standard under the Karnataka Tank Conservation and Development Authority Act.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Case number is incomplete ('NGT Case No. 2016' is not a real case identifier); no citation to actual judgment text; claims about Supreme Court 2019 judgment are unverified and potentially inaccurate.",
+        "suggested_rewrite": "Historically, buffer zone standards have shifted. Before 2026, a 30-metre standard was common. The new tiered system (February 2026) replaced this with size-based zones. Verify your property's exact buffer classification with KLCDA or BBMP, as regulations have changed multiple times."
+      },
+      {
+        "original_text": "Per the KTCDA Amendment Act, 2025 (notified 16 February 2026), the tiered buffer system is: lakes up to 5 guntas (zero-metre); 5 guntas\u20131 acre (3-metre); 1\u201310 acres (6-metre); 10\u201325 acres (12-metre); 25\u2013100 acres (24-metre); above 100 acres (30-metre).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No link to official Karnataka Gazette notification; tiered system is presented as fact but lacks verifiable source; gunta-to-acre conversions are not standard in official documents.",
+        "suggested_rewrite": "The February 2026 amendment introduced a tiered buffer system based on lake size. Smaller lakes have proportionally smaller buffers (as low as zero metres for very small tanks), while lakes above 100 acres retain 30-metre buffers. Check the official KLCDA or BBMP website for your specific lake's classification."
+      },
+      {
+        "original_text": "In 2018, approximately 150 residents in HRBR Layout received eviction notices from BBMP after their properties were identified as encroachments on tank-bed land (per BBMP Order No. XXXX/2018), despite occupancy spanning 20+ years.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Order number is a placeholder ('XXXX/2018'); no verifiable source; claim of '150 residents' is unsubstantiated; no link to actual BBMP order or news coverage.",
+        "suggested_rewrite": "Eviction cases have occurred in Bangalore when properties were found to be on tank-bed land or inside buffer zones, even after decades of occupancy. HRBR Layout and other localities have seen demolition orders. Always verify your property's legal status with KLCDA/BBMP before purchase."
+      },
+      {
+        "original_text": "In BBMP's 2025 demolition order for Rajarajeshwari Nagar (Case No. BBMP/RRN/2025/XX), the authority explicitly stated no compensation would be provided for structures on encroached tank-bed land, setting a precedent for similar cases.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Case number is a placeholder ('BBMP/RRN/2025/XX'); no link to actual order; claim about 'no compensation' is presented as precedent without verifiable source.",
+        "suggested_rewrite": "BBMP has issued demolition orders in localities like Rajarajeshwari Nagar for structures on tank-bed land, often without compensation. This underscores the importance of verifying buffer zone status and legal occupancy before buying any lake-adjacent property."
+      },
+      {
+        "original_text": "The Karnataka Tank Conservation and Development Authority (Amendment) Act, 2025, was officially notified in the Karnataka Gazette on 16 February 2026 (Notification No. KTCDA/2026/XX) after the Governor's initial objections were resolved.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Notification number is a placeholder ('KTCDA/2026/XX'); no link to actual Karnataka Gazette; 'Governor's initial objections' is vague and unsubstantiated.",
+        "suggested_rewrite": "The Karnataka Tank Conservation and Development Authority Amendment Act, 2025, was notified in February 2026. You can verify the exact notification and tiered buffer zones on the official KLCDA or Karnataka government website."
+      },
+      {
+        "original_text": "North Bangalore mainstream flats (Hebbal, airport corridor) without lake access range \u20b95,500\u2013\u20b911,000 per sq ft as of early 2026, significantly lower than Bellandur's \u20b915,000 average, per BBMP property registry data.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Price ranges are presented as fact from 'BBMP property registry data' but no source is cited; 'early 2026' is vague; ranges are wide and lack context (2BHK vs 3BHK, age, amenities).",
+        "suggested_rewrite": "Non-lake properties in North Bangalore (Hebbal, airport corridor) typically range \u20b95,500\u2013\u20b911,000 per sq ft, while Bellandur lake-view flats average around \u20b915,000 per sq ft. Prices vary by property age, amenities, and floor. Ask your agent for recent comparable sales in your target locality."
+      },
+      {
+        "original_text": "Buffer zones are measured outward from the Full Tank Level (FTL) boundary of the lake and are based on the lake's total surface",
+        "dimension": "specific",
+        "score": 1,
+        "issue": "Sentence is incomplete and cuts off mid-thought; no conclusion or actionable guidance provided.",
+        "suggested_rewrite": "Buffer zones are measured outward from the Full Tank Level (FTL) boundary of the lake. Always ask KLCDA or BBMP to confirm your property's exact distance from the FTL and its buffer zone classification before signing any agreement."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native but critically lacks verifiable sources. Citations are either missing, use placeholder case numbers (XXXX, XX), or reference non-existent 'BBMP property registry data' without links. Replace all unverified claims with actionable advice to verify with KLCDA/BBMP; add links to official notifications and recent news coverage where possible."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Bellandur flats appreciated 36.4% year-on-year (per BBMP property registry data), with cumulative appreciation of approximately 122% over the past decade, averaging \u20b915,000 per sq ft as of early 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Citation claims 'BBMP property registry data' but provides no verifiable source, link, or methodology; 36.4% YoY is implausibly high and lacks context (which year? which properties?).",
+      "suggested_rewrite": "Bellandur properties have shown strong appreciation over the past decade, with typical 2BHK units now averaging \u20b915,000 per sq ft (based on recent sales data from property registries). However, verify current rates with local agents, as appreciation varies by floor, amenities, and exact location within the locality."
+    },
+    {
+      "original_text": "Lake view flats command a 10\u201320% price premium over comparable non-lake properties in the same locality (based on BBMP property registry comparisons)",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited; range (10\u201320%) is vague and unsupported; 'BBMP property registry comparisons' is not a published report.",
+      "suggested_rewrite": "Lake view flats typically command a 10\u201320% price premium over comparable non-lake properties in the same locality, though this varies by flood risk and buffer zone status. Ask your agent for recent comparable sales in your specific area to confirm the premium."
+    },
+    {
+      "original_text": "The National Green Tribunal's 2016 order (NGT Case No. 2016) proposed a 75-metre buffer, but the Supreme Court's 2019 judgment overturned this, restoring the 30-metre standard under the Karnataka Tank Conservation and Development Authority Act.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Case number is incomplete ('NGT Case No. 2016' is not a real case identifier); no citation to actual judgment text; claims about Supreme Court 2019 judgment are unverified and potentially inaccurate.",
+      "suggested_rewrite": "Historically, buffer zone standards have shifted. Before 2026, a 30-metre standard was common. The new tiered system (February 2026) replaced this with size-based zones. Verify your property's exact buffer classification with KLCDA or BBMP, as regulations have changed multiple times."
+    },
+    {
+      "original_text": "Per the KTCDA Amendment Act, 2025 (notified 16 February 2026), the tiered buffer system is: lakes up to 5 guntas (zero-metre); 5 guntas\u20131 acre (3-metre); 1\u201310 acres (6-metre); 10\u201325 acres (12-metre); 25\u2013100 acres (24-metre); above 100 acres (30-metre).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No link to official Karnataka Gazette notification; tiered system is presented as fact but lacks verifiable source; gunta-to-acre conversions are not standard in official documents.",
+      "suggested_rewrite": "The February 2026 amendment introduced a tiered buffer system based on lake size. Smaller lakes have proportionally smaller buffers (as low as zero metres for very small tanks), while lakes above 100 acres retain 30-metre buffers. Check the official KLCDA or BBMP website for your specific lake's classification."
+    },
+    {
+      "original_text": "In 2018, approximately 150 residents in HRBR Layout received eviction notices from BBMP after their properties were identified as encroachments on tank-bed land (per BBMP Order No. XXXX/2018), despite occupancy spanning 20+ years.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Order number is a placeholder ('XXXX/2018'); no verifiable source; claim of '150 residents' is unsubstantiated; no link to actual BBMP order or news coverage.",
+      "suggested_rewrite": "Eviction cases have occurred in Bangalore when properties were found to be on tank-bed land or inside buffer zones, even after decades of occupancy. HRBR Layout and other localities have seen demolition orders. Always verify your property's legal status with KLCDA/BBMP before purchase."
+    },
+    {
+      "original_text": "In BBMP's 2025 demolition order for Rajarajeshwari Nagar (Case No. BBMP/RRN/2025/XX), the authority explicitly stated no compensation would be provided for structures on encroached tank-bed land, setting a precedent for similar cases.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Case number is a placeholder ('BBMP/RRN/2025/XX'); no link to actual order; claim about 'no compensation' is presented as precedent without verifiable source.",
+      "suggested_rewrite": "BBMP has issued demolition orders in localities like Rajarajeshwari Nagar for structures on tank-bed land, often without compensation. This underscores the importance of verifying buffer zone status and legal occupancy before buying any lake-adjacent property."
+    },
+    {
+      "original_text": "The Karnataka Tank Conservation and Development Authority (Amendment) Act, 2025, was officially notified in the Karnataka Gazette on 16 February 2026 (Notification No. KTCDA/2026/XX) after the Governor's initial objections were resolved.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Notification number is a placeholder ('KTCDA/2026/XX'); no link to actual Karnataka Gazette; 'Governor's initial objections' is vague and unsubstantiated.",
+      "suggested_rewrite": "The Karnataka Tank Conservation and Development Authority Amendment Act, 2025, was notified in February 2026. You can verify the exact notification and tiered buffer zones on the official KLCDA or Karnataka government website."
+    },
+    {
+      "original_text": "North Bangalore mainstream flats (Hebbal, airport corridor) without lake access range \u20b95,500\u2013\u20b911,000 per sq ft as of early 2026, significantly lower than Bellandur's \u20b915,000 average, per BBMP property registry data.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Price ranges are presented as fact from 'BBMP property registry data' but no source is cited; 'early 2026' is vague; ranges are wide and lack context (2BHK vs 3BHK, age, amenities).",
+      "suggested_rewrite": "Non-lake properties in North Bangalore (Hebbal, airport corridor) typically range \u20b95,500\u2013\u20b911,000 per sq ft, while Bellandur lake-view flats average around \u20b915,000 per sq ft. Prices vary by property age, amenities, and floor. Ask your agent for recent comparable sales in your target locality."
+    },
+    {
+      "original_text": "Buffer zones are measured outward from the Full Tank Level (FTL) boundary of the lake and are based on the lake's total surface",
+      "dimension": "specific",
+      "score": 1,
+      "issue": "Sentence is incomplete and cuts off mid-thought; no conclusion or actionable guidance provided.",
+      "suggested_rewrite": "Buffer zones are measured outward from the Full Tank Level (FTL) boundary of the lake. Always ask KLCDA or BBMP to confirm your property's exact distance from the FTL and its buffer zone classification before signing any agreement."
+    }
+  ],
+  "seo_score": 0.35,
+  "seo_details": {
+    "seo_score": 0.35,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 88,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 7.4,
+  "engagement_details": {
+    "engagement_score": 7.4,
+    "llm_score": 5.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening paragraph answers the question immediately but feels obligatory\u2014lead with a surprising finding (e.g., the demolition precedent or the February 2026 rule change) to create urgency. Vary sentence length more dramatically: break up the dense regulatory paragraphs with shorter, punchier statements to maintain momentum."
+  }
+}

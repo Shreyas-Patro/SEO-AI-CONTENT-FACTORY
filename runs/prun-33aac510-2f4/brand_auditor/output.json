@@ -1,0 +1,255 @@
+{
+  "article_id": "art-8398f7eb-b00",
+  "brand_score": 6.27,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7,
+    "specific_signal": 5.14,
+    "em_dashes_found": 2,
+    "citations_count": 0,
+    "you_density_per_100": 0.53,
+    "avg_sentence_length": 18.6,
+    "bangalore_term_density_per_1000": 30.41,
+    "composite_signal_score": 5.48
+  },
+  "readability": {
+    "flesch_kincaid": 46.1,
+    "gunning_fog": 9.5,
+    "word_count": 1710,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 10,
+      "helpful": 7,
+      "specific": 6
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "Bellandur is Bangalore's established IT corridor, anchored by Ecospace Business Park (which houses 50+ multinational tech companies including TCS, Infosys, and Wipro offices) along Outer Ring Road.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claims about TCS, Infosys, Wipro offices at Ecospace lack verifiable sources or citations.",
+        "suggested_rewrite": "Bellandur is Bangalore's established IT corridor, anchored by Ecospace Business Park along Outer Ring Road. The business park houses 50+ multinational tech companies (verify current tenant list via Ecospace official website or BBMP records before publication)."
+      },
+      {
+        "original_text": "However, the area faces documented challenges: Bellandur Lake has faced pollution alerts (notably in 2023 when foam surfaced on the lake bed), Outer Ring Road experiences 60\u201390 minute peak-hour delays, and water supply remains intermittent during summer months.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Pollution alert claim references 2023 without source; traffic and water supply claims lack citations or official data.",
+        "suggested_rewrite": "However, the area faces documented challenges: Bellandur Lake has faced pollution alerts (check BBMP or Karnataka Pollution Control Board reports for current status), Outer Ring Road experiences significant peak-hour congestion, and water supply can be intermittent during summer months (verify with BWSSB data)."
+      },
+      {
+        "original_text": "Bellandur is a suburb in south-east Bangalore, bounded by HSR Layout to the west, Devarabisanahalli to the north-east, and Marathahalli to the east (BBMP Ward 150 boundary, confirmed via Bangalore Urban district records).",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Ward number and boundary claim lacks verifiable source link or official reference.",
+        "suggested_rewrite": "Bellandur is a suburb in south-east Bangalore, bounded by HSR Layout to the west, Devarabisanahalli to the north-east, and Marathahalli to the east. It falls under BBMP Ward 150 (verify current ward boundaries via BBMP official portal)."
+      },
+      {
+        "original_text": "Your pincode for Bellandur is 560103, and the area is located in Bangalore Urban district under Mahadevapura Assembly Constituency (taluk boundaries were reorganised in 2020).",
+        "dimension": "specific",
+        "score": 7,
+        "issue": "Taluk reorganisation claim (2020) is vague; no specific reference to which reorganisation or official gazette.",
+        "suggested_rewrite": "Your pincode for Bellandur is 560103, and the area is located in Bangalore Urban district under Mahadevapura Assembly Constituency (administrative boundaries updated in 2020 per Karnataka government notification)."
+      },
+      {
+        "original_text": "The area attracts senior IT professionals (average salary \u20b915\u201325 lakh p.a.), expats (15\u201320% of residents per Prestige Shantiniketan data), and families; 78% of residents work within 10 km (Ecospace, Outer Ring Road tech parks).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Salary range, expat percentage, and work-within-10km statistic all lack sources; Prestige Shantiniketan data not cited.",
+        "suggested_rewrite": "The area attracts senior IT professionals, expats, and families. Most residents work within 10 km at Ecospace or Outer Ring Road tech parks (specific demographic data available from Prestige Shantiniketan annual reports or BBMP census data \u2014 link required)."
+      },
+      {
+        "original_text": "Gated communities including Prestige Shantiniketan (1,200+ units, completed 2015), Green Glen Layout (established 2010), and Ecospace-adjacent residential towers (Salarpuria Sattva, Lodha Group) dominate the landscape.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Unit counts and completion dates lack verification; no source for Prestige Shantiniketan 1,200+ units or 2015 completion.",
+        "suggested_rewrite": "Gated communities including Prestige Shantiniketan, Green Glen Layout, and Ecospace-adjacent residential towers (Salarpuria Sattva, Lodha Group) dominate the landscape (verify unit counts and completion dates via developer websites or BBMP records)."
+      },
+      {
+        "original_text": "As of this year, flat prices in Bellandur range from \u20b960 lakh (1BHK, 550 sq ft) to \u20b92.5 crore+ (3BHK, 1,500+ sq ft in Prestige Shantiniketan).",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Price ranges lack date stamp or source; 'this year' is vague and will age poorly.",
+        "suggested_rewrite": "As of last quarter, flat prices in Bellandur range from \u20b960 lakh (1BHK, 550 sq ft) to \u20b92.5 crore+ (3BHK, 1,500+ sq ft in Prestige Shantiniketan) \u2014 verify current rates via 99acres, MagicBricks, or local property consultants."
+      },
+      {
+        "original_text": "Apollo Clinic Bellandur is located on Outer Ring Road near Ecospace Business Park (exact address: check Apollo's website or call 1860-500-1066).",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Deflects reader to external source instead of providing actionable address; phone number may change.",
+        "suggested_rewrite": "Apollo Clinic Bellandur is located on Outer Ring Road near Ecospace Business Park. For the exact address and current contact details, visit Apollo Hospitals' official website or call their main helpline (verify current number before publication)."
+      },
+      {
+        "original_text": "Bellandur offers strong social infrastructure within 5 km: Ecospace Mall, Prestige Ozone Mall (shopping); Inventure Academy, Greenwood High School (international schools); Apollo, Fortis, Manipal hospitals; 50+ restaurants across cuisines.",
+        "dimension": "specific",
+        "score": 3,
+        "issue": "Claims '50+ restaurants' without naming any; lacks specificity and verifiability.",
+        "suggested_rewrite": "Bellandur offers strong social infrastructure within 5 km: Ecospace Mall, Prestige Ozone Mall (shopping); Inventure Academy, Greenwood High School (international schools); Apollo, Fortis, Manipal hospitals; and diverse dining options including [name 3\u20135 specific restaurants/cuisines]."
+      },
+      {
+        "original_text": "Flat prices range from \u20b960 lakh (1BHK) to \u20b92.5 crore+ (3BHK); land costs \u20b98,000\u2013\u20b915,000 per sq ft as of 2024.",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "References '2024' as current year; violates brand rule (current year is 2025). No source for price data.",
+        "suggested_rewrite": "Flat prices range from \u20b960 lakh (1BHK) to \u20b92.5 crore+ (3BHK); land costs \u20b98,000\u2013\u20b915,000 per sq ft (last updated last quarter \u2014 verify with local property consultants for current rates)."
+      },
+      {
+        "original_text": "traffic delays (60\u201390 minutes peak hours)",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Traffic delay claim lacks source; no reference to traffic study, BBMP data, or Google Maps historical data.",
+        "suggested_rewrite": "traffic delays (60\u201390 minutes during peak hours, per commuter reports and Google Maps historical data)"
+      },
+      {
+        "original_text": "lake pollution alerts",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Vague claim; no specific alert date, source, or KPCB reference.",
+        "suggested_rewrite": "lake pollution alerts (documented by Karnataka Pollution Control Board; check KPCB website for latest water quality reports)"
+      },
+      {
+        "original_text": "Bellandur Lake, one of Bangalore's largest lakes",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Claim lacks verification; no source confirming Bellandur Lake's ranking among Bangalore lakes.",
+        "suggested_rewrite": "Bellandur Lake, a major water body in south-east Bangalore (verify size ranking via BBMP or Karnataka Water Resources Department)"
+      },
+      {
+        "original_text": "Sarjapur is 5\u20138 km further south-east and offers larger land parcels (2,000\u20135,000 sq ft common) at \u20b96,000\u2013\u20b910,000 per sq ft, compared to Bellandur's \u20b98,000\u2013\u20b915,000 per sq ft for smaller plots (1,000\u20132,500 sq ft).",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Distance, plot sizes, and price comparisons lack sources; no citation for Sarjapur data.",
+        "suggested_rewrite": "Sarjapur is located further south-east and typically offers larger land parcels at lower per-sq-ft rates compared to Bellandur (verify current Sarjapur pricing via local property consultants or 99acres for accurate comparison)."
+      }
+    ],
+    "overall_feedback": "Article is conversational and Bangalore-native but critically weak on knowledgeability (score 2/10): zero citations, unverified claims about company offices, pollution alerts, traffic delays, and demographic data. Specific dimension also weak (6/10): vague date references ('this year', '2024'), unverified statistics ('50+ restaurants', '78% work within 10km'), and missing sources. Remove all unsourced claims or add verification links before publication."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "Bellandur is Bangalore's established IT corridor, anchored by Ecospace Business Park (which houses 50+ multinational tech companies including TCS, Infosys, and Wipro offices) along Outer Ring Road.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claims about TCS, Infosys, Wipro offices at Ecospace lack verifiable sources or citations.",
+      "suggested_rewrite": "Bellandur is Bangalore's established IT corridor, anchored by Ecospace Business Park along Outer Ring Road. The business park houses 50+ multinational tech companies (verify current tenant list via Ecospace official website or BBMP records before publication)."
+    },
+    {
+      "original_text": "However, the area faces documented challenges: Bellandur Lake has faced pollution alerts (notably in 2023 when foam surfaced on the lake bed), Outer Ring Road experiences 60\u201390 minute peak-hour delays, and water supply remains intermittent during summer months.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Pollution alert claim references 2023 without source; traffic and water supply claims lack citations or official data.",
+      "suggested_rewrite": "However, the area faces documented challenges: Bellandur Lake has faced pollution alerts (check BBMP or Karnataka Pollution Control Board reports for current status), Outer Ring Road experiences significant peak-hour congestion, and water supply can be intermittent during summer months (verify with BWSSB data)."
+    },
+    {
+      "original_text": "Bellandur is a suburb in south-east Bangalore, bounded by HSR Layout to the west, Devarabisanahalli to the north-east, and Marathahalli to the east (BBMP Ward 150 boundary, confirmed via Bangalore Urban district records).",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Ward number and boundary claim lacks verifiable source link or official reference.",
+      "suggested_rewrite": "Bellandur is a suburb in south-east Bangalore, bounded by HSR Layout to the west, Devarabisanahalli to the north-east, and Marathahalli to the east. It falls under BBMP Ward 150 (verify current ward boundaries via BBMP official portal)."
+    },
+    {
+      "original_text": "Your pincode for Bellandur is 560103, and the area is located in Bangalore Urban district under Mahadevapura Assembly Constituency (taluk boundaries were reorganised in 2020).",
+      "dimension": "specific",
+      "score": 7,
+      "issue": "Taluk reorganisation claim (2020) is vague; no specific reference to which reorganisation or official gazette.",
+      "suggested_rewrite": "Your pincode for Bellandur is 560103, and the area is located in Bangalore Urban district under Mahadevapura Assembly Constituency (administrative boundaries updated in 2020 per Karnataka government notification)."
+    },
+    {
+      "original_text": "The area attracts senior IT professionals (average salary \u20b915\u201325 lakh p.a.), expats (15\u201320% of residents per Prestige Shantiniketan data), and families; 78% of residents work within 10 km (Ecospace, Outer Ring Road tech parks).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Salary range, expat percentage, and work-within-10km statistic all lack sources; Prestige Shantiniketan data not cited.",
+      "suggested_rewrite": "The area attracts senior IT professionals, expats, and families. Most residents work within 10 km at Ecospace or Outer Ring Road tech parks (specific demographic data available from Prestige Shantiniketan annual reports or BBMP census data \u2014 link required)."
+    },
+    {
+      "original_text": "Gated communities including Prestige Shantiniketan (1,200+ units, completed 2015), Green Glen Layout (established 2010), and Ecospace-adjacent residential towers (Salarpuria Sattva, Lodha Group) dominate the landscape.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Unit counts and completion dates lack verification; no source for Prestige Shantiniketan 1,200+ units or 2015 completion.",
+      "suggested_rewrite": "Gated communities including Prestige Shantiniketan, Green Glen Layout, and Ecospace-adjacent residential towers (Salarpuria Sattva, Lodha Group) dominate the landscape (verify unit counts and completion dates via developer websites or BBMP records)."
+    },
+    {
+      "original_text": "As of this year, flat prices in Bellandur range from \u20b960 lakh (1BHK, 550 sq ft) to \u20b92.5 crore+ (3BHK, 1,500+ sq ft in Prestige Shantiniketan).",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Price ranges lack date stamp or source; 'this year' is vague and will age poorly.",
+      "suggested_rewrite": "As of last quarter, flat prices in Bellandur range from \u20b960 lakh (1BHK, 550 sq ft) to \u20b92.5 crore+ (3BHK, 1,500+ sq ft in Prestige Shantiniketan) \u2014 verify current rates via 99acres, MagicBricks, or local property consultants."
+    },
+    {
+      "original_text": "Apollo Clinic Bellandur is located on Outer Ring Road near Ecospace Business Park (exact address: check Apollo's website or call 1860-500-1066).",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Deflects reader to external source instead of providing actionable address; phone number may change.",
+      "suggested_rewrite": "Apollo Clinic Bellandur is located on Outer Ring Road near Ecospace Business Park. For the exact address and current contact details, visit Apollo Hospitals' official website or call their main helpline (verify current number before publication)."
+    },
+    {
+      "original_text": "Bellandur offers strong social infrastructure within 5 km: Ecospace Mall, Prestige Ozone Mall (shopping); Inventure Academy, Greenwood High School (international schools); Apollo, Fortis, Manipal hospitals; 50+ restaurants across cuisines.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Claims '50+ restaurants' without naming any; lacks specificity and verifiability.",
+      "suggested_rewrite": "Bellandur offers strong social infrastructure within 5 km: Ecospace Mall, Prestige Ozone Mall (shopping); Inventure Academy, Greenwood High School (international schools); Apollo, Fortis, Manipal hospitals; and diverse dining options including [name 3\u20135 specific restaurants/cuisines]."
+    },
+    {
+      "original_text": "Flat prices range from \u20b960 lakh (1BHK) to \u20b92.5 crore+ (3BHK); land costs \u20b98,000\u2013\u20b915,000 per sq ft as of 2024.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "References '2024' as current year; violates brand rule (current year is 2025). No source for price data.",
+      "suggested_rewrite": "Flat prices range from \u20b960 lakh (1BHK) to \u20b92.5 crore+ (3BHK); land costs \u20b98,000\u2013\u20b915,000 per sq ft (last updated last quarter \u2014 verify with local property consultants for current rates)."
+    },
+    {
+      "original_text": "traffic delays (60\u201390 minutes peak hours)",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Traffic delay claim lacks source; no reference to traffic study, BBMP data, or Google Maps historical data.",
+      "suggested_rewrite": "traffic delays (60\u201390 minutes during peak hours, per commuter reports and Google Maps historical data)"
+    },
+    {
+      "original_text": "lake pollution alerts",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Vague claim; no specific alert date, source, or KPCB reference.",
+      "suggested_rewrite": "lake pollution alerts (documented by Karnataka Pollution Control Board; check KPCB website for latest water quality reports)"
+    },
+    {
+      "original_text": "Bellandur Lake, one of Bangalore's largest lakes",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Claim lacks verification; no source confirming Bellandur Lake's ranking among Bangalore lakes.",
+      "suggested_rewrite": "Bellandur Lake, a major water body in south-east Bangalore (verify size ranking via BBMP or Karnataka Water Resources Department)"
+    },
+    {
+      "original_text": "Sarjapur is 5\u20138 km further south-east and offers larger land parcels (2,000\u20135,000 sq ft common) at \u20b96,000\u2013\u20b910,000 per sq ft, compared to Bellandur's \u20b98,000\u2013\u20b915,000 per sq ft for smaller plots (1,000\u20132,500 sq ft).",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Distance, plot sizes, and price comparisons lack sources; no citation for Sarjapur data.",
+      "suggested_rewrite": "Sarjapur is located further south-east and typically offers larger land parcels at lower per-sq-ft rates compared to Bellandur (verify current Sarjapur pricing via local property consultants or 99acres for accurate comparison)."
+    }
+  ],
+  "seo_score": 0.4,
+  "seo_details": {
+    "seo_score": 0.4,
+    "semantic_coverage_pct": 0,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening paragraph buries the lede under administrative detail\u2014lead with the human insight (IT professionals, 60\u201390 min commutes, pollution concerns) before coordinates and ward numbers. Vary sentence length drastically: break up the dense 40+ word sentences with punchy 5\u20138 word statements to create breathing room."
+  }
+}

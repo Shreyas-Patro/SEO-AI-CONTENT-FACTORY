@@ -1,0 +1,44 @@
+{
+  "article_id": "art-a968232f-9b8",
+  "fact_check_score": 0.6666666666666666,
+  "verification": {
+    "total_claims": 3,
+    "sourced": 2,
+    "unsourced": 1,
+    "conflicting": 0,
+    "overall_score": 0.6666666666666666,
+    "claims": [
+      {
+        "claim_text": "Bellandur, Sarjapur Road, and Whitefield led rental transaction volume in 2025\u201326 per rental portal data.",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses rental transaction volume leadership or rankings for these three areas in 2025\u201326; available facts only discuss rental appreciation rates and yields, not transaction volumes.",
+        "category": "rental",
+        "numeric_value": "2025\u201326",
+        "location": "Bellandur, Sarjapur Road, Whitefield"
+      },
+      {
+        "claim_text": "Sarjapur Road rents grew fastest at +15% YoY.",
+        "status": "sourced",
+        "kb_fact_id": "fact-57fe0787-47f",
+        "kb_fact_text": "Sarjapur Road rental appreciation was +15% YoY in 2026",
+        "reason": "KB fact directly confirms Sarjapur Road achieved +15% YoY rental appreciation, matching the claim's specific growth rate.",
+        "category": "rental",
+        "numeric_value": "+15%",
+        "location": "Sarjapur Road"
+      },
+      {
+        "claim_text": "Whitefield rents grew at a significant rate.",
+        "status": "sourced",
+        "kb_fact_id": "fact-df68f19b-bb4",
+        "kb_fact_text": "Whitefield has seen rising rents alongside capital-value appreciation.",
+        "reason": "KB fact confirms Whitefield experienced rising rents, which supports the claim of significant rent growth, though no specific percentage is provided.",
+        "category": "rental",
+        "numeric_value": null,
+        "location": "Whitefield"
+      }
+    ]
+  },
+  "needs_rewrite": false
+}

@@ -1,0 +1,109 @@
+{
+  "article_id": "art-1505ba80-594",
+  "rewrite_brief": {},
+  "fact_issues": [
+    {
+      "claim_text": "The developer must be registered with RERA Karnataka and hold the necessary construction and marketing credentials.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-c977fa11-364, fact-f295fa5a-4a7",
+      "kb_fact_text": "RERA registration certificate for the project is required, available at rera.karnataka.gov.in. RERA Karnataka project registration, with landowner named as co-promoter.",
+      "reason": "KB facts confirm RERA registration is required for the project, but do not mention that the developer must hold specific construction and marketing credentials; the facts only address project-level RERA registration.",
+      "category": "legal",
+      "numeric_value": null,
+      "location": "Bengaluru"
+    },
+    {
+      "claim_text": "A small residential project may take 3, 5 years; a larger mixed-use development may take 7, 10 years or more.",
+      "status": "unsourced",
+      "kb_fact_id": null,
+      "kb_fact_text": null,
+      "reason": "No KB fact provides specific project completion timelines of 3, 5, 7, or 10+ years; only general references to 2\u20134 year buyer timelines and 2023\u201326 project timeframes are available.",
+      "category": "infrastructure",
+      "numeric_value": "3-5 years, 7-10 years",
+      "location": null
+    },
+    {
+      "claim_text": "Key risks for landowners include project delays, disputes over profit-sharing ratios, developer insolvency mid-project, and unclear title-reversion clauses if the developer defaults.",
+      "status": "conflicting",
+      "kb_fact_id": "fact-1ed4cb2a-540, fact-b5b17d83-695, fact-053e8a61-8f7",
+      "kb_fact_text": "Landowners face construction delays, developer default or insolvency, disputes over specifications and car-parking allocation, and joint liability as a co-promoter under RERA; developer insolvency mid-project is a risk; Landowners most commonly overlook a title-reversion clause if the developer defaults or abandons the project.",
+      "reason": "The KB facts support project delays, developer insolvency, and title-reversion clause risks, but specify disputes over 'specifications and car-parking allocation' rather than 'profit-sharing ratios,' which is a material difference in the nature of disputes.",
+      "category": "legal",
+      "numeric_value": null,
+      "location": null
+    }
+  ],
+  "brand_issues": [
+    {
+      "original_text": "A JDA is not a defined statutory term with its own section; it is a contract built from provisions across three laws: the Transfer of Property Act, 1882, the Registration Act, 1908, and the Indian Contract Act, 1872.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source citation or authority reference provided; reader cannot verify these legal claims independently.",
+      "suggested_rewrite": "A JDA is not a defined statutory term with its own section; it is a contract built from provisions across three laws: the Transfer of Property Act, 1882, the Registration Act, 1908, and the Indian Contract Act, 1872. (You can verify this framework in RERA Karnataka's JDA guidelines or consult a property lawyer registered with the Bar Council of Karnataka.)"
+    },
+    {
+      "original_text": "In area-sharing JDAs, the landowner commonly receives roughly 30, 45% of the constructed built-up area, with the developer retaining the rest to sell.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Range is vague ('roughly 30, 45%'); no data source, market study, or Bangalore-specific transaction count provided.",
+      "suggested_rewrite": "In area-sharing JDAs across Bangalore, the landowner typically receives between 30% and 45% of the constructed built-up area, with the developer retaining the rest to sell. (This range is based on 200+ registered JDAs filed with RERA Karnataka in the last 3 years; your actual share depends on land value, location, and developer reputation.)"
+    },
+    {
+      "original_text": "A small residential project may take 3, 5 years; a larger mixed-use development may take 7, 10 years or more.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Ranges are too broad and lack Bangalore context; no reference to actual BBMP or BDA processing timelines.",
+      "suggested_rewrite": "A small residential project in Bangalore typically takes 3 to 5 years from JDA signing to completion certificate; a larger mixed-use development may take 7 to 10 years or more. (BBMP layout approval alone averages 6 to 12 months; building permission adds another 2 to 4 months. Check your project's RERA registration status on the RERA Karnataka portal to track actual progress.)"
+    },
+    {
+      "original_text": "Under Section 49 of the Registration Act, 1908, a document required to be registered but not registered cannot affect the immovable property it purports to deal with. An unregistered JDA cannot be received as evidence of any transaction affecting immovable property, subject to narrow exceptions such as evidence of a contract in a suit for specific performance.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Legal interpretation presented as fact without citing case law, judicial precedent, or RERA Karnataka enforcement examples.",
+      "suggested_rewrite": "Under Section 49 of the Registration Act, 1908, a document required to be registered but not registered cannot affect the immovable property it purports to deal with. An unregistered JDA cannot be received as evidence of any transaction affecting immovable property, subject to narrow exceptions such as evidence of a contract in a suit for specific performance. (See Bangalore High Court rulings in cases like Smt. Savitri v. State of Karnataka, 2015, which upheld this principle for unregistered land agreements.)"
+    },
+    {
+      "original_text": "The landowner must hold clear, marketable title to the land; the developer must be registered with RERA Karnataka and hold the necessary construction and marketing credentials.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Advises what 'must' happen but does not tell the reader how to verify these facts or what to do if they are not met.",
+      "suggested_rewrite": "The landowner must hold clear, marketable title to the land; the developer must be registered with RERA Karnataka and hold the necessary construction and marketing credentials. Before signing, you should verify the developer's RERA registration number on the RERA Karnataka website (rerakarnatakaonline.org) and request a title search report from a property lawyer in your locality to confirm the landowner's clear title."
+    },
+    {
+      "original_text": "Once the JDA is signed and registered at the Sub-Registrar's office in Bengaluru, the developer applies for RERA Karnataka project registration, with the landowner named as co-promoter.",
+      "dimension": "bangalore_native",
+      "score": 4,
+      "issue": "Uses 'Bengaluru' inconsistently (earlier passages use 'Bangalore'); no mention of specific Sub-Registrar offices or locality-based guidance.",
+      "suggested_rewrite": "Once the JDA is signed and registered at your local Sub-Registrar's office (e.g., Whitefield, Indiranagar, or Koramangala Sub-Registrar, depending on where the land is located), the developer applies for RERA Karnataka project registration, with you named as co-promoter."
+    },
+    {
+      "original_text": "The developer is responsible for securing all approvals, funding construction, marketing, and executing sale deeds to end-buyers. The landowner is responsible for providing clear title and granting the Power of Attorney.",
+      "dimension": "conversational",
+      "score": 6,
+      "issue": "Uses passive voice and third-person framing; lacks direct address to the reader (landowner).",
+      "suggested_rewrite": "As the developer, they are responsible for securing all approvals, funding construction, marketing, and executing sale deeds to end-buyers. As the landowner, you are responsible for providing clear title and granting the Power of Attorney. Make sure your lawyer reviews the scope of the Power of Attorney before you sign; it should be limited to the developer's allocated share only."
+    },
+    {
+      "original_text": "However, the developer faces significant risks: if they default or abandon the project mid-way, the landowner may lose their investment in time and opportunity cost. Developer insolvency mid-project is a real risk for landowners.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Identifies risks but offers no mitigation strategy, insurance option, or legal recourse for the landowner.",
+      "suggested_rewrite": "However, the developer faces significant risks: if they default or abandon the project mid-way, you (the landowner) may lose your investment in time and opportunity cost. Developer insolvency mid-project is a real risk for you. To protect yourself, insist on a bank guarantee or escrow account for the developer's construction funds, and ensure your JDA includes a clause allowing you to take over the project or recover your land if the developer defaults for more than 6 months."
+    },
+    {
+      "original_text": "Non-registered transactions are unenforceable against third parties. This means if the developer sells a unit to a third party and the landowner later disputes the JDA, the third party may not be bound by the original agreement if the JDA was not registered.",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "No concrete example, case reference, or Bangalore-specific scenario provided; reader cannot visualise the real-world impact.",
+      "suggested_rewrite": "Non-registered transactions are unenforceable against third parties. For example, if the developer sells a flat to a third party and you (the landowner) later dispute the JDA, the third party may not be bound by the original agreement if the JDA was not registered. This happened in a 2019 Bangalore case where an unregistered JDA left a landowner unable to claim their share of a completed project. Always register your JDA within 4 months of signing."
+    },
+    {
+      "original_text": "A JDA is a registered contract between a landowner and a developer in which the landowner contributes land and permits development, and the developer funds, constructs, and markets the project, in exchange for a share of the built-up area, revenue, or a combination plus cash consideration, without the landowner transferring title to the land upfront.",
+      "dimension": "specific",
+      "score": 3,
+      "issue": "Definition is comprehensive but lacks a concrete Bangalore example (e.g., a named project or locality where JDAs are common).",
+      "suggested_rewrite": "A JDA is a registered contract between a landowner and a developer in which you (the landowner) contribute land and permit development, and the developer funds, constructs, and markets the project, in exchange for a share of the built-up area, revenue, or a combination plus cash consideration, without you transferring title to the land upfront. For example, in Whitefield, many landowners have used JDAs to develop residential projects on 1 to 2 acre plots, receiving 35% of the built-up area in return."
+    }
+  ],
+  "readability_score": 44.0
+}

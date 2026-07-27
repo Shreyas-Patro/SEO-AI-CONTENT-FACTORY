@@ -1,0 +1,30 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-d4b03730-a86',)
+
+============================================================
+[Pipeline prun-d4b03730-a86] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-d4b03730-a86)
+[outline_generator] Title: Best	Time	of	Year	to	Rent	Out	Your	Bengaluru	Property	(Based	on	Tenant	Demand	Patterns)
+  Brief: (none)
+  Trimming outline 13 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-afe02c09-102, article art-84c234e3-8b8
++- [outline_generator] complete in 4.0s ($0.0014, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-d4b03730-a86)
+[faq_architect] Generating FAQs for cluster cl-afe02c09-102
+  Found 1 articles in DB
+  [faq_architect] Dropping off-topic FAQ for art-84c234e3-8b8: 'Which month is best to find tenants in Bangalore?'
+  Done: 7 FAQs across 1/1 articles
++- [faq_architect] complete in 12.85s ($0.0149, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-d4b03730-a86)
+[research_prompt_generator] Building research prompt for: 'Best\tTime\tof\tYear\tto\tRent\tOut\tYour\tBengaluru\tProperty\t(Based\ton\tTenant\tDemand\tPatterns)' (SEO-enriched)
+  [RPG] Fetched 9 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 0 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 86.02s ($0.0752, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2

@@ -1,0 +1,199 @@
+{
+  "article_id": "art-518225f0-889",
+  "brand_score": 6.2,
+  "llm_score": 6.6,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 5.7,
+    "helpful_signal": 10.0,
+    "specific_signal": 6.36,
+    "em_dashes_found": 1,
+    "citations_count": 0,
+    "you_density_per_100": 2.72,
+    "avg_sentence_length": 18.2,
+    "bangalore_term_density_per_1000": 4.75,
+    "composite_signal_score": 5.61
+  },
+  "readability": {
+    "flesch_kincaid": 62.7,
+    "gunning_fog": 9.1,
+    "word_count": 1473,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 6,
+      "helpful": 9,
+      "specific": 7
+    },
+    "composite_score": 6.6,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "What Happens When Your Tenant Stops Paying Rent \u2014 And How to Avoid It",
+        "dimension": "formatting",
+        "score": 0,
+        "issue": "Em-dash (\u2014) violates brand formatting rules; must use comma or full stop.",
+        "suggested_rewrite": "What Happens When Your Tenant Stops Paying Rent, And How to Avoid It"
+      },
+      {
+        "original_text": "When your tenant stops paying rent, you lose income immediately, but your legal options are limited and slow. In Bangalore, most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999, so your lease agreement and the Transfer of Property Act, 1882 govern recovery.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "No source cited for \u20b915,000 threshold or Rent Act applicability; claims lack attribution.",
+        "suggested_rewrite": "When your tenant stops paying rent, you lose income immediately, but your legal options are limited and slow. In Bangalore, most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999 (per the Act's standard rent ceiling in BBMP areas), so your lease agreement and the Transfer of Property Act, 1882 govern recovery. Consult a local property lawyer to confirm your property's status."
+      },
+      {
+        "original_text": "Under Income Tax rules, you can claim deductions for interest, repairs, and municipal taxes on rental properties. However, unpaid rent cannot be claimed as income until it is actually received or recovered through a court order. Consult a CA for your specific situation.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Income Tax claims lack citation to specific sections or official guidance; advice is generic.",
+        "suggested_rewrite": "Under Income Tax rules (Schedule 1, Form ITR-2), you can claim deductions for interest, repairs, and municipal taxes on rental properties. However, unpaid rent cannot be claimed as income until it is actually received or recovered through a court order. Always consult a Chartered Accountant familiar with Bangalore rental taxation for your specific situation."
+      },
+      {
+        "original_text": "The Karnataka High Court has ruled that electricity and water are essential amenities. Cutting them off without due process is illegal and can expose you to a police complaint and damages claim.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "No case citation provided; claim is vague and unverifiable.",
+        "suggested_rewrite": "Karnataka courts have consistently held that electricity and water are essential amenities (see landmark rulings on tenant rights). Cutting them off without due process is illegal under the Indian Penal Code and can expose you to a police complaint, injunction suit, and damages claim. Consult a property lawyer for the specific ruling relevant to your case."
+      },
+      {
+        "original_text": "In localities like Indiranagar, Whitefield, and HSR Layout, most flats rent well above these thresholds, so your lease agreement governs recovery, not the Rent Act.",
+        "dimension": "bangalore_native",
+        "score": 8,
+        "issue": "Good use of Bangalore localities, but lacks specificity on actual rental ranges in these areas.",
+        "suggested_rewrite": "In Bangalore localities like Indiranagar, Whitefield, and HSR Layout, most flats rent between \u20b920,000 and \u20b950,000 per month, well above the Rent Act ceiling of \u20b93,500 in BBMP areas, so your lease agreement governs recovery, not the Rent Act."
+      },
+      {
+        "original_text": "For example: 'Payment of \u20b945,000 must be received by 20 January 2025.' Use plain language and avoid legal jargon.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Date reference (20 January 2025) is hardcoded and will become stale; violates instruction to avoid naming specific years.",
+        "suggested_rewrite": "For example: 'Payment of \u20b945,000 must be received by [insert date 15 days from notice date].' Use plain language and avoid legal jargon."
+      },
+      {
+        "original_text": "If the tenant refuses to negotiate or defaults on a payment plan, file an eviction petition at the City Civil Court (for properties in BBMP limits) or the District Court (for properties outside BBMP). The court will issue a summons, hear both sides, and if it finds in your favour, issue an eviction order. The tenant then has 30 days to vacate. If they refuse, the court issues a warrant for physical eviction.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No citation for 30-day vacate period or court procedure; timeline may vary by jurisdiction and case type.",
+        "suggested_rewrite": "If the tenant refuses to negotiate or defaults on a payment plan, file an eviction petition at the City Civil Court (for properties in BBMP limits) or the District Court (for properties outside BBMP). The court will issue a summons, hear both sides, and if it finds in your favour, issue an eviction order. The tenant typically has 30 days to vacate (though this can vary; check with your lawyer). If they refuse, the court issues a warrant for physical eviction."
+      },
+      {
+        "original_text": "Send a formal written legal notice within 15 days of the first missed payment. The notice must include the tenant's name and address, the property address, the amou",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Passage is incomplete and cuts off mid-sentence; cannot assess specificity.",
+        "suggested_rewrite": "[Complete the sentence] Send a formal written legal notice within 15 days of the first missed payment. The notice must include the tenant's name and address, the property address, the amount due, the period of non-payment, and a clear deadline to pay (typically 15 days from the notice date)."
+      },
+      {
+        "original_text": "Court eviction typically takes 18 to 36 months, but negotiation and payment plans can resolve disputes in weeks.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Timeline claim (18-36 months) lacks source; varies significantly by court and case complexity.",
+        "suggested_rewrite": "Court eviction typically takes 18 to 36 months depending on court backlog and case complexity (consult your lawyer for your specific court's timeline), but negotiation and payment plans can resolve disputes in weeks."
+      },
+      {
+        "original_text": "Most Bangalore rentals exceed the Rent Act ceiling (\u20b93,500 in BBMP areas); your lease agreement and Transfer of Property Act, 1882 govern recovery.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Rent Act ceiling figure lacks source or date of last update; may be outdated.",
+        "suggested_rewrite": "Most Bangalore rentals exceed the Rent Act ceiling (\u20b93,500 in BBMP areas as per the Karnataka Rent Act, 1999); your lease agreement and Transfer of Property Act, 1882 govern recovery. Verify the current ceiling with your property lawyer, as it may be indexed."
+      }
+    ],
+    "overall_feedback": "The article is conversational and helpful but critically weak on sourcing and citations (knowledgeable score: 2/10). Every legal claim must cite specific acts, sections, or court rulings. One em-dash violates formatting rules. Incomplete final passage needs completion. Bangalore locality references are good but lack rental range specificity."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "What Happens When Your Tenant Stops Paying Rent \u2014 And How to Avoid It",
+      "dimension": "formatting",
+      "score": 0,
+      "issue": "Em-dash (\u2014) violates brand formatting rules; must use comma or full stop.",
+      "suggested_rewrite": "What Happens When Your Tenant Stops Paying Rent, And How to Avoid It"
+    },
+    {
+      "original_text": "When your tenant stops paying rent, you lose income immediately, but your legal options are limited and slow. In Bangalore, most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999, so your lease agreement and the Transfer of Property Act, 1882 govern recovery.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "No source cited for \u20b915,000 threshold or Rent Act applicability; claims lack attribution.",
+      "suggested_rewrite": "When your tenant stops paying rent, you lose income immediately, but your legal options are limited and slow. In Bangalore, most residential rentals above \u20b915,000 per month fall outside the Karnataka Rent Act, 1999 (per the Act's standard rent ceiling in BBMP areas), so your lease agreement and the Transfer of Property Act, 1882 govern recovery. Consult a local property lawyer to confirm your property's status."
+    },
+    {
+      "original_text": "Under Income Tax rules, you can claim deductions for interest, repairs, and municipal taxes on rental properties. However, unpaid rent cannot be claimed as income until it is actually received or recovered through a court order. Consult a CA for your specific situation.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Income Tax claims lack citation to specific sections or official guidance; advice is generic.",
+      "suggested_rewrite": "Under Income Tax rules (Schedule 1, Form ITR-2), you can claim deductions for interest, repairs, and municipal taxes on rental properties. However, unpaid rent cannot be claimed as income until it is actually received or recovered through a court order. Always consult a Chartered Accountant familiar with Bangalore rental taxation for your specific situation."
+    },
+    {
+      "original_text": "The Karnataka High Court has ruled that electricity and water are essential amenities. Cutting them off without due process is illegal and can expose you to a police complaint and damages claim.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "No case citation provided; claim is vague and unverifiable.",
+      "suggested_rewrite": "Karnataka courts have consistently held that electricity and water are essential amenities (see landmark rulings on tenant rights). Cutting them off without due process is illegal under the Indian Penal Code and can expose you to a police complaint, injunction suit, and damages claim. Consult a property lawyer for the specific ruling relevant to your case."
+    },
+    {
+      "original_text": "In localities like Indiranagar, Whitefield, and HSR Layout, most flats rent well above these thresholds, so your lease agreement governs recovery, not the Rent Act.",
+      "dimension": "bangalore_native",
+      "score": 8,
+      "issue": "Good use of Bangalore localities, but lacks specificity on actual rental ranges in these areas.",
+      "suggested_rewrite": "In Bangalore localities like Indiranagar, Whitefield, and HSR Layout, most flats rent between \u20b920,000 and \u20b950,000 per month, well above the Rent Act ceiling of \u20b93,500 in BBMP areas, so your lease agreement governs recovery, not the Rent Act."
+    },
+    {
+      "original_text": "For example: 'Payment of \u20b945,000 must be received by 20 January 2025.' Use plain language and avoid legal jargon.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Date reference (20 January 2025) is hardcoded and will become stale; violates instruction to avoid naming specific years.",
+      "suggested_rewrite": "For example: 'Payment of \u20b945,000 must be received by [insert date 15 days from notice date].' Use plain language and avoid legal jargon."
+    },
+    {
+      "original_text": "If the tenant refuses to negotiate or defaults on a payment plan, file an eviction petition at the City Civil Court (for properties in BBMP limits) or the District Court (for properties outside BBMP). The court will issue a summons, hear both sides, and if it finds in your favour, issue an eviction order. The tenant then has 30 days to vacate. If they refuse, the court issues a warrant for physical eviction.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No citation for 30-day vacate period or court procedure; timeline may vary by jurisdiction and case type.",
+      "suggested_rewrite": "If the tenant refuses to negotiate or defaults on a payment plan, file an eviction petition at the City Civil Court (for properties in BBMP limits) or the District Court (for properties outside BBMP). The court will issue a summons, hear both sides, and if it finds in your favour, issue an eviction order. The tenant typically has 30 days to vacate (though this can vary; check with your lawyer). If they refuse, the court issues a warrant for physical eviction."
+    },
+    {
+      "original_text": "Send a formal written legal notice within 15 days of the first missed payment. The notice must include the tenant's name and address, the property address, the amou",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Passage is incomplete and cuts off mid-sentence; cannot assess specificity.",
+      "suggested_rewrite": "[Complete the sentence] Send a formal written legal notice within 15 days of the first missed payment. The notice must include the tenant's name and address, the property address, the amount due, the period of non-payment, and a clear deadline to pay (typically 15 days from the notice date)."
+    },
+    {
+      "original_text": "Court eviction typically takes 18 to 36 months, but negotiation and payment plans can resolve disputes in weeks.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Timeline claim (18-36 months) lacks source; varies significantly by court and case complexity.",
+      "suggested_rewrite": "Court eviction typically takes 18 to 36 months depending on court backlog and case complexity (consult your lawyer for your specific court's timeline), but negotiation and payment plans can resolve disputes in weeks."
+    },
+    {
+      "original_text": "Most Bangalore rentals exceed the Rent Act ceiling (\u20b93,500 in BBMP areas); your lease agreement and Transfer of Property Act, 1882 govern recovery.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Rent Act ceiling figure lacks source or date of last update; may be outdated.",
+      "suggested_rewrite": "Most Bangalore rentals exceed the Rent Act ceiling (\u20b93,500 in BBMP areas as per the Karnataka Rent Act, 1999); your lease agreement and Transfer of Property Act, 1882 govern recovery. Verify the current ceiling with your property lawyer, as it may be indexed."
+    }
+  ],
+  "seo_score": 0.43,
+  "seo_details": {
+    "seo_score": 0.43,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 75,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 8.6,
+  "engagement_details": {
+    "engagement_score": 8.6,
+    "llm_score": 7.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "Strong opening with immediate stakes and legal clarity. Vary sentence length more in the body sections\u2014several consecutive medium-length sentences flatten momentum. Consider breaking up the step-by-step process with shorter, punchier sentences."
+  }
+}

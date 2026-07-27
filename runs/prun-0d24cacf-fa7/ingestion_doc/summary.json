@@ -1,0 +1,24 @@
+{
+  "source_name": "yearend.md",
+  "total_facts": 269,
+  "stages": {
+    "extract": {
+      "char_count": 39014,
+      "word_count": 5767
+    },
+    "chunk": {
+      "chunk_count": 74,
+      "table_preprocessing": true
+    },
+    "fact_extract": {
+      "facts_extracted": 269,
+      "duplicates_skipped": 0,
+      "cost_usd": 0.2695
+    },
+    "plausibility": {
+      "checked": 269,
+      "flagged": 69,
+      "cost_usd": 0.0887
+    }
+  }
+}

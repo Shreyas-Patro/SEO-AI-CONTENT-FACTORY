@@ -1,0 +1,324 @@
+{
+  "article_id": "art-82606ff0-b22",
+  "fact_check_score": 0.45161290322580644,
+  "verification": {
+    "total_claims": 31,
+    "sourced": 14,
+    "unsourced": 15,
+    "conflicting": 2,
+    "overall_score": 0.45161290322580644,
+    "claims": [
+      {
+        "claim_text": "Send written reminders within 5-7 days of the due date",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses the timing of written reminders (5-7 days after due date); the KB facts cover legal notices (15-30 days) and tax due dates, but not reminder timing.",
+        "category": "legal",
+        "numeric_value": "5-7 days",
+        "location": null
+      },
+      {
+        "claim_text": "Late-payment penalties (1.5\u20132% per month)",
+        "status": "sourced",
+        "kb_fact_id": "fact-340ffce9-eb5",
+        "kb_fact_text": "Many actual rental agreements use 1.5\u20132% per month as a late-payment penalty rate.",
+        "reason": "KB fact directly supports the claim that late-payment penalties of 1.5\u20132% per month are used in rental agreements.",
+        "category": "finance",
+        "numeric_value": "1.5\u20132%",
+        "location": null
+      },
+      {
+        "claim_text": "If rent remains unpaid after two months of notice, you can pursue eviction under Section 27 of the Karnataka Rent Control Act",
+        "status": "sourced",
+        "kb_fact_id": "fact-91e859b8-197",
+        "kb_fact_text": "Under the Karnataka Rent Act, 1999 Section 27(2)(a), the tenant becomes liable to eviction only if they neither pay nor tender the arrears within two months of the notice of demand for arrears.",
+        "reason": "KB fact directly confirms that under Section 27(2)(a) of the Karnataka Rent Act, 1999, eviction liability arises if rent remains unpaid after two months of notice.",
+        "category": "legal",
+        "numeric_value": "two months",
+        "location": null
+      },
+      {
+        "claim_text": "Rent of \u20b950,000 is due on the 1st of each month",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts mention \u20b950,000/month rent in context of TDS calculations, no fact specifies that rent is due on the 1st of each month; the due date is not covered.",
+        "category": "rental",
+        "numeric_value": "\u20b950,000",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "If unpaid by the 5th, a penalty of 2% per month applies",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "KB facts confirm 2% per month penalty applies after deadlines, but do not specify that the penalty triggers if unpaid by the 5th of the month; the specific trigger date is not covered.",
+        "category": "finance",
+        "numeric_value": "2%",
+        "location": null
+      },
+      {
+        "claim_text": "Late-payment penalty clauses typically range from 1.5 to 2 per cent per month on the overdue amount",
+        "status": "sourced",
+        "kb_fact_id": "fact-340ffce9-eb5",
+        "kb_fact_text": "Many actual rental agreements use 1.5\u20132% per month as a late-payment penalty rate.",
+        "reason": "KB fact directly confirms that rental agreements use 1.5\u20132% per month as a late-payment penalty rate, matching the claim's range exactly.",
+        "category": "finance",
+        "numeric_value": "1.5 to 2%",
+        "location": null
+      },
+      {
+        "claim_text": "if rent is \u20b950,000 and due on the 1st, a 2% penalty (\u20b91,000) applied from the 6th onwards",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact provides information about a specific scenario with \u20b950,000 rent, a 2% penalty calculation of \u20b91,000, or a grace period ending on the 6th.",
+        "category": "finance",
+        "numeric_value": "\u20b950,000, 2%, \u20b91,000",
+        "location": "Bangalore"
+      },
+      {
+        "claim_text": "a flat \u20b95,000 daily penalty would likely be challenged as unreasonable",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts mention that enforceability depends on reasonableness and reference \u20b95,000 in other contexts, no KB fact specifically addresses whether a \u20b95,000 daily penalty would be challenged as unreasonable.",
+        "category": "finance",
+        "numeric_value": "\u20b95,000",
+        "location": null
+      },
+      {
+        "claim_text": "Include a clause specifying a grace period (typically 5 days)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions a typical grace period of 5 days or any grace period for late rent payment in rental agreements.",
+        "category": "legal",
+        "numeric_value": "5 days",
+        "location": null
+      },
+      {
+        "claim_text": "consider a 2-3 day grace and offset it with a lower penalty rate (1.5% instead of 2%)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "While KB facts confirm that 1.5\u20132% are used rates, no KB fact discusses the strategy of combining a 2-3 day grace period with a 1.5% penalty rate as an offset approach.",
+        "category": "finance",
+        "numeric_value": "2-3 days, 1.5%, 2%",
+        "location": null
+      },
+      {
+        "claim_text": "In Bangalore, bank transfers remain the gold standard for rent collection, especially if your tenant works in IT (Whitefield, Indiranagar) or finance (Koramangala)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses rent collection methods, payment preferences, or tenant employment sectors in Bangalore.",
+        "category": "infrastructure",
+        "numeric_value": null,
+        "location": "Bangalore, Whitefield, Indiranagar, Koramangala"
+      },
+      {
+        "claim_text": "Section 194-IB of the Income Tax Act (2% TDS applies on rent above \u20b950,000 per month)",
+        "status": "sourced",
+        "kb_fact_id": "fact-8261221b-b7c",
+        "kb_fact_text": "Section 194-IB applies to resident individual tenants with rent exceeding \u20b950,000/month and has a TDS rate of 2%.",
+        "reason": "KB fact directly confirms Section 194-IB applies at 2% TDS when monthly rent exceeds \u20b950,000.",
+        "category": "legal",
+        "numeric_value": "2%, \u20b950,000",
+        "location": null
+      },
+      {
+        "claim_text": "If the monthly rent exceeds \u20b950,000, you are required to deduct tax at source (TDS) under Section 194-IB at 2% of the rent",
+        "status": "sourced",
+        "kb_fact_id": "fact-45c3adf2-c51",
+        "kb_fact_text": "Section 194-IB applies when payer is an individual/HUF not subject to tax audit, with a 2% TDS rate once monthly rent exceeds \u20b950,000.",
+        "reason": "KB fact confirms TDS deduction requirement under Section 194-IB at 2% when rent exceeds \u20b950,000/month.",
+        "category": "finance",
+        "numeric_value": "\u20b950,000, 2%",
+        "location": null
+      },
+      {
+        "claim_text": "A written reminder sent within 5-7 days of the due date, referencing the specific clause in the rental agreement, creates evidence of notice",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies the timing (5-7 days) or content requirements for written reminders to create legal notice evidence.",
+        "category": "legal",
+        "numeric_value": "5-7 days",
+        "location": null
+      },
+      {
+        "claim_text": "serve a formal notice of demand under Section 106 of the Transfer of Property Act, 1882",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact mentions Section 106 of the Transfer of Property Act, 1882 or its application to rent demand notices.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "demand payment within a specified timeframe (typically 15 days)",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact directly supports a 15-day payment demand timeframe; the 15-day figure in KB facts refers to notice periods for tenancy termination, not payment demands.",
+        "category": "legal",
+        "numeric_value": "15 days",
+        "location": null
+      },
+      {
+        "claim_text": "You can seek eviction if your tenant hasn't paid or offered to settle all overdue rent within two months of receiving a formal notice of demand",
+        "status": "sourced",
+        "kb_fact_id": "fact-7d994412-65e",
+        "kb_fact_text": "A landlord can seek eviction if the tenant \"has neither paid nor tendered the whole of the arrears of rent... within **two months** from the date on which a notice of demand has been served on him.",
+        "reason": "KB fact directly confirms the two-month cure period and the requirement that the tenant must have neither paid nor tendered (offered to settle) the arrears.",
+        "category": "legal",
+        "numeric_value": "two months",
+        "location": null
+      },
+      {
+        "claim_text": "a tenant can use the two-month cure period only once per tenancy",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses whether the two-month cure period can be used multiple times or only once per tenancy.",
+        "category": "legal",
+        "numeric_value": "two months",
+        "location": null
+      },
+      {
+        "claim_text": "File an eviction petition in the Rent Controller's court (Bangalore has benches in Whitefield, Indiranagar, and the city centre) under Section 27 of the Karnataka Rent Control Act",
+        "status": "conflicting",
+        "kb_fact_id": "fact-bd1a18ec-695",
+        "kb_fact_text": "The current law is the **Karnataka Rent Act, 1999** (Karnataka Act No. 34 of 2001, in force since 31 December 2001).",
+        "reason": "The claim references the 'Karnataka Rent Control Act' but the KB fact specifies the current law is the 'Karnataka Rent Act, 1999'\u2014these are different statutory names, indicating a conflicting reference.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Bangalore, Whitefield, Indiranagar"
+      },
+      {
+        "claim_text": "The statutory notice period for eviction is two months",
+        "status": "sourced",
+        "kb_fact_id": "fact-33e7f7f9-f10",
+        "kb_fact_text": "Notice period for eviction (Section 1, Section 3 of brief): it's two months, not 15/30/60 days.",
+        "reason": "KB fact directly confirms that the statutory notice period for eviction is two months.",
+        "category": "legal",
+        "numeric_value": "two months",
+        "location": null
+      },
+      {
+        "claim_text": "Expect the full proceedings to take 6-12 months depending on the bench's caseload",
+        "status": "conflicting",
+        "kb_fact_id": "fact-6e25adbc-1c4",
+        "kb_fact_text": "Civil suits for recovery/specific performance typically take 1\u20133+ years, making this the slowest route but may be necessary for complex title or high-value disputes.",
+        "reason": "The KB facts consistently indicate civil proceedings take 1\u20133+ years, not 6-12 months as claimed.",
+        "category": "legal",
+        "numeric_value": "6-12 months",
+        "location": null
+      },
+      {
+        "claim_text": "the court can let the tenant stay if they pay or deposit the arrears within one month of the order",
+        "status": "sourced",
+        "kb_fact_id": "fact-84833d2a-540",
+        "kb_fact_text": "Even after an eviction order, the court can let the tenant stay if they pay or deposit the arrears within one month of the order.",
+        "reason": "The KB fact directly supports this claim with identical wording and timeframe.",
+        "category": "legal",
+        "numeric_value": "one month",
+        "location": null
+      },
+      {
+        "claim_text": "Section 48 of the Karnataka Rent Control Act, 1999 explicitly bars landlords from withholding essential supply or service",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses Section 48 or provisions regarding withholding of essential supplies or services.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "If rent of \u20b950,000 is not paid by the 5th of each month, a penalty of 2% per month (\u20b91,000) on the overdue amount shall apply from the 6th onwards",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact specifies a 2% monthly penalty on rent arrears or a \u20b91,000 penalty for \u20b950,000 rent.",
+        "category": "finance",
+        "numeric_value": "\u20b950,000, 2%, \u20b91,000",
+        "location": null
+      },
+      {
+        "claim_text": "Rent shall be paid via bank transfer to [Account Number] by the 5th of each month",
+        "status": "unsourced",
+        "kb_fact_id": null,
+        "kb_fact_text": null,
+        "reason": "No KB fact addresses the payment method (bank transfer) or the specific due date (5th of each month) for rent.",
+        "category": "rental",
+        "numeric_value": null,
+        "location": null
+      },
+      {
+        "claim_text": "If rent is not paid within 15 days of the due date, the landlord may issue a notice of demand under Section 106 of the Transfer of Property Act, 1882",
+        "status": "sourced",
+        "kb_fact_id": "fact-d1cbcdc5-c83",
+        "kb_fact_text": "The default notice period is 15 days under Section 106, Transfer of Property Act for a month-to-month tenancy.",
+        "reason": "KB fact confirms that a 15-day notice period under Section 106 exists for month-to-month tenancies, supporting the claim about issuing a notice of demand.",
+        "category": "legal",
+        "numeric_value": "15 days",
+        "location": null
+      },
+      {
+        "claim_text": "If rent is not paid within two months of this notice, the landlord may file for eviction under Section 27 of the Karnataka Rent Control Act",
+        "status": "sourced",
+        "kb_fact_id": "fact-91e859b8-197",
+        "kb_fact_text": "Under the Karnataka Rent Act, 1999 Section 27(2)(a), the tenant becomes liable to eviction only if they neither pay nor tender the arrears within two months of the notice of demand for arrears.",
+        "reason": "KB fact directly confirms that under Section 27 of the Karnataka Rent Act, 1999, eviction liability arises if rent is not paid within two months of the notice of demand.",
+        "category": "legal",
+        "numeric_value": "two months",
+        "location": null
+      },
+      {
+        "claim_text": "Registration fee is 2% since August 2025",
+        "status": "sourced",
+        "kb_fact_id": "fact-85147021-a41",
+        "kb_fact_text": "Registration fee is 2% since August 2025",
+        "reason": "KB fact directly matches the claim that registration fee is 2% since August 2025.",
+        "category": "legal",
+        "numeric_value": "2%",
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "Karnataka has not adopted the Model Tenancy Act, 2021",
+        "status": "sourced",
+        "kb_fact_id": "fact-890b1794-307",
+        "kb_fact_text": "Karnataka has not adopted the Model Tenancy Act, 2021.",
+        "reason": "KB fact directly confirms that Karnataka has not adopted the Model Tenancy Act, 2021.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "your agreement must comply with the older Karnataka Rent Control Act, 1999",
+        "status": "sourced",
+        "kb_fact_id": "fact-cd4febb9-c0d",
+        "kb_fact_text": "As of 2026, Karnataka continues to operate under the Karnataka Rent Act, 1999 (as amended in 2025/26).",
+        "reason": "KB fact confirms that Karnataka currently operates under the Karnataka Rent Act, 1999, making it the applicable law for rental agreements.",
+        "category": "legal",
+        "numeric_value": null,
+        "location": "Karnataka"
+      },
+      {
+        "claim_text": "typical late fees range from 1.5 to 2 per cent per month on the overdue amount",
+        "status": "sourced",
+        "kb_fact_id": "fact-340ffce9-eb5",
+        "kb_fact_text": "Many actual rental agreements use 1.5\u20132% per month as a late-payment penalty rate.",
+        "reason": "KB fact directly supports the claim that late fees typically range from 1.5 to 2% per month on overdue amounts.",
+        "category": "finance",
+        "numeric_value": "1.5 to 2%",
+        "location": null
+      }
+    ]
+  },
+  "needs_rewrite": true
+}

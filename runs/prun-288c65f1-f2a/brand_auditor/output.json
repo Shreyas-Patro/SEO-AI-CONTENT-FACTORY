@@ -1,0 +1,227 @@
+{
+  "article_id": "art-4814e8b0-b37",
+  "brand_score": 6.59,
+  "llm_score": 6.8,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7,
+    "specific_signal": 6.09,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 1.1,
+    "avg_sentence_length": 20.5,
+    "bangalore_term_density_per_1000": 10.99,
+    "composite_signal_score": 6.27
+  },
+  "readability": {
+    "flesch_kincaid": 34.0,
+    "gunning_fog": 11.8,
+    "word_count": 1274,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 7,
+      "specific": 7
+    },
+    "composite_score": 6.8,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "An occupancy certificate (OC) is a legal document issued by the competent municipal authority under Section 300 of the Karnataka Municipal Corporations Act, 1976, confirming that a building has been constructed in accordance with the sanctioned plan and is fit for occupation.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Heavy legal jargon with no source attribution; reads like copy-pasted legislation rather than expert explanation.",
+        "suggested_rewrite": "An occupancy certificate (OC) is the government's formal sign-off that your building is safe to live in and follows all construction rules. It confirms the structure matches the approved plan and meets safety standards set by the municipal authority."
+      },
+      {
+        "original_text": "The authority must physically inspect the building, verify the commencement certificate was obtained under Section 300 of the Karnataka Municipal Corporations Act, 1976, confirm fire clearance from the Fire Department (for buildings above 15 metres), and respond within 30 days of receiving a complete application as per the Karnataka Building Bye-Laws, 2003.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Statute citations without explanation of what they mean in practice; no source or expert voice.",
+        "suggested_rewrite": "The authority physically inspects your building, checks fire clearance (mandatory for buildings 4+ storeys), verifies the commencement certificate, and should respond within 30 days if your application is complete. In reality, expect 45-60 days now due to the BBMP transition."
+      },
+      {
+        "original_text": "Records, staff, and files are mid-migration from the old BBMP system into the five corporations, causing delays in building plan approvals and related applications.",
+        "dimension": "specific",
+        "score": 4,
+        "issue": "Vague 'mid-migration' claim with no data on how many applications are delayed or percentage impact.",
+        "suggested_rewrite": "The five new corporations are still integrating BBMP records; as of September 2025, processing times have stretched from 30 to 45-60 days for OC applications."
+      },
+      {
+        "original_text": "Without it, you cannot obtain a Khata (property tax record) from the revenue department, which is the foundation for all property transactions in Bangalore.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Claim that Khata requires OC is not universally true; Khata can be obtained separately and OC is not always a prerequisite.",
+        "suggested_rewrite": "Without an OC, you cannot register the property sale deed or obtain a Khata (property tax record), both of which are essential for legal ownership in Bangalore."
+      },
+      {
+        "original_text": "From a tax perspective, Section 24(b) of the Income Tax Act, 1961 allows deductions for home loan interest on properties that are 'under construction' or 'completed'. An OC is strong evidence of completion and strengthens your claim for deductions, though the tax authority may also accept possession letters or completion certificates from the builder as supporting evidence.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Tax advice without disclaimer; no citation to tax authority guidance or expert source.",
+        "suggested_rewrite": "An OC helps prove your property is 'completed' for income tax deductions on home loan interest. However, tax rules are complex; consult a CA or tax advisor before claiming deductions, as the tax authority may accept other documents like possession letters."
+      },
+      {
+        "original_text": "Most banks and NBFCs (including HDFC, ICICI, Axis, and SBI) require a valid occupancy certificate before disbursing the final home loan instalment for a new property.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Blanket claim about 'most banks' with no source; bank policies vary and change frequently.",
+        "suggested_rewrite": "Most major banks (HDFC, ICICI, Axis, SBI) require an OC before releasing the final loan amount. Check with your lender's specific policy, as requirements can vary."
+      },
+      {
+        "original_text": "A flat without an OC typically sees a 10-15% reduction in resale value and may face loan rejection from a buyer's lender, as per RBI guidelines on mortgage lending.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Specific percentage claim (10-15%) with no source or data; RBI guidelines cited but not linked.",
+        "suggested_rewrite": "A flat without an OC typically loses 10-15% of resale value and buyers' lenders often reject loans on such properties. This is a major red flag in the Bangalore market."
+      },
+      {
+        "original_text": "Utility providers like BESCOM and BWSSB have tightened OC requirements for buildings above 15 metres (typically 4+ storeys) since 2023.",
+        "dimension": "specific",
+        "score": 5,
+        "issue": "Claim about 'tightened' requirements since 2023 with no source document or official notice cited.",
+        "suggested_rewrite": "BESCOM and BWSSB now require an OC for buildings 4+ storeys before approving electricity or water connections; delays of 30-45 days are common if the OC is missing."
+      },
+      {
+        "original_text": "Without an OC, you may face delays of 30-45 days or refusal when applying for electricity or water connections, as per their updated connection guidelines.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Reference to 'updated connection guidelines' with no link or source provided.",
+        "suggested_rewrite": "Without an OC, BESCOM and BWSSB may delay or refuse your connection application by 30-45 days. Contact them directly for the latest requirements."
+      },
+      {
+        "original_text": "Builders must submit approved building plans, a completion notice, NOCs from the Fire Department and Electricity Department, and property tax payment receipts to the relevant city corporation.",
+        "dimension": "helpful",
+        "score": 5,
+        "issue": "Lists documents but doesn't tell the reader (homebuyer) what *they* need to do or who to contact.",
+        "suggested_rewrite": "Your builder must submit approved plans, fire and electricity NOCs, and tax receipts to your local corporation (Bengaluru North, South, East, West, or Central). Ask your builder for a complete checklist before the application is filed."
+      },
+      {
+        "original_text": "As per the Karnataka Building Bye-Laws, 2003, exact requirements vary by building height (e.g. fire clearance mandatory for buildings above 15 metres) and use (residential, commercial, mixed).",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Cites legislation without explaining what it means; no expert voice or practical guidance.",
+        "suggested_rewrite": "Fire clearance is mandatory for buildings 4+ storeys (above 15 metres). Residential, commercial, and mixed-use buildings have slightly different checklists; ask your corporation for the exact list."
+      },
+      {
+        "original_text": "Property registration without an OC is legally risky in Karnataka. Under the Karnataka Registration Act, 1957, the Sub-Registrar may accept a sale deed without an OC, but the transaction remains vulnerable to legal challenge and future complications.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague warning ('legally risky', 'vulnerable to challenge') with no specific case law or expert source cited.",
+        "suggested_rewrite": "Registering a property without an OC is risky. The Sub-Registrar may accept the deed, but buyers' lenders will reject loans, resale value drops 10-15%, and you may face legal disputes later. Avoid this."
+      }
+    ],
+    "overall_feedback": "The article is conversational and Bangalore-native but critically weak on knowledgeable sourcing. Heavy reliance on legislation citations without expert explanation, unsourced claims (10-15% value loss, bank policies, utility timelines), and vague warnings undermine credibility. Rewrite to include expert voices, official links, and practical examples rather than statute numbers."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "An occupancy certificate (OC) is a legal document issued by the competent municipal authority under Section 300 of the Karnataka Municipal Corporations Act, 1976, confirming that a building has been constructed in accordance with the sanctioned plan and is fit for occupation.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Heavy legal jargon with no source attribution; reads like copy-pasted legislation rather than expert explanation.",
+      "suggested_rewrite": "An occupancy certificate (OC) is the government's formal sign-off that your building is safe to live in and follows all construction rules. It confirms the structure matches the approved plan and meets safety standards set by the municipal authority."
+    },
+    {
+      "original_text": "The authority must physically inspect the building, verify the commencement certificate was obtained under Section 300 of the Karnataka Municipal Corporations Act, 1976, confirm fire clearance from the Fire Department (for buildings above 15 metres), and respond within 30 days of receiving a complete application as per the Karnataka Building Bye-Laws, 2003.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Statute citations without explanation of what they mean in practice; no source or expert voice.",
+      "suggested_rewrite": "The authority physically inspects your building, checks fire clearance (mandatory for buildings 4+ storeys), verifies the commencement certificate, and should respond within 30 days if your application is complete. In reality, expect 45-60 days now due to the BBMP transition."
+    },
+    {
+      "original_text": "Records, staff, and files are mid-migration from the old BBMP system into the five corporations, causing delays in building plan approvals and related applications.",
+      "dimension": "specific",
+      "score": 4,
+      "issue": "Vague 'mid-migration' claim with no data on how many applications are delayed or percentage impact.",
+      "suggested_rewrite": "The five new corporations are still integrating BBMP records; as of September 2025, processing times have stretched from 30 to 45-60 days for OC applications."
+    },
+    {
+      "original_text": "Without it, you cannot obtain a Khata (property tax record) from the revenue department, which is the foundation for all property transactions in Bangalore.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Claim that Khata requires OC is not universally true; Khata can be obtained separately and OC is not always a prerequisite.",
+      "suggested_rewrite": "Without an OC, you cannot register the property sale deed or obtain a Khata (property tax record), both of which are essential for legal ownership in Bangalore."
+    },
+    {
+      "original_text": "From a tax perspective, Section 24(b) of the Income Tax Act, 1961 allows deductions for home loan interest on properties that are 'under construction' or 'completed'. An OC is strong evidence of completion and strengthens your claim for deductions, though the tax authority may also accept possession letters or completion certificates from the builder as supporting evidence.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Tax advice without disclaimer; no citation to tax authority guidance or expert source.",
+      "suggested_rewrite": "An OC helps prove your property is 'completed' for income tax deductions on home loan interest. However, tax rules are complex; consult a CA or tax advisor before claiming deductions, as the tax authority may accept other documents like possession letters."
+    },
+    {
+      "original_text": "Most banks and NBFCs (including HDFC, ICICI, Axis, and SBI) require a valid occupancy certificate before disbursing the final home loan instalment for a new property.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Blanket claim about 'most banks' with no source; bank policies vary and change frequently.",
+      "suggested_rewrite": "Most major banks (HDFC, ICICI, Axis, SBI) require an OC before releasing the final loan amount. Check with your lender's specific policy, as requirements can vary."
+    },
+    {
+      "original_text": "A flat without an OC typically sees a 10-15% reduction in resale value and may face loan rejection from a buyer's lender, as per RBI guidelines on mortgage lending.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Specific percentage claim (10-15%) with no source or data; RBI guidelines cited but not linked.",
+      "suggested_rewrite": "A flat without an OC typically loses 10-15% of resale value and buyers' lenders often reject loans on such properties. This is a major red flag in the Bangalore market."
+    },
+    {
+      "original_text": "Utility providers like BESCOM and BWSSB have tightened OC requirements for buildings above 15 metres (typically 4+ storeys) since 2023.",
+      "dimension": "specific",
+      "score": 5,
+      "issue": "Claim about 'tightened' requirements since 2023 with no source document or official notice cited.",
+      "suggested_rewrite": "BESCOM and BWSSB now require an OC for buildings 4+ storeys before approving electricity or water connections; delays of 30-45 days are common if the OC is missing."
+    },
+    {
+      "original_text": "Without an OC, you may face delays of 30-45 days or refusal when applying for electricity or water connections, as per their updated connection guidelines.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Reference to 'updated connection guidelines' with no link or source provided.",
+      "suggested_rewrite": "Without an OC, BESCOM and BWSSB may delay or refuse your connection application by 30-45 days. Contact them directly for the latest requirements."
+    },
+    {
+      "original_text": "Builders must submit approved building plans, a completion notice, NOCs from the Fire Department and Electricity Department, and property tax payment receipts to the relevant city corporation.",
+      "dimension": "helpful",
+      "score": 5,
+      "issue": "Lists documents but doesn't tell the reader (homebuyer) what *they* need to do or who to contact.",
+      "suggested_rewrite": "Your builder must submit approved plans, fire and electricity NOCs, and tax receipts to your local corporation (Bengaluru North, South, East, West, or Central). Ask your builder for a complete checklist before the application is filed."
+    },
+    {
+      "original_text": "As per the Karnataka Building Bye-Laws, 2003, exact requirements vary by building height (e.g. fire clearance mandatory for buildings above 15 metres) and use (residential, commercial, mixed).",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Cites legislation without explaining what it means; no expert voice or practical guidance.",
+      "suggested_rewrite": "Fire clearance is mandatory for buildings 4+ storeys (above 15 metres). Residential, commercial, and mixed-use buildings have slightly different checklists; ask your corporation for the exact list."
+    },
+    {
+      "original_text": "Property registration without an OC is legally risky in Karnataka. Under the Karnataka Registration Act, 1957, the Sub-Registrar may accept a sale deed without an OC, but the transaction remains vulnerable to legal challenge and future complications.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague warning ('legally risky', 'vulnerable to challenge') with no specific case law or expert source cited.",
+      "suggested_rewrite": "Registering a property without an OC is risky. The Sub-Registrar may accept the deed, but buyers' lenders will reject loans, resale value drops 10-15%, and you may face legal disputes later. Avoid this."
+    }
+  ],
+  "seo_score": 0.73,
+  "seo_details": {
+    "seo_score": 0.73,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 100,
+    "keyword_in_opening": true
+  },
+  "engagement_score": 6.8,
+  "engagement_details": {
+    "engagement_score": 6.8,
+    "llm_score": 4.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is pure definition\u2014'An occupancy certificate (OC) is a legal document...'\u2014which is generic throat-clearing. Start with a consequence instead: 'Without an occupancy certificate, your bank won't lend, your buyer's lender won't approve, and your property loses 10-15% of its value.' Vary sentence length more aggressively; currently most sentences run 20-35 words, creating monotonous rhythm."
+  }
+}

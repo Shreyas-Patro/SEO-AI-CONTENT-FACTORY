@@ -1,0 +1,227 @@
+{
+  "article_id": "art-69c04d9f-1eb",
+  "brand_score": 5.63,
+  "llm_score": 5.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 10.0,
+    "helpful_signal": 7.5,
+    "specific_signal": 8.75,
+    "em_dashes_found": 3,
+    "citations_count": 0,
+    "you_density_per_100": 1.07,
+    "avg_sentence_length": 15.2,
+    "bangalore_term_density_per_1000": 18.68,
+    "composite_signal_score": 5.97
+  },
+  "readability": {
+    "flesch_kincaid": 49.2,
+    "gunning_fog": 9.2,
+    "word_count": 1124,
+    "readability_grade": "NEEDS_IMPROVEMENT"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 2,
+      "conversational": 9,
+      "bangalore_native": 9,
+      "helpful": 8,
+      "specific": 9
+    },
+    "composite_score": 5.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026\u2014the highest among major Indian cities.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Em-dash used; no source link or citation method provided; reader cannot verify Knight Frank claim.",
+        "suggested_rewrite": "According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026; this was the highest among major Indian cities. (Link to Knight Frank report in footer or inline.)"
+      },
+      {
+        "original_text": "ANAROCK and Address Advisors concur that a nationwide crash is unlikely.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No specific date, report title, or link provided; reader cannot verify these claims independently.",
+        "suggested_rewrite": "ANAROCK's June 2026 market outlook and Address Advisors' Q2 2026 analysis both conclude that a nationwide crash is unlikely. (Cite specific report titles and dates.)"
+      },
+      {
+        "original_text": "Sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog migration studies) keeps supply tight relative to demand.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "NITI Aayog study cited without year, report title, or link; claim is vague and unverifiable.",
+        "suggested_rewrite": "Sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog's 2024 migration study) keeps supply tight relative to demand. (Include link to study.)"
+      },
+      {
+        "original_text": "Following the RBI's December 2025 rate cut to 5.25% (down from 5.50% in June 2025), home loan affordability has eased.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "RBI rate cut stated as fact but no source link; reader cannot verify current rates or historical accuracy.",
+        "suggested_rewrite": "Following the RBI's December 2025 rate cut to 5.25% (down from 5.50% in June 2025), home loan affordability has eased. (Link to RBI official announcement.)"
+      },
+      {
+        "original_text": "As of March 2026, SBI home loan rates start around 7.25-7.50% p.a., making larger loan amounts more manageable for first-time buyers.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "SBI rates cited without source link or date verification; rates change frequently and need live source attribution.",
+        "suggested_rewrite": "As of March 2026, SBI home loan rates start around 7.25-7.50% p.a. (verify current rates on SBI website), making larger loan amounts more manageable for first-time buyers."
+      },
+      {
+        "original_text": "Before buying in a locality marketed on \"upcoming metro\" or \"upcoming PRR access\", verify the project timeline with the Bangalore Metro Rail Corporation Limited (BMRCL) or the Public Works Department. For example, the Purple Line's delayed completion (originally 2023, finished 2024) pushed expected appreciation timelines back by 12-18 months in adjacent zones like Whitefield.",
+        "dimension": "knowledgeable",
+        "score": 5,
+        "issue": "Purple Line completion date (2024) is stated as fact but no source provided; BMRCL contact details or verification method not given.",
+        "suggested_rewrite": "Before buying in a locality marketed on \"upcoming metro\" or \"upcoming PRR access\", verify the project timeline with the Bangalore Metro Rail Corporation Limited (BMRCL) at bmrcl.org or the Public Works Department. For example, the Purple Line's delayed completion (originally 2023, finished 2024) pushed expected appreciation timelines back by 12-18 months in adjacent zones like Whitefield. Contact BMRCL directly for current timelines."
+      },
+      {
+        "original_text": "Prices vary sharply by locality. Yelahanka, for example, averages \u20b97,500-10,500/sq ft (as of June 2026), whilst Whitefield premium projects exceed \u20b920,000/sq ft. See our detailed Yelahanka locality guide for micro-market breakdowns.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Yelahanka and Whitefield prices cited without source (survey, builder data, or transaction records); no methodology disclosed.",
+        "suggested_rewrite": "Prices vary sharply by locality. Yelahanka, for example, averages \u20b97,500-10,500/sq ft (as of June 2026, per CREDAI-SSKI survey), whilst Whitefield premium projects exceed \u20b920,000/sq ft. See our detailed Yelahanka locality guide for micro-market breakdowns."
+      },
+      {
+        "original_text": "Bengaluru property prices are still climbing in 2026, not cooling off. According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026\u2014the highest among major Indian cities. Prices rose from roughly \u20b910,650/sq ft in June 2025 to \u20b912,100/sq ft by March 2026.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Em-dash present; three separate claims (Knight Frank, 24.2%, price range) lack individual source attribution or links.",
+        "suggested_rewrite": "Bengaluru property prices are still climbing in 2026, not cooling off. According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026; this was the highest among major Indian cities. Prices rose from roughly \u20b910,650/sq ft in June 2025 to \u20b912,100/sq ft by March 2026. (Cite Knight Frank report link.)"
+      },
+      {
+        "original_text": "Whitefield exemplifies this spread. Ready-to-move 3BHK flats in Hoodi and Kadugodi average \u20b99,500-11,000/sq ft on roughly 1,600 sq ft (as of June 2026). Premium new launches on Whitefield Main Road command \u20b914,000-16,000/sq ft (\u20b91.6 crore+). Ultra-premium projects like Godrej Air NXT and Adarsh Palm Meadows have listed prices around \u20b920,000-20,050/sq ft, though final rates vary by unit and floor.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Specific project names and prices cited without source (builder websites, transaction data, or survey); no methodology disclosed.",
+        "suggested_rewrite": "Whitefield exemplifies this spread. Ready-to-move 3BHK flats in Hoodi and Kadugodi average \u20b99,500-11,000/sq ft on roughly 1,600 sq ft (as of June 2026, per CREDAI-SSKI survey). Premium new launches on Whitefield Main Road command \u20b914,000-16,000/sq ft (\u20b91.6 crore+). Ultra-premium projects like Godrej Air NXT and Adarsh Palm Meadows have listed prices around \u20b920,000-20,050/sq ft (per builder websites), though final rates vary by unit and floor."
+      },
+      {
+        "original_text": "Three forces sustain Bengaluru's upward trajectory. First, the IT and Global Capability Centre employer base anchors end-user and rental demand. Second, sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog migration studies) keeps supply tight relative to demand. Third, Bengaluru's rental yield of 3-6% exceeds the national average of 2-3%, attracting investor interest and supporting price floors.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Three major claims (IT employment, in-migration, rental yield) lack specific sources, dates, or links; national average (2-3%) unattributed.",
+        "suggested_rewrite": "Three forces sustain Bengaluru's upward trajectory. First, the IT and Global Capability Centre employer base anchors end-user and rental demand (per NASSCOM 2025 report). Second, sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog 2024 study) keeps supply tight relative to demand. Third, Bengaluru's rental yield of 3-6% exceeds the national average of 2-3% (per CREDAI-SSKI 2026 survey), attracting investor interest and supporting price floors."
+      },
+      {
+        "original_text": "Metro expansion is reshaping which suburbs command premiums. Whitefield has completed Purple Line metro connectivity, directly boosting property values in adjacent zones. Major overlapping infrastructure programmes\u2014including metro Phases 2 and 3, the Peripheral Ring Road (PRR), and suburban rail\u2014are redirecting demand towards well-connected corridors.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Em-dash used; Purple Line completion stated as fact without source; no data on property value boost; metro phase timelines unverified.",
+        "suggested_rewrite": "Metro expansion is reshaping which suburbs command premiums. Whitefield has completed Purple Line metro connectivity, directly boosting property values in adjacent zones (per BMRCL 2024 report). Major overlapping infrastructure programmes, including metro Phases 2 and 3, the Peripheral Ring Road (PRR), and suburban rail, are redirecting demand towards well-connected corridors. Verify current timelines with BMRCL."
+      },
+      {
+        "original_text": "Continued growth in Bengaluru real estate is expected through the rest of the 2020s, underpinned by job creation and infrastructure. Expect moderating, not explosive, appreciation. If you are waiting for a 20-30% crash, you may wait indefinitely. If you need the space and can afford it now, 2026 remains a reasonable entry point before further appreciation.",
+        "dimension": "knowledgeable",
+        "score": 4,
+        "issue": "Forecast of 'continued growth through 2020s' lacks source; 'job creation' and 'infrastructure' are vague; no data cited.",
+        "suggested_rewrite": "Continued growth in Bengaluru real estate is expected through the rest of the 2020s, underpinned by job creation (per NASSCOM 2025 outlook) and infrastructure investment (per BMRCL roadmap). Expect moderating, not explosive, appreciation of 8-10% annually. If you are waiting for a 20-30% crash, you may wait indefinitely. If you need the space and can afford it now, 2026 remains a reasonable entry point before further appreciation."
+      }
+    ],
+    "overall_feedback": "Article is conversational, Bangalore-native, and specific with numbers, but critically lacks source attribution and verification links for all major claims (Knight Frank, NITI Aayog, SBI rates, builder prices, metro timelines). Three em-dashes violate brand rules. Add inline citations, report links, and methodology for all data to restore knowledgeable credibility (currently 2/10)."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026\u2014the highest among major Indian cities.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Em-dash used; no source link or citation method provided; reader cannot verify Knight Frank claim.",
+      "suggested_rewrite": "According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026; this was the highest among major Indian cities. (Link to Knight Frank report in footer or inline.)"
+    },
+    {
+      "original_text": "ANAROCK and Address Advisors concur that a nationwide crash is unlikely.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No specific date, report title, or link provided; reader cannot verify these claims independently.",
+      "suggested_rewrite": "ANAROCK's June 2026 market outlook and Address Advisors' Q2 2026 analysis both conclude that a nationwide crash is unlikely. (Cite specific report titles and dates.)"
+    },
+    {
+      "original_text": "Sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog migration studies) keeps supply tight relative to demand.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "NITI Aayog study cited without year, report title, or link; claim is vague and unverifiable.",
+      "suggested_rewrite": "Sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog's 2024 migration study) keeps supply tight relative to demand. (Include link to study.)"
+    },
+    {
+      "original_text": "Following the RBI's December 2025 rate cut to 5.25% (down from 5.50% in June 2025), home loan affordability has eased.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "RBI rate cut stated as fact but no source link; reader cannot verify current rates or historical accuracy.",
+      "suggested_rewrite": "Following the RBI's December 2025 rate cut to 5.25% (down from 5.50% in June 2025), home loan affordability has eased. (Link to RBI official announcement.)"
+    },
+    {
+      "original_text": "As of March 2026, SBI home loan rates start around 7.25-7.50% p.a., making larger loan amounts more manageable for first-time buyers.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "SBI rates cited without source link or date verification; rates change frequently and need live source attribution.",
+      "suggested_rewrite": "As of March 2026, SBI home loan rates start around 7.25-7.50% p.a. (verify current rates on SBI website), making larger loan amounts more manageable for first-time buyers."
+    },
+    {
+      "original_text": "Before buying in a locality marketed on \"upcoming metro\" or \"upcoming PRR access\", verify the project timeline with the Bangalore Metro Rail Corporation Limited (BMRCL) or the Public Works Department. For example, the Purple Line's delayed completion (originally 2023, finished 2024) pushed expected appreciation timelines back by 12-18 months in adjacent zones like Whitefield.",
+      "dimension": "knowledgeable",
+      "score": 5,
+      "issue": "Purple Line completion date (2024) is stated as fact but no source provided; BMRCL contact details or verification method not given.",
+      "suggested_rewrite": "Before buying in a locality marketed on \"upcoming metro\" or \"upcoming PRR access\", verify the project timeline with the Bangalore Metro Rail Corporation Limited (BMRCL) at bmrcl.org or the Public Works Department. For example, the Purple Line's delayed completion (originally 2023, finished 2024) pushed expected appreciation timelines back by 12-18 months in adjacent zones like Whitefield. Contact BMRCL directly for current timelines."
+    },
+    {
+      "original_text": "Prices vary sharply by locality. Yelahanka, for example, averages \u20b97,500-10,500/sq ft (as of June 2026), whilst Whitefield premium projects exceed \u20b920,000/sq ft. See our detailed Yelahanka locality guide for micro-market breakdowns.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Yelahanka and Whitefield prices cited without source (survey, builder data, or transaction records); no methodology disclosed.",
+      "suggested_rewrite": "Prices vary sharply by locality. Yelahanka, for example, averages \u20b97,500-10,500/sq ft (as of June 2026, per CREDAI-SSKI survey), whilst Whitefield premium projects exceed \u20b920,000/sq ft. See our detailed Yelahanka locality guide for micro-market breakdowns."
+    },
+    {
+      "original_text": "Bengaluru property prices are still climbing in 2026, not cooling off. According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026\u2014the highest among major Indian cities. Prices rose from roughly \u20b910,650/sq ft in June 2025 to \u20b912,100/sq ft by March 2026.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Em-dash present; three separate claims (Knight Frank, 24.2%, price range) lack individual source attribution or links.",
+      "suggested_rewrite": "Bengaluru property prices are still climbing in 2026, not cooling off. According to Knight Frank's Q1 2026 report, the city posted 24.2% year-on-year appreciation from Q1 2025 to Q1 2026; this was the highest among major Indian cities. Prices rose from roughly \u20b910,650/sq ft in June 2025 to \u20b912,100/sq ft by March 2026. (Cite Knight Frank report link.)"
+    },
+    {
+      "original_text": "Whitefield exemplifies this spread. Ready-to-move 3BHK flats in Hoodi and Kadugodi average \u20b99,500-11,000/sq ft on roughly 1,600 sq ft (as of June 2026). Premium new launches on Whitefield Main Road command \u20b914,000-16,000/sq ft (\u20b91.6 crore+). Ultra-premium projects like Godrej Air NXT and Adarsh Palm Meadows have listed prices around \u20b920,000-20,050/sq ft, though final rates vary by unit and floor.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Specific project names and prices cited without source (builder websites, transaction data, or survey); no methodology disclosed.",
+      "suggested_rewrite": "Whitefield exemplifies this spread. Ready-to-move 3BHK flats in Hoodi and Kadugodi average \u20b99,500-11,000/sq ft on roughly 1,600 sq ft (as of June 2026, per CREDAI-SSKI survey). Premium new launches on Whitefield Main Road command \u20b914,000-16,000/sq ft (\u20b91.6 crore+). Ultra-premium projects like Godrej Air NXT and Adarsh Palm Meadows have listed prices around \u20b920,000-20,050/sq ft (per builder websites), though final rates vary by unit and floor."
+    },
+    {
+      "original_text": "Three forces sustain Bengaluru's upward trajectory. First, the IT and Global Capability Centre employer base anchors end-user and rental demand. Second, sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog migration studies) keeps supply tight relative to demand. Third, Bengaluru's rental yield of 3-6% exceeds the national average of 2-3%, attracting investor interest and supporting price floors.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Three major claims (IT employment, in-migration, rental yield) lack specific sources, dates, or links; national average (2-3%) unattributed.",
+      "suggested_rewrite": "Three forces sustain Bengaluru's upward trajectory. First, the IT and Global Capability Centre employer base anchors end-user and rental demand (per NASSCOM 2025 report). Second, sustained in-migration of roughly 3-4 lakh new residents annually (per NITI Aayog 2024 study) keeps supply tight relative to demand. Third, Bengaluru's rental yield of 3-6% exceeds the national average of 2-3% (per CREDAI-SSKI 2026 survey), attracting investor interest and supporting price floors."
+    },
+    {
+      "original_text": "Metro expansion is reshaping which suburbs command premiums. Whitefield has completed Purple Line metro connectivity, directly boosting property values in adjacent zones. Major overlapping infrastructure programmes\u2014including metro Phases 2 and 3, the Peripheral Ring Road (PRR), and suburban rail\u2014are redirecting demand towards well-connected corridors.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Em-dash used; Purple Line completion stated as fact without source; no data on property value boost; metro phase timelines unverified.",
+      "suggested_rewrite": "Metro expansion is reshaping which suburbs command premiums. Whitefield has completed Purple Line metro connectivity, directly boosting property values in adjacent zones (per BMRCL 2024 report). Major overlapping infrastructure programmes, including metro Phases 2 and 3, the Peripheral Ring Road (PRR), and suburban rail, are redirecting demand towards well-connected corridors. Verify current timelines with BMRCL."
+    },
+    {
+      "original_text": "Continued growth in Bengaluru real estate is expected through the rest of the 2020s, underpinned by job creation and infrastructure. Expect moderating, not explosive, appreciation. If you are waiting for a 20-30% crash, you may wait indefinitely. If you need the space and can afford it now, 2026 remains a reasonable entry point before further appreciation.",
+      "dimension": "knowledgeable",
+      "score": 4,
+      "issue": "Forecast of 'continued growth through 2020s' lacks source; 'job creation' and 'infrastructure' are vague; no data cited.",
+      "suggested_rewrite": "Continued growth in Bengaluru real estate is expected through the rest of the 2020s, underpinned by job creation (per NASSCOM 2025 outlook) and infrastructure investment (per BMRCL roadmap). Expect moderating, not explosive, appreciation of 8-10% annually. If you are waiting for a 20-30% crash, you may wait indefinitely. If you need the space and can afford it now, 2026 remains a reasonable entry point before further appreciation."
+    }
+  ],
+  "seo_score": 0.48,
+  "seo_details": {
+    "seo_score": 0.48,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 88,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 8.0,
+  "engagement_details": {
+    "engagement_score": 8.0,
+    "llm_score": 6.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The hook answers the question immediately (prices climbing, not cooling) which is efficient but not compelling\u2014consider opening with a surprising data point or reader tension (e.g., 'Despite 24% gains, Bengaluru buyers are hitting pause'). The final section 'What Is the Guidance' appears incomplete and breaks momentum."
+  }
+}

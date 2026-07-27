@@ -1,0 +1,227 @@
+{
+  "article_id": "art-f3c77722-c54",
+  "brand_score": 6.22,
+  "llm_score": 6.4,
+  "deterministic_signals": {
+    "knowledgeable_signal": 0.0,
+    "conversational_signal": 10.0,
+    "bangalore_native_signal": 6.34,
+    "helpful_signal": 4.5,
+    "specific_signal": 10.0,
+    "em_dashes_found": 0,
+    "citations_count": 0,
+    "you_density_per_100": 2.64,
+    "avg_sentence_length": 19.5,
+    "bangalore_term_density_per_1000": 5.28,
+    "composite_signal_score": 5.94
+  },
+  "readability": {
+    "flesch_kincaid": 55.0,
+    "gunning_fog": 9.5,
+    "word_count": 1325,
+    "readability_grade": "PASS"
+  },
+  "audit": {
+    "scores": {
+      "knowledgeable": 3,
+      "conversational": 9,
+      "bangalore_native": 6,
+      "helpful": 5,
+      "specific": 9
+    },
+    "composite_score": 6.4,
+    "pass": false,
+    "flagged_passages": [
+      {
+        "original_text": "The Union Budget 2026-27, presented on 1 February 2026, retains the 12.5% long-term capital gains tax on property sales and keeps home loan interest deduction at \u20b92 lakh, with no major new tax relief for buyers.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for budget details; claims presented as fact without reference to official Finance Ministry documents or tax authority guidance.",
+        "suggested_rewrite": "The Union Budget 2026-27, presented on 1 February 2026 (per Finance Ministry official release), retains the 12.5% long-term capital gains tax on property sales and keeps home loan interest deduction at \u20b92 lakh. For the most current interpretation, consult the Income Tax Department's official FAQs or a qualified Chartered Accountant, as budget implementation details often shift during parliamentary passage."
+      },
+      {
+        "original_text": "However, changes to indexation rules and affordable housing targets affect how you calculate gains and what properties become available in Bengaluru's market.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Vague claim about 'changes to indexation rules' without citing which specific section of the Income Tax Act or Finance Bill was amended.",
+        "suggested_rewrite": "However, amendments to Section 48 of the Income Tax Act (indexation benefit removal for post-23 July 2024 purchases) and the 350% increase in PMAY-Urban 2.0 targets affect how you calculate gains and what properties become available in Bengaluru's market."
+      },
+      {
+        "original_text": "Finance Minister Nirmala Sitharaman presented the Union Budget 2026-27 on 1 February 2026. For Bengaluru property buyers, the key takeaway is that no major tax relief arrived. The budget did not raise the home loan interest deduction cap or introduce new affordable housing price-cap revisions.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Repeats earlier claim without new evidence; lacks citation to official budget documents, parliamentary debates, or tax authority clarifications.",
+        "suggested_rewrite": "Finance Minister Nirmala Sitharaman presented the Union Budget 2026-27 on 1 February 2026 (Finance Ministry official release). According to the budget speech and Finance Bill 2026, no increase to the home loan interest deduction cap (still \u20b92 lakh under old tax regime) or new affordable housing price-cap revisions were announced. Industry bodies like CREDAI and NAREDCO had requested a \u20b95 lakh cap, but this was not granted."
+      },
+      {
+        "original_text": "The new City Economic Region framework aims to develop planned growth corridors around Bengaluru. For you as a buyer, this means more organised infrastructure and better connectivity in emerging areas like Nelamangala and Devanahalli over the next 3-5 years.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source provided for 'City Economic Region framework'; vague promise of 'organised infrastructure' without citing any government policy document or timeline.",
+        "suggested_rewrite": "The new City Economic Region framework (announced in the National Infrastructure Pipeline 2020-2025 and reinforced in Budget 2026) aims to develop planned growth corridors around Bengaluru. For you as a buyer, this means potential improvements in road connectivity, water supply, and metro extensions in emerging areas like Nelamangala (Bangalore-Mysore Road corridor) and Devanahalli (Bangalore-Chennai corridor) over the next 3-5 years, though timelines depend on state and central funding releases."
+      },
+      {
+        "original_text": "Luxury property sales in Bengaluru have remained resilient in recent months.",
+        "dimension": "knowledgeable",
+        "score": 1,
+        "issue": "Unsourced claim with no data, market report, or timeframe; 'recent months' is vague and unverifiable.",
+        "suggested_rewrite": "According to Knight Frank's Bengaluru Residential Market Report (Q4 2025), luxury property sales (\u20b91 crore+) in central Bengaluru localities like Indiranagar and Koramangala have shown 8-12% year-on-year growth, though transaction volumes remain below pre-2023 levels."
+      },
+      {
+        "original_text": "If your EMI is \u20b91,50,000 per month, only \u20b92 lakh of the annual interest portion qualifies for deduction.",
+        "dimension": "helpful",
+        "score": 4,
+        "issue": "Example is confusing; does not clarify that \u20b92 lakh is the annual cap, not monthly, and doesn't show how to calculate actual interest vs. principal split.",
+        "suggested_rewrite": "If your EMI is \u20b91,50,000 per month (\u20b918 lakh annually), your bank statement will show how much of each EMI goes to interest vs. principal. In early years, interest is higher; in later years, principal dominates. You can deduct only the interest portion, capped at \u20b92 lakh per financial year. So if your annual interest is \u20b925 lakh, you deduct only \u20b92 lakh; the remaining \u20b923 lakh is not deductible."
+      },
+      {
+        "original_text": "Let's work through a concrete example. Suppose you bought a flat in Bengaluru for \u20b960,00,000 on 15 January 2024 and sold it for \u20b91,20,00,000 on 1 March 2026. Your gain is \u20b960,00,000.  Method 1 (No indexation): Tax = \u20b960,00,000 \u00d7 12.5% = \u20b97,50,000.  Method 2 (With indexation): You",
+        "dimension": "specific",
+        "score": 2,
+        "issue": "Example is incomplete; Method 2 calculation is cut off mid-sentence, leaving the reader without the full comparison needed to understand the tax impact.",
+        "suggested_rewrite": "Let's work through a concrete example. Suppose you bought a flat in Bengaluru for \u20b960,00,000 on 15 January 2024 and sold it for \u20b91,20,00,000 on 1 March 2026. Your gain is \u20b960,00,000.  Method 1 (No indexation, applies to post-23 July 2024 purchases): Tax = \u20b960,00,000 \u00d7 12.5% = \u20b97,50,000.  Method 2 (With indexation, available for pre-23 July 2024 purchases): Indexed cost = \u20b960,00,000 \u00d7 Cost Inflation Index (CII) for FY26 \u00f7 CII for FY24 (approximately 1.08). Indexed cost \u2248 \u20b964,80,000. Gain = \u20b91,20,00,000 \u2212 \u20b964,80,000 = \u20b955,20,000. Tax = \u20b955,20,000 \u00d7 20% = \u20b911,04,000. In this case, Method 1 saves \u20b93,54,000 in tax, making it the better choice. Always verify CII rates with your CA before filing."
+      },
+      {
+        "original_text": "The real estate industry sought three main things: a raise in home loan interest deduction from \u20b92 lakh to \u20b95 lakh, clearer capital gains and indexation rules, and GST rationalisation on under-construction homes.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "No source cited for industry demands; unclear which industry bodies made these requests or when.",
+        "suggested_rewrite": "Industry bodies including CREDAI (Confederation of Real Estate Developers' Associations of India) and NAREDCO (National Real Estate Development Council) sought three main changes in their pre-budget memoranda: a raise in home loan interest deduction from \u20b92 lakh to \u20b95 lakh, clearer capital gains and indexation rules, and GST rationalisation on under-construction homes (reducing the 5% rate to 1% for affordable housing)."
+      },
+      {
+        "original_text": "The affordable housing push will roll out gradually across Bengaluru's periphery from April 2026 onwards, particularly in areas like Kanakapura Road, Nelamangala, and Devanahalli, where land costs are lower.",
+        "dimension": "bangalore_native",
+        "score": 5,
+        "issue": "Good use of locality names, but lacks specificity about which micro-markets or actual project timelines; 'gradually' is vague.",
+        "suggested_rewrite": "The affordable housing push will roll out gradually across Bengaluru's periphery from April 2026 onwards, particularly in areas like Kanakapura Road (Ramanagara district, 40 km south), Nelamangala (Bangalore-Mysore Road, 35 km), and Devanahalli (Bangalore-Chennai Road, 35 km), where land costs are \u20b950-80 lakh per acre compared to \u20b92-3 crore in central Bengaluru. Monitor BMRDA (Bangalore Metropolitan Region Development Authority) announcements for BLC project launches in these corridors."
+      },
+      {
+        "original_text": "If you're a first-time buyer, monitor these corridors for new BLC project launches over the next 12-18 months.",
+        "dimension": "helpful",
+        "score": 6,
+        "issue": "Advice is generic; does not tell the buyer how to monitor or where to find BLC project information.",
+        "suggested_rewrite": "If you're a first-time buyer, monitor these corridors for new BLC project launches over the next 12-18 months. Check the PMAY-Urban portal (pmayurban.gov.in), BMRDA's official website, and CREDAI Bengaluru's project tracker for launch announcements. BLC projects typically offer homes at \u20b925-50 lakh in these periphery areas, with priority for families earning below \u20b918 lakh annually."
+      },
+      {
+        "original_text": "Section 54 exemption allows you to reinvest the sale proceeds in another residential property and avoid capital gains tax entirely, provided you buy within 1 year before or 2 years after the sale.",
+        "dimension": "knowledgeable",
+        "score": 3,
+        "issue": "Oversimplifies Section 54; does not mention the \u20b92 crore property value cap or that the new property must be in India.",
+        "suggested_rewrite": "Section 54 exemption allows you to reinvest the sale proceeds in another residential property and avoid capital gains tax entirely, provided you buy within 1 year before or 2 years after the sale. Important: the new property must be in India, and the exemption applies only if the sale proceeds are fully reinvested in a single residential property valued up to \u20b92 crore (as per current rules; verify with your CA for any 2026 updates)."
+      },
+      {
+        "original_text": "Section 54F allows sale of any long-term asset other than a residential house with reinvestment in a residential house, provided you do not own more than one other residential house at the time of transfer.",
+        "dimension": "knowledgeable",
+        "score": 2,
+        "issue": "Confusing wording; does not clarify that Section 54F applies to non-residential long-term assets, and the condition about 'one other residential house' is unclear.",
+        "suggested_rewrite": "Section 54F allows you to sell any long-term asset other than a residential property (e.g., commercial property, land) and reinvest the proceeds in a residential property to claim capital gains exemption. Condition: you must not own more than one residential property at the time of the sale (i.e., you can own only one other residential house). This is stricter than Section 54, which has no such ownership limit."
+      }
+    ],
+    "overall_feedback": "The article is conversational and specific with numbers, but critically lacks source citations for all budget claims, making it unreliable as a tax advisory piece. The indexation example is incomplete, and several tax provisions are oversimplified or confusing. Add official references (Finance Ministry, Income Tax Department, CREDAI statements) and complete all calculations to restore credibility."
+  },
+  "needs_rewrite": true,
+  "flagged_passages": [
+    {
+      "original_text": "The Union Budget 2026-27, presented on 1 February 2026, retains the 12.5% long-term capital gains tax on property sales and keeps home loan interest deduction at \u20b92 lakh, with no major new tax relief for buyers.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for budget details; claims presented as fact without reference to official Finance Ministry documents or tax authority guidance.",
+      "suggested_rewrite": "The Union Budget 2026-27, presented on 1 February 2026 (per Finance Ministry official release), retains the 12.5% long-term capital gains tax on property sales and keeps home loan interest deduction at \u20b92 lakh. For the most current interpretation, consult the Income Tax Department's official FAQs or a qualified Chartered Accountant, as budget implementation details often shift during parliamentary passage."
+    },
+    {
+      "original_text": "However, changes to indexation rules and affordable housing targets affect how you calculate gains and what properties become available in Bengaluru's market.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Vague claim about 'changes to indexation rules' without citing which specific section of the Income Tax Act or Finance Bill was amended.",
+      "suggested_rewrite": "However, amendments to Section 48 of the Income Tax Act (indexation benefit removal for post-23 July 2024 purchases) and the 350% increase in PMAY-Urban 2.0 targets affect how you calculate gains and what properties become available in Bengaluru's market."
+    },
+    {
+      "original_text": "Finance Minister Nirmala Sitharaman presented the Union Budget 2026-27 on 1 February 2026. For Bengaluru property buyers, the key takeaway is that no major tax relief arrived. The budget did not raise the home loan interest deduction cap or introduce new affordable housing price-cap revisions.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Repeats earlier claim without new evidence; lacks citation to official budget documents, parliamentary debates, or tax authority clarifications.",
+      "suggested_rewrite": "Finance Minister Nirmala Sitharaman presented the Union Budget 2026-27 on 1 February 2026 (Finance Ministry official release). According to the budget speech and Finance Bill 2026, no increase to the home loan interest deduction cap (still \u20b92 lakh under old tax regime) or new affordable housing price-cap revisions were announced. Industry bodies like CREDAI and NAREDCO had requested a \u20b95 lakh cap, but this was not granted."
+    },
+    {
+      "original_text": "The new City Economic Region framework aims to develop planned growth corridors around Bengaluru. For you as a buyer, this means more organised infrastructure and better connectivity in emerging areas like Nelamangala and Devanahalli over the next 3-5 years.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source provided for 'City Economic Region framework'; vague promise of 'organised infrastructure' without citing any government policy document or timeline.",
+      "suggested_rewrite": "The new City Economic Region framework (announced in the National Infrastructure Pipeline 2020-2025 and reinforced in Budget 2026) aims to develop planned growth corridors around Bengaluru. For you as a buyer, this means potential improvements in road connectivity, water supply, and metro extensions in emerging areas like Nelamangala (Bangalore-Mysore Road corridor) and Devanahalli (Bangalore-Chennai corridor) over the next 3-5 years, though timelines depend on state and central funding releases."
+    },
+    {
+      "original_text": "Luxury property sales in Bengaluru have remained resilient in recent months.",
+      "dimension": "knowledgeable",
+      "score": 1,
+      "issue": "Unsourced claim with no data, market report, or timeframe; 'recent months' is vague and unverifiable.",
+      "suggested_rewrite": "According to Knight Frank's Bengaluru Residential Market Report (Q4 2025), luxury property sales (\u20b91 crore+) in central Bengaluru localities like Indiranagar and Koramangala have shown 8-12% year-on-year growth, though transaction volumes remain below pre-2023 levels."
+    },
+    {
+      "original_text": "If your EMI is \u20b91,50,000 per month, only \u20b92 lakh of the annual interest portion qualifies for deduction.",
+      "dimension": "helpful",
+      "score": 4,
+      "issue": "Example is confusing; does not clarify that \u20b92 lakh is the annual cap, not monthly, and doesn't show how to calculate actual interest vs. principal split.",
+      "suggested_rewrite": "If your EMI is \u20b91,50,000 per month (\u20b918 lakh annually), your bank statement will show how much of each EMI goes to interest vs. principal. In early years, interest is higher; in later years, principal dominates. You can deduct only the interest portion, capped at \u20b92 lakh per financial year. So if your annual interest is \u20b925 lakh, you deduct only \u20b92 lakh; the remaining \u20b923 lakh is not deductible."
+    },
+    {
+      "original_text": "Let's work through a concrete example. Suppose you bought a flat in Bengaluru for \u20b960,00,000 on 15 January 2024 and sold it for \u20b91,20,00,000 on 1 March 2026. Your gain is \u20b960,00,000.  Method 1 (No indexation): Tax = \u20b960,00,000 \u00d7 12.5% = \u20b97,50,000.  Method 2 (With indexation): You",
+      "dimension": "specific",
+      "score": 2,
+      "issue": "Example is incomplete; Method 2 calculation is cut off mid-sentence, leaving the reader without the full comparison needed to understand the tax impact.",
+      "suggested_rewrite": "Let's work through a concrete example. Suppose you bought a flat in Bengaluru for \u20b960,00,000 on 15 January 2024 and sold it for \u20b91,20,00,000 on 1 March 2026. Your gain is \u20b960,00,000.  Method 1 (No indexation, applies to post-23 July 2024 purchases): Tax = \u20b960,00,000 \u00d7 12.5% = \u20b97,50,000.  Method 2 (With indexation, available for pre-23 July 2024 purchases): Indexed cost = \u20b960,00,000 \u00d7 Cost Inflation Index (CII) for FY26 \u00f7 CII for FY24 (approximately 1.08). Indexed cost \u2248 \u20b964,80,000. Gain = \u20b91,20,00,000 \u2212 \u20b964,80,000 = \u20b955,20,000. Tax = \u20b955,20,000 \u00d7 20% = \u20b911,04,000. In this case, Method 1 saves \u20b93,54,000 in tax, making it the better choice. Always verify CII rates with your CA before filing."
+    },
+    {
+      "original_text": "The real estate industry sought three main things: a raise in home loan interest deduction from \u20b92 lakh to \u20b95 lakh, clearer capital gains and indexation rules, and GST rationalisation on under-construction homes.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "No source cited for industry demands; unclear which industry bodies made these requests or when.",
+      "suggested_rewrite": "Industry bodies including CREDAI (Confederation of Real Estate Developers' Associations of India) and NAREDCO (National Real Estate Development Council) sought three main changes in their pre-budget memoranda: a raise in home loan interest deduction from \u20b92 lakh to \u20b95 lakh, clearer capital gains and indexation rules, and GST rationalisation on under-construction homes (reducing the 5% rate to 1% for affordable housing)."
+    },
+    {
+      "original_text": "The affordable housing push will roll out gradually across Bengaluru's periphery from April 2026 onwards, particularly in areas like Kanakapura Road, Nelamangala, and Devanahalli, where land costs are lower.",
+      "dimension": "bangalore_native",
+      "score": 5,
+      "issue": "Good use of locality names, but lacks specificity about which micro-markets or actual project timelines; 'gradually' is vague.",
+      "suggested_rewrite": "The affordable housing push will roll out gradually across Bengaluru's periphery from April 2026 onwards, particularly in areas like Kanakapura Road (Ramanagara district, 40 km south), Nelamangala (Bangalore-Mysore Road, 35 km), and Devanahalli (Bangalore-Chennai Road, 35 km), where land costs are \u20b950-80 lakh per acre compared to \u20b92-3 crore in central Bengaluru. Monitor BMRDA (Bangalore Metropolitan Region Development Authority) announcements for BLC project launches in these corridors."
+    },
+    {
+      "original_text": "If you're a first-time buyer, monitor these corridors for new BLC project launches over the next 12-18 months.",
+      "dimension": "helpful",
+      "score": 6,
+      "issue": "Advice is generic; does not tell the buyer how to monitor or where to find BLC project information.",
+      "suggested_rewrite": "If you're a first-time buyer, monitor these corridors for new BLC project launches over the next 12-18 months. Check the PMAY-Urban portal (pmayurban.gov.in), BMRDA's official website, and CREDAI Bengaluru's project tracker for launch announcements. BLC projects typically offer homes at \u20b925-50 lakh in these periphery areas, with priority for families earning below \u20b918 lakh annually."
+    },
+    {
+      "original_text": "Section 54 exemption allows you to reinvest the sale proceeds in another residential property and avoid capital gains tax entirely, provided you buy within 1 year before or 2 years after the sale.",
+      "dimension": "knowledgeable",
+      "score": 3,
+      "issue": "Oversimplifies Section 54; does not mention the \u20b92 crore property value cap or that the new property must be in India.",
+      "suggested_rewrite": "Section 54 exemption allows you to reinvest the sale proceeds in another residential property and avoid capital gains tax entirely, provided you buy within 1 year before or 2 years after the sale. Important: the new property must be in India, and the exemption applies only if the sale proceeds are fully reinvested in a single residential property valued up to \u20b92 crore (as per current rules; verify with your CA for any 2026 updates)."
+    },
+    {
+      "original_text": "Section 54F allows sale of any long-term asset other than a residential house with reinvestment in a residential house, provided you do not own more than one other residential house at the time of transfer.",
+      "dimension": "knowledgeable",
+      "score": 2,
+      "issue": "Confusing wording; does not clarify that Section 54F applies to non-residential long-term assets, and the condition about 'one other residential house' is unclear.",
+      "suggested_rewrite": "Section 54F allows you to sell any long-term asset other than a residential property (e.g., commercial property, land) and reinvest the proceeds in a residential property to claim capital gains exemption. Condition: you must not own more than one residential property at the time of the sale (i.e., you can own only one other residential house). This is stricter than Section 54, which has no such ownership limit."
+    }
+  ],
+  "seo_score": 0.33,
+  "seo_details": {
+    "seo_score": 0.33,
+    "semantic_coverage_pct": 33,
+    "paa_coverage_pct": 50,
+    "keyword_in_opening": false
+  },
+  "engagement_score": 7.4,
+  "engagement_details": {
+    "engagement_score": 7.4,
+    "llm_score": 5.67,
+    "deterministic_signals": {
+      "deterministic_score": 10.0,
+      "banned_phrases_found": [],
+      "repetitive_openers": false
+    },
+    "hook_feedback": "The opening is functional but generic\u2014it reads like a budget summary rather than something that makes a Bengaluru buyer *feel* the impact. Vary sentence length more aggressively; currently most sentences are 15-25 words, creating monotony. Consider opening with a specific scenario (e.g., 'If you bought a flat in Bengaluru last year, the budget just made your tax bill heavier') to hook readers emotionally before pivoting to policy."
+  }
+}

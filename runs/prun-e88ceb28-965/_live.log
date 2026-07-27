@@ -1,0 +1,29 @@
+[bg] starting orchestrator.run_focused_l2 args=('prun-e88ceb28-965',)
+
+============================================================
+[Pipeline prun-e88ceb28-965] Focused L2 (LangGraph)
+============================================================
+
++- [outline_generator] starting (run=prun-e88ceb28-965)
+[outline_generator] Title: The New Growth Map of Bangalore: Areas to Watch, Buy, and Invest
+  Brief: (none)
+  Trimming outline 12 → 8 sections (focused mode max)
+  Outline: 8 sections, target: 1200 words
+  Created cluster cl-f5891b87-7a4, article art-d7abe9d6-7af
++- [outline_generator] complete in 2.85s ($0.0013, 0 SERP, 1 LLM)
+  [ok] outline_generator
+
++- [faq_architect] starting (run=prun-e88ceb28-965)
+[faq_architect] Generating FAQs for cluster cl-f5891b87-7a4
+  Found 1 articles in DB
+  Done: 8 FAQs across 1/1 articles
++- [faq_architect] complete in 15.74s ($0.0164, 0 SERP, 1 LLM)
+  [ok] faq_architect
+
++- [research_prompt_generator] starting (run=prun-e88ceb28-965)
+[research_prompt_generator] Building research prompt for: 'The New Growth Map of Bangalore: Areas to Watch, Buy, and Invest' (SEO-enriched)
+  [RPG] Fetched 9 extra keyword volumes (head terms + secondaries + long-tail + PAA)
+  Articles: 1 | SEO-matched: 1 | With competitor target: 0 | With PAA questions: 1 | With keyword density plan: 1
++- [research_prompt_generator] complete in 98.19s ($0.0800, 0 SERP, 1 LLM)
+  [ok] research_prompt
+[bg] completed orchestrator.run_focused_l2
